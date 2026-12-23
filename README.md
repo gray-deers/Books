@@ -4,7 +4,7 @@
 **Hacking: The Art of Exploitation, 2nd Edition** نوشتهٔ **Jon Erickson** — با رابط
 کاربری و راهنمای مطالعهٔ فارسی «هنر اکسپلویت» برای اینکه خواندن و تمرین کتاب آسان‌تر شود.
 
-ریشهٔ مخزن، صفحهٔ خانه است (منو، معرفی `gray-deer` با تصویر گوزن خاکستری هکر، و قفسهٔ کتاب‌ها).
+ریشهٔ مخزن، صفحهٔ خانه است (منو، معرفی `gray-deer` با تصویر گوزن هکر، و قفسهٔ کتاب‌ها).
 کتاب‌ها هر کدام در پوشهٔ مستقل خودشان زیر `books/` قرار می‌گیرند تا بعداً بتوان کتاب‌های
 بیشتری اضافه کرد. جلد کتاب در کارت قفسه و در بالای صفحهٔ کتاب از روی فایل
 `VAYvDwAAQBAJ.jpeg` نمایش داده می‌شود.
@@ -37,7 +37,7 @@ art-of-exploitation/
 │   ├── js/home.js                منوی موبایل، ذرات پس‌زمینه، tilt، reveal
 │   ├── fonts/Vazirmatn.woff2
 │   └── img/
-│       ├── hacker-deer.svg        تصویر گوزن خاکستری هکر با هودی مشکی
+│       ├── hacker-deer.jpg        تصویر گوزن هکر با هودی مشکی
 │       └── book-cover.jpg        جلد کتاب (برگرفته از VAYvDwAAQBAJ.jpeg)
 ├── books/
 │   └── art-of-exploit/           کتاب اول (خروجی build)
@@ -106,7 +106,7 @@ python3 _build/build.py      # Built 11 pages in books/art-of-exploit.
 - صفحهٔ خانه: تم تیرهٔ سایبری، لهجه‌های لیمویی/فیروزه‌ای/صورتی، فونت محلی Vazirmatn،
   رابط راست‌به‌چپ، منوی چسبان با حالت موبایل، بوم ذرات پس‌زمینه، کارت‌های tilt و
   انیمیشن‌های reveal؛ با احترام به `prefers-reduced-motion`.
-- تصویر `assets/img/hacker-deer.svg` یک تصویر برداری اصیل از گوزن خاکستری هکر با هودی مشکی است
+- تصویر `assets/img/hacker-deer.jpg` عکس گوزن هکر با هودی مشکی است
   که در کارت پروفایل `gray-deer` استفاده می‌شود.
 - جلد کتاب در `assets/img/book-cover.jpg` (و نسخهٔ کتاب در
   `books/art-of-exploit/assets/img/book-cover.jpg`) قرار دارد؛ کارت کتاب عنوان کامل انگلیسی
