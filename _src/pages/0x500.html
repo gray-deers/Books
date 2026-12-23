@@ -1,0 +1,181 @@
+<article class="prose">
+  <p>در فصل قبل کنترل جریان اجرا را به دست آوردیم: آدرس بازگشت را عوض کردیم یا اشاره‌گری را بازنویسی کردیم. حالا سؤال بعدی می‌آید: <strong>وقتی کنترل دست توست، چه کدی باید اجرا شود؟</strong> شل‌کد هنر نوشتن کوچک‌ترین کدی است که در دل یک بافر جا شود، به آدرس ثابتی وابسته نباشد، از بایت‌های ممنوع عبور کند و کارش را بدون هیچ کتابخانه و لینکری انجام دهد. این فصل دربارهٔ همان مهندسی ظریف است — با مثال‌های مفهومی و بی‌خطر، و بدون هیچ payload عملیاتی.</p>
+
+  <div class="callout warn">
+    <div class="callout-title">این فصل چه چیزی به تو نمی‌دهد</div>
+    <p>هیچ کد شل‌کد آماده، رمزگذار قابل استفاده یا payload اجرایی در این صفحه نیست. مثال‌های اسمبلی فقط برای نشان‌دادن مکانیزم‌اند (مثل یک فراخوانی سیستمی بی‌خطر برای خروج با کد ۴۲) و قطعه‌های کد کامل و قابل استفاده نیستند. هدف این است که بفهمی payload از چه اجزایی ساخته می‌شود و چرا دفاع‌های مدرن آن را گران می‌کنند.</p>
+  </div>
+
+  <h2 id="what-is">payload چیست؟ شل‌کد کجای زنجیره می‌نشیند؟</h2>
+  <p>در ادبیات بهره‌برداری، به بخشی از اکسپلویت که پس از گرفتن کنترل اجرا می‌شود <strong>payload</strong> می‌گویند. شل‌کد اصیل‌ترین نوع payload است: تکه‌ای از کد ماشین که مستقیماً در حافظه اجرا می‌شود و برای کار خود به فایل یا کتابخانهٔ بیرونی وابسته نیست. اما شل‌کد تنها گزینه نیست؛ مهاجم بسته به حفاظت‌ها و هدف، از انواع دیگر payload استفاده می‌کند.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>نوع payload</th><th>ایده</th><th>مزیت / محدودیت</th><th>دفاع مؤثر</th></tr></thead>
+      <tbody>
+        <tr><td>شل‌کد مستقیم (injected)</td><td>کد ماشین کوچک درون بافر یا حافظهٔ تزریق‌شده اجرا می‌شود</td><td>کوچک و خودکفا؛ اما نیازمند حافظهٔ قابل اجرا</td><td>NX/DEP، W^X، ASLR</td></tr>
+        <tr><td>return-to-libc / ROP</td><td>استفاده از کد موجود در کتابخانه‌ها و باینری برای ساختن رفتار دلخواه</td><td>روی NX کار می‌کند؛ اما به آدرس‌ها و گجت‌ها وابسته است</td><td>ASLR/PIE، CFI، shadow stack، CET</td></tr>
+        <tr><td>Staged / Stager</td><td>مرحلهٔ اول کوچک است و مرحلهٔ دوم را از جایی می‌خواند یا دانلود می‌کند</td><td>حجم مرحلهٔ اول کم است؛ اما به شبکه یا منبع بیرونی نیاز دارد</td><td>پایش خروجی شبکه، محدودسازی egress، حافظهٔ فقط‌خواندنی</td></tr>
+        <tr><td>Egg-hunter</td><td>کد کوچک به دنبال «تخم» payload در حافظهٔ بزرگ‌تر می‌گردد</td><td>برای فضاهای کوچک مفید است؛ اما جست‌وجو ممکن است فرو بپاشد</td><td>پاک‌سازی حافظه، محدودیت‌های طول، ASLR</td></tr>
+        <tr><td>Data-only</td><td>بدون اجرای کد، فقط داده یا پیکربندی تغییر می‌کند</td><td>از بسیاری از حفاظت‌های جریان کنترل عبور می‌کند؛ اما اثر محدودتری دارد</td><td>کنترل یکپارچگی، احراز هویت داده، least privilege</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="asm">اسمبلی و مدل اجرا: ثبات‌ها، حافظه، دستورها</h2>
+  <p>در سطح ماشین، پردازنده فقط چند ثبات، یک اشاره‌گر دستور و حافظه دارد. <strong>EIP</strong> (یا RIP در ۶۴ بیتی) آدرس دستور بعدی را نگه می‌دارد؛ <strong>ESP</strong> به بالای پشته اشاره می‌کند و <strong>EBP</strong> قاب فعلی را لنگر می‌اندازد. بقیهٔ ثبات‌ها برای داده و آرگومان‌ها استفاده می‌شوند. وقتی دربارهٔ شل‌کد حرف می‌زنیم، در واقع دربارهٔ دستکاری مستقیم همین وضعیت هستیم.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ثبات (۳۲ بیتی)</th><th>نقش سنتی</th><th>در ۶۴ بیتی</th><th>چرا برای مهاجم مهم است؟</th></tr></thead>
+      <tbody>
+        <tr><td class="num">EAX</td><td>انباره؛ شمارهٔ فراخوانی سیستمی</td><td class="num">RAX</td><td>پیش از <code>int 0x80</code> یا <code>syscall</code>، شمارهٔ سرویس اینجا قرار می‌گیرد.</td></tr>
+        <tr><td class="num">EBX / ECX / EDX</td><td>آرگومان‌های اول تا سوم (در قرارداد ۳۲ بیتی)</td><td class="num">RDI, RSI, RDX</td><td>در ۶۴ بیتی آرگومان‌ها در ثبات‌های دیگری منتقل می‌شوند.</td></tr>
+        <tr><td class="num">ESI / EDI</td><td>اشاره‌گرهای منبع و مقصد در دستورهای رشته‌ای</td><td class="num">RSI, RDI</td><td>برای کپی و اسکن حافظه؛ گاهی به‌عنوان انباره هم به کار می‌روند.</td></tr>
+        <tr><td class="num">ESP</td><td>اشاره‌گر پشته</td><td class="num">RSP</td><td>جای داده‌های موقت؛ در شل‌کد اغلب از آن برای نگه‌داشتن رشته‌ها استفاده می‌شود.</td></tr>
+        <tr><td class="num">EBP</td><td>اشاره‌گر قاب</td><td class="num">RBP</td><td>لنگر متغیرهای محلی؛ هدف رایج بازنویسی در سرریز.</td></tr>
+        <tr><td class="num">EIP</td><td>اشاره‌گر دستور</td><td class="num">RIP</td><td>هر مقدار که در آن بنشیند، دستور بعدی است؛ هدف نهایی اکسپلویت.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-head"><span class="diagram-title">چرخهٔ دستور: واکشی، رمزگشایی، اجرا</span><span class="diagram-note">FETCH → DECODE → EXECUTE → NEXT</span></div>
+    <div class="flow">
+      <div class="flow-step"><b>FETCH</b><span>پردازنده دستور را از آدرس موجود در EIP/RIP می‌خواند.</span></div>
+      <div class="flow-step"><b>DECODE</b><span>بایت‌های دستور به عملیات و عملوندها ترجمه می‌شوند.</span></div>
+      <div class="flow-step"><b>EXECUTE</b><span>ALU، حافظه یا پشته تغییر می‌کند؛ EIP/RIP به دستور بعدی می‌رود.</span></div>
+      <div class="flow-step"><b>NEXT</b><span>اگر دستور پرش باشد، EIP/RIP عوض می‌شود؛ این همان چیزی است که اکسپلویت کنترل می‌کند.</span></div>
+    </div>
+    <p class="diagram-caption">در شل‌کد، هر دستور باید خودش آدرس‌ها را بسازد و به داده‌های همراه خودش برسد؛ چون آدرس دقیق بافر از قبل معلوم نیست و با ASLR تغییر می‌کند.</p>
+  </div>
+
+  <h2 id="syscall">از تابع تا هسته: فراخوانی سیستمی</h2>
+  <p>شل‌کد برای «کار کردن» باید با هسته حرف بزند: خواندن فایل، نوشتن در خروجی، باز کردن سوکت، اجرای برنامه. در زبان‌های سطح بالا این کار را کتابخانهٔ C انجام می‌دهد؛ در شل‌کد، مهاجم باید خودش شمارهٔ فراخوانی سیستمی را در ثبات شماره (EAX/RAX) بگذارد، آرگومان‌ها را در ثبات‌های مناسب قرار دهد و دستور انتقال به حالت هسته (<code>int 0x80</code> در ۳۲ بیتی، <code>syscall</code> در ۶۴ بیتی) را اجرا کند. هسته پس از انجام کار، نتیجه را برمی‌گرداند و اجرا ادامه می‌یابد.</p>
+
+  <div class="code-window">
+    <div class="code-head"><span>exit-42.asm</span><span class="lang">x86 32-bit / HARMLESS CONCEPT</span></div>
+    <pre><code><span class="tok-c">; Harmless demonstration only: terminate the current process with status 42.</span>
+<span class="tok-c">; Linux i386 syscall numbers: exit = 1, and EBX holds the status.</span>
+<span class="tok-k">push</span> <span class="tok-n">42</span>          <span class="tok-c">; 6a 2a        -&gt; no null bytes</span>
+<span class="tok-k">pop</span>  ebx         <span class="tok-c">; 5b           -&gt; EBX = 42</span>
+<span class="tok-k">push</span> <span class="tok-n">1</span>           <span class="tok-c">; 6a 01        -&gt; exit syscall number</span>
+<span class="tok-k">pop</span>  eax         <span class="tok-c">; 58           -&gt; EAX = 1</span>
+<span class="tok-k">int</span>  <span class="tok-n">0x80</span>        <span class="tok-c">; cd 80        -&gt; enter kernel</span></code></pre>
+    <div class="code-caption">این قطعه فقط ۹ بایت است و هیچ بایت صفر ندارد، چون از <code>push imm8</code> و <code>pop</code> استفاده می‌کند. اگر به‌جای آن می‌نوشتیم <code>mov eax, 1</code>، کد ماشین آن <code>b8 01 00 00 00</code> می‌شد: سه بایت صفر که در بسیاری از بافرهای رشته‌ای، کپی را زودتر تمام می‌کنند. همین یک مثال کوچک، کل مسئلهٔ «بدون بایت صفر» را توضیح می‌دهد.</div>
+  </div>
+
+  <div class="callout key">
+    <div class="callout-title">چرا شل‌کد به «سیستم‌عامل» وابسته است؟</div>
+    <p>شمارهٔ فراخوانی‌های سیستمی، ثبات‌های آرگومان و قالب فایل اجرایی بین سیستم‌عامل‌ها و معماری‌ها متفاوت است. کدی که برای Linux روی x86 نوشته شده روی Windows یا ARM کار نمی‌کند. به همین دلیل payload همیشه «مخصوص هدف» است و همین وابستگی، یکی از راه‌های دفاع است: سخت‌کردن پلتفرم و محدودکردن سطح تماس با هسته.</p>
+  </div>
+
+  <h2 id="pic">مستقل از مکان: کدی که آدرس خودش را پیدا می‌کند</h2>
+  <p>شل‌کد خوب نمی‌تواند به آدرس ثابتی از پشته یا حافظهٔ خودش تکیه کند، چون ASLR جای بافر را در هر اجرا عوض می‌کند. راه‌حل کلاسیک، <strong>کد مستقل از مکان (Position-Independent Code)</strong> است: کد باید در هر آدرسی که قرار گرفت کار کند و داده‌های همراه خودش (مثل یک رشته) را نسبت به EIP/RIP فعلی پیدا کند.</p>
+  <ul>
+    <li><strong>تکنیک call/pop:</strong> یک <code>call</code> نسبی به دستور بعدی، آدرس آن را روی پشته می‌گذارد و <code>pop</code> آن را در یک ثبات نگه می‌دارد؛ حالا کد می‌تواند داده‌های چسبیده به خودش را با آفست ثابت بخواند. کد ماشین این الگو معمولاً بایت صفر ندارد.</li>
+    <li><strong>ساختن رشته روی پشته:</strong> به‌جای ارجاع به رشته‌های ثابت در حافظه، شل‌کد مقادیر را در ثبات‌ها می‌سازد و با <code>push</code> روی پشته می‌نشاند؛ این‌طور رشته همیشه در آدرس قیمت‌خورده به ESP قرار دارد.</li>
+    <li><strong>آدرس‌های نسبی RIP در ۶۴ بیتی:</strong> در x86-64 دستورهایی مثل <code>lea rax, [rip + offset]</code> امکان ارجاع به داده‌های مجاور را بدون آدرس مطلق می‌دهند.</li>
+  </ul>
+
+  <h2 id="encoding">بایت‌های ممنوع و هنر کدگذاری</h2>
+  <p>وقتی payload در یک بافر کپی می‌شود، مسیر کپی ممکن است با بعضی بایت‌ها مشکل داشته باشد: بایت صفر رشته را تمام می‌کند، کاراکتر خط جدید <code>0x0a</code> یا بازگشتی <code>0x0d</code> در بعضی پروتکل‌ها پیام را می‌شکند، و بعضی برنامه‌ها کاراکترهای خاص را حذف یا تبدیل می‌کنند. مهاجم برای عبور از این محدودیت، payload را <strong>کدگذاری</strong> می‌کند: بدنهٔ اصلی به شکل رمزنگاری‌شده یا جابه‌جاشده در بافر می‌نشیند و یک قطعهٔ کوچک به نام decoder در ابتدای آن، هنگام اجرا payload را در حافظه بازسازی می‌کند.</p>
+
+  <div class="diagram">
+    <div class="diagram-head"><span class="diagram-title">طرح کلی یک payload کدگذاری‌شده</span><span class="diagram-note">DECODER + ENCODED BODY</span></div>
+    <div class="mem-map">
+      <div class="mem-row" style="--mc: var(--lime)"><span class="mem-name"><i></i>decoder</span><div class="mem-bar"><span>کد کوچک و بدون بایت ممنوع که بدنه را رمزگشایی می‌کند</span></div><span class="mem-addr">first bytes</span></div>
+      <div class="mem-row" style="--mc: var(--cyan)"><span class="mem-name"><i></i>encoded body</span><div class="mem-bar"><span>XOR/ADD/ROT شده با کلید؛ روی سطح بافر بی‌معنا به نظر می‌رسد</span></div><span class="mem-addr">payload data</span></div>
+      <div class="mem-row" style="--mc: var(--amber)"><span class="mem-name"><i></i>runtime</span><div class="mem-bar"><span>decoder خودش را بازنویسی یا بدنه را در حافظهٔ موقت بازسازی می‌کند</span></div><span class="mem-addr">execute → self-modify</span></div>
+    </div>
+    <p class="diagram-caption">ساده‌ترین شکل: هر بایت payload با یک کلید XOR می‌شود تا هیچ بایت ممنوعی در خروجی نماند؛ decoder در زمان اجرا همان XOR را تکرار می‌کند. در آزمایشگاه «کارگاه کدگذار» می‌توانی همین را با ورودی خودت آزمایش کنی.</p>
+  </div>
+
+  <div class="code-window">
+    <div class="code-head"><span>xor-encoding.c</span><span class="lang">C / TOY MODEL</span></div>
+    <pre><code><span class="tok-c">/* Toy model of the lab: encode with a 1-byte XOR key and count forbidden bytes */</span>
+<span class="tok-k">for</span> (<span class="tok-k">size_t</span> i = <span class="tok-n">0</span>; i &lt; len; i++) {
+    encoded[i] = plain[i] ^ key;          <span class="tok-c">/* one key byte for every byte */</span>
+    <span class="tok-k">if</span> (is_forbidden(encoded[i])) bad++;  <span class="tok-c">/* 0x00, 0x0a, 0x0d, ... */</span>
+}
+
+<span class="tok-c">/* Decoding at runtime is the same operation: plain[i] = encoded[i] ^ key; */</span></code></pre>
+    <div class="code-caption">در آزمایشگاه، کلید را تغییر می‌دهی، بایت‌های ممنوع را روشن و خاموش می‌کنی و می‌بینی کدام ترکیب «خروجی پاک» می‌دهد. در دنیای واقعی، کدگذارهای چندلایه‌تر (XOR افزایشی، الفبایی‌کردن، Unicode) وجود دارند تا هم بایت‌های ممنوع حذف شوند و هم امضای ثابت payload عوض شود.</div>
+  </div>
+
+  <h2 id="nop-sled">NOP sled و ناحیهٔ فرود</h2>
+  <p>وقتی مهاجم آدرس دقیق بافر را نمی‌داند، می‌تواند دقت هدف‌گیری را قربانی کند تا پایداری بخرد: پیش از payload، انبوهی از دستورهای بی‌اثر <code>NOP</code> (یا معادل‌های دیگر آن) قرار می‌دهد. اگر آدرس بازگشت به هر جایی از این «سرسره» بیفتد، پردازنده آن‌ها را یکی‌یکی اجرا می‌کند تا به payload برسد. هرچه سرسره بزرگ‌تر باشد، شانس فرود موفق بیشتر است — اما فضای بافر محدود است و بخشی از آن باید به payload برسد.</p>
+
+  <div class="diagram">
+    <div class="diagram-head"><span class="diagram-title">ناحیهٔ فرود: پرش به هر جای سرسره، به payload می‌رسد</span><span class="diagram-note">NOP × N → PAYLOAD</span></div>
+    <div class="stack-diagram">
+      <div class="stack-slot addr"><span>return address → any address inside the sled</span><small>brute-force friendly</small></div>
+      <div class="stack-slot buf"><span>0x90 0x90 0x90 ... 0x90 (NOP sled)</span><small>landing zone</small></div>
+      <div class="stack-slot"><span>payload (decoder + body)</span><small>target of the slide</small></div>
+      <div class="stack-slot"><span>repeated return address at the end of buffer</span><small>if buffer is large enough</small></div>
+    </div>
+    <p class="diagram-caption">دفاع‌های مدرن این محاسبه را خراب می‌کنند: ASLR فضای آدرس را بزرگ و تصادفی می‌کند، NX اجازهٔ اجرای پشته را نمی‌دهد و canary جلوی بازنویسی آدرس بازگشت را می‌گیرد. سرسره هنوز در بعضی محیط‌ها دیده می‌شود، اما دیگر «راه‌حل عمومی» نیست.</p>
+  </div>
+
+  <h2 id="mitigations">حفاظت‌های مدرن در برابر شل‌کد</h2>
+  <p>مسیر تکامل دفاع‌ها و مهاجم یک بازی موش و گربه است: هر حفاظت، مهاجم را به تکنیک پیچیده‌تری سوق می‌دهد و هر تکنیک جدید، حفاظت تازه‌ای می‌سازد. جدول زیر خلاصهٔ این بازی است.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>حفاظت</th><th>چه چیزی را می‌بندد؟</th><th>پاسخ مهاجم (مفهومی)</th></tr></thead>
+      <tbody>
+        <tr><td>NX / DEP / W^X</td><td>اجرای داده‌های نوشته‌شده در پشته، هیپ یا صفحه‌های داده</td><td>ROP/JOP، return-to-libc، یا تزریق در حافظهٔ قابل اجرای موجود</td></tr>
+        <tr><td>ASLR / PIE</td><td>آدرس‌های ثابت پشته، کتابخانه‌ها و باینری</td><td>افشای آدرس از طریق info leak، حملهٔ نسبی، brute force در فضای کم‌آنتروپی</td></tr>
+        <tr><td>CFI / CET / shadow stack</td><td>تغییر غیرمجاز آدرس بازگشت و پرش‌های غیرمستقیم</td><td>حمله‌های data-only، سوءاستفاده از APIهای مشروع</td></tr>
+        <tr><td>seccomp / sandbox</td><td>محدودکردن فراخوانی‌های سیستمی در دسترس پردازه</td><td>استفاده از فراخوانی‌های مجاز برای رسیدن به هدف؛ نیاز به زنجیرهٔ کامل‌تر</td></tr>
+        <tr><td>EDR و پایش حافظه</td><td>رفتارهای غیرمعمول مثل تغییر مجوز صفحه، تزریق حافظه و توالی syscall</td><td>کاهش نویز، استفاده از ابزارهای سیستم‌عامل (LOLBins)؛ اما ردپا همچنان باقی است</td></tr>
+        <tr><td>رمزنگاری حافظه و MTE (ARM)</td><td>دسترسی یا اجرای اشاره‌گرهای نامعتبر</td><td>کشف باگ‌های منطقی‌تر یا دور زدن از مسیرهای مجاز</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout attacker">
+    <div class="callout-title">نگاه مهاجم: شل‌کد خوب، شل‌کد «کوچک و سازگار» است — نه بزرگ و زیبا</div>
+    <p>در بهره‌برداری واقعی، محدودیت‌ها همه‌چیز را تعیین می‌کنند: طول بافر، بایت‌های ممنوع، حافظهٔ قابل اجرا یا غیرقابل اجرا، نسخهٔ سیستم‌عامل و حفاظت‌های فعال. مهاجم باتجربه اول این محدودیت‌ها را فهرست می‌کند و بعد ساده‌ترین payloadی را انتخاب می‌کند که از آن‌ها عبور کند. در سمت دفاع، هر محدودیت اضافه — NX، ASLR، seccomp — یک بایت از فضای راه‌حل مهاجم کم می‌کند.</p>
+  </div>
+
+  <h2 id="case-codered">پروندهٔ واقعی: کرم Code Red و payload خودکفا</h2>
+  <div class="case-file">
+    <div class="case-head">
+      <span class="case-badge">CASE FILE / 2001</span>
+      <div class="case-meta"><span>IIS 4.0 / 5.0</span><span>Buffer Overflow</span><span>Worm · DDoS</span></div>
+    </div>
+    <h3>سرریزی که ۳۵۹ هزار سرور را در ۱۴ ساعت گرفت</h3>
+    <p>در ۱۳ ژوئیهٔ ۲۰۰۱، کرمی به نام <strong>Code Red</strong> شروع به گسترش کرد. نقطهٔ ورود، سرریز بافر در مؤلفهٔ Indexing Service سرور IIS مایکروسافت از طریق یک درخواست HTTP طولانی به یک فایل <code>.ida</code> بود. کرم پس از آلوده‌کردن سرور، نسخه‌ای از خودش را به آدرس‌های تصادفی می‌فرستاد و صفحهٔ اصلی برخی سایت‌ها را با عبارت «Hacked by Chinese!» تغییر می‌داد. در اوج فعالیت، کرم تلاش کرد به <code>whitehouse.gov</code> حملهٔ انکار سرویس کند.</p>
+    <div class="case-stats">
+      <div class="case-stat"><b>Jul 13, 2001</b><span>آغاز موج اول کرم</span></div>
+      <div class="case-stat"><b>~359,000</b><span>میزبان‌های آلوده در ۱۴ ساعت اول (تخمین CAIDA)</span></div>
+      <div class="case-stat"><b>MS01-033</b><span>وصلهٔ منتشرشده در ژوئن ۲۰۰۱، پیش از حمله</span></div>
+    </div>
+    <p>Code Red از چند جهت درس‌آموز است. اول، وصلهٔ آسیب‌پذیری حدود یک ماه پیش از شیوع منتشر شده بود، اما هزاران سرور آن را نصب نکرده بودند. دوم، کرم «خودکفا» بود: payload آن کوچک و بدون وابستگی بیرونی بود و می‌توانست خودش را در حافظهٔ سرور قربانی بازتولید کند. سوم، اثر آن فقط آلودگی نبود؛ کرم منابع سرور را برای اسکن و حملهٔ DDoS مصرف می‌کرد و نسخه‌های بعدی (مثل Code Red II) در برخی موارد درِ پشتی برای دسترسی بعدی باقی می‌گذاشتند.</p>
+    <div class="case-lesson"><b>درس ماندگار:</b> یک payload کوچک و خودکفا وقتی با یک آسیب‌پذیری پرتکرار و وصلهٔ نصب‌نشده ترکیب شود، می‌تواند در چند ساعت به یک رخداد جهانی تبدیل شود. دفاع مؤثر، ترکیبی از مدیریت وصله، محدودکردن سرویس‌های غیرضروری و پایش رفتار غیرعادی شبکه است.</div>
+  </div>
+</article>
+
+<section class="lab-embed" id="lab">
+  <div class="lab-embed-head">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> LAB 0x500 / ENCODER WORKSHOP</div>
+      <h2>آزمایشگاه: کارگاه کدگذاری</h2>
+      <p>یک رشتهٔ ASCII وارد کن، بایت‌های ممنوع را انتخاب کن و کلید XOR را تغییر بده. ببین خروجی کِی «پاک» می‌شود و دکمهٔ جست‌وجوی خودکار چطور کلیدی پیدا می‌کند که هیچ بایت ممنوعی تولید نکند. این یک مدل اسباب‌بازی از کدگذاری payload است، نه ابزار واقعی.</p>
+    </div>
+    <span class="lab-safe">شبیه‌سازی مرورگری · بدون هدف واقعی</span>
+  </div>
+  <div class="lab-mount" data-lab="encode"></div>
+</section>
+
+<section class="takeaways" aria-label="جمع‌بندی فصل">
+  <h2>جمع‌بندی مهاجم</h2>
+  <ul>
+    <li>شل‌کد کوچک‌ترین کد ماشین خودکفاست که پس از کنترل جریان اجرا می‌شود؛ انواع دیگر payload مثل ROP یا data-only وقتی وارد می‌شوند که شل‌کد مستقیم گران یا غیرممکن باشد.</li>
+    <li>شل‌کد با هسته از طریق فراخوانی‌های سیستمی حرف می‌زند؛ شمارهٔ syscall و ثبات‌های آرگومان بین معماری‌ها و سیستم‌عامل‌ها تفاوت دارند.</li>
+    <li>کد باید مستقل از مکان باشد (call/pop، آدرس‌های نسبی) چون ASLR آدرس دقیق بافر را پنهان می‌کند.</li>
+    <li>بایت‌های ممنوع (صفر، خط جدید، کاراکترهای فیلترشده) با کدگذاری و decoder حل می‌شوند؛ NOP sled هم دقت هدف را به پایداری تبدیل می‌کند.</li>
+    <li>NX، ASLR، CFI، seccomp و EDR هر کدام یک لایه هزینه به مهاجم تحمیل می‌کنند؛ Code Red نشان داد وصلهٔ نصب‌نشده و payload خودکفا چقدر سریع می‌توانند جهانی شوند.</li>
+  </ul>
+</section>

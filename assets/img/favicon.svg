@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8ff4d"/>
+      <stop offset="1" stop-color="#59e1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#08111d"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <!-- antlers -->
+  <g fill="none" stroke="#c8ff4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+    <path d="M24 21 C22 16 19 12 15 9"/>
+    <path d="M21 17 17 15M19 13 20 9"/>
+    <path d="M40 21 C42 16 45 12 49 9"/>
+    <path d="M43 17 47 15M45 13 44 9"/>
+  </g>
+  <!-- ears -->
+  <path d="M22 26 13 23c1 5 4 8 8 10z M42 26l9-3c-1 5-4 8-8 10z" fill="#66758a" stroke="url(#g)" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- head -->
+  <path d="M32 21c-7 0-11 5-11 12 0 7 4 14 11 19 7-5 11-12 11-19 0-7-4-12-11-12Z" fill="#3c4859" stroke="url(#g)" stroke-width="2.2"/>
+  <!-- muzzle -->
+  <ellipse cx="32" cy="44" rx="6" ry="7" fill="#aebccb" opacity=".55"/>
+  <!-- eyes -->
+  <circle cx="26" cy="33" r="2.8" fill="#c8ff4d"/>
+  <circle cx="38" cy="33" r="2.8" fill="#c8ff4d"/>
+  <!-- nose -->
+  <path d="M29 45c1-1.5 5-1.5 6 0-.4 2.2-2 3.8-3 4.2-1-.4-2.6-2-3-4.2Z" fill="#0b111a"/>
+</svg>

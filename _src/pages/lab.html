@@ -1,0 +1,123 @@
+<!--
+TITLE: آزمایشگاه مجازی
+DESC: نُه آزمایش تعاملی مرورگری برای درک حافظه، پشته، رشتهٔ قالبی، شبکه، شل‌کد، دفاع، رمزنگاری و زنجیرهٔ حمله؛ کاملاً شبیه‌سازی‌شده و بدون هیچ اتصال به هدف واقعی.
+-->
+<main class="lab-page">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs reveal" aria-label="مسیر صفحه">
+        <a href="{{root}}index.html">خانه</a><span aria-hidden="true">/</span><span>آزمایشگاه مجازی</span>
+      </nav>
+      <div class="eyebrow reveal"><span class="pulse"></span> VIRTUAL LAB / 9 MODULES / ZERO EGRESS</div>
+      <h1 class="reveal">آزمایشگاه <span class="grad">مجازی</span>؛ مفاهیم را لمس کن.</h1>
+      <p class="hero-lead reveal">هر ماژول یک مفهوم از فصل‌ها را به یک تعامل کوچک و قابل‌فهم تبدیل می‌کند: بیت‌ها را روشن و خاموش کن، سرریز پشته را ببین، اسکنر ساختگی را اجرا کن، بایت‌های ممنوع را دور بزن و هزینهٔ حمله را در برابر دفاع بسنج. همه‌چیز در مرورگر تو اجرا می‌شود؛ هیچ بسته‌ای ارسال نمی‌شود و هیچ هدف واقعی وجود ندارد.</p>
+      <div class="chapter-tags reveal">
+        <span class="chip">۹ ماژول تعاملی</span>
+        <span class="chip">اجرای کامل در مرورگر</span>
+        <span class="chip">بدون شبکه و بدون هدف واقعی</span>
+        <span class="chip">مناسب یادگیری گام‌به‌گام</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container lab-layout" style="padding-top:14px">
+    <aside class="lab-side" aria-label="فهرست آزمایشگاه‌ها">
+      <div class="lab-side-title">ماژول‌های آزمایشگاه</div>
+      <div class="lab-tabs" role="tablist" aria-label="انتخاب آزمایشگاه" aria-orientation="vertical">
+        <button class="lab-tab active" type="button" id="tab-roe" role="tab" data-lab-tab="roe" aria-selected="true" aria-controls="pane-roe" tabindex="0"><span>0x100</span> دامنهٔ مجاز</button>
+        <button class="lab-tab" type="button" id="tab-bits" role="tab" data-lab-tab="bits" aria-selected="false" aria-controls="pane-bits" tabindex="-1"><span>0x200</span> نمایشگر بیت</button>
+        <button class="lab-tab" type="button" id="tab-stack" role="tab" data-lab-tab="stack" aria-selected="false" aria-controls="pane-stack" tabindex="-1"><span>0x300</span> شبیه‌ساز پشته</button>
+        <button class="lab-tab" type="button" id="tab-fmt" role="tab" data-lab-tab="fmt" aria-selected="false" aria-controls="pane-fmt" tabindex="-1"><span>0x300</span> کاوشگر قالب</button>
+        <button class="lab-tab" type="button" id="tab-ports" role="tab" data-lab-tab="ports" aria-selected="false" aria-controls="pane-ports" tabindex="-1"><span>0x400</span> اسکنر شبیه‌سازی‌شده</button>
+        <button class="lab-tab" type="button" id="tab-encode" role="tab" data-lab-tab="encode" aria-selected="false" aria-controls="pane-encode" tabindex="-1"><span>0x500</span> کارگاه کدگذار</button>
+        <button class="lab-tab" type="button" id="tab-matrix" role="tab" data-lab-tab="matrix" aria-selected="false" aria-controls="pane-matrix" tabindex="-1"><span>0x600</span> ماتریس دفاع</button>
+        <button class="lab-tab" type="button" id="tab-wep" role="tab" data-lab-tab="wep" aria-selected="false" aria-controls="pane-wep" tabindex="-1"><span>0x700</span> IV تکراری</button>
+        <button class="lab-tab" type="button" id="tab-chain" role="tab" data-lab-tab="chain" aria-selected="false" aria-controls="pane-chain" tabindex="-1"><span>0x800</span> اتاق فرمان نهایی</button>
+      </div>
+      <p class="lab-hint" style="margin-top:12px;padding:12px 9px 2px;border-top:1px solid var(--line)">این آزمایشگاه‌ها مدل‌های آموزشی‌اند: هیچ کد اکسپلویت، payload یا ابزار واقعی در آن‌ها اجرا نمی‌شود. برای مطالعهٔ هر مفهوم، به فصل میزبان در همین سایت سر بزن.</p>
+    </aside>
+
+    <div class="lab-main">
+      <section class="lab-pane active" id="pane-roe" role="tabpanel" aria-labelledby="tab-roe" data-lab-pane="roe">
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x100 / RULES OF ENGAGEMENT</div>
+          <h2>سازندهٔ دامنهٔ مجاز</h2>
+          <p>پیش از هر آزمون، قرارداد را بساز: هدف تمرین را انتخاب کن، مجوزها و کنترل‌های تیم آبی را روشن یا خاموش کن و ببین ریسک عملیاتی و آمادگی آزمون چطور تغییر می‌کند. این ماژول به تو نشان می‌دهد که «ذهن مهاجم» از کجا شروع می‌شود.</p>
+        </div>
+        <div class="lab-mount" data-lab="roe"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-bits" role="tabpanel" aria-labelledby="tab-bits" data-lab-pane="bits" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x200 / BITS &amp; WORDS</div>
+          <h2>نمایشگر ۳۲ بیتی</h2>
+          <p>یک کلمهٔ ۳۲ بیتی را به‌صورت هگز وارد کن یا از پیش‌تنظیم‌ها انتخاب کن. بیت‌ها را با کلیک روشن و خاموش کن و ببین نمایش علامت‌دار (مکمل دو)، بی‌علامت و هگز چطور هم‌زمان تغییر می‌کنند. مفهوم endianness و علامت را می‌توانی همین‌جا لمس کنی.</p>
+        </div>
+        <div class="lab-mount" data-lab="bits"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-stack" role="tabpanel" aria-labelledby="tab-stack" data-lab-pane="stack" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x300 / STACK OVERFLOW SIMULATOR</div>
+          <h2>شبیه‌ساز سرریز پشته</h2>
+          <p>ورودی ASCII را در بافر ۱۶ بایتی بریز و ببین بایت‌ها چگونه از بافر عبور می‌کنند، به canary می‌رسند، EBP را بازنویسی می‌کنند و در نهایت آدرس بازگشت را در دست می‌گیرند. canary را خاموش کن تا تفاوت «کنترل جریان» و «خاتمهٔ کنترل‌شده» را ببینی.</p>
+        </div>
+        <div class="lab-mount" data-lab="stack"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-fmt" role="tabpanel" aria-labelledby="tab-fmt" data-lab-pane="fmt" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x300 / FORMAT STRING EXPLORER</div>
+          <h2>کاوشگر رشتهٔ قالبی</h2>
+          <p>رشته‌ای شبیه ورودی یک برنامهٔ آسیب‌پذیر بنویس و ببین <code>printf</code> چطور هر مشخصهٔ تبدیل را به آرگومان بعدی نگاشت می‌کند: چند آرگومان مصرف شد، خروجی چند بایت شد و چه چیزی از پشتهٔ شبیه‌سازی‌شده بیرون کشیده شد. تبدیل <code>%n</code> در این محیط عمداً مسدود است.</p>
+        </div>
+        <div class="lab-mount" data-lab="fmt"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-ports" role="tabpanel" aria-labelledby="tab-ports" data-lab-pane="ports" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x400 / SIMULATED PORT SCANNER</div>
+          <h2>اسکنر پورت شبیه‌سازی‌شده</h2>
+          <p>یکی از دو هدف ساختگی را انتخاب کن و اسکن را شروع کن. پورت‌های باز، بسته و فیلترشده یکی‌یکی ظاهر می‌شوند و حدس سرویس هر پورت باز نمایش داده می‌شود. هیچ بستهٔ شبکه‌ای ارسال نمی‌شود و همهٔ نتایج از یک مدل محلی می‌آیند.</p>
+        </div>
+        <div class="lab-mount" data-lab="ports"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-encode" role="tabpanel" aria-labelledby="tab-encode" data-lab-pane="encode" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x500 / ENCODER WORKSHOP</div>
+          <h2>کارگاه کدگذاری payload</h2>
+          <p>رشتهٔ ورودی را بنویس، بایت‌های ممنوع را انتخاب کن و کلید XOR را تغییر بده. جدول بایت‌به‌بایت نشان می‌دهد کدام بایت‌ها ممنوع‌اند و خروجی کِی «پاک» می‌شود. دکمهٔ جست‌وجوی خودکار کلیدی پیدا می‌کند که هیچ بایت ممنوعی تولید نکند.</p>
+        </div>
+        <div class="lab-mount" data-lab="encode"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-matrix" role="tabpanel" aria-labelledby="tab-matrix" data-lab-pane="matrix" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x600 / DEFENSE MATRIX</div>
+          <h2>ماتریس دفاع</h2>
+          <p>کنترل‌های امنیتی را روشن و خاموش کن و ببین هزینهٔ تخمینی حمله و سیگنال تشخیص تیم آبی چطور جابه‌جا می‌شوند. ماژول هم‌زمان شکاف‌های باقی‌مانده را نشان می‌دهد تا بفهمی چرا دفاع لایه‌ای بدون پوشش کامل، فقط یک احساس امنیت است.</p>
+        </div>
+        <div class="lab-mount" data-lab="matrix"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-wep" role="tabpanel" aria-labelledby="tab-wep" data-lab-pane="wep" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x700 / IV REUSE &amp; XOR</div>
+          <h2>بازیابی پیام از IV تکراری</h2>
+          <p>دو پیام بساز که با یک جریان کلید مشترک رمز می‌شوند. سپس ببین XOR دو متن رمز، کلید را حذف می‌کند و با دانستن یکی از پیام‌ها، پیام دیگر بازیابی می‌شود. این همان اصل «C1 ⊕ C2 = P1 ⊕ P2» است که WEP را شکست.</p>
+        </div>
+        <div class="lab-mount" data-lab="wep"></div>
+      </section>
+
+      <section class="lab-pane" id="pane-chain" role="tabpanel" aria-labelledby="tab-chain" data-lab-pane="chain" hidden>
+        <div class="lab-pane-head">
+          <div class="eyebrow"><span class="pulse"></span> 0x800 / CAPSTONE COMMAND ROOM</div>
+          <h2>اتاق فرمان نهایی</h2>
+          <p>در هر مرحله از یک ارزیابی شبیه‌سازی‌شده، بهترین تصمیم را انتخاب کن: از تعیین دامنه و شناسایی تا مقابله با اثر جانبی، هماهنگی با تیم آبی و نوشتن گزارش. در پایان، امتیاز تو نشان می‌دهد چقدر ذهن مهاجمت منظم است.</p>
+        </div>
+        <div class="lab-mount" data-lab="chain"></div>
+      </section>
+    </div>
+  </div>
+</main>
