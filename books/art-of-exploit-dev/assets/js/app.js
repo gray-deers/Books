@@ -169,20 +169,27 @@
       else if (readN >= total) hint.textContent = "همهٔ ۳۴ فصل را خوانده‌ای! حالا ضمائم و آزمایشگاه‌ها را مرور کن.";
       else hint.textContent = fa(readN) + " فصل خوانده شده؛ ادامهٔ مسیر از فصل " + (nextN < 10 ? "۰" : "") + fa(nextN) + " است.";
     }
+    var translated = [];
+    var transEl = document.getElementById("translatedUnits");
+    if (transEl) {
+      try { translated = JSON.parse(transEl.textContent || "[]") || []; } catch (err) { translated = []; }
+    }
     $all(".js-continue").forEach(function (a) {
       if (nextN === null) {
         a.hidden = false;
-        a.setAttribute("href", "resources.html");
-        a.textContent = "مرور ضمائم و منابع";
+        a.setAttribute("href", "translation/index.html");
+        a.textContent = "مرور ترجمهٔ کامل و ضمائم";
       } else if (readN === 0) {
         // The primary hero button already says "شروع از فصل ۰۱"; avoid a duplicate CTA.
         a.hidden = true;
-        a.setAttribute("href", "chapters/01.html");
+        a.setAttribute("href", "translation/01.html");
         a.textContent = "ادامهٔ مطالعه";
       } else {
+        var unit = (nextN < 10 ? "0" : "") + nextN;
+        var hasTrans = translated.indexOf(unit) !== -1;
         a.hidden = false;
-        a.setAttribute("href", "chapters/" + (nextN < 10 ? "0" : "") + nextN + ".html");
-        a.textContent = "ادامه از فصل " + (nextN < 10 ? "۰" : "") + fa(nextN);
+        a.setAttribute("href", (hasTrans ? "translation/" : "chapters/") + unit + ".html");
+        a.textContent = "ادامه از فصل " + (nextN < 10 ? "۰" : "") + fa(nextN) + (hasTrans ? "" : " (راهنما)");
       }
     });
   }

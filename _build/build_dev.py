@@ -6,6 +6,7 @@ Outputs a fully offline, RTL book site under books/art-of-exploit-dev/.
 All prose, diagrams and lab logic are original study-companion material.
 """
 import html
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import dev_core as C  # noqa: E402
+import translation_meta as TM  # noqa: E402
 
 ROOT = HERE.parent
 SRC = ROOT / "_src_dev"
@@ -344,6 +346,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
         cls = ' class="active" aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cls}>{label}</a>'
     nav = (nav_link("home", root + "index.html", "خانهٔ کتاب")
+           + nav_link("translation", root + "translation/index.html", "متن کتاب")
            + nav_link("roadmap", root + "index.html#roadmap", "فصل‌ها")
            + nav_link("labs", root + "labs.html", "آزمایشگاه‌ها")
            + nav_link("resources", root + "resources.html", "منابع و ضمائم"))
@@ -376,7 +379,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
         <span class="brand-mark">{dna_svg("dna-mark")}</span>
         <span class="brand-text">
           <b>{e(BOOK['title_fa'])}</b>
-          <small lang="en" dir="ltr">EXPLOIT DEV · STUDY COMPANION</small>
+          <small lang="en" dir="ltr">EXPLOIT DEV · TRANSLATION &amp; GUIDE</small>
         </span>
       </a>
       <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">{nav}</nav>
@@ -399,25 +402,26 @@ def shell(root, title, desc, body, active="home", body_class=""):
       <div class="foot-brand">
         <a class="brand" href="{root}index.html">
           <span class="brand-mark">{dna_svg("dna-mark")}</span>
-          <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">STUDY COMPANION</small></span>
+          <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
         </a>
-        <p>راهنمای مطالعهٔ فارسی و مستقل برای کتاب <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>. همهٔ متن‌ها، نمودارها و آزمایشگاه‌ها اصیل، آفلاین و صرفاً آموزشی‌اند و هیچ متنی از کتاب اصلی بازتولید نشده است.</p>
+        <p>ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>. ترجمه به پاس اجازهٔ صریح نویسنده برای کپی و ترجمه با ذکر نام او منتشر می‌شود. راهنما، نمودارها و آزمایشگاه‌ها اصیل، آفلاین و صرفاً آموزشی‌اند.</p>
       </div>
       <div class="foot-col">
         <h3>مسیرهای کتاب</h3>
         <a href="{root}index.html">خانهٔ کتاب</a>
+        <a href="{root}translation/index.html">ترجمهٔ کامل کتاب</a>
         <a href="{root}index.html#roadmap">نقشهٔ راه ۷ بخش</a>
         <a href="{root}labs.html">۷ آزمایشگاه تعاملی</a>
         <a href="{root}resources.html">منابع، واژه‌نامه و ضمائم</a>
       </div>
       <div class="foot-col">
         <h3>یادآوری</h3>
-        <p class="foot-note">این وب‌سایت ترجمهٔ رسمی یا کامل کتاب نیست. حق نشر کتاب، جلد و مطالب اصلی آن متعلق به نویسنده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+        <p class="foot-note">ترجمهٔ کامل فارسی با ذکر نام نویسندهٔ کتاب، <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>، و بر پایهٔ اجازهٔ صریح او در صفحهٔ دوم کتاب منتشر می‌شود؛ حق نشر اثر اصلی از آنِ نویسنده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
         <a class="foot-lib" href="{lib}">{icon("book", "ico")} کتابخانهٔ gray-deer</a>
       </div>
     </div>
     <div class="container foot-bottom">
-      <span>© ۲۰۲۶ gray-deer · ساخته‌شده برای یادگیری مسئولانه</span>
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی با اجازهٔ نویسنده · یادگیری مسئولانه</span>
       <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
     </div>
   </footer>
@@ -447,6 +451,7 @@ def helix_html():
 
 
 def render_home():
+    avail = TM.available()
     part_html = []
     for p in PARTS:
         chs = [c for c in CHAPTERS if c["part"] == p["n"]]
@@ -454,15 +459,20 @@ def render_home():
         for c in chs:
             lab = LABS.get(c["lab"])
             lab_badge = f'<span class="ch-lab">{icon("flask", "ico")} آزمایشگاه</span>' if lab else ""
+            unit = f"{c['n']:02d}"
+            translated = unit in avail
+            href = f"translation/{unit}.html" if translated else f"chapters/{unit}.html"
+            trans_badge = ('<span class="ch-trans">ترجمهٔ کامل</span>' if translated
+                           else '<span class="ch-trans ch-trans-soon">راهنمای مطالعه</span>')
             search = " ".join([c["fa"], c["en"], c["tagline"], " ".join(c["concepts"]), p["fa"], p["en"]]).lower()
             cards.append(
-                f'<a class="ch-card reveal" href="chapters/{c['n']:02d}.html" '
+                f'<a class="ch-card reveal" href="{href}" '
                 f'data-chapter="{c["n"]}" data-search="{e(search)}" data-has-lab="{1 if lab else 0}" style="--d:{len(cards) * 40}ms">'
                 f'<span class="ch-no">{fa2(c["n"])}</span>' 
                 f'<div class="ch-body"><h3>{e(c["fa"])}</h3>'
                 f'<p class="ch-en" lang="en" dir="ltr">{e(c["en"])}</p>'
                 f'<p class="ch-tag">{e(c["tagline"])}</p></div>'
-                f'<div class="ch-meta">{lab_badge}<span class="ch-state">خوانده‌شده</span></div>'
+                f'<div class="ch-meta">{trans_badge}{lab_badge}<span class="ch-state">خوانده‌شده</span></div>'
                 f'</a>')
         part_html.append(
             f'<section class="part-block" data-part="{p["n"]}" aria-labelledby="part-{p["n"]}">'
@@ -480,15 +490,16 @@ def render_home():
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse"></span> STUDY COMPANION · 2ND EDITION · 7 PARTS / 34 CHAPTERS</div>
+          <div class="eyebrow"><span class="pulse"></span> PERSIAN TRANSLATION + STUDY GUIDE<span class="eyebrow-more"> · 2ND EDITION · 7 PARTS / 34 CHAPTERS</span></div>
           <h1>هنر توسعهٔ <span class="grad">اکسپلویت</span></h1>
           <p class="hero-en" lang="en" dir="ltr">{e(BOOK['title_en'])} — {e(BOOK['edition_en'])}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">{e(BOOK['subtitle_en'])}</p>
-          <p class="hero-lead">راهنمای مطالعهٔ فارسی و مستقل برای سفر از خرابی حافظه تا فرار از جعبه‌شنی، مرورگر و هسته. هر بخش، هر فصل و هر پیوست کتاب را با توضیح اصیل، نمودار مفهومی، آزمون کوتاه و آزمایشگاه تعاملی مرور می‌کنیم — از ذهنیت و آزمایشگاه تا زنجیرهٔ کامل و گزارش حرفه‌ای.</p>
-          <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>رابط کاربری و راهنمای مطالعهٔ فارسی</span></p>
+          <p class="hero-lead">ترجمهٔ کامل فارسی کتاب، از خرابی حافظه تا فرار از جعبهٔ شنی، مرورگر و هسته — به پاس اجازهٔ صریح نویسنده برای کپی و ترجمه با ذکر نام او. در کنار ترجمه، راهنمای مطالعهٔ اصیل، نمودارهای مفهومی، آزمون‌های کوتاه و هفت آزمایشگاه تعاملی مرورگری نیز در دسترس است تا هر فصل را عمیق‌تر تمرین کنی.</p>
+          <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ کامل فارسی با ذکر نام نویسنده + راهنمای مطالعه</span></p>
           <div class="hero-cta">
-            <a class="btn btn-crimson" href="chapters/01.html">شروع از فصل ۰۱ {icon("arrow", "ico")}</a>
-            <a class="btn btn-ink js-continue" href="chapters/01.html">ادامهٔ مطالعه</a>
+            <a class="btn btn-crimson" href="translation/01.html">شروع ترجمه از فصل ۰۱ {icon("arrow", "ico")}</a>
+            <a class="btn btn-ink js-continue" href="translation/01.html">ادامهٔ مطالعه</a>
+            <a class="btn btn-ghost" href="translation/index.html">{icon("book", "ico")} پیشگفتار و فهرست ترجمه</a>
             <a class="btn btn-ghost" href="labs.html">{icon("flask", "ico")} آزمایشگاه‌های تعاملی</a>
           </div>
           <dl class="hero-stats">
@@ -529,9 +540,9 @@ def render_home():
         <p class="progress-hint" data-progress-hint>هنوز فصلی را علامت نزده‌ای؛ از فصل ۰۱ شروع کن و هر فصل را که تمام کردی علامت بزن.</p>
       </div>
       <aside class="safety-card reveal" style="--d:80ms">
-        <span class="mini-kicker">IMPORTANT / یادآوری</span>
-        <h2>راهنمای مستقل، نه ترجمهٔ کتاب</h2>
-        <p>این سایت یک <b>راهنمای مطالعهٔ اصیل فارسی</b> است که ساختار بخش‌ها، فصل‌ها و پیوست‌های کتاب را دنبال می‌کند؛ ترجمهٔ رسمی یا کامل کتاب نیست و هیچ متنی از آن را بازتولید نمی‌کند. حق نشر کتاب و جلد متعلق به نویسنده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+        <span class="mini-kicker">TRANSLATION &amp; PERMISSION / یادآوری</span>
+        <h2>ترجمهٔ کامل، با اجازهٔ نویسنده</h2>
+        <p>متن کامل کتاب به فارسی ترجمه شده و با ذکر نام <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> منتشر می‌شود؛ نویسنده در صفحهٔ دوم کتاب کپی، ترجمه و استفاده از محتوا را «به شرط ذکر نام نویسنده» مجاز اعلام کرده است. راهنمای مطالعه، نمودارها و آزمایشگاه‌های تعاملی اصیل و مکمل ترجمه‌اند. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
       </aside>
     </section>
 
@@ -543,7 +554,7 @@ def render_home():
             <div class="eyebrow"><span class="pulse"></span> ROADMAP / نقشهٔ راه</div>
             <h2>۷ بخش، ۳۴ فصل، یک مسیر پیوسته</h2>
           </div>
-          <p>روی هر فصل کلیک کن تا وارد شوی. فصل‌های دارای آزمایشگاه با نشان قرمز مشخص شده‌اند. پیشرفت مطالعه در همین مرورگر ذخیره می‌شود.</p>
+          <p>روی هر فصل کلیک کن تا وارد شوی. فصل‌هایی که ترجمهٔ کاملشان آماده است مستقیم به متن فارسی باز می‌شوند؛ برای فصل‌های در حال ترجمه، فعلاً راهنمای مطالعه در دسترس است. فصل‌های دارای آزمایشگاه با نشان قرمز مشخص شده‌اند و پیشرفت مطالعه در همین مرورگر ذخیره می‌شود.</p>
         </div>
 
         <div class="toolbar reveal">
@@ -576,9 +587,9 @@ def render_home():
         </div>
       </div>
       <div class="method-grid">
-        <article class="method-card reveal"><span class="method-no">۰۱</span><h3>بخوان و خلاصه کن</h3><p>هر فصل را کامل بخوان، سه برداشت کلیدی را به زبان خودت بنویس و بعد سراغ نمودار و آزمایشگاه برو.</p></article>
-        <article class="method-card reveal" style="--d:70ms"><span class="method-no">۰۲</span><h3>در آزمایشگاه بازی کن</h3><p>هفت آزمایشگاه تعاملی، مفاهیم سخت مثل قناری پشته، JIT و اجرای نمادین را به‌صورت دیداری و بی‌خطر تمرین می‌دهند.</p></article>
-        <article class="method-card reveal" style="--d:140ms"><span class="method-no">۰۳</span><h3>آزمون و مرور</h3><p>در پایان هر فصل یک آزمون کوتاه هست. پاسخ را ببین، اشتباهت را اصلاح کن و فصل را به‌عنوان خوانده‌شده علامت بزن.</p></article>
+        <article class="method-card reveal"><span class="method-no">۰۱</span><h3>ترجمهٔ کامل را بخوان</h3><p>هر فصل را از متن فارسی ترجمه بخوان، کدها و شکل‌ها را دنبال کن و فصل را به‌عنوان خوانده‌شده علامت بزن.</p></article>
+        <article class="method-card reveal" style="--d:70ms"><span class="method-no">۰۲</span><h3>با راهنمای مطالعه مرور کن</h3><p>پس از هر فصل، راهنمای مطالعهٔ اصیل همان فصل را بخوان: خلاصهٔ مفهومی، نمودار، کلیدواژه‌ها، سه برداشت کلیدی و آزمون کوتاه.</p></article>
+        <article class="method-card reveal" style="--d:140ms"><span class="method-no">۰۳</span><h3>در آزمایشگاه تمرین کن</h3><p>هفت آزمایشگاه تعاملی، مفاهیم سخت مثل قناری پشته، JIT و اجرای نمادین را به‌صورت دیداری و بی‌خطر تمرین می‌دهند.</p></article>
         <article class="method-card reveal" style="--d:210ms"><span class="method-no">۰۴</span><h3>مسئولانه به کار ببر</h3><p>همهٔ تمرین‌های عملی را در محیط مجازی و روی هدف‌های مجاز انجام بده و اصول افشای هماهنگ را رعایت کن.</p></article>
       </div>
     </section>
@@ -589,16 +600,17 @@ def render_home():
         <div>
           <span class="mini-kicker">READY / آماده‌ای؟</span>
           <h2>از فصل ۰۱ شروع کن: ذهنیت توسعه‌دهندهٔ اکسپلویت</h2>
-          <p>با «ماشین عجیب»، جایگاه primitiveها و تفاوت کرش با اکسپلویت آشنا شو؛ سپس آزمایشگاه سازندهٔ زنجیره را امتحان کن.</p>
+          <p>ترجمهٔ کامل فصل ۰۱ را بخوان؛ با «ماشین عجیب»، جایگاه primitiveها و تفاوت کرش با اکسپلویت آشنا شو، سپس سراغ راهنمای مطالعه و آزمایشگاه سازندهٔ زنجیره برو.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-crimson" href="chapters/01.html">شروع مطالعه {icon("arrow", "ico")}</a>
-          <a class="btn btn-ghost" href="resources.html">منابع و ضمائم</a>
+          <a class="btn btn-crimson" href="translation/01.html">شروع ترجمه {icon("arrow", "ico")}</a>
+          <a class="btn btn-ghost" href="translation/index.html#toc">فهرست کامل ترجمه</a>
         </div>
       </div>
     </section>
+    <script type="application/json" id="translatedUnits">{json.dumps(sorted(avail))}</script>
     """
-    return shell("", "", "راهنمای مطالعهٔ فارسی و مستقل کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama؛ ۷ بخش، ۳۴ فصل، ۵ پیوست و ۷ آزمایشگاه تعاملی.", body, active="home", body_class="page-home")
+    return shell("", "", "ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama (با اجازهٔ صریح نویسنده و ذکر نام او)؛ ۷ بخش، ۳۴ فصل، ۵ پیوست، ۷ آزمایشگاه تعاملی و منابع فارسی.", body, active="home", body_class="page-home")
 
 
 # --------------------------------------------------------------------------
@@ -670,6 +682,15 @@ def render_chapter(c):
                    f'<div><span class="mini-kicker">LAB / آزمایشگاه تعاملی</span>'
                    f'<h2>{e(lab["name"])}</h2><p>{e(lab["desc"])}</p>'
                    f'<a class="btn btn-crimson btn-sm" href="../labs.html#lab-{c["lab"]}">رفتن به آزمایشگاه {icon("arrow", "ico")}</a></div></aside>')
+    translated = TM.chapter_available(n)
+    trans_btn = (f'<a class="btn btn-crimson" href="../translation/{n:02d}.html">{icon("book", "ico")} متن کامل ترجمه</a>'
+                 if translated else "")
+    trans_note = (f'<aside class="translation-link-card reveal"><span class="mini-kicker">FULL TRANSLATION / ترجمهٔ کامل</span>'
+                  f'<h2>متن کامل فارسی این فصل</h2>'
+                  f'<p>ترجمهٔ کامل فصل {fa2(n)} با ذکر نام نویسندهٔ کتاب در بخش ترجمه در دسترس است.</p>'
+                  f'<a class="btn btn-crimson btn-sm" href="../translation/{n:02d}.html">خواندن ترجمهٔ کامل {icon("arrow", "ico")}</a></aside>'
+                  if translated else "")
+    lab_btn_cls = "btn btn-ghost" if translated else "btn btn-crimson"
     # prev / next
     if n == 1:
         prev = ("../index.html", "خانهٔ کتاب", "نقشهٔ راه ۷ بخش")
@@ -705,11 +726,14 @@ def render_chapter(c):
           <h1>{e(c['fa'])}</h1>
           <p class="chapter-tagline">{e(c['tagline'])}</p>
           <div class="chapter-actions">
+            {trans_btn}
             <button type="button" class="btn btn-ink js-complete" data-complete="{n}">{icon("check", "ico")} علامت‌گذاری به‌عنوان خوانده‌شده</button>
-            {'<a class="btn btn-crimson" href="../labs.html#lab-' + c['lab'] + '">' + icon("flask", "ico") + ' آزمایشگاه این فصل</a>' if lab else ''}
+            {('<a class="' + lab_btn_cls + '" href="../labs.html#lab-' + c['lab'] + '">' + icon("flask", "ico") + ' آزمایشگاه این فصل</a>') if lab else ''}
             <span class="read-time">{icon("clock", "ico")} حدود {fa(read_minutes(c))} دقیقه مطالعه</span>
           </div>
         </header>
+
+        {trans_note}
 
         <p class="lead">{e(c['lead'])}</p>
 
@@ -761,6 +785,12 @@ def render_appendix(a):
     sections = "".join(
         f'<section class="article-sec reveal" id="sec-{i + 1}"><h2><span class="sec-no">{fa2(i + 1)}</span>{e(h)}</h2><p>{e(par)}</p></section>'
         for i, (h, par) in enumerate(a["sections"]))
+    trans_app = TM.appendix_available(letter)
+    app_trans_note = (f'<aside class="translation-link-card reveal"><span class="mini-kicker">FULL TRANSLATION / ترجمهٔ کامل</span>'
+                      f'<h2>متن کامل فارسی پیوست {letter}</h2>'
+                      f'<p>ترجمهٔ کامل پیوست {letter} با ذکر نام نویسندهٔ کتاب در بخش ترجمه در دسترس است.</p>'
+                      f'<a class="btn btn-crimson btn-sm" href="translation/appendix-{letter.lower()}.html">خواندن ترجمهٔ کامل {icon("arrow", "ico")}</a></aside>'
+                      if trans_app else "")
     tables = []
     for t in a["tables"]:
         rows = t[-1]
@@ -782,6 +812,8 @@ def render_appendix(a):
     pager = (f'<nav class="pager reveal" aria-label="پیوست قبلی و بعدی">'
              f'<a class="pager-link pager-prev" href="{prev_link[0]}"><span class="pager-dir">{icon("back", "ico")} قبلی</span><b>{e(prev_link[1])}</b><small lang="en" dir="ltr">{e(prev_link[2])}</small></a>'
              f'<a class="pager-link pager-next" href="{nxt_link[0]}"><span class="pager-dir">بعدی {icon("arrow", "ico")}</span><b>{e(nxt_link[1])}</b><small lang="en" dir="ltr">{e(nxt_link[2])}</small></a></nav>')
+    trans_btn = (f'<div class="chapter-actions"><a class="btn btn-crimson" href="translation/appendix-{letter.lower()}.html">{icon("book", "ico")} متن کامل ترجمهٔ پیوست</a></div>'
+                 if trans_app else "")
     body = f"""
     <div class="container chapter-layout">
       {sidebar_html("", current_app=letter)}
@@ -797,8 +829,10 @@ def render_appendix(a):
           </div>
           <p class="chapter-en" lang="en" dir="ltr">Appendix {letter} · {e(a['en'])}</p>
           <h1>{e(a['fa'])}</h1>
+          {trans_btn}
         </header>
         <p class="lead">{e(a['lead'])}</p>
+        {app_trans_note}
         <div class="article-body">{sections}</div>
         <div class="concept-box reveal"><h2>کلیدواژه‌های این پیوست</h2><div class="chips">{concepts}</div></div>
         {diagram_block(a['diagram'])}
@@ -820,6 +854,8 @@ def render_labs():
     for lid in LAB_ORDER:
         L = LABS[lid]
         ch = CH_BY_N[L["chapter"]]
+        ch_unit = f"{ch['n']:02d}"
+        ch_href = (f"translation/{ch_unit}.html" if TM.chapter_available(ch["n"]) else f"chapters/{ch_unit}.html")
         lab_blocks.append(f"""
         <section class="lab-panel reveal" id="lab-{lid}" data-lab-panel="{lid}">
           <header class="lab-panel-head">
@@ -829,7 +865,7 @@ def render_labs():
               <p>{e(L['desc'])}</p>
             </div>
             <div class="lab-panel-side">
-              <a class="chip-link" href="chapters/{ch['n']:02d}.html">فصل {fa2(ch['n'])} · {e(ch['fa'])}</a>
+              <a class="chip-link" href="{ch_href}">فصل {fa2(ch['n'])} · {e(ch['fa'])}</a>
               <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="{lid}">{icon("check", "ico")} این آزمایشگاه را انجام دادم</button>
             </div>
           </header>
@@ -986,14 +1022,28 @@ def lab_widget(lid):
 # Resources page
 # --------------------------------------------------------------------------
 def render_resources():
+    avail = TM.available()
+
+    def ch_link(n):
+        unit = f"{n:02d}"
+        if unit in avail:
+            return f'translation/{unit}.html', "ترجمهٔ کامل", "chapter"
+        return f'chapters/{unit}.html', "راهنمای مطالعه", "chapter"
+
+    def app_link(a):
+        unit = f"appendix-{a['letter'].lower()}"
+        if unit in avail:
+            return f"translation/{unit}.html", "مطالعهٔ ترجمهٔ پیوست", "appendix"
+        return f"appendix-{a['letter'].lower()}.html", "مطالعهٔ راهنمای پیوست", "appendix"
+
     rows = "".join(
-        f'<tr><td><b>{fa2(c["n"])}</b></td><td><a href="chapters/{c["n"]:02d}.html">{e(c["fa"])}</a><small lang="en" dir="ltr">{e(c["en"])}</small></td>'
+        f'<tr><td><b>{fa2(c["n"])}</b></td><td><a href="{ch_link(c["n"])[0]}">{e(c["fa"])}</a><small lang="en" dir="ltr">{e(c["en"])}</small></td>'
         f'<td>بخش {fa(c["part"])} · {e(PART_BY_N[c["part"]]["fa"])}</td>'
         f'<td>{("<a class=\'chip-mini\' href=\'labs.html#lab-" + c["lab"] + "\'>" + e(LABS[c["lab"]]["name"]) + "</a>") if c["lab"] else "<span class=\'muted\'>—</span>"}</td></tr>'
         for c in CHAPTERS)
     app_cards = "".join(
-        f'<a class="resource-card reveal" href="appendix-{a["letter"].lower()}.html"><span class="res-letter">{a["letter"]}</span>'
-        f'<h3>{e(a["fa"])}</h3><p lang="en" dir="ltr">{e(a["en"])}</p><span class="res-more">مطالعهٔ پیوست {icon("arrow", "ico")}</span></a>'
+        f'<a class="resource-card reveal" href="{app_link(a)[0]}"><span class="res-letter">{a["letter"]}</span>'
+        f'<h3>{e(a["fa"])}</h3><p lang="en" dir="ltr">{e(a["en"])}</p><span class="res-more">{app_link(a)[1]} {icon("arrow", "ico")}</span></a>'
         for a in APPENDICES)
     gloss = "".join(
         f'<article class="gloss-item" data-term="{e((fa + " " + en + " " + desc).lower())}">'
@@ -1005,9 +1055,10 @@ def render_resources():
       <div class="container">
         <div class="eyebrow"><span class="pulse"></span> RESOURCES / منابع، واژه‌نامه و ضمائم</div>
         <h1>منابع و <span class="grad">ضمائم</span> کتاب</h1>
-        <p class="page-hero-lead">اینجا نقشهٔ کامل ۳۴ فصل، پنج پیوست کتاب، واژه‌نامهٔ ۳۵ اصطلاح کلیدی و یادداشت حق نشر و روش ساخت این راهنما را یک‌جا داری. پیوست‌ها شامل آزمایشگاه همراه، مرجع ابزارها، جدول‌های سریع x86-64 و AArch64، اخلاق و افشای مسئولانه، و مسیر مطالعهٔ بیشترند.</p>
+        <p class="page-hero-lead">اینجا نقشهٔ کامل ۳۴ فصل، پنج پیوست کتاب، واژه‌نامهٔ ۳۵ اصطلاح کلیدی و یادداشت حق نشر، ترجمه و روش ساخت این مجموعه را یک‌جا داری. پیوست‌ها شامل آزمایشگاه همراه، مرجع ابزارها، جدول‌های سریع x86-64 و AArch64، اخلاق و افشای مسئولانه، و مسیر مطالعهٔ بیشترند.</p>
         <div class="hero-cta">
-          <a class="btn btn-crimson" href="#glossary">واژه‌نامه {icon("arrow", "ico")}</a>
+          <a class="btn btn-crimson" href="translation/index.html">{icon("book", "ico")} ترجمهٔ کامل کتاب</a>
+          <a class="btn btn-ghost" href="#glossary">واژه‌نامه</a>
           <a class="btn btn-ghost" href="#atlas">اطلس ۳۴ فصل</a>
           <a class="btn btn-ghost" href="labs.html">{icon("flask", "ico")} آزمایشگاه‌ها</a>
         </div>
@@ -1048,14 +1099,15 @@ def render_resources():
 
       <section class="copyright-card reveal" aria-labelledby="copy-title">
         <div class="mini-kicker">COPYRIGHT &amp; METHOD / حق نشر و روش ساخت</div>
-        <h2 id="copy-title">یادداشت حق نشر و روش ساخت</h2>
-        <p><b>این وب‌سایت یک راهنمای مطالعهٔ فارسی و اصیل است</b> که با الهام از ساختار موضوعی کتاب <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition — A Practical Guide to Building Exploits for Modern Systems</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span> ساخته شده است. این سایت <b>ترجمهٔ رسمی یا کامل کتاب نیست</b> و هیچ متن، تصویر یا کدی از کتاب اصلی را بازتولید نمی‌کند. همهٔ پاراگراف‌ها، نمودارها، آزمون‌ها و آزمایشگاه‌های تعاملی از صفر و به‌صورت مستقل به زبان فارسی نوشته شده‌اند. حق نشر کتاب، جلد و مطالب اصلی آن متعلق به نویسنده است.</p>
-        <p>ساختار محتوایی از هفت بخش، ۳۴ فصل و پنج پیوست کتاب پیروی می‌کند تا خواننده بتواند این راهنما را در کنار کتاب اصلی به کار ببرد. این سایت به‌صورت کامل آفلاین کار می‌کند: بدون CDN، بدون فونت آنلاین و بدون درخواست شبکه‌ای. تمام تعامل‌ها (جست‌وجو، آزمون، پیشرفت مطالعه و هفت آزمایشگاه) با جاوااسکریپت خالص در مرورگر اجرا می‌شوند و پیشرفت مطالعه فقط در حافظهٔ محلی مرورگر خودت ذخیره می‌شود.</p>
-        <p>جلد کتاب از فایل تصویری ارائه‌شده توسط کاربر نمایش داده می‌شود و صرفاً برای شناسایی کتاب در کتابخانه است. اگر صاحب حق نشر هستید و بازنمایی جلد یا ارجاع به کتاب را نمی‌پسندید، با ما تماس بگیرید تا اصلاح شود.</p>
+        <h2 id="copy-title">یادداشت حق نشر، ترجمه و روش ساخت</h2>
+        <p><b>این وب‌سایت شامل ترجمهٔ کامل فارسی کتاب</b> <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition — A Practical Guide to Building Exploits for Modern Systems</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span> است. نویسنده در صفحهٔ دوم کتاب به‌صراحت اعلام کرده است: «کپی کردن، ترجمه کردن و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر مجاز است، به شرط آن‌که نام نویسنده ذکر شود… این هدیه‌ای است برای همهٔ علاقه‌مندان امنیت سایبری.» ترجمه بر پایهٔ همین اجازه و با ذکر نام نویسنده در همهٔ صفحات منتشر می‌شود؛ حق نشر کتاب اصلی، جلد و مطالب آن متعلق به نویسنده است.</p>
+        <p>در کنار ترجمه، <b>راهنمای مطالعهٔ فارسی و اصیل</b>، نمودارهای مفهومی، آزمون‌های کوتاه، واژه‌نامه و هفت آزمایشگاه تعاملی نیز از صفر و به‌صورت مستقل نوشته شده‌اند تا مرور و تمرین مفاهیم هر فصل را آسان‌تر کنند. ساختار محتوایی از هفت بخش، ۳۴ فصل و پنج پیوست کتاب پیروی می‌کند.</p>
+        <p>این سایت به‌صورت کامل آفلاین کار می‌کند: بدون CDN، بدون فونت آنلاین و بدون درخواست شبکه‌ای. تمام تعامل‌ها (جست‌وجو، آزمون، پیشرفت مطالعه و هفت آزمایشگاه) با جاوااسکریپت خالص در مرورگر اجرا می‌شوند و پیشرفت مطالعه فقط در حافظهٔ محلی مرورگر خودت ذخیره می‌شود. جلد کتاب از فایل تصویری ارائه‌شده توسط کاربر نمایش داده می‌شود و صرفاً برای شناسایی کتاب در کتابخانه است.</p>
+        <p class="copyright-note">یادداشت منبع: در فایل PDF کتاب، چند صفحه (از جمله صفحهٔ ۷۶ چاپی و پایان برخی فصل‌ها) ناقص یا خالی است؛ در صفحهٔ هر فصل ترجمه، در صورت وجود نقص در منبع، یادداشت مربوط درج شده و ترجمه تمام متن موجود در PDF را پوشش می‌دهد.</p>
       </section>
     </div>
     """
-    return shell("", "منابع و ضمائم", "منابع، پنج پیوست، اطلس ۳۴ فصل، واژه‌نامهٔ ۳۵ اصطلاح و یادداشت حق نشر راهنمای مطالعهٔ فارسی کتاب The Art of Exploit Development, 2nd Edition.", body, active="resources", body_class="page-resources")
+    return shell("", "منابع و ضمائم", "منابع، پنج پیوست، اطلس ۳۴ فصل، واژه‌نامهٔ ۳۵ اصطلاح و یادداشت حق نشر و ترجمهٔ کامل فارسی کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama.", body, active="resources", body_class="page-resources")
 
 
 # --------------------------------------------------------------------------
