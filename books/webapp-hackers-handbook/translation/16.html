@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۱۶ · حمله به برنامه‌های بومی کامپایل‌شده — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۱۶ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به برنامه‌های بومی کامپایل‌شده (Attacking Native Compiled Applications).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۱۶ · حمله به برنامه‌های بومی کامپایل‌شده — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۱۶ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به برنامه‌های بومی کامپایل‌شده (Attacking Native Compiled Applications).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html" class="current" aria-current="page"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="16" data-chapter-title="حمله به برنامه‌های بومی کامپایل‌شده">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-5">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</a><span>/</span><span>فصل ۱۶</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۱۶ از ۲۱</span><span class="pill">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 16 · Attacking Native Compiled Applications</p>
+          <h1>حمله به برنامه‌های بومی کامپایل‌شده</h1>
+          <p class="chapter-tagline">سرریز بافر، آسیب‌پذیری قالب رشته و مؤلفه‌های بومی</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="16"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۳۰ دقیقه · ۵٬۱۸۱ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">آسیب پذیری های سرریز بافر</a></li><li><a href="#sec-2">سرریزهای پشته</a></li><li><a href="#sec-3">سرریز هیپ</a></li><li><a href="#sec-4">آسیب پذیری های &quot;Off-by-One&quot;.</a></li><li><a href="#sec-5">شناسایی آسیب‌پذیری‌های سرریز بافر</a></li><li><a href="#sec-6">آسیب پذیری های عدد صحیح</a></li><li><a href="#sec-7">سرریزهای عدد صحیح</a></li><li><a href="#sec-8">خطاهای امضا</a></li><li><a href="#sec-9">شناسایی آسیب پذیری های عدد صحیح</a></li><li><a href="#sec-10">آسیب پذیری های رشته را قالب بندی کنید</a></li><li><a href="#sec-11">شناسایی آسیب پذیری های رشته قالب</a></li><li><a href="#sec-12">خلاصه</a></li><li><a href="#sec-13">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>نرم افزار کامپایل شده ای که در یک محیط اجرایی بومی اجرا می شود، در طول تاریخ با آسیب پذیری هایی مانند سرریز بافر و اشکالات رشته های قالب بندی مواجه بوده است. اکثر برنامه‌های کاربردی وب با استفاده از زبان‌ها و پلتفرم‌هایی نوشته می‌شوند که در یک محیط اجرای مدیریت شده اجرا می‌شوند که در آن این آسیب‌پذیری‌های کلاسیک ایجاد نمی‌شوند. یکی از مهم‌ترین مزایای زبان‌هایی مانند C# و Java این است که برنامه‌نویسان نیازی به نگرانی در مورد نوع مدیریت بافر و مشکلات حسابی اشاره‌گر ندارند که بر نرم‌افزارهای توسعه‌یافته در زبان‌های مادری مانند C و C++ تأثیر گذاشته و باعث ایجاد اکثر اشکالات حیاتی در آن نرم‌افزار شده است.</p>
+<p>با این وجود، گاهی اوقات ممکن است با برنامه های کاربردی وب مواجه شوید که با کد بومی نوشته شده اند. همچنین، بسیاری از برنامه‌های کاربردی که عمدتاً با استفاده از کد مدیریت شده نوشته شده‌اند، حاوی بخش‌هایی از کد بومی یا فراخوانی اجزای خارجی هستند که در یک زمینه مدیریت نشده اجرا می‌شوند. مگر اینکه مطمئن باشید که برنامه مورد نظر شما حاوی هیچ کد بومی نیست، ارزش انجام برخی آزمایشات اساسی را دارد که برای کشف هر گونه آسیب پذیری کلاسیکی که ممکن است وجود داشته باشد طراحی شده است.</p>
+<p>برنامه های کاربردی وب که بر روی دستگاه های سخت افزاری مانند چاپگرها و سوئیچ ها اجرا می شوند اغلب حاوی کدهای بومی هستند. سایر اهداف احتمالی شامل هر صفحه یا اسکریپتی است که نام آن شامل نشانگرهای احتمالی کد بومی، مانند dll یا exe، و هر عملکردی است که برای فراخوانی اجزای خارجی قدیمی، مانند مکانیسم‌های گزارش‌گیری، شناخته می‌شود. اگر فکر می‌کنید برنامه‌ای که به آن حمله می‌کنید حاوی مقادیر قابل‌توجهی کد بومی است، ممکن است مطلوب باشد که همه داده‌های ارائه‌شده توسط کاربر پردازش شده توسط برنامه، از جمله نام و مقادیر هر پارامتر، کوکی، سرصفحه درخواست و سایر داده‌ها را آزمایش کنید.</p>
+<p>این فصل سه دسته اصلی آسیب‌پذیری نرم‌افزار کلاسیک را پوشش می‌دهد: سرریزهای بافر، آسیب‌پذیری‌های عدد صحیح، و اشکالات رشته قالب. در هر مورد، برخی از آسیب‌پذیری‌های رایج را شرح می‌دهیم و سپس گام‌های عملی را که می‌توانید هنگام بررسی این اشکالات در یک برنامه وب بردارید، بیان می‌کنیم. این موضوع بسیار بزرگ است و بسیار فراتر از محدوده کتابی در مورد هک برنامه های وب است. برای کسب اطلاعات بیشتر در مورد آسیب پذیری های نرم افزار بومی و نحوه یافتن آنها، کتاب های زیر را توصیه می کنیم:</p>
+<ul><li><span class="li-text">کتاب راهنمای Shellcoder، ویرایش دوم، توسط کریس آنلی، جان هیسمن، فلیکس لیندر، و جراردو ریچارت (وایلی، 2007)</span></li><li><span class="li-text">هنر ارزیابی امنیت نرم افزار توسط مارک داود، جان مک دونالد و جاستین شوه (ادیسون-وسلی، 2006)</span></li><li><span class="li-text">هک کلاه خاکستری، ویرایش دوم، توسط شون هریس، آلن هارپر، کریس ایگل و جاناتان نس (مک گرو هیل آزبورن، 2008)</span></li></ul>
+<blockquote class="md-quote"><p>N O T E کاوش از راه دور برای آسیب پذیری های شرح داده شده در این فصل car-</p></blockquote>
+<blockquote class="md-quote"><p>خطر زیادی برای انکار سرویس به برنامه دارد. بر خلاف آسیب پذیری ها</p></blockquote>
+<blockquote class="md-quote"><p>مانند احراز هویت ضعیف و پیمایش مسیر، تشخیص صرف کلاسیک</p></blockquote>
+<blockquote class="md-quote"><p>آسیب‌پذیری‌های نرم‌افزاری احتمالاً باعث ایجاد استثناهای کنترل نشده در تار می‌شوند.</p></blockquote>
+<blockquote class="md-quote"><p>برنامه را دریافت کنید، که ممکن است باعث توقف عملکرد آن شود. اگر قصد کاوش دارید</p></blockquote>
+<blockquote class="md-quote"><p>یک برنامه زنده برای این اشکالات، شما باید اطمینان حاصل کنید که صاحب برنامه</p></blockquote>
+<blockquote class="md-quote"><p>قبل از شروع آزمایش، خطرات مرتبط با آزمایش را می پذیرد.</p></blockquote>
+<h2 id="sec-1">آسیب پذیری های سرریز بافر</h2>
+<p>آسیب‌پذیری‌های سرریز بافر زمانی اتفاق می‌افتند که یک برنامه داده‌های قابل کنترل توسط کاربر را در یک بافر حافظه کپی می‌کند که به اندازه کافی بزرگ نیست تا آن‌ها را در خود جای دهد. بافر مقصد سرریز می شود و در نتیجه حافظه مجاور با داده های کاربر بازنویسی می شود. بسته به ماهیت آسیب پذیری، یک مهاجم ممکن است بتواند از آن برای اجرای کد دلخواه روی سرور یا انجام سایر اقدامات غیرمجاز سوء استفاده کند. آسیب‌پذیری‌های سرریز بافر در طول سال‌ها در نرم‌افزارهای بومی بسیار رایج بوده و به‌طور گسترده به عنوان دشمن عمومی شماره یک در نظر گرفته می‌شوند که توسعه‌دهندگان چنین نرم‌افزاری باید از آن اجتناب کنند.</p>
+<h2 id="sec-2">سرریزهای پشته</h2>
+<p>سرریزهای بافر معمولاً زمانی به وجود می آیند که یک برنامه کاربردی از یک عملیات کپی نامحدود (مانند strcpy در C) برای کپی کردن یک بافر با اندازه متغیر در یک بافر با اندازه ثابت استفاده می کند بدون اینکه تأیید کند که بافر با اندازه ثابت به اندازه کافی بزرگ است. به عنوان مثال، تابع زیر رشته نام کاربری را در یک بافر با اندازه ثابت اختصاص داده شده در پشته کپی می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, char* password)
+{
+char _username[32];
+strcpy(_username, username);
+...</code></pre></div>
+<p>اگر رشته نام کاربری شامل بیش از 32 کاراکتر باشد، بافر _username سرریز می شود و مهاجم داده ها را در حافظه مجاور بازنویسی می کند.</p>
+<p>در یک سرریز بافر مبتنی بر پشته، یک سوء استفاده موفق معمولاً شامل بازنویسی آدرس بازگشتی ذخیره شده در پشته است. هنگامی که تابع CheckLogin فراخوانی می شود، پردازنده آدرس دستورالعمل زیر تماس را به پشته فشار می دهد. وقتی CheckLogin تمام شد، پردازنده این آدرس را از پشته برمی‌گرداند و اجرا را به آن دستورالعمل برمی‌گرداند. در همین حال، تابع CheckLogin بافر _username را در پشته درست در کنار آدرس بازگشتی ذخیره شده اختصاص می دهد. اگر مهاجم بتواند بافر _username را سرریز کند، می‌تواند آدرس بازگشتی ذخیره‌شده را با مقدار دلخواه خود بازنویسی کند، در نتیجه باعث می‌شود پردازنده به این آدرس بپرد و کد دلخواه را اجرا کند.</p>
+<h2 id="sec-3">سرریز هیپ</h2>
+<p>سرریزهای بافر مبتنی بر هیپ اساساً شامل همان نوع عملیات ناامن است که قبلاً توضیح داده شد، با این تفاوت که بافر مقصد سرریز شده بر روی پشته تخصیص داده می شود، نه پشته:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, char* password)
+{
+char* _username = (char*) malloc(32);
+strcpy(_username, username);
+...</code></pre></div>
+<p>در یک سرریز بافر مبتنی بر پشته، آنچه معمولاً در مجاورت بافر مقصد قرار دارد، هیچ آدرس بازگشتی ذخیره شده ای نیست، بلکه بلوک های دیگری از حافظه هیپ است که توسط ساختارهای کنترل هیپ از هم جدا شده اند. پشته به عنوان یک لیست پیوندی دوگانه پیاده سازی می شود: قبل از هر بلوک یک ساختار کنترلی که شامل اندازه بلوک، یک اشاره گر به بلوک قبلی روی پشته و یک اشاره گر به بلوک بعدی روی پشته است، در حافظه قرار می گیرد. هنگامی که یک بافر پشته سرریز می شود، ساختار کنترل یک بلوک پشته مجاور با داده های قابل کنترل توسط کاربر بازنویسی می شود.</p>
+<p>استفاده از این نوع آسیب‌پذیری نسبت به سرریز مبتنی بر پشته ساده‌تر نیست، اما یک رویکرد رایج این است که مقادیر دستکاری شده را در ساختار کنترل پشته‌ای بازنویسی شده بنویسیم تا در زمان‌های آینده بازنویسی دلخواه یک اشاره‌گر بحرانی ایجاد شود. هنگامی که بلوک پشته ای که ساختار کنترل آن بازنویسی شده است از حافظه آزاد می شود، مدیر پشته باید لیست پیوند شده بلوک های پشته را به روز کند. برای انجام این کار، باید نشانگر پیوند برگشتی بلوک پشته زیر را به‌روزرسانی کند و نشانگر پیوند جلوی بلوک هیپ قبلی را به‌روزرسانی کند تا این دو مورد در لیست پیوند شده به یکدیگر اشاره کنند. برای انجام این کار، مدیر پشته از مقادیر موجود در ساختار کنترل بازنویسی شده استفاده می کند. به طور خاص، برای به‌روزرسانی نشانگر پیوند برگشتی بلوک زیر، مدیر پشته اشاره‌گر پیوند رو به جلو گرفته شده از ساختار کنترل بازنویسی شده را حذف می‌کند و مقدار نشانگر پیوند برگشتی را که از ساختار کنترل بازنویسی شده است، در ساختار در این آدرس می‌نویسد. به عبارت دیگر، یک مقدار قابل کنترل توسط کاربر در یک آدرس قابل کنترل توسط کاربر می نویسد. اگر مهاجم داده‌های سرریز خود را به درستی ساخته باشد، می‌تواند هر اشاره‌گری را با مقدار دلخواه خود در حافظه بازنویسی کند، با هدف به دست گرفتن کنترل مسیر اجرا و در نتیجه اجرای کد دلخواه. اهداف معمولی برای بازنویسی نشانگر دلخواه، مقدار یک نشانگر تابعی است که برنامه بعداً آن را فراخوانی می‌کند و آدرس یک کنترل‌کننده استثنا که دفعه بعد که استثنا رخ می‌دهد فراخوانی می‌شود.</p>
+<blockquote class="md-quote"><p>N O T E کامپایلرها و سیستم عامل های مدرن مختلفی را پیاده سازی کرده اند</p></blockquote>
+<blockquote class="md-quote"><p>دفاع برای محافظت از نرم افزار در برابر خطاهای برنامه نویسی که منجر به بافر می شود</p></blockquote>
+<blockquote class="md-quote"><p>سرریز می شود. این دفاع ها به این معنی است که سرریزهای دنیای واقعی امروزه عمومیت دارند.</p></blockquote>
+<blockquote class="md-quote"><p>بهره برداری از آن دشوارتر از نمونه هایی است که در اینجا توضیح داده شده است. برای ادامه</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی در مورد این دفاع ها و راه های دور زدن آنها را ببینید</p></blockquote>
+<p>کتابچه راهنمای Shellcoder.</p>
+<h2 id="sec-4">آسیب پذیری های "Off-by-One".</h2>
+<p>نوع خاصی از آسیب‌پذیری سرریز زمانی به وجود می‌آید که یک خطای برنامه‌نویسی مهاجم را قادر می‌سازد تا یک بایت (یا تعداد کمی از بایت‌ها) را فراتر از انتهای بافر اختصاص‌یافته بنویسد.</p>
+<p>کد زیر را در نظر بگیرید که یک بافر را به پشته اختصاص می‌دهد، یک عملیات کپی بافر شمارش شده را انجام می‌دهد و سپس رشته مقصد را به صورت تهی خاتمه می‌دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, char* password)
+{
+char _username[32];
+int i;
+for (i = 0; username[i] &amp;&amp; i &lt; 32; i++)
+_username[i] = username[i];
+_username[i] = 0;
+...</code></pre></div>
+<p>کد تا 32 بایت کپی می شود و سپس پایان دهنده تهی را اضافه می کند. بنابراین، اگر نام کاربری 32 بایت یا بیشتر باشد، بایت تهی فراتر از انتهای بافر _username نوشته می شود و حافظه مجاور را خراب می کند. این شرایط ممکن است قابل استفاده باشد. اگر آیتم مجاور در پشته نشانگر فریم ذخیره شده فریم فراخوانی باشد، تنظیم بایت مرتبه پایین تر روی صفر ممکن است باعث شود که به بافر _username و در نتیجه به داده هایی که مهاجم کنترل می کند اشاره کند. وقتی تابع فراخوانی برمی گردد، این ممکن است مهاجم را قادر سازد تا کنترل جریان اجرا را در دست بگیرد.</p>
+<p>نوع مشابهی از آسیب‌پذیری زمانی ایجاد می‌شود که توسعه‌دهندگان نیاز به بافرهای رشته‌ای را برای گنجاندن فضایی برای پایان‌دهنده تهی نادیده می‌گیرند. "اصلاح" زیر سرریز پشته اصلی را در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, char* password)
+{
+char* _username = (char*) malloc(32);
+strncpy(_username, username, 32);
+...</code></pre></div>
+<p>در اینجا، برنامه نویس یک بافر با اندازه ثابت روی پشته ایجاد می کند و سپس یک عملیات کپی بافر شمارش شده را انجام می دهد، که برای اطمینان از عدم سرریز شدن بافر طراحی شده است. با این حال، اگر نام کاربری طولانی‌تر از بافر باشد، بافر کاملاً با کاراکترهای نام کاربری پر می‌شود و جایی برای اضافه کردن یک بایت تهی باقی نمی‌گذارد. بنابراین نسخه کپی شده از رشته پایانگر تهی خود را از دست داده است.</p>
+<p>زبان هایی مانند C هیچ رکورد جداگانه ای از طول یک رشته ندارند. انتهای رشته با یک بایت تهی (یعنی یک با کد کاراکتر اسکی صفر) نشان داده می شود. اگر یک رشته پایان‌دهنده تهی خود را از دست بدهد، به طور موثر طول آن افزایش می‌یابد و تا بایت بعدی در حافظه ادامه می‌یابد که اتفاقاً صفر است. این پیامد ناخواسته اغلب می‌تواند باعث رفتار غیرعادی و آسیب‌پذیری در یک برنامه شود.</p>
+<p>نویسندگان با آسیب پذیری از این نوع در یک برنامه وب که روی یک دستگاه سخت افزاری اجرا می شود، مواجه شدند. این برنامه حاوی صفحه‌ای بود که پارامترهای دلخواه را در یک درخواست POST می‌پذیرفت و یک فرم HTML حاوی نام‌ها و مقادیر آن پارامترها را به عنوان فیلدهای پنهان برمی‌گرداند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /formRelay.cgi HTTP/1.0
+Content-Length: 3
+a=b
+HTTP/1.1 200 OK
+Date: THU, 01 SEP 2011 14:53:13 GMT
+Content-Type: text/html
+Content-Length: 278
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=”content-type” content=”text/html;charset=iso-8859-1”&gt;
+&lt;/head&gt;
+&lt;form name=”FORM_RELAY” action=”page.cgi” method=”POST”&gt;
+&lt;input type=”hidden” name=”a” value=”b”&gt;
+&lt;/form&gt;
+&lt;body onLoad=”document.FORM_RELAY.submit();”&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>بنا به دلایلی، از این صفحه در سراسر برنامه برای پردازش انواع ورودی های کاربر استفاده می شد که بیشتر آنها حساس بودند. با این حال، اگر 4096 یا بیشتر بایت داده ارسال شده باشد، فرم برگشتی حاوی پارامترهای ارسال شده توسط درخواست قبلی به صفحه است، حتی اگر این پارامترها توسط کاربر دیگری ارسال شده باشد. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /formRelay.cgi HTTP/1.0
+Content-Length: 4096
+a=bbbbbbbbbbbbb[lots more b’s]
+HTTP/1.1 200 OK
+Date: THU, 01 SEP 2011 14:58:31 GMT
+Content-Type: text/html
+Content-Length: 4598
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=”content-type” content=”text/html;charset=iso-8859-1”&gt;
+&lt;/head&gt;
+&lt;form name=”FORM_RELAY” action=”page.cgi” method=”POST”&gt;
+&lt;input type=”hidden” name=”a” value=”bbbbbbbbbbbbb[lots more b’s]”&gt;
+&lt;input type=”hidden” name=”strUsername” value=”agriffiths”&gt;
+&lt;input type=”hidden” name=”strPassword” value=”aufwiedersehen”&gt;
+&lt;input type=“hidden“ name=“Log_in“ value=“Log+In“&gt;
+&lt;/form&gt;
+&lt;body onLoad=“document.FORM_RELAY.submit();“&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>با شناسایی این آسیب‌پذیری، می‌توان به طور مداوم صفحه آسیب‌پذیر را با داده‌های طولانی بررسی کرد و پاسخ‌ها را تجزیه کرد تا هر قطعه از داده‌ای که توسط سایر کاربران به صفحه ارسال می‌شود، ثبت شود. این شامل اعتبار ورود به سیستم و سایر اطلاعات حساس بود.</p>
+<p>علت اصلی آسیب‌پذیری این بود که داده‌های ارائه‌شده توسط کاربر به‌عنوان رشته‌های پایان‌بندی‌شده تهی در بلوک‌های ۴۰۹۶ بایتی حافظه ذخیره می‌شد. داده ها در یک عملیات بررسی شده کپی شدند، بنابراین هیچ سرریز مستقیم امکان پذیر نبود. با این حال، اگر ورودی بیش از حد ارسال شود، عملیات کپی منجر به از دست دادن پایان دهنده تهی می شود، بنابراین رشته به داده های بعدی در حافظه جریان می یابد. بنابراین، هنگامی که برنامه پارامترهای درخواست را تجزیه می‌کند، تا بایت تهی بعدی ادامه می‌یابد و بنابراین پارامترهای ارائه‌شده توسط کاربر دیگر را شامل می‌شود.</p>
+<h2 id="sec-5">شناسایی آسیب‌پذیری‌های سرریز بافر</h2>
+<p>روش اصلی برای شناسایی آسیب‌پذیری‌های سرریز بافر، ارسال رشته‌های طولانی از داده‌ها به یک هدف شناسایی‌شده و نظارت بر نتایج غیرعادی است. در برخی موارد، آسیب‌پذیری‌های ظریفی وجود دارند که تنها با ارسال یک رشته طولانی با طول خاص یا در محدوده کوچکی از طول قابل شناسایی هستند. با این حال، در بیشتر موارد، آسیب‌پذیری‌ها را می‌توان به سادگی با ارسال رشته‌ای که طولانی‌تر از آنچه برنامه انتظار دارد، شناسایی کرد.</p>
+<p>برنامه نویسان معمولاً بافرهایی با اندازه ثابت با استفاده از اعداد گرد به صورت اعشاری یا هگزا دسیمال مانند 32، 100، 1024، 4096 و غیره ایجاد می کنند. یک روش ساده برای تشخیص هر "میوه کم آویز" در برنامه، ارسال رشته های طولانی به عنوان هر مورد از داده های هدف و نظارت بر پاسخ های سرور برای ناهنجاری ها است.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. برای هر مورد از داده‌هایی که هدف قرار می‌گیرند، طیفی از رشته‌های طولانی را با آن ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>طول تا حدودی بیشتر از اندازه های بافر معمولی است. به عنوان مثال:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">1100
+4200
+33000</code></pre></div>
+<blockquote class="md-quote"><p>2. یک مورد از داده ها را در یک زمان هدف قرار دهید تا پوشش مسیرهای کد را به حداکثر برسانید</p></blockquote>
+<blockquote class="md-quote"><p>در داخل برنامه</p></blockquote>
+<blockquote class="md-quote"><p>3. می توانید از منبع بارگیری بلوک های کاراکتر در Burp Intruder برای خودکار استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>به صورت ماتیک محموله هایی با اندازه های مختلف تولید می کنند.</p></blockquote>
+<blockquote class="md-quote"><p>4. برای شناسایی هر گونه ناهنجاری، پاسخ های برنامه را زیر نظر بگیرید. یک ناسازگار</p></blockquote>
+<blockquote class="md-quote"><p>سرریز trolled تقریباً مطمئن است که باعث ایجاد استثنا در برنامه می شود.</p></blockquote>
+<blockquote class="md-quote"><p>تشخیص اینکه چه زمانی این اتفاق در یک فرآیند از راه دور رخ داده است دشوار است، اما در اینجا</p></blockquote>
+<blockquote class="md-quote"><p>برخی از رویدادهای غیرعادی هستند که باید به دنبال آنها باشید:</p></blockquote>
+<blockquote class="md-quote"><p>• یک کد وضعیت یا پیام خطا HTTP 500، که در آن سایر موارد نادرست است</p></blockquote>
+<blockquote class="md-quote"><p>ورودی (اما نه طولانی) تأثیر یکسانی ندارد</p></blockquote>
+<blockquote class="md-quote"><p>• یک پیام آموزنده، که نشان می دهد یک شکست در برخی رخ داده است</p></blockquote>
+<blockquote class="md-quote"><p>جزء کد بومی</p></blockquote>
+<blockquote class="md-quote"><p>• یک پاسخ جزئی یا نادرست از سرور دریافت می شود</p></blockquote>
+<blockquote class="md-quote"><p>• اتصال TCP به سرور بدون بازگشت a به طور ناگهانی بسته می شود</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ</p></blockquote>
+<blockquote class="md-quote"><p>• کل برنامه وب دیگر پاسخ نمی دهد</p></blockquote>
+<blockquote class="md-quote"><p>5. توجه داشته باشید که وقتی یک سرریز مبتنی بر پشته ایجاد می شود، ممکن است منجر به a</p></blockquote>
+<blockquote class="md-quote"><p>به جای فوراً، در نقطه ای از آینده سقوط می کند. ممکن است نیاز به تجربه داشته باشید -</p></blockquote>
+<blockquote class="md-quote"><p>برای شناسایی یک یا چند مورد آزمایشی که باعث فساد انبوه می شوند، تلاش کنید.</p></blockquote>
+<blockquote class="md-quote"><p>6. یک آسیب پذیری off-by-one ممکن است باعث خرابی نشود، اما ممکن است منجر به ناهنجاری شود.</p></blockquote>
+<blockquote class="md-quote"><p>رفتارهای غیرمنتظره مانند داده های غیرمنتظره ای که توسط برنامه بازگردانده می شوند.</p></blockquote>
+<p>در برخی موارد، موارد آزمایشی شما ممکن است توسط بررسی های اعتبار سنجی ورودی که در خود برنامه یا سایر مؤلفه ها مانند وب سرور اجرا می شود، مسدود شود. این اغلب زمانی اتفاق می‌افتد که داده‌های طولانی در رشته جستجوی URL ارسال می‌شوند و ممکن است با یک پیام عمومی مانند "URL خیلی طولانی" در پاسخ به هر مورد آزمایشی نشان داده شوند. در این شرایط، باید آزمایش کنید تا حداکثر طول URL مجاز را تعیین کنید (که اغلب حدود 2000 کاراکتر است) و اندازه بافر خود را طوری تنظیم کنید که موارد آزمایشی شما با این الزام مطابقت داشته باشد. سرریزها ممکن است همچنان در پشت فیلتر طول عمومی وجود داشته باشد، که می‌تواند توسط رشته‌هایی به اندازه کافی کوتاه باشد که از آن فیلتر عبور کند.</p>
+<p>در موارد دیگر، فیلترها ممکن است نوع داده یا محدوده کاراکترهایی را که می‌توانند در یک پارامتر خاص ارسال شوند، محدود کنند. به عنوان مثال، یک برنامه کاربردی ممکن است قبل از ارسال آن به یک تابع حاوی سرریز، تأیید کند که نام کاربری ارسالی فقط دارای کاراکترهای الفبایی باشد. برای به حداکثر رساندن اثربخشی آزمایش خود، باید سعی کنید اطمینان حاصل کنید که هر مورد آزمایشی فقط دارای کاراکترهایی است که در پارامتر مربوطه مجاز هستند. یکی از روش‌های موثر برای دستیابی به این هدف، گرفتن یک درخواست معمولی حاوی داده‌هایی است که برنامه آن را می‌پذیرد و هر پارامتر هدف را به نوبه خود گسترش می‌دهد، با استفاده از همان کاراکترهایی که قبلاً در آن وجود دارد، تا یک رشته طولانی ایجاد شود که احتمالاً از هر فیلتر مبتنی بر محتوا عبور می‌کند.</p>
+<p>حتی اگر مطمئن هستید که شرایط سرریز بافر وجود دارد، استفاده از آن از راه دور برای دستیابی به اجرای کد دلخواه بسیار دشوار است. پیتر وینتر اسمیت از NGSSoftware تحقیقات جالبی در مورد احتمالات بهره برداری از سرریز بافر کور انجام داده است. برای اطلاعات بیشتر، وایت پیپر زیر را ببینید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.ngssoftware.com/papers/NISR.BlindExploitation.pdf</code></pre></div>
+<h2 id="sec-6">آسیب پذیری های عدد صحیح</h2>
+<p>آسیب‌پذیری‌های مربوط به اعداد صحیح معمولاً زمانی به وجود می‌آیند که یک برنامه قبل از انجام برخی عملیات بافر، مقداری حساب روی مقدار طول انجام می‌دهد، اما ویژگی‌های خاصی را در مورد نحوه مدیریت اعداد صحیح کامپایلرها و پردازنده‌ها در نظر نمی‌گیرد. دو نوع اشکال اعداد صحیح قابل توجه هستند: سرریزها و خطاهای امضا.</p>
+<h2 id="sec-7">سرریزهای عدد صحیح</h2>
+<p>اینها زمانی اتفاق می‌افتند که یک عملیات روی یک مقدار صحیح باعث می‌شود که آن از حداکثر مقدار ممکن افزایش یابد یا کمتر از حداقل مقدار ممکن کاهش یابد. وقتی این اتفاق می افتد، عدد بسته می شود، بنابراین یک عدد بسیار بزرگ بسیار کوچک می شود، یا برعکس.</p>
+<p>"اصلاح" زیر را برای سرریز پشته که قبلا توضیح داده شد در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, char* password)
+{
+unsigned short len = strlen(username) + 1;
+char* _username = (char*) malloc(len);
+strcpy(_username, username);
+...</code></pre></div>
+<p>در اینجا، برنامه طول نام کاربری ارسال شده توسط کاربر را اندازه گیری می کند، 1 را اضافه می کند تا تهی انتهایی را در خود جای دهد، بافری به اندازه حاصل را اختصاص می دهد و سپس نام کاربری را در آن کپی می کند. با ورودی با اندازه معمولی، این کد همانطور که در نظر گرفته شده است رفتار می کند. با این حال، اگر کاربر یک نام کاربری با 65535 کاراکتر ارسال کند، یک سرریز عدد صحیح رخ می دهد. یک عدد صحیح با اندازه کوتاه شامل 16 بیت است که برای اینکه مقدار آن بین 0 تا 65535 باشد کافی است. هنگامی که رشته ای به طول 65535 ارسال می شود، برنامه 1 را به آن اضافه می کند و مقدار آن به 0 تبدیل می شود. یک بافر با طول صفر اختصاص داده می شود و نام کاربری طولانی در آن کپی می شود و باعث سرریز پشته می شود. مهاجم به طور موثر تلاش برنامه نویس را برای اطمینان از اینکه بافر مقصد به اندازه کافی بزرگ است، زیر سوال برده است.</p>
+<h2 id="sec-8">خطاهای امضا</h2>
+<p>اینها زمانی اتفاق می‌افتند که یک برنامه از اعداد صحیح علامت‌دار و بدون علامت برای اندازه‌گیری طول بافرها استفاده می‌کند و در نقطه‌ای آنها را اشتباه می‌گیرد. یا برنامه یک مقایسه مستقیم بین یک مقدار علامت دار و بدون علامت انجام می دهد، یا یک مقدار امضا شده را به عنوان پارامتر به تابعی که یک مقدار بدون علامت می گیرد، ارسال می کند. در هر دو مورد، مقدار امضا شده به عنوان معادل بدون علامت آن در نظر گرفته می شود، به این معنی که یک عدد منفی به یک عدد مثبت بزرگ تبدیل می شود.</p>
+<p>"اصلاح" زیر را در مورد سرریز پشته که قبلا توضیح داده شد در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">bool CheckLogin(char* username, int len, char* password)
+{
+char _username[32] = “”;
+if (len &lt; 32)
+strncpy(_username, username, len);
+...</code></pre></div>
+<p>در اینجا، تابع هم نام کاربری ارائه شده توسط کاربر را می گیرد و هم یک عدد صحیح امضا شده که طول آن را نشان می دهد. برنامه نویس یک بافر با اندازه ثابت روی پشته ایجاد می کند و بررسی می کند که آیا طول آن کمتر از اندازه بافر است یا خیر. اگر اینطور باشد، برنامه نویس یک کپی بافر شمارش شده را انجام می دهد، که برای اطمینان از عدم سرریز شدن بافر طراحی شده است.</p>
+<p>اگر پارامتر len یک عدد مثبت باشد، این کد همانطور که در نظر گرفته شده است رفتار می کند. با این حال، اگر یک مهاجم بتواند یک مقدار منفی را به تابع منتقل کند، بررسی محافظتی برنامه‌نویس برگردانده می‌شود. مقایسه با 32 همچنان موفق است، زیرا کامپایلر هر دو عدد را به عنوان اعداد صحیح امضا شده در نظر می گیرد. بنابراین، طول منفی به تابع strncpy به عنوان پارامتر شمارش آن ارسال می شود. از آنجا که strncpy یک عدد صحیح بدون علامت را به عنوان این پارامتر می گیرد، کامپایلر به طور ضمنی مقدار len را به این نوع می اندازد، بنابراین مقدار منفی به عنوان یک عدد مثبت بزرگ در نظر گرفته می شود. اگر رشته نام کاربری ارائه شده توسط کاربر بیشتر از 32 بایت باشد، بافر مانند یک سرریز استاندارد مبتنی بر پشته سرریز می شود.</p>
+<p>این نوع حمله معمولا زمانی امکان پذیر است که مهاجم بتواند مستقیماً پارامتر طول را کنترل کند. به عنوان مثال، شاید توسط جاوا اسکریپت سمت سرویس گیرنده محاسبه شده و با یک درخواست در کنار رشته ای که به آن اشاره دارد ارسال شود. با این حال، اگر متغیر عدد صحیح به اندازه کافی کوچک باشد (مثلاً یک short) و برنامه طول را در سمت سرور محاسبه کند، مهاجم ممکن است بتواند یک مقدار منفی را از طریق یک سرریز عدد صحیح با ارسال یک رشته بیش از حد طولانی به برنامه وارد کند.</p>
+<h2 id="sec-9">شناسایی آسیب پذیری های عدد صحیح</h2>
+<p>به طور طبیعی، مکان‌های اولیه برای بررسی آسیب‌پذیری‌های عدد صحیح، مواردی هستند که یک مقدار صحیح از مشتری به سرور ارسال می‌شود. این رفتار معمولاً به دو صورت مختلف بروز می کند:</p>
+<ul><li><span class="li-text">برنامه ممکن است مقادیر صحیح را به صورت عادی به عنوان پارامترهای درون رشته پرس و جو، کوکی ها یا بدنه پیام ارسال کند. این اعداد معمولاً به صورت اعشاری با استفاده از کاراکترهای استاندارد ASCII نشان داده می شوند. محتمل ترین اهداف برای آزمایش، فیلدهایی هستند که به نظر می رسد نشان دهنده طول رشته ای هستند که در حال ارسال نیز هستند.</span></li><li><span class="li-text">برنامه ممکن است مقادیر صحیح را در یک لکه بزرگتر از داده های باینری ارسال کند. این داده ها ممکن است از یک مؤلفه سمت سرویس گیرنده مانند کنترل اکتیو ایکس منشاء گرفته باشند، یا ممکن است از طریق کلاینت در یک فیلد فرم مخفی یا کوکی منتقل شده باشند (به فصل 5 مراجعه کنید). شناسایی اعداد صحیح مرتبط با طول ممکن است در این زمینه دشوارتر باشد. آنها معمولاً به شکل هگزادسیمال نشان داده می شوند و اغلب مستقیماً قبل از رشته یا بافری هستند که به آن مربوط می شوند. توجه داشته باشید که داده های باینری ممکن است با استفاده از Base64 یا طرح های مشابه برای انتقال از طریق HTTP کدگذاری شوند.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با شناسایی اهداف برای آزمایش، باید محموله های مناسب را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>طراحی شده تا هر گونه آسیب پذیری را ایجاد کند. برای هر مورد از داده های مورد هدف،</p></blockquote>
+<blockquote class="md-quote"><p>یک سری مقادیر مختلف را به نوبه خود ارسال کنید، که موارد مرزی را نشان می دهد</p></blockquote>
+<blockquote class="md-quote"><p>نسخه های امضا شده و بدون علامت با اندازه های مختلف اعداد صحیح. به عنوان مثال:</p></blockquote>
+<blockquote class="md-quote"><p>• 0x7f و 0x80 (127 و 128)</p></blockquote>
+<blockquote class="md-quote"><p>• 0xff و 0x100 (255 و 256)</p></blockquote>
+<blockquote class="md-quote"><p>• 0x7ffff و 0x8000 (32767 و 32768)</p></blockquote>
+<blockquote class="md-quote"><p>• 0xffff و 0x10000 (65535 و 65536)</p></blockquote>
+<blockquote class="md-quote"><p>• 0x7ffffffff و 0x80000000 (2147483647 و 2147483648)</p></blockquote>
+<blockquote class="md-quote"><p>• 0xffffffff و 0x0 (4294967295 و 0)</p></blockquote>
+<blockquote class="md-quote"><p>2. هنگامی که داده های در حال اصلاح به شکل هگزادسیمال نشان داده می شوند، شما</p></blockquote>
+<blockquote class="md-quote"><p>باید نسخه های کوچک اندین و همچنین نسخه های بزرگ هر آزمون را ارسال کند</p></blockquote>
+<blockquote class="md-quote"><p>مورد - برای مثال، ff7f و همچنین 7fff. اگر اعداد هگزادسیمال زیر</p></blockquote>
+<blockquote class="md-quote"><p>در فرم ASCII، شما باید از همان حالت برنامه استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>خود از کاراکترهای الفبایی برای اطمینان از رمزگشایی آنها استفاده می کند</p></blockquote>
+<blockquote class="md-quote"><p>به درستی</p></blockquote>
+<blockquote class="md-quote"><p>3. باید پاسخ‌های برنامه را برای رویدادهای غیرعادی زیر نظر داشته باشید</p></blockquote>
+<blockquote class="md-quote"><p>همان روشی که برای آسیب پذیری های سرریز بافر توضیح داده شد.</p></blockquote>
+<h2 id="sec-10">آسیب پذیری های رشته را قالب بندی کنید</h2>
+<p>آسیب‌پذیری‌های رشته قالب زمانی ایجاد می‌شوند که ورودی قابل کنترل توسط کاربر به‌عنوان پارامتر رشته قالب به تابعی ارسال می‌شود که مشخص‌کننده‌های قالب را می‌گیرد که ممکن است مورد سوء استفاده قرار گیرند، مانند خانواده توابع printf در C. این توابع تعداد متغیری از پارامترها را می‌گیرند که ممکن است از انواع داده‌های مختلف مانند اعداد و رشته‌ها تشکیل شود. رشته فرمت ارسال شده به تابع حاوی مشخصه هایی است که به آن می گوید چه نوع داده ای در پارامترهای متغیر موجود است و در چه فرمتی باید ارائه شود.</p>
+<p>به عنوان مثال، کد زیر پیامی حاوی مقدار متغیر count را که به صورت اعشاری ارائه می شود، خروجی می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">printf(“The value of count is %d”, count.);</code></pre></div>
+<p>خطرناک ترین فرمت مشخص کننده %n است. این باعث نمی شود که هیچ داده ای چاپ شود. بلکه باعث می شود تعداد بایت های خروجی تا کنون به آدرس اشاره گر ارسال شده به عنوان پارامتر متغیر مرتبط نوشته شود. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">int count = 43;
+int written = 0;
+printf(“The value of count is %d%n.\n”, count, &amp;written.);
+printf(“%d bytes were printed.\n”, written);</code></pre></div>
+<p>موارد زیر را خروجی می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">The value of count is 43.
+24 bytes were printed.</code></pre></div>
+<p>اگر رشته قالب حاوی مشخص‌کننده‌های بیشتری از تعداد پارامترهای متغیر ارسال شده باشد، تابع راهی برای تشخیص آن ندارد، بنابراین به سادگی به پردازش پارامترها از پشته تماس ادامه می‌دهد.</p>
+<p>اگر مهاجم تمام یا بخشی از رشته فرمت ارسال شده به تابع printfstyle را کنترل کند، معمولاً می‌تواند از آن برای بازنویسی بخش‌های حیاتی حافظه پردازش سوء استفاده کند و در نهایت باعث اجرای کد دلخواه شود. از آنجایی که مهاجم رشته قالب را کنترل می کند، می تواند هم تعداد بایت هایی را که تابع خروجی می دهد و هم اشاره گر روی پشته ای را که با تعداد بایت های خروجی بازنویسی می شود، کنترل کند. این به او امکان می‌دهد یک آدرس بازگشتی ذخیره‌شده یا یک اشاره‌گر به یک کنترل‌کننده استثنا را بازنویسی کند و کنترل اجرا را به همان روشی که در یک سرریز پشته انجام می‌شود در دست بگیرد.</p>
+<h2 id="sec-11">شناسایی آسیب پذیری های رشته قالب</h2>
+<p>مطمئن ترین راه برای تشخیص اشکالات رشته فرمت در یک برنامه راه دور، ارسال داده های حاوی فرمت های مختلف و نظارت بر هرگونه ناهنجاری در رفتار برنامه است. همانند راه‌اندازی کنترل نشده آسیب‌پذیری‌های سرریز بافر، این احتمال وجود دارد که بررسی اشکالات رشته قالب منجر به خرابی در یک برنامه آسیب‌پذیر شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با هدف قرار دادن هر پارامتر به نوبه خود، رشته های حاوی اعداد بزرگ را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>از مشخص کننده های قالب %n و %s:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n
+%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s</code></pre></div>
+<blockquote class="md-quote"><p>توجه داشته باشید که برخی از عملیات رشته قالب ممکن است مشخص کننده %n برای را نادیده بگیرند</p></blockquote>
+<blockquote class="md-quote"><p>دلایل امنیتی به جای آن، ارائه مشخص‌کننده %s باعث می‌شود تا تابع</p></blockquote>
+<blockquote class="md-quote"><p>هر پارامتر روی پشته را حذف کنید، که احتمالاً منجر به دسترسی می شود</p></blockquote>
+<blockquote class="md-quote"><p>اگر برنامه آسیب پذیر باشد نقض شود.</p></blockquote>
+<blockquote class="md-quote"><p>2. تابع Windows FormatMessage از مشخص کننده ها به روشی متفاوت استفاده می کند</p></blockquote>
+<blockquote class="md-quote"><p>نسبت به خانواده printf برای تست تماس های آسیب پذیر به این تابع، شما</p></blockquote>
+<blockquote class="md-quote"><p>باید از رشته های زیر استفاده کرد:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">%1!n!%2!n!%3!n!%4!n!%5!n!%6!n!%7!n!%8!n!%9!n!%10!n! etc...
+%1!s!%2!s!%3!s!%4!s!%5!s!%6!s!%7!s!%8!s!%9!s!%10!s! etc...</code></pre></div>
+<blockquote class="md-quote"><p>3. به یاد داشته باشید که نشانی اینترنتی کاراکتر % را به صورت %25 رمزگذاری کنید.</p></blockquote>
+<blockquote class="md-quote"><p>4. شما باید پاسخ های برنامه را برای رویدادهای غیرعادی در داخل نظارت کنید</p></blockquote>
+<blockquote class="md-quote"><p>همان روشی که برای آسیب پذیری های سرریز بافر توضیح داده شد.</p></blockquote>
+<h2 id="sec-12">خلاصه</h2>
+<p>آسیب‌پذیری‌های نرم‌افزار در کدهای بومی، یک ناحیه نسبتاً خاص را در رابطه با حملات به برنامه‌های کاربردی وب نشان می‌دهند. اکثر برنامه‌ها در یک محیط اجرای مدیریت شده اجرا می‌شوند که در آن نقص‌های نرم‌افزار کلاسیک که در این فصل توضیح داده شده است، ایجاد نمی‌شوند. با این حال، گاهی اوقات این نوع آسیب‌پذیری‌ها بسیار مرتبط هستند و مشخص شده است که بر بسیاری از برنامه‌های کاربردی وب در حال اجرا بر روی دستگاه‌های سخت‌افزاری و سایر محیط‌های مدیریت نشده تأثیر می‌گذارند. بخش بزرگی از این آسیب‌پذیری‌ها را می‌توان با ارسال مجموعه‌ای از موارد آزمایشی به سرور و نظارت بر رفتار آن شناسایی کرد.</p>
+<p>برخی از آسیب‌پذیری‌ها در برنامه‌های کاربردی بومی برای بهره‌برداری نسبتاً آسان هستند، مانند آسیب‌پذیری off-by-one که در این فصل توضیح داده شد. با این حال، در بیشتر موارد، با توجه به دسترسی از راه دور به برنامه آسیب پذیر، بهره برداری از آنها دشوار است.</p>
+<p>برخلاف بسیاری از انواع دیگر آسیب‌پذیری‌های برنامه‌های وب، حتی اگر برنامه آسیب‌پذیر باشد، حتی کاوش برای نقص‌های نرم‌افزار کلاسیک نیز به احتمال زیاد باعث ایجاد شرایط انکار سرویس می‌شود. قبل از انجام چنین آزمایشی، باید اطمینان حاصل کنید که مالک برنامه خطرات ذاتی مربوطه را می پذیرد.</p>
+<h2 id="sec-13">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">مگر اینکه دفاع خاصی وجود داشته باشد، چرا استفاده از سرریزهای بافر مبتنی بر پشته نسبت به سرریزهای مبتنی بر پشته آسان‌تر است؟</span></li><li><span class="li-text">در زبان های C و C++، طول یک رشته چگونه تعیین می شود؟</span></li><li><span class="li-text">چرا یک آسیب‌پذیری سرریز بافر در یک دستگاه شبکه خارج از قفسه معمولاً احتمال بهره‌برداری بسیار بالاتری نسبت به سرریز در یک برنامه وب اختصاصی در حال اجرا در اینترنت دارد؟</span></li><li><span class="li-text">چرا رشته فازی زیر نمی تواند بسیاری از موارد آسیب پذیری رشته قالب را شناسایی کند؟</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n%n...</code></pre></div>
+<ol start="5"><li><span class="li-text">شما در حال بررسی آسیب‌پذیری‌های سرریز بافر در یک برنامه وب هستید که به طور گسترده از مؤلفه‌های کد بومی استفاده می‌کند. درخواستی پیدا می کنید که ممکن است در یکی از پارامترهای آن آسیب پذیری داشته باشد. با این حال، بازتولید رفتار غیرعادی که مشاهده کرده‌اید دشوار است.</span></li></ol>
+<p>گاهی اوقات ارسال یک مقدار طولانی باعث خرابی فوری می شود. گاهی اوقات لازم است آن را چندین بار پشت سر هم ارسال کنید تا باعث خرابی شود. و گاهی اوقات یک تصادف پس از تعداد زیادی از درخواست های خوش خیم رخ می دهد.</p>
+<p>محتمل ترین دلیل رفتار برنامه چیست؟</p>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="15.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۱۵ · بهره‌برداری از افشای اطلاعات</b><small lang="en" dir="ltr">Chapter 15 · Exploiting Information Disclosure</small></a><a class="pager-link pager-next" href="17.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۱۷ · حمله به معماری برنامه</b><small lang="en" dir="ltr">Chapter 17 · Attacking Application Architecture</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

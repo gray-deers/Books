@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۳ · فناوری‌های برنامه‌های وب — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۳ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: فناوری‌های برنامه‌های وب (Web Application Technologies).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۳ · فناوری‌های برنامه‌های وب — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۳ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: فناوری‌های برنامه‌های وب (Web Application Technologies).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html" class="current" aria-current="page"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="03" data-chapter-title="فناوری‌های برنامه‌های وب">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-1">بخش ۱ · مبانی و نقشه‌برداری</a><span>/</span><span>فصل ۰۳</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۳ از ۲۱</span><span class="pill">بخش ۱ · مبانی و نقشه‌برداری</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 3 · Web Application Technologies</p>
+          <h1>فناوری‌های برنامه‌های وب</h1>
+          <p class="chapter-tagline">HTTP، کوکی‌ها، زبان‌های سمت سرور و کدگذاری داده‌ها</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="03"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۷۵ دقیقه · ۱۲٬۶۹۹ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">پروتکل HTTP</a><ul class="toc-sub"><li><a href="#sec-1-1">درخواست های HTTP</a></li><li><a href="#sec-1-2">پاسخ های HTTP</a></li><li><a href="#sec-1-3">روش های HTTP</a></li></ul></li><li><a href="#sec-2">URL ها</a></li><li><a href="#sec-3">استراحت</a><ul class="toc-sub"><li><a href="#sec-3-1">هدرهای HTTP</a></li><li><a href="#sec-3-2">سربرگ های عمومی</a></li><li><a href="#sec-3-3">سرصفحه های درخواستی</a></li><li><a href="#sec-3-4">سرصفحه های پاسخ</a></li><li><a href="#sec-3-5">کوکی ها</a></li><li><a href="#sec-3-6">کدهای وضعیت</a></li></ul></li><li><a href="#sec-4">HTTPS</a></li><li><a href="#sec-5">پروکسی های HTTP</a><ul class="toc-sub"><li><a href="#sec-5-1">احراز هویت HTTP</a></li></ul></li><li><a href="#sec-6">قابلیت وب</a></li><li><a href="#sec-7">عملکرد سمت سرور</a><ul class="toc-sub"><li><a href="#sec-7-1">روبی روی ریل</a></li><li><a href="#sec-7-2">SQL</a></li></ul></li><li><a href="#sec-8">عملکرد سمت مشتری</a><ul class="toc-sub"><li><a href="#sec-8-1">HTML</a></li><li><a href="#sec-8-2">هایپرلینک ها</a></li><li><a href="#sec-8-3">فرم ها</a></li><li><a href="#sec-8-4">جاوا اسکریپت</a></li><li><a href="#sec-8-5">VBScript</a></li><li><a href="#sec-8-6">مدل شیء سند</a></li><li><a href="#sec-8-7">آژاکس</a></li><li><a href="#sec-8-8">سیاست همان مبدأ</a></li><li><a href="#sec-8-9">HTML5</a></li><li><a href="#sec-8-10">&quot;وب 2.0&quot;</a></li><li><a href="#sec-8-11">فن آوری های افزونه مرورگر</a></li></ul></li><li><a href="#sec-9">ایالت و جلسات</a></li><li><a href="#sec-10">طرح های رمزگذاری</a></li><li><a href="#sec-11">رمزگذاری URL</a></li><li><a href="#sec-12">رمزگذاری یونیکد</a></li><li><a href="#sec-13">کدگذاری HTML</a></li><li><a href="#sec-14">کدگذاری Base64</a></li><li><a href="#sec-15">رمزگذاری هگز</a></li><li><a href="#sec-16">چارچوب های ریموتینگ و سریال سازی</a></li><li><a href="#sec-17">مراحل بعدی</a></li><li><a href="#sec-18">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>برنامه های کاربردی وب از فناوری های بی شماری برای پیاده سازی عملکرد خود استفاده می کنند. این فصل یک آغازگر کوتاه در مورد فن آوری های کلیدی است که احتمالاً هنگام حمله به برنامه های وب با آنها روبرو خواهید شد. ما پروتکل HTTP، فناوری‌هایی که معمولاً در سمت سرور و کلاینت به کار می‌روند، و طرح‌های رمزگذاری مورد استفاده برای نمایش داده‌ها در موقعیت‌های مختلف را بررسی می‌کنیم. درک این فناوری ها به طور کلی آسان است و درک ویژگی های مربوطه آنها برای انجام حملات موثر علیه برنامه های کاربردی وب کلیدی است.</p>
+<p>اگر قبلاً با فناوری‌های کلیدی مورد استفاده در برنامه‌های کاربردی وب آشنا هستید، می‌توانید این فصل را مرور کنید تا تأیید کنید که هیچ چیز جدیدی به شما ارائه نمی‌دهد. اگر هنوز در حال یادگیری نحوه کار برنامه های کاربردی وب هستید، باید قبل از ادامه فصل های بعدی در مورد آسیب پذیری های خاص، این فصل را بخوانید. برای مطالعه بیشتر در مورد بسیاری از زمینه های تحت پوشش، HTTP: راهنمای قطعی توسط دیوید گورلی و برایان توتی (O’Reilly، 2002) و همچنین وب سایت کنسرسیوم وب جهانی به آدرس www.w3.org را توصیه می کنیم.</p>
+<h2 id="sec-1">پروتکل HTTP</h2>
+<p>پروتکل انتقال ابرمتن (HTTP) پروتکل ارتباطی هسته ای است که برای دسترسی به شبکه جهانی وب استفاده می شود و توسط تمام برنامه های کاربردی وب امروزی استفاده می شود. این یک پروتکل ساده است که در ابتدا برای بازیابی منابع مبتنی بر متن ایستا توسعه داده شد. از آن زمان به طرق مختلف گسترش یافته و مورد استفاده قرار گرفته است تا بتواند از برنامه های کاربردی توزیع شده پیچیده ای که اکنون رایج هستند پشتیبانی کند.</p>
+<p>HTTP از یک مدل مبتنی بر پیام استفاده می کند که در آن یک مشتری یک پیام درخواست ارسال می کند و سرور یک پیام پاسخ را برمی گرداند. پروتکل اساساً بدون اتصال است: اگرچه HTTP از پروتکل TCP حالت دار به عنوان مکانیسم انتقال خود استفاده می کند، هر تبادل درخواست و پاسخ یک تراکنش مستقل است و ممکن است از یک اتصال TCP متفاوت استفاده کند.</p>
+<h3 id="sec-1-1">درخواست های HTTP</h3>
+<p>تمام پیام‌های HTTP (درخواست‌ها و پاسخ‌ها) از یک یا چند سرصفحه، هر کدام در یک خط جداگانه، به دنبال یک خط خالی اجباری و به دنبال آن یک متن اختیاری پیام تشکیل شده‌اند. یک درخواست HTTP معمولی به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET /auth/488/YourDetails.ashx?uid=129 HTTP/1.1
+Accept: application/x-ms-application, image/jpeg, application/xaml+xml,
+image/gif, image/pjpeg, application/x-ms-xbap, application/x-shockwave-
+flash, */*
+Referer: https://mdsec.net/auth/488/Home.ashx
+Accept-Language: en-GB
+User-Agent: Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; WOW64;
+Trident/4.0; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR
+3.0.30729; .NET4.0C; InfoPath.3; .NET4.0E; FDM; .NET CLR 1.1.4322)
+Accept-Encoding: gzip, deflate
+Host: mdsec.net
+Connection: Keep-Alive
+Cookie: SessionId=5B70C71F3FD4968935CDB6682E545476</code></pre></div>
+<p>خط اول هر درخواست HTTP شامل سه مورد است که با فاصله از هم جدا شده اند:</p>
+<ul><li><span class="li-text">فعل نشان دهنده روش HTTP. متداول ترین روش مورد استفاده GET است که وظیفه آن بازیابی یک منبع از وب سرور است. درخواست‌های GET بدنه پیام ندارند، بنابراین هیچ داده دیگری از خط خالی بعد از سرصفحه‌های پیام پیروی نمی‌کند.</span></li><li><span class="li-text">URL درخواستی URL معمولاً به عنوان یک نام برای منبع درخواست شده همراه با یک رشته پرس و جو اختیاری حاوی پارامترهایی است که مشتری به آن منبع ارسال می کند. رشته پرس و جو با علامت ? کاراکتر در URL مثال حاوی یک پارامتر واحد با نام uid و مقدار 129 است.</span></li><li><span class="li-text">نسخه HTTP در حال استفاده است. تنها نسخه‌های HTTP رایج در اینترنت 1.0 و 1.1 هستند و اکثر مرورگرها به طور پیش‌فرض از نسخه 1.1 استفاده می‌کنند. در مشخصات این دو نسخه چند تفاوت وجود دارد. با این حال، تنها تفاوتی که احتمالاً هنگام حمله به برنامه های وب با آن مواجه می شوید این است که در نسخه 1.1 هدر درخواست میزبان اجباری است.</span></li></ul>
+<p>در اینجا چند نکته جالب دیگر در درخواست نمونه وجود دارد:</p>
+<ul><li><span class="li-text">هدر Referer برای نشان دادن URL که درخواست از آن منشا گرفته است استفاده می شود (به عنوان مثال، به این دلیل که کاربر روی پیوندی در آن صفحه کلیک کرده است). توجه داشته باشید که این هدر در مشخصات HTTP اصلی اشتباه نوشته شده است و از آن زمان نسخه غلط املایی آن حفظ شده است.</span></li><li><span class="li-text">هدر User-Agent برای ارائه اطلاعات در مورد مرورگر یا سایر نرم افزارهای مشتری که درخواست را ایجاد کرده است استفاده می شود. توجه داشته باشید که اکثر مرورگرها به دلایل تاریخی دارای پیشوند موزیلا هستند. این رشته UserAgent بود که توسط مرورگر اصلی نت اسکیپ استفاده می شد و سایر مرورگرها می خواستند به وب سایت ها اعلام کنند که با این استاندارد سازگار هستند. مانند بسیاری از ابهامات تاریخچه محاسباتی، آنقدر تثبیت شده است که هنوز هم در نسخه فعلی اینترنت اکسپلورر که درخواست نشان داده شده در مثال را ارائه کرده است، حفظ شده است.</span></li><li><span class="li-text">هدر Host نام میزبانی را مشخص می کند که در URL کامل در حال دسترسی ظاهر می شود. این زمانی ضروری است که چندین وب سایت روی یک سرور میزبانی شوند، زیرا URL ارسال شده در خط اول درخواست معمولاً حاوی نام میزبان نیست. (برای اطلاعات بیشتر در مورد وب‌سایت‌های میزبان مجازی، به فصل 17 مراجعه کنید.)</span></li><li><span class="li-text">Cookieheader برای ارسال پارامترهای اضافی که سرور به مشتری صادر کرده است استفاده می شود (در ادامه این فصل با جزئیات بیشتر توضیح داده خواهد شد).</span></li></ul>
+<h3 id="sec-1-2">پاسخ های HTTP</h3>
+<p>یک پاسخ HTTP معمولی به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">HTTP/1.1 200 OK
+Date: Tue, 19 Apr 2011 09:23:32 GMT
+Server: Microsoft-IIS/6.0
+X-Powered-By: ASP.NET
+Set-Cookie: tracking=tI8rk7joMx44S2Uu85nSWc
+X-AspNet-Version: 2.0.50727
+Cache-Control: no-cache
+Pragma: no-cache
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1067
+&lt;!DOCTYPE html PUBLIC “-//W3C//DTD XHTML 1.0 Transitional//EN” “http://
+www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd”&gt;&lt;html xmlns=”http://
+www.w3.org/1999/xhtml” &gt;&lt;head&gt;&lt;title&gt;Your details&lt;/title&gt;
+...</code></pre></div>
+<p>خط اول هر پاسخ HTTP شامل سه مورد است که با فاصله از هم جدا شده اند:</p>
+<ul><li><span class="li-text">نسخه HTTP در حال استفاده است.</span></li><li><span class="li-text">یک کد وضعیت عددی که نتیجه درخواست را نشان می دهد. 200 رایج ترین کد وضعیت است. به این معنی است که درخواست موفقیت آمیز بوده و منبع درخواستی در حال بازگشت است.</span></li><li><span class="li-text">یک "عبارت دلیل" متنی که وضعیت پاسخ را بیشتر توصیف می کند. این می تواند هر مقداری داشته باشد و برای هیچ هدفی توسط مرورگرهای فعلی استفاده نمی شود.</span></li></ul>
+<p>در اینجا چند نکته جالب دیگر در پاسخ آمده است:</p>
+<ul><li><span class="li-text">هدر Server حاوی بنری است که نشان دهنده نرم افزار وب سرور مورد استفاده است و گاهی اوقات جزئیات دیگری مانند ماژول های نصب شده و سیستم عامل سرور را نشان می دهد. اطلاعات موجود ممکن است دقیق باشد یا نباشد.</span></li><li><span class="li-text">هدر Set-Cookie یک کوکی بیشتر برای مرورگر صادر می کند. این در هدر کوکی درخواست‌های بعدی به این سرور ارسال می‌شود.</span></li><li><span class="li-text">هدر Pragma به مرورگر دستور می دهد که پاسخ را در حافظه پنهان خود ذخیره نکند. هدر Expires نشان می دهد که محتوای پاسخ در گذشته منقضی شده است و بنابراین نباید در حافظه پنهان ذخیره شود. این دستورالعمل‌ها اغلب زمانی صادر می‌شوند که محتوای پویا بازگردانده می‌شود تا اطمینان حاصل شود که مرورگرها نسخه جدیدی از این محتوا را در موارد بعدی دریافت می‌کنند.</span></li><li><span class="li-text">تقریباً همه پاسخ‌های HTTP حاوی یک متن پیام هستند که در خط خالی بعد از سرصفحه‌ها قرار گرفته است. هدر Content-Type نشان می دهد که بدنه این پیام حاوی یک سند HTML است.</span></li><li><span class="li-text">هدر Content-Length طول متن پیام را بر حسب بایت نشان می دهد.</span></li></ul>
+<h3 id="sec-1-3">روش های HTTP</h3>
+<p>هنگامی که به برنامه های کاربردی وب حمله می کنید، تقریباً به طور انحصاری با متداول ترین روش ها سر و کار خواهید داشت: GET و POST. شما باید از تفاوت‌های مهم بین این روش‌ها آگاه باشید، زیرا در صورت نادیده گرفتن آنها می‌توانند امنیت برنامه را تحت تأثیر قرار دهند.</p>
+<p>روش GET برای بازیابی منابع طراحی شده است. می توان از آن برای ارسال پارامترها به منبع درخواستی در رشته جستجوی URL استفاده کرد. این به کاربران امکان می‌دهد تا یک URL را برای یک منبع پویا که می‌توانند دوباره از آن استفاده کنند نشانک کنند. یا سایر کاربران می توانند منبع معادل را در موقعیت بعدی بازیابی کنند (مانند یک عبارت جستجوی نشانک شده). URL ها روی صفحه نمایش داده می شوند و در مکان های مختلفی مانند سابقه مرورگر و گزارش های دسترسی سرور وب ثبت می شوند. آنها همچنین در هدر Referer به سایت های دیگر زمانی که پیوندهای خارجی دنبال می شوند منتقل می شوند. به این دلایل، رشته query نباید برای انتقال اطلاعات حساس استفاده شود.</p>
+<p>روش POST برای انجام اقدامات طراحی شده است. با این روش، پارامترهای درخواست را می توان هم در رشته کوئری URL و هم در متن پیام ارسال کرد. اگرچه URL هنوز می تواند نشانک شود، هر پارامتری که در متن پیام ارسال شود از نشانک حذف می شود. این پارامترها همچنین از مکان‌های مختلفی که گزارش‌های URLها در آنها نگهداری می‌شوند و از هدر Referer حذف می‌شوند. از آنجایی که روش POST برای انجام اقدامات طراحی شده است، اگر کاربر روی دکمه بازگشت مرورگر کلیک کند تا به صفحه ای که با استفاده از این روش به آن دسترسی داشته است بازگردد، مرورگر به طور خودکار درخواست را دوباره صادر نمی کند. در عوض، همانطور که در شکل 3-1 نشان داده شده است، به کاربر از کاری که قرار است انجام دهد هشدار می دهد. این کار باعث می شود که کاربران ناخواسته یک عمل را بیش از یک بار انجام ندهند. به همین دلیل، درخواست‌های POST همیشه باید در هنگام انجام یک عمل استفاده شوند.</p>
+<p class="fig-caption"><strong>شکل 3-1: مرورگرها به طور خودکار درخواست های POST ارسال شده توسط کاربران را مجدداً صادر نمی کنند، زیرا ممکن است باعث شود یک عمل بیش از یک بار انجام شود.</strong></p>
+<p>علاوه بر متدهای GET و POST، پروتکل HTTP از روش‌های متعدد دیگری نیز پشتیبانی می‌کند که برای اهداف خاص ایجاد شده‌اند. در اینجا موارد دیگری وجود دارد که به احتمال زیاد به دانش آنها نیاز دارید:</p>
+<ul><li><span class="li-text">HEAD مانند درخواست GET عمل می کند، با این تفاوت که سرور نباید بدنه پیام را در پاسخ خود برگرداند. سرور باید همان هدرهایی را که به درخواست GET مربوطه برمی گرداند برگرداند. از این رو، این روش می تواند برای بررسی اینکه آیا یک منبع وجود دارد یا خیر، قبل از درخواست GET برای آن مورد استفاده قرار گیرد.</span></li><li><span class="li-text">TRACE برای اهداف تشخیصی طراحی شده است. سرور باید محتویات دقیق پیام درخواستی را که دریافت کرده است در بدنه پاسخ برگرداند. این می تواند برای شناسایی اثر هر سرور پروکسی بین مشتری و سرور که ممکن است درخواست را دستکاری کند استفاده شود.</span></li><li><span class="li-text">OPTIONS از سرور می خواهد تا روش های HTTP را که برای یک منبع خاص در دسترس هستند گزارش دهد. سرور معمولاً یک پاسخ حاوی یک سرصفحه Allow که روش های موجود را فهرست می کند، برمی گرداند.</span></li><li><span class="li-text">PUT سعی می کند با استفاده از محتوای موجود در متن درخواست، منبع مشخص شده را در سرور آپلود کند. اگر این روش فعال باشد، ممکن است بتوانید از آن برای حمله به برنامه استفاده کنید، مانند بارگذاری یک اسکریپت دلخواه و اجرای آن در سرور.</span></li></ul>
+<p>بسیاری از روش های HTTP دیگر وجود دارند که مستقیماً با حمله به برنامه های وب مرتبط نیستند. با این حال، اگر روش های خطرناک خاصی در دسترس باشد، یک وب سرور ممکن است خود را در معرض حمله قرار دهد. برای جزئیات بیشتر در مورد این روش ها و نمونه هایی از استفاده از آنها در حمله به فصل 18 مراجعه کنید.</p>
+<h2 id="sec-2">URL ها</h2>
+<p>یک منبع یاب یکنواخت (URL) یک شناسه منحصر به فرد برای یک منبع وب است که از طریق آن می توان آن منبع را بازیابی کرد. فرمت اکثر URL ها به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">protocol://hostname[:port]/[path/]file[?param=value]</code></pre></div>
+<p>چندین جزء در این طرح اختیاری هستند. شماره پورت معمولاً فقط در صورتی گنجانده می شود که با پیش فرض استفاده شده توسط پروتکل مربوطه متفاوت باشد. URL مورد استفاده برای ایجاد درخواست HTTP که قبلا نشان داده شد به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://mdsec.net/auth/488/YourDetails.ashx?uid=129</code></pre></div>
+<p>علاوه بر این شکل مطلق، URL ها ممکن است نسبت به یک میزبان خاص، یا نسبت به یک مسیر خاص در آن میزبان مشخص شوند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/auth/488/YourDetails.ashx?uid=129
+YourDetails.ashx?uid=129</code></pre></div>
+<p>این اشکال نسبی اغلب در صفحات وب برای توصیف ناوبری در خود وب سایت یا برنامه استفاده می شود.</p>
+<blockquote class="md-quote"><p>N O T E ممکن است با عبارت URI (یا شناسه منبع یکسان) مواجه شوید.</p></blockquote>
+<blockquote class="md-quote"><p>به جای URL استفاده می شود، اما در واقع فقط در مشخصات رسمی استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>و توسط کسانی که میخواهند هنرهای دستی خود را به نمایش بگذارند.</p></blockquote>
+<h2 id="sec-3">استراحت</h2>
+<p>انتقال حالت نمایشی (REST) ​​یک سبک معماری برای سیستم های توزیع شده است که در آن درخواست ها و پاسخ ها حاوی نمایش هایی از وضعیت فعلی منابع سیستم هستند. فناوری های اصلی به کار رفته در شبکه جهانی وب، از جمله پروتکل HTTP و قالب URL ها، با سبک معماری REST مطابقت دارد.</p>
+<p>اگرچه URL های حاوی پارامترهای درون رشته پرس و جو خود با محدودیت های REST مطابقت دارند، اصطلاح "URL به سبک REST" اغلب برای نشان دادن یک URL استفاده می شود که شامل پارامترهای آن در مسیر فایل URL است، نه رشته پرس و جو. به عنوان مثال، URL زیر حاوی یک رشته پرس و جو:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://wahh-app.com/search?make=ford&amp;model=pinto</code></pre></div>
+<p>مربوط به URL زیر حاوی پارامترهای "REST-style" است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://wahh-app.com/search/ford/pinto</code></pre></div>
+<p>فصل 4 توضیح می‌دهد که چگونه باید این سبک‌های پارامتر مختلف را هنگام نقشه‌برداری از محتوا و عملکرد برنامه و شناسایی سطح حمله کلیدی آن در نظر بگیرید.</p>
+<h3 id="sec-3-1">هدرهای HTTP</h3>
+<p>HTTP از تعداد زیادی هدر پشتیبانی می کند که برخی از آنها برای مقاصد غیرعادی خاصی طراحی شده اند. برخی از هدرها هم برای درخواست ها و هم برای پاسخ ها قابل استفاده هستند و برخی دیگر مختص یکی از این نوع پیام ها هستند. بخش‌های زیر هدرهایی را که احتمالاً هنگام حمله به برنامه‌های وب با آن‌ها مواجه می‌شوید، شرح می‌دهند.</p>
+<h3 id="sec-3-2">سربرگ های عمومی</h3>
+<ul><li><span class="li-text">اتصال به طرف دیگر ارتباط می گوید که آیا باید اتصال TCP را پس از تکمیل انتقال HTTP ببندد یا آن را برای پیام های بعدی باز نگه دارد.</span></li><li><span class="li-text">Content-Encoding مشخص می کند که از چه نوع رمزگذاری برای محتوای موجود در متن پیام استفاده می شود، مانند gzip، که توسط برخی برنامه ها برای فشرده سازی پاسخ ها برای انتقال سریعتر استفاده می شود.</span></li><li><span class="li-text">Content-Length طول متن پیام را بر حسب بایت مشخص می کند (به جز در مورد پاسخ به درخواست های HEAD، زمانی که طول متن را در پاسخ به درخواست GET مربوطه نشان می دهد).</span></li><li><span class="li-text">Content-Type نوع محتوای موجود در متن پیام را مشخص می کند، مانند متن/html برای اسناد HTML.</span></li><li><span class="li-text">Transfer-Encoding هر کدگذاری را مشخص می کند که بر روی بدنه پیام انجام شده است تا انتقال آن از طریق HTTP تسهیل شود. معمولاً برای تعیین رمزگذاری تکه‌ای در هنگام استفاده از آن استفاده می‌شود.</span></li></ul>
+<h3 id="sec-3-3">سرصفحه های درخواستی</h3>
+<ul><li><span class="li-text">Accept به سرور می گوید که مشتری مایل به پذیرش چه نوع محتوایی است، مانند انواع تصاویر، فرمت های اسناد اداری و غیره.</span></li><li><span class="li-text">Accept-Encoding به سرور می گوید که مشتری مایل به پذیرش چه نوع محتوایی است که کدگذاری می کند.</span></li><li><span class="li-text">مجوز برای یکی از انواع احراز هویت HTTP داخلی، اعتبارنامه ها را به سرور ارسال می کند.</span></li><li><span class="li-text">کوکی کوکی‌ها را به سروری که سرور قبلاً صادر کرده است ارسال می‌کند.</span></li><li><span class="li-text">Host نام میزبانی را مشخص می کند که در URL کامل درخواست شده ظاهر می شود.</span></li><li><span class="li-text">If-Modified-Since مشخص می کند آخرین بار چه زمانی مرورگر منبع درخواستی را دریافت کرده است. اگر منبع از آن زمان تغییر نکرده باشد، سرور ممکن است با استفاده از پاسخی با کد وضعیت 304، به مشتری دستور دهد که از کپی ذخیره شده خود استفاده کند.</span></li><li><span class="li-text">If-None-Match یک تگ موجودیت را مشخص می کند، که یک شناسه نشان دهنده محتوای متن پیام است. مرورگر تگ موجودیتی را که سرور با منبع درخواستی در آخرین دریافت آن صادر کرده است، ارسال می کند.</span></li></ul>
+<p>سرور می تواند از تگ موجودیت برای تعیین اینکه آیا مرورگر ممکن است از نسخه ذخیره شده خود از منبع استفاده کند یا خیر استفاده کند.</p>
+<ul><li><span class="li-text">Origin در درخواست های بین دامنه ای Ajax برای نشان دادن دامنه ای که درخواست از آن منشا گرفته استفاده می شود (به فصل 13 مراجعه کنید).</span></li><li><span class="li-text">Referer URL را مشخص می کند که درخواست فعلی از آن منشا گرفته است.</span></li><li><span class="li-text">User-Agent اطلاعاتی در مورد مرورگر یا سایر نرم افزارهای مشتری که درخواست را ایجاد کرده اند ارائه می دهد.</span></li></ul>
+<h3 id="sec-3-4">سرصفحه های پاسخ</h3>
+<ul><li><span class="li-text">Access-Control-Allow-Origin نشان می دهد که آیا می توان منبع را از طریق درخواست های بین دامنه ای Ajax بازیابی کرد (به فصل 13 مراجعه کنید).</span></li><li><span class="li-text">Cache-Control دستورالعمل های ذخیره سازی را به مرورگر ارسال می کند (به عنوان مثال،</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">no-cache).</code></pre></div>
+<ul><li><span class="li-text">ETag یک تگ موجودیت را مشخص می کند. کلاینت‌ها می‌توانند این شناسه را در درخواست‌های بعدی برای همان منبع در سرصفحه If-None-Match ارسال کنند تا به سرور اطلاع دهند که کدام نسخه از منبع را مرورگر در حال حاضر در حافظه پنهان نگه می‌دارد.</span></li><li><span class="li-text">Expires به مرورگر می گوید که محتوای متن پیام چه مدت اعتبار دارد. مرورگر ممکن است تا این زمان از کپی ذخیره شده این منبع استفاده کند.</span></li><li><span class="li-text">مکان در پاسخ‌های تغییر مسیر (آنهایی که کد وضعیت دارند که با 3 شروع می‌شود) برای تعیین هدف تغییر مسیر استفاده می‌شود.</span></li><li><span class="li-text">پراگما دستورالعمل های ذخیره سازی را به مرورگر ارسال می کند (به عنوان مثال، بدون کش).</span></li><li><span class="li-text">سرور اطلاعاتی در مورد نرم افزار وب سرور مورد استفاده ارائه می دهد.</span></li><li><span class="li-text">Set-Cookie کوکی هایی را برای مرورگر صادر می کند که در درخواست های بعدی دوباره به سرور ارسال می کند.</span></li><li><span class="li-text">WWW-Authenticate در پاسخ هایی استفاده می شود که دارای کد وضعیت 401 هستند تا جزئیات مربوط به نوع(های) احراز هویتی که سرور پشتیبانی می کند ارائه دهد.</span></li><li><span class="li-text">X-Frame-Options نشان می دهد که آیا و چگونه پاسخ فعلی ممکن است در یک قاب مرورگر بارگذاری شود (به فصل 13 مراجعه کنید).</span></li></ul>
+<h3 id="sec-3-5">کوکی ها</h3>
+<p>کوکی‌ها بخش کلیدی پروتکل HTTP هستند که اکثر برنامه‌های کاربردی وب به آن متکی هستند. اغلب می توان از آنها به عنوان وسیله ای برای بهره برداری از آسیب پذیری ها استفاده کرد. مکانیزم کوکی سرور را قادر می‌سازد تا مواردی از داده‌ها را برای مشتری ارسال کند، که مشتری آن‌ها را ذخیره کرده و مجدداً به سرور ارسال می‌کند. برخلاف سایر انواع پارامترهای درخواست (آنهایی که در رشته جستجوی URL یا بدنه پیام قرار دارند)، کوکی‌ها همچنان در هر درخواست بعدی بدون هیچ اقدام خاصی مورد نیاز برنامه یا کاربر ارسال می‌شوند.</p>
+<p>سرور با استفاده از هدر پاسخ Set-Cookie یک کوکی صادر می کند، همانطور که مشاهده کردید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-Cookie: tracking=tI8rk7joMx44S2Uu85nSWc</code></pre></div>
+<p>سپس مرورگر کاربر به طور خودکار هدر زیر را به درخواست‌های بعدی به همان سرور اضافه می‌کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Cookie: tracking=tI8rk7joMx44S2Uu85nSWc</code></pre></div>
+<p>کوکی‌ها معمولاً از یک جفت نام/مقدار تشکیل می‌شوند، اما ممکن است از هر رشته‌ای تشکیل شوند که حاوی فاصله نباشد. با استفاده از چندین هدر Set-Cookie در پاسخ سرور می توان کوکی های متعددی صادر کرد. اینها در همان هدر کوکی با یک نقطه ویرگول که کوکی‌های مختلف را از هم جدا می‌کند، به سرور ارسال می‌شوند.</p>
+<p>علاوه بر مقدار واقعی کوکی، هدر Set-Cookie می‌تواند شامل هر یک از ویژگی‌های اختیاری زیر باشد که می‌تواند برای کنترل نحوه مدیریت مرورگر با کوکی استفاده شود:</p>
+<ul><li><span class="li-text">expires تاریخی را تعیین می کند که کوکی تا آن زمان معتبر است. این باعث می‌شود که مرورگر کوکی را در فضای ذخیره‌سازی دائمی ذخیره کند و در جلسات بعدی مرورگر تا رسیدن به تاریخ انقضا مجدداً استفاده شود. اگر این ویژگی تنظیم نشده باشد، کوکی فقط در جلسه مرورگر فعلی استفاده می شود.</span></li><li><span class="li-text">دامنه دامنه ای را مشخص می کند که کوکی برای آن معتبر است. این باید همان دامنه یا والد دامنه ای باشد که کوکی از آن دریافت شده است.</span></li><li><span class="li-text">path مسیر URL را مشخص می کند که کوکی برای آن معتبر است.</span></li><li><span class="li-text">امن - اگر این ویژگی تنظیم شده باشد، کوکی فقط در درخواست های HTTPS ارسال می شود.</span></li><li><span class="li-text">HttpOnly - اگر این ویژگی تنظیم شده باشد، کوکی را نمی توان مستقیماً از طریق جاوا اسکریپت سمت سرویس گیرنده دسترسی داشت.</span></li></ul>
+<p>هر یک از این ویژگی های کوکی می تواند بر امنیت برنامه تاثیر بگذارد. تأثیر اولیه بر توانایی مهاجم برای هدف قرار دادن مستقیم سایر کاربران برنامه است. برای جزئیات بیشتر به فصل های 12 و 13 مراجعه کنید.</p>
+<h3 id="sec-3-6">کدهای وضعیت</h3>
+<p>هر پیام پاسخ HTTP باید حاوی یک کد وضعیت در خط اول باشد که نتیجه درخواست را نشان می دهد. کدهای وضعیت با توجه به رقم اول کد به پنج گروه تقسیم می شوند:</p>
+<ul><li><span class="li-text">1xx - اطلاعاتی.</span></li><li><span class="li-text">2xx - درخواست موفقیت آمیز بود.</span></li><li><span class="li-text">3xx - مشتری به منبع دیگری هدایت می شود.</span></li><li><span class="li-text">4xx - درخواست حاوی یک نوع خطا است.</span></li><li><span class="li-text">5xx - سرور در انجام درخواست با خطا مواجه شد.</span></li></ul>
+<p>چندین کد وضعیت خاص وجود دارد که بسیاری از آنها فقط در شرایط خاص استفاده می شوند. در اینجا کدهای وضعیتی که به احتمال زیاد هنگام حمله به یک برنامه وب با آنها روبرو می شوید، همراه با عبارت دلیل معمول مرتبط با آنها آمده است:</p>
+<ul><li><span class="li-text">100 Continue در برخی شرایط زمانی که مشتری درخواستی حاوی بدنه ارسال می کند ارسال می شود. پاسخ نشان می دهد که سرفصل های درخواست دریافت شده است و مشتری باید به ارسال بدنه ادامه دهد. سرور پس از تکمیل درخواست پاسخ دوم را برمی گرداند.</span></li><li><span class="li-text">200 OK نشان می دهد که درخواست موفقیت آمیز بوده و بدنه پاسخ حاوی نتیجه درخواست است.</span></li><li><span class="li-text">201 Created در پاسخ به یک درخواست PUT برای نشان دادن موفقیت آمیز بودن درخواست بازگردانده می شود.</span></li><li><span class="li-text">301 Moved Permanently مرورگر را به طور دائم به URL دیگری هدایت می کند که در سرصفحه Location مشخص شده است. مشتری باید از URL جدید در آینده به جای اصلی استفاده کند.</span></li><li><span class="li-text">302 Foundredirect مرورگر را به طور موقت به یک URL دیگر که در هدر Location مشخص شده است هدایت می کند. مشتری باید در درخواست های بعدی به URL اصلی برگردد.</span></li><li><span class="li-text">304 Not Modified به مرورگر دستور می دهد تا از نسخه کش شده خود از منبع درخواستی استفاده کند. سرور از سرصفحه‌های If-Modified-Since و If-NoneMatchrequest استفاده می‌کند تا مشخص کند آیا کلاینت آخرین نسخه منبع را دارد یا خیر.</span></li><li><span class="li-text">400 بد نشان می دهد که مشتری یک درخواست HTTP نامعتبر ارسال کرده است.</span></li></ul>
+<p>احتمالاً زمانی با این مشکل مواجه خواهید شد که درخواستی را به روش‌های نامعتبر خاصی تغییر دهید، مانند قرار دادن یک کاراکتر فاصله در URL.</p>
+<ul><li><span class="li-text">401 Unauthorized نشان می دهد که سرور قبل از اعطای درخواست به احراز هویت HTTP نیاز دارد. هدر WWW-Authenticate حاوی جزئیاتی در مورد نوع(های) احراز هویت پشتیبانی شده است.</span></li><li><span class="li-text">403 Forbidden نشان می دهد که هیچ کس بدون در نظر گرفتن احراز هویت، اجازه دسترسی به منبع درخواستی را ندارد.</span></li><li><span class="li-text">404 Not Found نشان می دهد که منبع درخواستی وجود ندارد.</span></li><li><span class="li-text">405 Method Not Allowed نشان می دهد که روش استفاده شده در درخواست برای URL مشخص شده پشتیبانی نمی شود. برای مثال، اگر سعی کنید از روش PUT در جایی که پشتیبانی نمی شود، این کد وضعیت را دریافت کنید.</span></li><li><span class="li-text">413 Request Entity Too Large - اگر در حال بررسی آسیب‌پذیری‌های سرریز بافر در کد بومی هستید، و بنابراین رشته‌های طولانی از داده‌ها را ارسال می‌کنید، این نشان می‌دهد که بدنه درخواست شما برای سرور بسیار بزرگ است.</span></li><li><span class="li-text">414 Request URI Too Long مشابه پاسخ 413 است. این نشان می دهد که URL استفاده شده در درخواست برای سرور بسیار بزرگ است.</span></li><li><span class="li-text">500 خطای داخلی سرور نشان می دهد که سرور در انجام درخواست با خطا مواجه شده است. این معمولاً زمانی اتفاق می‌افتد که ورودی غیرمنتظره‌ای را ارسال کرده باشید که باعث خطای کنترل نشده در جایی در پردازش برنامه شده است. شما باید محتویات کامل پاسخ سرور را برای هر گونه جزئیاتی که ماهیت خطا را نشان می دهد از نزدیک بررسی کنید.</span></li><li><span class="li-text">503 Service Unavailable معمولاً نشان می دهد که اگرچه وب سرور خود کار می کند و می تواند به درخواست ها پاسخ دهد، برنامه کاربردی که از طریق سرور به آن دسترسی پیدا می کند پاسخ نمی دهد. باید بررسی کنید که آیا این نتیجه هر اقدامی است که انجام داده اید یا خیر.</span></li></ul>
+<h2 id="sec-4">HTTPS</h2>
+<p>پروتکل HTTP از TCP ساده به عنوان مکانیسم انتقال خود استفاده می کند که رمزگذاری نشده است و بنابراین می تواند توسط مهاجمی که به طور مناسب در شبکه قرار دارد رهگیری کند. HTTPS اساساً همان پروتکل لایه کاربردی HTTP است، اما روی مکانیسم حمل و نقل ایمن، لایه سوکت های امن (SSL) تونل شده است. این امر از حریم خصوصی و یکپارچگی داده های عبوری از شبکه محافظت می کند و احتمال حملات رهگیری غیرتهاجمی را کاهش می دهد. درخواست‌ها و پاسخ‌های HTTP دقیقاً به همان شیوه عمل می‌کنند، صرف نظر از اینکه از SSL برای انتقال استفاده می‌شود یا خیر.</p>
+<blockquote class="md-quote"><p>N O T E SSL به شدت توسط امنیت لایه انتقال (TLS) جایگزین شده است، اما</p></blockquote>
+<blockquote class="md-quote"><p>دومی معمولاً هنوز با استفاده از نام قدیمی تر مورد اشاره قرار می گیرد.</p></blockquote>
+<h2 id="sec-5">پروکسی های HTTP</h2>
+<p>پروکسی HTTP سروری است که دسترسی بین مرورگر مشتری و وب سرور مقصد را واسطه می کند. هنگامی که یک مرورگر برای استفاده از یک سرور پراکسی پیکربندی شده است، تمام درخواست های خود را به آن سرور ارسال می کند. پروکسی درخواست ها را به سرورهای وب مربوطه ارسال می کند و پاسخ های آنها را به مرورگر باز می گرداند. بیشتر پراکسی ها خدمات اضافی از جمله کش کردن، احراز هویت و کنترل دسترسی را نیز ارائه می دهند.</p>
+<p>شما باید از دو تفاوت در نحوه عملکرد HTTP هنگام استفاده از سرور پراکسی آگاه باشید:</p>
+<ul><li><span class="li-text">هنگامی که یک مرورگر یک درخواست HTTP رمزگذاری نشده را به یک سرور پراکسی ارسال می کند، URL کامل را در درخواست قرار می دهد، از جمله پیشوند پروتکل http://، نام میزبان سرور و شماره پورت در صورت غیر استاندارد بودن. سرور پروکسی نام میزبان و پورت را استخراج می کند و از آنها برای هدایت درخواست به وب سرور مقصد صحیح استفاده می کند.</span></li><li><span class="li-text">وقتی از HTTPS استفاده می‌شود، مرورگر نمی‌تواند دست دادن SSL را با سرور پراکسی انجام دهد، زیرا این کار تونل امن را شکسته و ارتباطات را در برابر حملات رهگیری آسیب‌پذیر می‌کند. از این رو، مرورگر باید از پروکسی به عنوان یک رله خالص در سطح TCP استفاده کند، که تمام داده های شبکه را در هر دو جهت بین مرورگر و وب سرور مقصد ارسال می کند، که مرورگر با آن دست دادن SSL را به طور معمول انجام می دهد. برای ایجاد این رله، مرورگر با استفاده از روش CONNECT و مشخص کردن نام میزبان مقصد و شماره پورت به عنوان URL، درخواست HTTP را به سرور پراکسی می‌کند. اگر پروکسی به درخواست اجازه دهد، یک پاسخ HTTP با وضعیت 200 برمی‌گرداند، اتصال TCP را باز نگه می‌دارد و از آن نقطه به بعد به عنوان یک رله سطح TCP خالص به وب سرور مقصد عمل می‌کند.</span></li></ul>
+<p>تا حدی، مفیدترین مورد در جعبه ابزار شما هنگام حمله به برنامه های کاربردی وب، نوع تخصصی سرور پروکسی است که بین مرورگر شما و وب سایت مورد نظر قرار می گیرد و به شما امکان می دهد تمام درخواست ها و پاسخ ها را رهگیری و تغییر دهید، حتی آنهایی که از HTTPS استفاده می کنند. ما بررسی نحوه استفاده از این نوع ابزار را در فصل بعدی آغاز خواهیم کرد.</p>
+<h3 id="sec-5-1">احراز هویت HTTP</h3>
+<p>پروتکل HTTP شامل مکانیسم های خاص خود برای احراز هویت کاربران با استفاده از طرح های احراز هویت مختلف، از جمله موارد زیر است:</p>
+<ul><li><span class="li-text">Basic یک مکانیسم ساده احراز هویت است که اعتبار کاربری را به عنوان یک رشته رمزگذاری شده با Base64 در یک هدر درخواست با هر پیام ارسال می کند.</span></li><li><span class="li-text">NTLM یک مکانیسم چالش-پاسخ است و از نسخه ای از پروتکل NTLM ویندوز استفاده می کند.</span></li><li><span class="li-text">Digest یک مکانیسم چالش-پاسخ است و از جمع‌های چک MD5 یک غیره با اعتبار کاربر استفاده می‌کند.</span></li></ul>
+<p>مواجهه با این پروتکل‌های احراز هویت که توسط برنامه‌های کاربردی وب مستقر در اینترنت استفاده می‌شوند، نسبتاً نادر است. آنها بیشتر در سازمان ها برای دسترسی به خدمات مبتنی بر اینترانت استفاده می شوند.</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>"احراز هویت اولیه ناامن است."</p></blockquote>
+<blockquote class="md-quote"><p>زیرا احراز هویت اولیه، اعتبارنامه ها را به صورت رمزگذاری نشده در داخل قرار می دهد</p></blockquote>
+<blockquote class="md-quote"><p>درخواست HTTP، اغلب گفته می شود که پروتکل ناامن است و</p></blockquote>
+<blockquote class="md-quote"><p>نباید استفاده شود. اما احراز هویت مبتنی بر فرم، همانطور که توسط بسیاری استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>بانک ها، همچنین اعتبارنامه ها را به صورت رمزگذاری نشده در درخواست HTTP قرار می دهد.</p></blockquote>
+<blockquote class="md-quote"><p>هر پیام HTTP را می توان با استفاده از HTTPS در برابر حملات شنود محافظت کرد</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان یک مکانیسم حمل و نقل، که باید توسط هر آگاه امنیتی انجام شود</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد. در رابطه با استراق سمع، حداقل، احراز هویت اولیه به خودی خود</p></blockquote>
+<blockquote class="md-quote"><p>بدتر از روش های مورد استفاده اکثر برنامه های وب امروزی نیست.</p></blockquote>
+<h2 id="sec-6">قابلیت وب</h2>
+<p>علاوه بر پروتکل ارتباطی اصلی که برای ارسال پیام بین مشتری و سرور استفاده می شود، برنامه های کاربردی وب از فناوری های متعددی برای ارائه عملکرد خود استفاده می کنند. هر برنامه کاربردی منطقی ممکن است از ده ها فناوری متمایز در اجزای سرور و کلاینت خود استفاده کند. قبل از اینکه بتوانید یک حمله جدی علیه یک برنامه وب انجام دهید، به درک اساسی از نحوه اجرای عملکرد آن، نحوه طراحی فناوری های مورد استفاده برای رفتار و نقاط ضعف آنها نیاز دارید.</p>
+<h2 id="sec-7">عملکرد سمت سرور</h2>
+<p>شبکه جهانی وب اولیه حاوی محتوای کاملاً ثابت بود. وب سایت ها از منابع مختلفی مانند صفحات و تصاویر HTML تشکیل شده بودند که به سادگی بر روی یک وب سرور بارگذاری می شدند و به هر کاربری که آنها را درخواست می کرد تحویل می دادند. هر بار که منبع خاصی درخواست می شد، سرور با همان محتوا پاسخ می داد.</p>
+<p>برنامه های کاربردی وب امروزی هنوز معمولاً از تعداد مناسبی از منابع ثابت استفاده می کنند. با این حال، مقدار زیادی از محتوایی که آنها به کاربران ارائه می دهند به صورت پویا تولید می شود. هنگامی که کاربر یک منبع پویا درخواست می کند، پاسخ سرور به سرعت ایجاد می شود و هر کاربر ممکن است محتوایی را دریافت کند که منحصراً برای او سفارشی شده است.</p>
+<p>محتوای پویا توسط اسکریپت ها یا سایر کدهایی که روی سرور اجرا می شوند تولید می شود. این اسکریپت ها در نوع خود شبیه برنامه های کامپیوتری هستند. آنها ورودی های مختلفی دارند، پردازش را روی آنها انجام می دهند و خروجی های خود را به کاربر برمی گردانند.</p>
+<p>وقتی مرورگر کاربر یک منبع پویا را درخواست می کند، معمولاً به سادگی یک کپی از آن منبع را درخواست نمی کند. به طور کلی پارامترهای مختلفی را نیز به همراه درخواست خود ارسال می کند. این پارامترها هستند که برنامه سمت سرور را قادر می‌سازد تا محتوایی را تولید کند که برای هر کاربر طراحی شده است. درخواست های HTTP را می توان برای ارسال پارامترها به برنامه به سه روش اصلی استفاده کرد:</p>
+<ul><li><span class="li-text">در رشته پرس و جو URL</span></li><li><span class="li-text">در مسیر فایل URL های سبک REST</span></li><li><span class="li-text">در کوکی های HTTP</span></li><li><span class="li-text">در بدنه درخواست ها با استفاده از روش POST</span></li></ul>
+<p>علاوه بر این منابع اولیه ورودی، برنامه سمت سرور در اصل ممکن است از هر بخشی از درخواست HTTP به عنوان ورودی برای پردازش خود استفاده کند. به عنوان مثال، یک برنامه ممکن است هدر User-Agent را برای تولید محتوایی که برای نوع مرورگر مورد استفاده بهینه شده است پردازش کند.</p>
+<p>مانند نرم افزارهای کامپیوتری به طور کلی، برنامه های کاربردی وب از طیف گسترده ای از فناوری ها در سمت سرور برای ارائه عملکرد خود استفاده می کنند:</p>
+<ul><li><span class="li-text">زبان های برنامه نویسی مانند PHP، VBScript و Perl</span></li><li><span class="li-text">پلتفرم های کاربردی وب مانند ASP.NET و Java</span></li><li><span class="li-text">سرورهای وب مانند Apache، IIS و Netscape Enterprise</span></li><li><span class="li-text">پایگاه های داده مانند MS-SQL، Oracle و MySQL</span></li><li><span class="li-text">سایر اجزای بک‌اند مانند سیستم‌های فایل، سرویس‌های وب مبتنی بر SOAP و خدمات دایرکتوری</span></li></ul>
+<p>تمامی این فناوری‌ها و انواع آسیب‌پذیری‌هایی که می‌توانند در رابطه با آن‌ها ایجاد شوند، در این کتاب به تفصیل بررسی شده‌اند. برخی از رایج‌ترین پلتفرم‌ها و فناوری‌های کاربردی وب که احتمالاً با آن‌ها مواجه می‌شوید در بخش‌های زیر توضیح داده شده‌اند.</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>«برنامه های ما فقط نیاز به بررسی گذرا امنیتی دارند، زیرا آنها از یک</p></blockquote>
+<blockquote class="md-quote"><p>چارچوبی که به خوبی استفاده شده است.»</p></blockquote>
+<blockquote class="md-quote"><p>استفاده از چارچوبی که به خوبی استفاده شده است، اغلب دلیلی برای رضایت در وب است</p></blockquote>
+<blockquote class="md-quote"><p>توسعه برنامه، با این فرض که آسیب پذیری های رایج است</p></blockquote>
+<blockquote class="md-quote"><p>مانند تزریق SQL به طور خودکار اجتناب می شود. این فرض اشتباه است</p></blockquote>
+<blockquote class="md-quote"><p>به دو دلیل</p></blockquote>
+<blockquote class="md-quote"><p>اول، تعداد زیادی از آسیب‌پذیری‌های برنامه‌های وب در یک برنامه به وجود می‌آیند.</p></blockquote>
+<blockquote class="md-quote"><p>طراحی tion، نه اجرای آن، و مستقل از توسعه هستند</p></blockquote>
+<blockquote class="md-quote"><p>چارچوب یا زبان انتخاب شده</p></blockquote>
+<blockquote class="md-quote"><p>دوم، زیرا یک فریم ورک معمولاً از پلاگین ها و بسته ها استفاده می کند</p></blockquote>
+<blockquote class="md-quote"><p>از لبه برش آخرین مخازن، این احتمال وجود دارد که این بسته ها</p></blockquote>
+<blockquote class="md-quote"><p>تحت بررسی امنیتی قرار نگرفته اند. جالب است که اگر آسیب‌پذیری دیرتر باشد</p></blockquote>
+<blockquote class="md-quote"><p>که در برنامه یافت می شود، همان طرفداران اسطوره به راحتی تعویض می کنند</p></blockquote>
+<blockquote class="md-quote"><p>طرفین و چارچوب یا بسته شخص ثالث خود را مقصر بدانند!</p></blockquote>
+<blockquote class="md-quote"><p>پلتفرم جاوا</p></blockquote>
+<p>برای سال‌ها، پلتفرم جاوا، نسخه Enterprise (که قبلا J2EE نامیده می‌شد) یک استاندارد واقعی برای برنامه‌های سازمانی در مقیاس بزرگ بود. در ابتدا توسط Sun Microsystems توسعه داده شد و اکنون متعلق به Oracle است، خود را به معماری های چند لایه و متعادل می کند و برای توسعه ماژولار و استفاده مجدد از کد مناسب است. به دلیل سابقه طولانی و پذیرش گسترده، بسیاری از ابزارهای توسعه با کیفیت بالا، سرورهای برنامه و چارچوب ها برای کمک به توسعه دهندگان در دسترس هستند. پلتفرم جاوا را می توان بر روی چندین سیستم عامل اصلی از جمله ویندوز، لینوکس و سولاریس اجرا کرد.</p>
+<p>توصیف برنامه های کاربردی وب مبتنی بر جاوا اغلب از تعدادی اصطلاحات بالقوه گیج کننده استفاده می کند که ممکن است لازم باشد از آنها آگاه باشید:</p>
+<ul><li><span class="li-text">Enterprise Java Bean (EJB) یک جزء نرم افزاری نسبتاً سنگین است که منطق یک عملکرد تجاری خاص را در برنامه گنجانده است. EJB ها در نظر گرفته شده اند تا از چالش های فنی مختلفی که توسعه دهندگان برنامه باید به آنها رسیدگی کنند، مانند یکپارچگی تراکنش ها، رسیدگی کنند.</span></li><li><span class="li-text">یک شیء قدیمی جاوای ساده (POJO) یک شیء معمولی جاوا است که از یک شیء خاص مانند EJB متمایز است. یک POJO معمولاً برای نشان دادن اشیایی استفاده می‌شود که توسط کاربر تعریف شده‌اند و بسیار ساده‌تر و سبک‌تر از EJB و آن‌هایی که در چارچوب‌های دیگر استفاده می‌شوند، استفاده می‌شود.</span></li><li><span class="li-text">Java Servlet یک شی است که در یک سرور برنامه قرار دارد و درخواست های HTTP را از مشتریان دریافت می کند و پاسخ های HTTP را برمی گرداند. پیاده سازی های Servlet می توانند از رابط های متعددی برای تسهیل توسعه برنامه های کاربردی مفید استفاده کنند.</span></li><li><span class="li-text">کانتینر وب جاوا یک پلت فرم یا موتوری است که یک محیط زمان اجرا برای برنامه های کاربردی وب مبتنی بر جاوا فراهم می کند. نمونه هایی از کانتینرهای وب جاوا Apache Tomcat، BEA WebLogic و JBoss هستند.</span></li></ul>
+<p>بسیاری از برنامه های کاربردی وب جاوا از اجزای شخص ثالث و منبع باز در کنار کدهای سفارشی ساخته شده استفاده می کنند. این یک گزینه جذاب است زیرا تلاش برای توسعه را کاهش می دهد و جاوا برای این رویکرد ماژولار مناسب است. در اینجا چند نمونه از مؤلفه هایی که معمولاً برای توابع کلیدی برنامه استفاده می شوند آورده شده است:</p>
+<ul><li><span class="li-text">احراز هویت - JAAS، ACEGI</span></li><li><span class="li-text">لایه ارائه - SiteMesh، Tapestry</span></li><li><span class="li-text">نگاشت رابطه ای شی پایگاه داده - Hibernate</span></li><li><span class="li-text">ورود به سیستم - Log4J</span></li></ul>
+<p>اگر می‌توانید تعیین کنید که کدام بسته‌های منبع باز در برنامه‌ای که به آن حمله می‌کنید استفاده می‌شود، می‌توانید آن‌ها را دانلود کنید و کد را بررسی کنید یا برای آزمایش روی آن‌ها نصب کنید. یک آسیب‌پذیری در هر یک از اینها ممکن است برای به خطر انداختن برنامه گسترده‌تر قابل بهره‌برداری باشد.</p>
+<p>ASP.NET</p>
+<p>ASP.NET فریم ورک اپلیکیشن تحت وب مایکروسافت است و رقیب مستقیم پلتفرم جاوا است. ASP.NET چندین سال جوانتر از همتای خود است اما نفوذ قابل توجهی به قلمرو جاوا داشته است.</p>
+<p>ASP.NET از .NET Framework مایکروسافت استفاده می کند که یک ماشین مجازی (زمان اجرای زبان مشترک) و مجموعه ای از API های قدرتمند را ارائه می دهد. از این رو، برنامه های ASP.NET را می توان به هر زبان دات نت، مانند سی شارپ یا VB.NET نوشت.</p>
+<p>ASP.NET خود را به الگوی برنامه نویسی رویداد محور که معمولاً در نرم افزارهای دسکتاپ معمولی استفاده می شود، به جای رویکرد مبتنی بر اسکریپت که در اکثر چارچوب های برنامه های کاربردی وب قبلی استفاده می شد، وام می دهد. این، همراه با ابزارهای توسعه قدرتمند ارائه شده با ویژوال استودیو، توسعه یک برنامه کاربردی وب کاربردی را برای هر کسی با حداقل مهارت های برنامه نویسی بسیار آسان می کند.</p>
+<p>چارچوب ASP.NET به محافظت در برابر برخی از آسیب‌پذیری‌های رایج برنامه‌های کاربردی وب مانند اسکریپت بین سایتی کمک می‌کند، بدون اینکه نیازی به تلاش از سوی توسعه‌دهنده باشد. با این حال، یک نقطه ضعف عملی از سادگی ظاهری آن این است که بسیاری از برنامه های کاربردی ASP.NET در مقیاس کوچک در واقع توسط مبتدیانی ایجاد می شوند که هیچ گونه آگاهی از مشکلات امنیتی اصلی برنامه های وب با آن مواجه نیستند.</p>
+<p>PHP</p>
+<p>زبان PHP از یک پروژه سرگرمی پدید آمد (مخفف در ابتدا به معنای "صفحه اصلی شخصی" بود). از آن زمان تقریباً غیرقابل تشخیص به یک چارچوب بسیار قدرتمند و غنی برای توسعه برنامه های کاربردی وب تبدیل شده است. اغلب در ارتباط با سایر فناوری‌های رایگان در آنچه به عنوان پشته LAMP شناخته می‌شود (متشکل از لینوکس به عنوان سیستم عامل، آپاچی به عنوان وب سرور، MySQL به عنوان سرور پایگاه داده و PHP به عنوان زبان برنامه‌نویسی برای برنامه وب) استفاده می‌شود.</p>
+<p>برنامه ها و مؤلفه های متن باز متعددی با استفاده از PHP توسعه یافته اند. بسیاری از اینها راه‌حل‌هایی را برای توابع کاربردی رایج ارائه می‌کنند که اغلب در برنامه‌های سفارشی ساخته شده گسترده‌تر گنجانده می‌شوند:</p>
+<ul><li><span class="li-text">تابلوهای اعلانات - PHPBB، PHP-Nuke</span></li><li><span class="li-text">بخش های جلویی اداری - PHPMyAdmin</span></li><li><span class="li-text">ایمیل وب - SquirrelMail، IlohaMail</span></li><li><span class="li-text">گالری عکس — گالری</span></li><li><span class="li-text">سبد خرید - osCommerce، ECW-Shop</span></li><li><span class="li-text">ویکی ها — مدیاویکی، WakkaWikki</span></li></ul>
+<p>از آنجایی که PHP رایگان و استفاده از آن آسان است، اغلب زبان انتخابی برای بسیاری از مبتدیان در نوشتن برنامه های کاربردی وب بوده است. علاوه بر این، طراحی و پیکربندی پیش‌فرض چارچوب PHP از لحاظ تاریخی این را برای برنامه‌نویسان آسان کرده است که ناخواسته باگ‌های امنیتی را در کد خود وارد کنند. این عوامل به این معنی است که برنامه های کاربردی نوشته شده با PHP از تعداد نامتناسبی از آسیب پذیری های امنیتی رنج می برند. علاوه بر این، چندین نقص در خود پلت فرم PHP وجود دارد که اغلب می تواند از طریق برنامه های کاربردی در حال اجرا بر روی آن مورد سوء استفاده قرار گیرد. برای جزئیات بیشتر در مورد نقص های رایج در برنامه های PHP به فصل 19 مراجعه کنید.</p>
+<h3 id="sec-7-1">روبی روی ریل</h3>
+<p>Rails 1.0 در سال 2005 با تاکید زیادی بر معماری Model-View-Controller منتشر شد. نقطه قوت Rails سرعت سرسام آوری است که با آن می توان برنامه های کاربردی مبتنی بر داده کامل ایجاد کرد. اگر توسعه‌دهنده‌ای از سبک کدنویسی و قراردادهای نام‌گذاری Rails پیروی کند، Rails می‌تواند به طور خودکار یک مدل برای محتوای پایگاه داده، اقدامات کنترل‌کننده برای اصلاح آن و نماهای پیش‌فرض برای کاربر برنامه ایجاد کند. مانند هر فناوری جدید بسیار کاربردی، آسیب‌پذیری‌های متعددی در Ruby on Rails یافت شده است، از جمله توانایی دور زدن یک «حالت امن»، مشابه آنچه در PHP یافت می‌شود.</p>
+<p>جزئیات بیشتر در مورد آسیب پذیری های اخیر را می توانید در اینجا بیابید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.ruby-lang.org/en/security/</code></pre></div>
+<h3 id="sec-7-2">SQL</h3>
+<p>زبان پرس و جو ساختاریافته (SQL) برای دسترسی به داده ها در پایگاه داده های رابطه ای مانند Oracle، MS-SQL server و MySQL استفاده می شود. اکثریت قریب به اتفاق برنامه‌های کاربردی وب امروزی از پایگاه‌های داده مبتنی بر SQL به عنوان ذخیره داده‌های پشتیبان خود استفاده می‌کنند و تقریباً همه عملکردهای برنامه به نحوی با این فروشگاه‌های داده تعامل دارند.</p>
+<p>پایگاه داده های رابطه ای داده ها را در جداول ذخیره می کنند که هر کدام شامل تعدادی سطر و ستون است. هر ستون نمایانگر یک فیلد داده مانند «نام» یا «آدرس ایمیل» است و هر ردیف نشان‌دهنده یک آیتم با مقادیری است که به برخی یا همه این فیلدها اختصاص داده شده است.</p>
+<p>SQL از پرس و جوها برای انجام کارهای رایج مانند خواندن، افزودن، به روز رسانی و حذف داده ها استفاده می کند. به عنوان مثال، برای بازیابی آدرس ایمیل یک کاربر با یک نام مشخص، یک برنامه ممکن است پرس و جو زیر را انجام دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">select email from users where name = ‘daf’</code></pre></div>
+<p>برای پیاده سازی عملکرد مورد نیاز، برنامه های کاربردی وب ممکن است ورودی های ارائه شده توسط کاربر را در پرس و جوهای SQL که توسط پایگاه داده back-end اجرا می شوند، ترکیب کنند. اگر این فرآیند به طور ایمن انجام نشود، مهاجمان ممکن است بتوانند ورودی های مخربی را برای تداخل در پایگاه داده و به طور بالقوه خواندن و نوشتن داده های حساس ارسال کنند. این حملات در فصل 9 به همراه توضیحات مفصل در مورد زبان SQL و نحوه استفاده از آن توضیح داده شده است.</p>
+<blockquote class="md-quote"><p>XML</p></blockquote>
+<p>زبان نشانه گذاری توسعه پذیر (XML) مشخصاتی برای رمزگذاری داده ها به شکل قابل خواندن توسط ماشین است. مانند هر زبان نشانه گذاری، قالب XML یک سند را به محتوا (که داده است) و نشانه گذاری (که داده ها را حاشیه نویسی می کند) جدا می کند.</p>
+<p>نشانه گذاری در درجه اول با استفاده از تگ ها نشان داده می شود که ممکن است تگ های شروع، تگ پایان یا برچسب های عنصر خالی باشند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;tagname&gt;
+&lt;/tagname&gt;
+&lt;tagname /&gt;</code></pre></div>
+<p>برچسب‌های شروع و پایان در عناصر جفت می‌شوند و ممکن است محتوای سند یا عناصر فرزند را در خود محصور کنند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;pet&gt;ginger&lt;/pet&gt;
+&lt;pets&gt;&lt;dog&gt;spot&lt;/dog&gt;&lt;cat&gt;paws&lt;/cat&gt;&lt;/pets&gt;</code></pre></div>
+<p>برچسب ها ممکن است شامل ویژگی هایی باشند که جفت نام/مقدار هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;data version=”2.1”&gt;&lt;pets&gt;...&lt;/pets&gt;&lt;/data&gt;</code></pre></div>
+<p>XML از این جهت قابل توسعه است که امکان نام‌های تگ و ویژگی دلخواه را می‌دهد. اسناد XML اغلب شامل یک تعریف نوع سند (DTD) می‌شوند که برچسب‌ها و ویژگی‌های مورد استفاده در اسناد و روش‌های ترکیب آنها را تعریف می‌کند.</p>
+<p>XML و فن آوری های مشتق شده از آن به طور گسترده در برنامه های کاربردی وب، هم در سمت سرور و هم در سمت مشتری، همانطور که در بخش های بعدی این فصل توضیح داده شد، استفاده می شود.</p>
+<blockquote class="md-quote"><p>خدمات وب</p></blockquote>
+<p>اگرچه این کتاب هک برنامه های وب را پوشش می دهد، بسیاری از آسیب پذیری های توصیف شده به همان اندازه برای سرویس های وب قابل اجرا هستند. در واقع، بسیاری از برنامه‌ها اساساً یک رابط کاربری گرافیکی برای مجموعه‌ای از خدمات وب پشتیبان هستند.</p>
+<p>سرویس های وب از پروتکل دسترسی به اشیا ساده (SOAP) برای تبادل داده ها استفاده می کنند. SOAP معمولاً از پروتکل HTTP برای انتقال پیام ها استفاده می کند و داده ها را با استفاده از فرمت XML نشان می دهد.</p>
+<p>یک درخواست معمولی SOAP به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /doTransfer.asp HTTP/1.0
+Host: mdsec-mgr.int.mdsec.net
+Content-Type: application/soap+xml; charset=utf-8
+Content-Length: 891
+&lt;?xml version=”1.0”?&gt;
+&lt;soap:Envelope xmlns:soap=”http://www.w3.org/2001/12/soap-envelope”&gt;
+&lt;soap:Body&gt;
+&lt;pre:Add xmlns:pre=http://target/lists soap:encodingStyle=
+“http://www.w3.org/2001/12/soap-encoding”&gt;
+&lt;Account&gt;
+&lt;FromAccount&gt;18281008&lt;/FromAccount&gt;
+&lt;Amount&gt;1430&lt;/Amount&gt;
+&lt;ClearedFunds&gt;False&lt;/ClearedFunds&gt;
+&lt;ToAccount&gt;08447656&lt;/ToAccount&gt;
+&lt;/Account&gt;
+&lt;/pre:Add&gt;
+&lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre></div>
+<p>در زمینه برنامه های کاربردی وب که با استفاده از مرورگر به آنها دسترسی پیدا می کنید، به احتمال زیاد با SOAP مواجه خواهید شد که توسط برنامه سمت سرور برای برقراری ارتباط با سیستم های پشتیبان مختلف استفاده می شود. اگر داده‌های ارائه‌شده توسط کاربر مستقیماً در پیام‌های SOAP بک‌اند گنجانده شود، آسیب‌پذیری‌های مشابهی مانند SQL ایجاد می‌شود. این مسائل به تفصیل در فصل 10 توضیح داده شده است.</p>
+<p>اگر یک برنامه وب نیز خدمات وب را مستقیماً در معرض دید قرار دهد، اینها نیز ارزش بررسی دارند. حتی اگر برنامه front-end به سادگی در بالای وب سرویس نوشته شده باشد، ممکن است تفاوت هایی در مدیریت ورودی و عملکردی که توسط خود سرویس ها ارائه می شود وجود داشته باشد. سرور معمولاً خدمات و پارامترهای موجود را با استفاده از فرمت Web Services Description Language (WSDL) منتشر می کند. ابزارهایی مانند soapUI را می توان برای ایجاد درخواست های نمونه بر اساس یک فایل WSDL منتشر شده برای فراخوانی وب سرویس احراز هویت، به دست آوردن یک نشانه احراز هویت، و درخواست های بعدی وب سرویس استفاده کرد.</p>
+<h2 id="sec-8">عملکرد سمت مشتری</h2>
+<p>برای اینکه برنامه سمت سرور بتواند ورودی ها و اقدامات کاربر را دریافت کند و نتایج را به کاربر ارائه دهد، باید یک رابط کاربری سمت سرویس گیرنده ارائه دهد. از آنجایی که همه برنامه های کاربردی وب از طریق یک مرورگر وب قابل دسترسی هستند، این رابط ها همگی هسته مشترکی از فناوری ها را به اشتراک می گذارند. با این حال، این موارد به روش‌های مختلف و متنوعی ساخته شده‌اند، و روش‌هایی که در آن برنامه‌ها از فناوری سمت مشتری استفاده می‌کنند، در سال‌های اخیر به سرعت به تکامل خود ادامه داده‌اند.</p>
+<h3 id="sec-8-1">HTML</h3>
+<p>فناوری اصلی مورد استفاده برای ساخت رابط های وب، زبان نشانه گذاری فرامتن (HTML) است. مانند XML، HTML یک زبان مبتنی بر برچسب است که برای توصیف ساختار اسنادی که در مرورگر ارائه می شوند استفاده می شود. HTML از آغاز ساده خود به عنوان ابزاری برای ارائه قالب بندی اولیه برای اسناد متنی، به زبانی غنی و قدرتمند تبدیل شده است که می تواند برای ایجاد رابط های کاربری بسیار پیچیده و کاربردی استفاده شود.</p>
+<p>XHTML توسعه‌ای از HTML است که مبتنی بر XML است و مشخصات دقیق‌تری نسبت به نسخه‌های قدیمی‌تر HTML دارد. بخشی از انگیزه XHTML، نیاز به حرکت به سمت یک استاندارد سفت‌تر برای نشانه‌گذاری HTML بود تا از خطرات مختلف و مسائل امنیتی که ممکن است زمانی که مرورگرها مجبور به تحمل اشکال کمتر سخت‌گیرانه HTML هستند، ایجاد شود، جلوگیری شود.</p>
+<p>جزئیات بیشتر در مورد HTML و فناوری های مرتبط در بخش های بعدی نشان داده می شود.</p>
+<h3 id="sec-8-2">هایپرلینک ها</h3>
+<p>حجم زیادی از ارتباطات از مشتری به سرور با کلیک کاربر بر روی لینک ها هدایت می شود. در برنامه های کاربردی وب، هایپرلینک ها اغلب حاوی پارامترهای درخواست از پیش تعیین شده هستند. اینها مواردی از داده ها هستند که کاربر هرگز وارد نمی کند. آنها ارسال می شوند زیرا سرور آنها را در URL هدف لینکی که کاربر روی آن کلیک می کند قرار می دهد. به عنوان مثال، یک برنامه وب ممکن است مجموعه‌ای از پیوندها را به داستان‌های خبری ارائه دهد که هر کدام دارای شکل زیر هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;a href=”?redir=/updates/update29.html”&gt;What’s happening?&lt;/a&gt;</code></pre></div>
+<p>هنگامی که کاربر روی این لینک کلیک می کند، مرورگر درخواست زیر را ارائه می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET /news/8/?redir=/updates/update29.html HTTP/1.1
+Host: mdsec.net
+...</code></pre></div>
+<p>سرور پارامتر redir را در رشته query دریافت می کند و از مقدار آن برای تعیین اینکه چه محتوایی باید به کاربر ارائه شود استفاده می کند.</p>
+<h3 id="sec-8-3">فرم ها</h3>
+<p>اگرچه ناوبری مبتنی بر پیوند مسئول حجم زیادی از ارتباطات مشتری به سرور است، اکثر برنامه های کاربردی وب به روش های انعطاف پذیرتری برای جمع آوری ورودی و دریافت اقدامات از کاربران نیاز دارند. فرم‌های HTML مکانیسم معمولی هستند که به کاربران اجازه می‌دهند ورودی دلخواه را از طریق مرورگر خود وارد کنند. یک فرم معمولی به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form action=”/secure/login.php?app=quotations” method=”post”&gt;
+username: &lt;input type=”text” name=”username”&gt;&lt;br&gt;
+password: &lt;input type=”password” name=”password”&gt;
+&lt;input type=”hidden” name=”redir” value=”/secure/home.php”&gt;
+&lt;input type=”submit” name=”submit” value=”log in”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>هنگامی که کاربر مقادیر را در فرم وارد می کند و روی دکمه ارسال کلیک می کند، مرورگر درخواستی مانند زیر را ارسال می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /secure/login.php?app=quotations HTTP/1.1
+Host: wahh-app.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 39
+Cookie: SESS=GTnrpx2ss2tSWSnhXJGyG0LJ47MXRsjcFM6Bd
+username=daf&amp;password=foo&amp;redir=/secure/home.php&amp;submit=log+in</code></pre></div>
+<p>در این درخواست، چندین نقطه مورد علاقه نشان می دهد که چگونه جنبه های مختلف درخواست برای کنترل پردازش سمت سرور استفاده می شود:</p>
+<ul><li><span class="li-text">از آنجایی که تگ فرم HTML حاوی یک ویژگی است که متد POST را مشخص می کند، مرورگر از این روش برای ارسال فرم استفاده می کند و داده ها را از فرم در بدنه پیام درخواست قرار می دهد.</span></li><li><span class="li-text">علاوه بر دو مورد داده ای که کاربر وارد می کند، فرم حاوی یک پارامتر پنهان (redir) و یک پارامتر ارسال (submit) است. هر دوی اینها در درخواست ارسال می شوند و ممکن است توسط برنامه سمت سرور برای کنترل منطق آن استفاده شود.</span></li><li><span class="li-text">URL مورد نظر برای ارسال فرم حاوی یک پارامتر از پیش تعیین شده (برنامه) است، همانطور که در مثال لینک قبلی نشان داده شده است. این پارامتر ممکن است برای کنترل پردازش سمت سرور استفاده شود.</span></li><li><span class="li-text">این درخواست حاوی یک پارامتر کوکی (SESS) است که در پاسخ قبلی از سرور برای مرورگر صادر شده است. این پارامتر ممکن است برای کنترل پردازش سمت سرور استفاده شود.</span></li></ul>
+<p>درخواست قبلی حاوی یک هدر است که مشخص می کند نوع محتوای متن پیام x-www-form-urlencoded است. این بدان معنی است که پارامترها در متن پیام به صورت جفت نام/مقدار به همان شکلی که در رشته جستجوی URL هستند نشان داده می شوند. نوع محتوای دیگری که احتمالاً هنگام ارسال داده‌های فرم با آن مواجه می‌شوید، داده‌های چندبخشی/فرم است. یک برنامه کاربردی می تواند درخواست کند که مرورگرها از رمزگذاری چند بخشی با مشخص کردن آن در یک ویژگی enctype در تگ فرم استفاده کنند. با این شکل از رمزگذاری، هدر Content-Type در درخواست نیز یک رشته تصادفی را مشخص می کند که به عنوان جداکننده پارامترهای موجود در بدنه درخواست استفاده می شود. به عنوان مثال، اگر فرم کدگذاری چند قسمتی را مشخص کرده باشد، درخواست حاصل به شکل زیر خواهد بود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /secure/login.php?app=quotations HTTP/1.1
+Host: wahh-app.com
+Content-Type: multipart/form-data; boundary=------------7d71385d0a1a
+Content-Length: 369
+Cookie: SESS=GTnrpx2ss2tSWSnhXJGyG0LJ47MXRsjcFM6Bd
+------------7d71385d0a1a
+Content-Disposition: form-data; name=”username”
+daf
+------------7d71385d0a1a
+Content-Disposition: form-data; name=”password”
+foo
+------------7d71385d0a1a
+Content-Disposition: form-data; name=”redir”
+/secure/home.php
+------------7d71385d0a1a
+Content-Disposition: form-data; name=”submit”
+log in
+------------7d71385d0a1a--</code></pre></div>
+<p>CSS</p>
+<p>برگه های سبک آبشاری (CSS) زبانی است که برای توصیف ارائه یک سند نوشته شده به زبان نشانه گذاری استفاده می شود. در برنامه های کاربردی وب، برای تعیین نحوه نمایش محتوای HTML روی صفحه (و در رسانه های دیگر، مانند صفحه چاپ شده) استفاده می شود.</p>
+<p>هدف استانداردهای وب مدرن جداسازی محتوای یک سند تا حد امکان از ارائه آن است. این جداسازی مزایای متعددی دارد، از جمله صفحات HTML ساده‌تر و کوچک‌تر، به‌روزرسانی آسان‌تر قالب‌بندی در یک وب‌سایت، و دسترسی بهتر.</p>
+<p>CSS بر اساس قوانین قالب بندی است که می توانند با سطوح مختلف ویژگی تعریف شوند. در جایی که چندین قانون با یک عنصر سند منطبق است، ویژگی های مختلف تعریف شده در آن قوانین می توانند از طریق این قوانین "آبشار" شوند تا ترکیب مناسبی از ویژگی های سبک برای عنصر اعمال شود.</p>
+<p>سینتکس CSS از انتخابگرها برای تعریف کلاسی از عناصر نشانه گذاری استفاده می کند که مجموعه مشخصی از ویژگی ها باید به آن اعمال شود. به عنوان مثال، قانون CSS زیر رنگ پیش زمینه را برای عنوان هایی که با استفاده از تگ های &lt;h2&gt; علامت گذاری شده اند، تعریف می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">h2 { color: red; }</code></pre></div>
+<p>در اولین روزهای امنیت برنامه های وب، CSS تا حد زیادی نادیده گرفته می شد و در نظر گرفته می شد که هیچ پیامد امنیتی ندارد. امروزه CSS به طور فزاینده ای هم به عنوان منبعی از آسیب پذیری های امنیتی به خودی خود و هم به عنوان وسیله ای برای ارائه اکسپلویت های موثر برای دسته های دیگر آسیب پذیری ها مرتبط است (برای اطلاعات بیشتر به فصل های 12 و 13 مراجعه کنید).</p>
+<h3 id="sec-8-4">جاوا اسکریپت</h3>
+<p>از هایپرلینک ها و فرم ها می توان برای ایجاد یک رابط کاربری غنی استفاده کرد که به راحتی می تواند انواع ورودی های مورد نیاز برنامه های کاربردی وب را جمع آوری کند. با این حال، اکثر برنامه‌ها از مدل توزیع‌شده‌تری استفاده می‌کنند، که در آن از سمت مشتری نه تنها برای ارسال داده‌ها و اقدامات کاربر، بلکه برای انجام پردازش واقعی داده‌ها نیز استفاده می‌شود. این کار به دو دلیل اصلی انجام می شود:</p>
+<ul><li><span class="li-text">این می تواند عملکرد برنامه را بهبود بخشد، زیرا وظایف خاصی را می توان به طور کامل بر روی مؤلفه مشتری انجام داد، بدون نیاز به انجام یک سفر رفت و برگشت درخواست و پاسخ به سرور.</span></li><li><span class="li-text">این می تواند قابلیت استفاده را افزایش دهد، زیرا بخش هایی از رابط کاربری را می توان به صورت پویا در پاسخ به اقدامات کاربر به روز کرد، بدون نیاز به بارگذاری یک صفحه HTML کاملاً جدید که توسط سرور ارائه می شود.</span></li></ul>
+<p>جاوا اسکریپت یک زبان برنامه نویسی نسبتا ساده اما قدرتمند است که به راحتی می توان از آن برای گسترش رابط های وب به روش هایی استفاده کرد که با استفاده از HTML به تنهایی امکان پذیر نیست. معمولاً برای انجام وظایف زیر استفاده می شود:</p>
+<ul><li><span class="li-text">اعتبارسنجی داده‌های وارد شده توسط کاربر قبل از ارسال به سرور برای جلوگیری از درخواست‌های غیر ضروری در صورت وجود خطا در داده‌ها</span></li><li><span class="li-text">تغییر پویا رابط کاربری در پاسخ به اقدامات کاربر - به عنوان مثال، برای پیاده سازی منوهای کشویی و سایر کنترل های آشنا از رابط های غیر وب</span></li><li><span class="li-text">پرس و جو و به روز رسانی مدل شی سند (DOM) در مرورگر برای کنترل رفتار مرورگر (DOM مرورگر در یک لحظه توضیح داده می شود)</span></li></ul>
+<h3 id="sec-8-5">VBScript</h3>
+<p>VBScript جایگزینی برای جاوا اسکریپت است که فقط در مرورگر اینترنت اکسپلورر پشتیبانی می شود. این برنامه بر روی ویژوال بیسیک مدل شده است و امکان تعامل با مرورگر DOM را فراهم می کند. اما به طور کلی نسبت به جاوا اسکریپت از قدرت و توسعه کمتری برخوردار است.</p>
+<p>به دلیل ماهیت خاص مرورگر، VBScript به ندرت در برنامه های کاربردی وب امروزی استفاده می شود. علاقه اصلی آن از منظر امنیتی به عنوان وسیله ای برای ارائه اکسپلویت برای آسیب پذیری ها مانند اسکریپت نویسی متقابل سایت در موقعیت های گاه و بیگاهی است که در آن اکسپلویت با استفاده از جاوا اسکریپت امکان پذیر نیست (به فصل 12 مراجعه کنید).</p>
+<h3 id="sec-8-6">مدل شیء سند</h3>
+<p>Document Object Model (DOM) یک نمایش انتزاعی از یک سند HTML است که می تواند از طریق API آن پرس و جو و دستکاری شود.</p>
+<p>DOM به اسکریپت های سمت سرویس گیرنده اجازه می دهد تا با شناسه خود به عناصر تک تک HTML دسترسی داشته باشند و ساختار عناصر را به صورت برنامه نویسی طی کنند. داده‌هایی مانند URL فعلی و کوکی‌ها نیز قابل خواندن و به‌روزرسانی هستند. DOM همچنین شامل یک مدل رویداد است که به کد اجازه می‌دهد رویدادهایی مانند ارسال فرم، پیمایش از طریق پیوندها و ضربه‌های کلید را به هم متصل کند.</p>
+<p>دستکاری مرورگر DOM یک تکنیک کلیدی است که در برنامه های مبتنی بر Ajax استفاده می شود، همانطور که در بخش زیر توضیح داده شده است.</p>
+<h3 id="sec-8-7">آژاکس</h3>
+<p>Ajax مجموعه ای از تکنیک های برنامه نویسی است که در سمت کلاینت برای ایجاد رابط های کاربری استفاده می شود که هدف آن تقلید تعامل صاف و رفتار پویا برنامه های دسکتاپ سنتی است.</p>
+<p>این نام در ابتدا مخفف «جاوا اسکریپت و XML ناهمزمان» بود، اگرچه در وب امروزی درخواست‌های Ajax نباید ناهمزمان باشند و نیازی به استفاده از XML ندارند.</p>
+<p>اولین برنامه های وب بر اساس صفحات کامل بودند. هر اقدام کاربر، مانند کلیک کردن روی یک پیوند یا ارسال یک فرم، یک رویداد ناوبری در سطح پنجره را آغاز می‌کند و باعث می‌شود صفحه جدیدی از سرور بارگیری شود. این رویکرد منجر به یک تجربه کاربر از هم گسیخته شد، با تاخیرهای قابل توجه در حالی که پاسخ های زیادی از سرور دریافت شد و کل صفحه دوباره رندر شد.</p>
+<p>با Ajax، برخی از اقدامات کاربر در کد اسکریپت سمت سرویس گیرنده انجام می شود و باعث بارگذاری مجدد کامل صفحه نمی شود. در عوض، اسکریپت درخواستی را «در پس‌زمینه» انجام می‌دهد و معمولاً پاسخ بسیار کوچک‌تری دریافت می‌کند که برای به‌روزرسانی پویا تنها بخشی از رابط کاربری استفاده می‌شود. به عنوان مثال، در یک برنامه خرید مبتنی بر Ajax، کلیک کردن روی دکمه افزودن به سبد خرید ممکن است یک درخواست پس‌زمینه ایجاد کند که رکورد سمت سرور سبد خرید کاربر را به‌روزرسانی می‌کند و پاسخی سبک که تعداد اقلام سبد خرید نمایش داده شده در صفحه کاربر را به‌روزرسانی می‌کند. تقریباً کل صفحه موجود در مرورگر بدون تغییر باقی می ماند و تجربه بسیار سریعتر و رضایت بخشی را برای کاربر فراهم می کند.</p>
+<p>فناوری اصلی مورد استفاده در Ajax XMLHttpRequest است. پس از ادغام معینی از استانداردها، اکنون این یک شی جاوا اسکریپت بومی است که اسکریپت های سمت سرویس گیرنده می توانند از آن برای ایجاد درخواست های "پس زمینه" بدون نیاز به رویداد ناوبری در سطح پنجره استفاده کنند. برخلاف نامش، XMLHttpRequest اجازه می دهد تا محتوای دلخواه در درخواست ها ارسال شود و در پاسخ ها دریافت شود. اگرچه بسیاری از برنامه‌های Ajax از XML برای قالب‌بندی داده‌های پیام استفاده می‌کنند، تعداد فزاینده‌ای مبادله داده‌ها را با استفاده از روش‌های دیگر نمایش انتخاب کرده‌اند. (برای یک مثال به بخش بعدی مراجعه کنید.) توجه داشته باشید که اگرچه اکثر برنامه های Ajax از ارتباطات ناهمزمان با سرور استفاده می کنند، این ضروری نیست. در برخی شرایط، ممکن است در واقع جلوگیری از تعامل کاربر با برنامه در حین انجام یک عمل خاص، منطقی تر باشد. در این شرایط، آژاکس همچنان در ارائه یک تجربه یکپارچه تر با اجتناب از نیاز به بارگذاری مجدد کل صفحه سودمند است.</p>
+<p>از لحاظ تاریخی، استفاده از Ajax انواع جدیدی از آسیب‌پذیری‌ها را در برنامه‌های وب معرفی کرده است. به طور گسترده تر، سطح حمله یک برنامه معمولی را با معرفی اهداف بالقوه بیشتر برای حمله در سمت سرور و مشتری افزایش می دهد. تکنیک‌های Ajax نیز برای استفاده توسط مهاجمان در هنگام ابداع اکسپلویت‌های مؤثرتر برای سایر آسیب‌پذیری‌ها در دسترس هستند. برای جزئیات بیشتر به فصل های 12 و 13 مراجعه کنید.</p>
+<p>JSON</p>
+<p>نشان‌گذاری شی جاوا اسکریپت (JSON) یک فرمت انتقال داده ساده است که می‌توان از آن برای سریال‌سازی داده‌های دلخواه استفاده کرد. می توان آن را مستقیماً توسط مفسرهای جاوا اسکریپت پردازش کرد. معمولاً در برنامه های Ajax به عنوان جایگزینی برای فرمت XML که در ابتدا برای انتقال داده استفاده می شد، استفاده می شود. در یک موقعیت معمولی، زمانی که کاربر اقدامی را انجام می‌دهد، جاوا اسکریپت سمت سرویس گیرنده از XMLHttpRequest برای برقراری ارتباط با سرور استفاده می‌کند. سرور یک پاسخ سبک حاوی داده ها در قالب JSON را برمی گرداند. سپس اسکریپت سمت سرویس گیرنده این داده ها را پردازش کرده و رابط کاربری را بر این اساس به روز می کند.</p>
+<p>برای مثال، یک برنامه ایمیل تحت وب مبتنی بر Ajax ممکن است دارای ویژگی برای نمایش جزئیات یک مخاطب انتخابی باشد. هنگامی که کاربر روی یک مخاطب کلیک می کند، مرورگر از XMLHttpRequest برای بازیابی جزئیات مخاطب انتخابی استفاده می کند که با استفاده از JSON برگردانده می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">{
+“name”: “Mike Kemp”,
+“id”: “8041148671”,
+“email”: “fkwitt@layerone.com”
+}</code></pre></div>
+<p>اسکریپت سمت سرویس گیرنده از مفسر جاوا اسکریپت برای مصرف پاسخ JSON استفاده می کند و بخش مربوطه رابط کاربری را بر اساس محتویات آن به روز می کند.</p>
+<p>مکان دیگری که ممکن است در برنامه‌های امروزی با داده‌های JSON روبرو شوید، ابزاری برای کپسوله‌سازی داده‌ها در پارامترهای درخواستی معمولی است. به عنوان مثال، هنگامی که کاربر جزئیات یک مخاطب را به روز می کند، ممکن است اطلاعات جدید با استفاده از درخواست زیر به سرور منتقل شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /contacts HTTP/1.0
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 89
+Contact={“name”:”Mike Kemp”,”id”:”8041148671”,”email”:”pikey@
+clappymonkey.com”}
+&amp;submit=update</code></pre></div>
+<h3 id="sec-8-8">سیاست همان مبدأ</h3>
+<p>خط مشی مبدأ یکسان مکانیزمی کلیدی است که در مرورگرها پیاده‌سازی می‌شود و به گونه‌ای طراحی شده است که محتوایی را که منشأ متفاوتی دارند از تداخل با یکدیگر حفظ کند. اساساً محتوای دریافتی از یک وب سایت مجاز به خواندن و اصلاح سایر مطالب دریافتی از همان سایت است اما اجازه دسترسی به محتوای دریافتی از سایر سایت ها را ندارد.</p>
+<p>اگر خط مشی مبدأ یکسان وجود نداشت و کاربر ناخواسته به یک وب سایت مخرب مراجعه می کرد، کد اسکریپت در حال اجرا در آن سایت می توانست به داده ها و عملکرد هر وب سایت دیگری که کاربر نیز بازدید می کند دسترسی داشته باشد. این ممکن است سایت مخرب را قادر سازد تا هنگام خرید آنلاین کاربر، انتقال وجه را از بانک آنلاین کاربر انجام دهد، ایمیل وی را بخواند یا جزئیات کارت اعتباری را ضبط کند. به همین دلیل، مرورگرها محدودیت‌هایی را اعمال می‌کنند تا این نوع تعامل را تنها با محتوایی که از همان مبدأ دریافت شده است، مجاز کنند.</p>
+<p>در عمل، اعمال این مفهوم در جزئیات ویژگی ها و فناوری های مختلف وب منجر به پیچیدگی ها و مصالحه های مختلفی می شود. در اینجا برخی از ویژگی های کلیدی خط مشی همان مبدا وجود دارد که باید از آنها آگاه باشید:</p>
+<ul><li><span class="li-text">صفحه ای که در یک دامنه قرار دارد می تواند باعث شود درخواستی دلخواه به دامنه دیگری ارسال شود (مثلاً با ارسال فرم یا بارگذاری یک تصویر). اما خودش نمی تواند داده های برگشتی از آن درخواست را پردازش کند.</span></li><li><span class="li-text">صفحه ای که در یک دامنه قرار دارد می تواند یک اسکریپت را از دامنه دیگر بارگیری کند و آن را در زمینه خودش اجرا کند. این به این دلیل است که فرض بر این است که اسکریپت‌ها به جای داده حاوی کد هستند، بنابراین دسترسی بین دامنه‌ای نباید منجر به افشای اطلاعات حساس شود.</span></li><li><span class="li-text">صفحه ای که در یک دامنه قرار دارد نمی تواند کوکی ها یا سایر داده های DOM متعلق به دامنه دیگر را بخواند یا تغییر دهد.</span></li></ul>
+<p>این ویژگی‌ها می‌توانند منجر به حملات بین دامنه‌ای مختلف، مانند القای اقدامات کاربر و گرفتن داده‌ها شوند. پیچیدگی‌های بیشتر با فن‌آوری‌های افزونه مرورگر ایجاد می‌شود که محدودیت‌های یکسان را به روش‌های مختلف اعمال می‌کنند. این موضوعات در فصل 13 به تفصیل مورد بحث قرار گرفته است.</p>
+<h3 id="sec-8-9">HTML5</h3>
+<p>HTML5 یک به روز رسانی بزرگ برای استاندارد HTML است. HTML5 در حال حاضر هنوز در حال توسعه است و فقط تا حدی در مرورگرها پیاده سازی شده است.</p>
+<p>از منظر امنیتی، HTML5 در درجه اول به دلایل زیر مورد توجه است:</p>
+<ul><li><span class="li-text">این تگ ها، ویژگی ها و API های جدید مختلفی را معرفی می کند که می توانند برای ارائه اسکریپت های بین سایتی و سایر حملات، همانطور که در فصل 12 توضیح داده شد، استفاده شوند.</span></li><li><span class="li-text">این فناوری هسته Ajax، XMLHttpRequest را تغییر می‌دهد تا تعامل بین دامنه‌ای دو طرفه را در شرایط خاص فعال کند. همانطور که در فصل 13 توضیح داده شد، این می تواند منجر به حملات متقابل دامنه جدید شود.</span></li><li><span class="li-text">مکانیسم‌های جدیدی را برای ذخیره‌سازی داده‌های سمت سرویس گیرنده معرفی می‌کند، که می‌تواند منجر به مشکلات حریم خصوصی کاربر، و دسته‌بندی‌های جدید حملات مانند تزریق SQL سمت کلاینت شود، همانطور که در فصل 13 توضیح داده شد.</span></li></ul>
+<h3 id="sec-8-10">"وب 2.0"</h3>
+<p>این کلید واژه در سال های اخیر به عنوان نامی نسبتاً سست و مبهم برای طیف وسیعی از گرایش های مرتبط در برنامه های وب، از جمله موارد زیر، مد شده است:</p>
+<ul><li><span class="li-text">استفاده زیاد از Ajax برای انجام درخواست‌های ناهمزمان و پشت صحنه</span></li><li><span class="li-text">افزایش ادغام بین دامنه ای با استفاده از تکنیک های مختلف</span></li><li><span class="li-text">استفاده از فناوری های جدید در سمت مشتری، از جمله XML، JSON و Flex</span></li><li><span class="li-text">عملکرد برجسته تر که از محتوای تولید شده توسط کاربر، اشتراک گذاری اطلاعات و تعامل پشتیبانی می کند</span></li></ul>
+<p>مانند همه تغییرات در فناوری، این روندها فرصت های جدیدی را برای ایجاد آسیب پذیری های امنیتی ارائه می دهند. با این حال، آنها زیرمجموعه روشنی از مسائل امنیتی برنامه های کاربردی وب را به طور کلی تعریف نمی کنند. آسیب‌پذیری‌هایی که در این زمینه‌ها رخ می‌دهند تا حد زیادی مشابه انواع آسیب‌پذیری‌هایی هستند که قبل از این روندها بوده‌اند یا از نزدیک مشتق شده‌اند. به طور کلی، صحبت در مورد "امنیت وب 2.0" معمولاً نشان دهنده یک اشتباه دسته بندی است که تفکر روشن در مورد موضوعات مهم را تسهیل نمی کند.</p>
+<h3 id="sec-8-11">فن آوری های افزونه مرورگر</h3>
+<p>فراتر از قابلیت‌های جاوا اسکریپت، برخی از برنامه‌های وب از فناوری‌های افزونه مرورگر استفاده می‌کنند که از کد سفارشی برای گسترش قابلیت‌های داخلی مرورگر به روش‌های دلخواه استفاده می‌کنند. این مؤلفه‌ها ممکن است به‌عنوان بایت کدی که توسط یک افزونه مرورگر مناسب اجرا می‌شود، مستقر شوند یا ممکن است شامل نصب فایل‌های اجرایی بومی بر روی خود رایانه مشتری باشد. فناوری‌های ضخیم مشتری که احتمالاً هنگام حمله به برنامه‌های وب با آن‌ها مواجه می‌شوید، هستند</p>
+<ul><li><span class="li-text">اپلت های جاوا</span></li><li><span class="li-text">کنترل های ActiveX</span></li><li><span class="li-text">فلش اشیاء</span></li><li><span class="li-text">اشیاء نور نقره ای</span></li></ul>
+<p>این فناوری ها در فصل 5 به تفصیل توضیح داده شده اند.</p>
+<h2 id="sec-9">ایالت و جلسات</h2>
+<p>فن آوری هایی که تاکنون توضیح داده شده است، سرور و مؤلفه های سرویس گیرنده یک برنامه وب را قادر می سازد تا داده ها را به روش های متعددی مبادله و پردازش کنند. با این حال، برای پیاده‌سازی بیشتر انواع عملکردهای مفید، برنامه‌ها باید وضعیت تعامل هر کاربر با برنامه را در چندین درخواست پیگیری کنند. به عنوان مثال، یک برنامه خرید ممکن است به کاربران اجازه دهد کاتالوگ محصول را مرور کنند، مواردی را به سبد خرید اضافه کنند، محتویات سبد را مشاهده و به روز کنند، به تسویه حساب ادامه دهند و جزئیات شخصی و پرداخت را ارائه دهند.</p>
+<p>برای امکان پذیر ساختن این نوع عملکرد، برنامه باید مجموعه ای از داده های حالت دار را که توسط اقدامات کاربر در چندین درخواست ایجاد می شود، حفظ کند. این داده ها معمولاً در یک ساختار سمت سرور به نام جلسه نگهداری می شوند. هنگامی که کاربر اقدامی را انجام می دهد، مانند افزودن یک کالا به سبد خرید خود، برنامه سمت سرور جزئیات مربوطه را در جلسه کاربر به روز می کند. هنگامی که کاربر بعداً محتویات سبد خرید خود را مشاهده می کند، از داده های جلسه برای بازگرداندن اطلاعات صحیح به کاربر استفاده می شود.</p>
+<p>در برخی از برنامه ها، اطلاعات وضعیت به جای سرور، در مؤلفه مشتری ذخیره می شود. مجموعه داده های فعلی در هر پاسخ سرور به مشتری ارسال می شود و در هر درخواست مشتری به سرور ارسال می شود. البته، از آنجایی که کاربر ممکن است هر داده‌ای را که از طریق مؤلفه مشتری منتقل می‌شود، تغییر دهد، برنامه‌ها باید از خود در برابر مهاجمانی محافظت کنند که ممکن است این اطلاعات وضعیت را در تلاش برای تداخل با منطق برنامه تغییر دهند. پلت فرم ASP.NET از یک فیلد فرم مخفی به نام ViewState برای ذخیره اطلاعات وضعیت در مورد رابط وب کاربر و در نتیجه کاهش هزینه های اضافی روی سرور استفاده می کند. به طور پیش فرض، محتویات ViewState شامل یک هش کلیدی برای جلوگیری از دستکاری است.</p>
+<p>از آنجایی که پروتکل HTTP به خودی خود بدون حالت است، اکثر برنامه‌ها به روشی برای شناسایی مجدد کاربران در چندین درخواست نیاز دارند تا از مجموعه صحیح داده‌های حالت برای پردازش هر درخواست استفاده شود. معمولاً این امر با صدور یک توکن برای هر کاربر به دست می آید که به طور منحصر به فرد جلسه آن کاربر را شناسایی می کند. این نشانه ها ممکن است با استفاده از هر نوع پارامتر درخواستی منتقل شوند، اما اکثر برنامه ها از کوکی های HTTP استفاده می کنند. انواع مختلفی از آسیب‌پذیری‌ها در ارتباط با مدیریت جلسه به وجود می‌آیند که به تفصیل در فصل 7 توضیح داده شده است.</p>
+<h2 id="sec-10">طرح های رمزگذاری</h2>
+<p>برنامه های کاربردی وب از چندین طرح رمزگذاری مختلف برای داده های خود استفاده می کنند. هر دو پروتکل HTTP و زبان HTML از نظر تاریخی مبتنی بر متن هستند و طرح‌های رمزگذاری متفاوتی ابداع شده‌اند تا اطمینان حاصل شود که این مکانیسم‌ها می‌توانند با خیال راحت کاراکترهای غیرمعمول و داده‌های باینری را مدیریت کنند. هنگامی که به یک برنامه وب حمله می‌کنید، اغلب باید داده‌ها را با استفاده از یک طرح مربوطه رمزگذاری کنید تا اطمینان حاصل کنید که آن‌ها به روشی که مد نظر شماست مدیریت می‌شوند. علاوه بر این، در بسیاری از موارد ممکن است بتوانید طرح‌های رمزگذاری را که یک برنامه برای ایجاد رفتاری استفاده می‌کند دستکاری کنید که طراحان آن قصد نداشتند.</p>
+<h2 id="sec-11">رمزگذاری URL</h2>
+<p>نشانی‌های وب مجاز هستند فقط شامل نویسه‌های قابل چاپ در مجموعه نویسه‌های US-ASCII باشند - یعنی آنهایی که کد ASCII آنها در محدوده 0x20 تا 0x7e است. علاوه بر این، چندین کاراکتر در این محدوده محدود شده‌اند، زیرا در خود طرح URL یا در پروتکل HTTP معنای خاصی دارند.</p>
+<p>طرح رمزگذاری URL برای رمزگذاری هر کاراکتر مشکل دار در مجموعه کاراکترهای ASCII توسعه یافته استفاده می شود تا بتوانند با خیال راحت از طریق HTTP منتقل شوند. فرم کدگذاری شده با URL هر کاراکتری، پیشوند % است که با کد اسکی دو رقمی کاراکتر که به صورت هگزا دسیمال بیان می شود، به دنبال آن است. در اینجا برخی از کاراکترهایی وجود دارد که معمولاً با URL کدگذاری می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• %3d — =
+• %25 — %</code></pre></div>
+<ul><li><span class="li-text">%20 - فضا</span></li><li><span class="li-text">%0a - خط جدید</span></li><li><span class="li-text">%00 - بایت تهی</span></li></ul>
+<p>رمزگذاری دیگری که باید از آن آگاه بود کاراکتر + است که نشان دهنده یک فضای رمزگذاری شده با URL است (علاوه بر نمایش %20 یک فاصله).</p>
+<blockquote class="md-quote"><p>N O T E برای هدف حمله به برنامه های کاربردی وب، باید URL-</p></blockquote>
+<blockquote class="md-quote"><p>هر یک از کاراکترهای زیر را هنگامی که آنها را به عنوان داده در یک قرار می دهید رمزگذاری کنید</p></blockquote>
+<blockquote class="md-quote"><p>درخواست HTTP:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">space % ? &amp; = ; + #</code></pre></div>
+<blockquote class="md-quote"><p>(البته اغلب لازم است از این شخصیت ها با ویژگی های خاص خود استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>به این معنی که هنگام تغییر یک درخواست - به عنوان مثال، برای افزودن یک پارامتر درخواست</p></blockquote>
+<blockquote class="md-quote"><p>به رشته پرس و جو در این مورد، آنها باید به شکل تحت اللفظی خود استفاده شوند.)</p></blockquote>
+<h2 id="sec-12">رمزگذاری یونیکد</h2>
+<p>یونیکد یک استاندارد رمزگذاری کاراکتر است که برای پشتیبانی از تمام سیستم های نوشتاری دنیا طراحی شده است. از طرح‌های رمزگذاری مختلفی استفاده می‌کند، که برخی از آنها می‌توانند برای نمایش کاراکترهای غیرعادی در برنامه‌های کاربردی وب استفاده شوند.</p>
+<p>رمزگذاری یونیکد 16 بیتی به روشی مشابه رمزگذاری URL کار می کند. برای انتقال از طریق HTTP، شکل 16 بیتی رمزگذاری شده یونیکد یک کاراکتر، پیشوند %u است که با نقطه کد یونیکد کاراکتر به صورت هگزادسیمال بیان می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• %u2215 — /
+• %u00e9 — é</code></pre></div>
+<p>UTF-8 یک استاندارد رمزگذاری با طول متغیر است که از یک یا چند بایت برای بیان هر کاراکتر استفاده می کند. برای انتقال از طریق HTTP، فرم کدگذاری شده با UTF-8 یک کاراکتر چند بایتی به سادگی از هر بایتی که به صورت هگزادسیمال بیان می شود و با پیشوند % قبل از آن استفاده می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• %c2%a9 — ©
+• %e2%89%a0 — z</code></pre></div>
+<p>برای هدف حمله به برنامه های کاربردی وب، رمزگذاری یونیکد در درجه اول مورد توجه است زیرا گاهی اوقات می توان از آن برای شکست مکانیسم های اعتبار سنجی ورودی استفاده کرد. اگر یک فیلتر ورودی عبارات مخرب خاصی را مسدود کند، اما مؤلفه‌ای که متعاقباً ورودی را پردازش می‌کند، رمزگذاری یونیکد را درک می‌کند، ممکن است با استفاده از کدگذاری‌های مختلف استاندارد و نادرست یونیکد، فیلتر را دور بزنیم.</p>
+<h2 id="sec-13">کدگذاری HTML</h2>
+<p>کدگذاری HTML برای نشان دادن کاراکترهای مشکل ساز استفاده می شود تا بتوان آنها را با خیال راحت در یک سند HTML گنجاند. کاراکترهای مختلف به عنوان متاکاراکترها در HTML معنای خاصی دارند و برای تعریف ساختار یک سند به جای محتوای آن استفاده می شوند. برای استفاده ایمن از این کاراکترها به عنوان بخشی از محتوای سند، لازم است آنها را به صورت HTML رمزگذاری کنید.</p>
+<p>رمزگذاری HTML موجودیت های HTML متعددی را برای نمایش کاراکترهای تحت اللفظی خاص تعریف می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• &amp;quot; — "
+• &amp;apos; — '
+• &amp;amp; — &amp;
+• &amp;lt; — &lt;
+• &amp;gt; — &gt;</code></pre></div>
+<p>علاوه بر این، هر کاراکتری را می توان با استفاده از کد ASCII آن به شکل اعشاری، با HTML کدگذاری کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• &amp;#34; — "
+• &amp;#39; — '</code></pre></div>
+<p>یا با استفاده از کد اسکی آن به شکل هگزادسیمال (با پیشوند x):</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• &amp;#x22; — "
+• &amp;#x27; — '</code></pre></div>
+<p>هنگامی که به یک برنامه وب حمله می کنید، علاقه اصلی شما به رمزگذاری HTML احتمالاً زمانی است که به بررسی آسیب پذیری های اسکریپت متقابل سایت می پردازید. اگر برنامه‌ای ورودی کاربر را بدون تغییر در پاسخ‌های خود برگرداند، احتمالاً آسیب‌پذیر است، در حالی که اگر کاراکترهای خطرناک با کد HTML باشند، ممکن است ایمن باشد. برای جزئیات بیشتر در مورد این آسیب پذیری ها به فصل 12 مراجعه کنید.</p>
+<h2 id="sec-14">کدگذاری Base64</h2>
+<p>رمزگذاری Base64 اجازه می دهد تا هر داده باینری را با استفاده از کاراکترهای ASCII قابل چاپ به صورت ایمن نمایش دهید. معمولاً برای رمزگذاری پیوست های ایمیل برای انتقال ایمن از طریق SMTP استفاده می شود. همچنین برای رمزگذاری اعتبار کاربر در احراز هویت اولیه HTTP استفاده می شود.</p>
+<p>کدگذاری Base64 داده های ورودی را در بلوک های سه بایتی پردازش می کند. هر یک از این بلوک ها به چهار تکه شش بیتی تقسیم می شوند. شش بیت داده امکان 64 جایگشت مختلف را فراهم می کند، بنابراین هر تکه را می توان با استفاده از مجموعه ای از 64 کاراکتر نشان داد. کدگذاری Base64 از مجموعه کاراکترهای زیر استفاده می کند که فقط شامل کاراکترهای ASCII قابل چاپ است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/</code></pre></div>
+<p>اگر بلوک نهایی داده های ورودی منجر به کمتر از سه تکه داده خروجی شود، خروجی با یک یا دو = کاراکتر پر می شود.</p>
+<p>به عنوان مثال، در اینجا فرم کدگذاری شده با Base64 کتاب راهنمای هکر وب اپلیکیشن آمده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">VGhlIFdlYiBBcHBsaWNhdGlvbiBIYWNrZXIncyBIYW5kYm9vaw==</code></pre></div>
+<p>بسیاری از برنامه‌های کاربردی وب از رمزگذاری Base64 برای انتقال داده‌های باینری در کوکی‌ها و سایر پارامترها و حتی برای مخفی کردن (یعنی مخفی کردن) داده‌های حساس برای جلوگیری از تغییرات بی‌اهمیت استفاده می‌کنند. شما باید همیشه مراقب هر گونه داده Base64 که برای مشتری صادر می شود، باشید و رمزگشایی کنید. رشته های کدگذاری شده با Base64 اغلب می توانند به راحتی با مجموعه کاراکترهای خاص آنها و وجود کاراکترهای padding در انتهای رشته شناسایی شوند.</p>
+<h2 id="sec-15">رمزگذاری هگز</h2>
+<p>بسیاری از برنامه ها هنگام انتقال داده های باینری از رمزگذاری هگزا دسیمال ساده استفاده می کنند و از کاراکترهای ASCII برای نمایش بلوک هگزا دسیمال استفاده می کنند. به عنوان مثال، رمزگذاری هگز نام کاربری "daf" در یک کوکی منجر به این می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">646166</code></pre></div>
+<p>مانند Base64، داده‌های کدگذاری شده هگز معمولاً به راحتی قابل تشخیص هستند. همیشه باید سعی کنید هر گونه داده ای را که سرور به مشتری ارسال می کند رمزگشایی کنید تا عملکرد آن را بفهمید.</p>
+<h2 id="sec-16">چارچوب های ریموتینگ و سریال سازی</h2>
+<p>در سال‌های اخیر، چارچوب‌های مختلفی برای ایجاد رابط‌های کاربری تکامل یافته‌اند که در آن کد سمت کلاینت می‌تواند از راه دور به API‌های برنامه‌ای مختلف پیاده‌سازی شده در سمت سرور دسترسی داشته باشد. این به توسعه دهندگان این امکان را می دهد که تا حدی از ماهیت توزیع شده برنامه های کاربردی وب انتزاع بگیرند و کد را به گونه ای بنویسند که به پارادایم یک برنامه دسکتاپ معمولی نزدیک تر است. این چارچوب‌ها معمولاً APIهای خرد را برای استفاده در سمت مشتری ارائه می‌کنند. آنها همچنین به طور خودکار هم از راه دور این فراخوانی های API به توابع سمت سرور مربوطه و هم سریال سازی هر داده ای که به آن توابع ارسال می شود، انجام می دهند.</p>
+<p>نمونه هایی از این نوع چارچوب های راه دور و سریال سازی عبارتند از:</p>
+<ul><li><span class="li-text">فلکس و AMF</span></li><li><span class="li-text">Silverlight و WCF</span></li><li><span class="li-text">اشیاء سریالی جاوا</span></li></ul>
+<p>در فصل‌های 4 و 5 درباره تکنیک‌های کار با این چارچوب‌ها و انواع مسائل امنیتی که ممکن است به وجود بیاید، بحث خواهیم کرد.</p>
+<h2 id="sec-17">مراحل بعدی</h2>
+<p>تا کنون، وضعیت کنونی (ناامنی) برنامه‌های وب را توصیف کرده‌ایم، مکانیسم‌های اصلی را بررسی کرده‌ایم که توسط آن برنامه‌های کاربردی وب می‌توانند از خود دفاع کنند، و نگاهی کوتاه به فناوری‌های کلیدی مورد استفاده در برنامه‌های کاربردی امروزی انداخته‌ایم. با وجود این زمینه، ما اکنون در موقعیتی هستیم که شروع به بررسی عملیات واقعی حمله به برنامه های کاربردی وب می کنیم.</p>
+<p>در هر حمله، اولین وظیفه شما این است که محتوا و عملکرد برنامه هدف را ترسیم کنید تا نحوه عملکرد آن، نحوه تلاش برای دفاع از خود و چه فناوری هایی را مشخص کنید. فصل بعدی این فرآیند نقشه برداری را با جزئیات بررسی می کند و نشان می دهد که چگونه می توانید از آن برای به دست آوردن درک عمیق از سطح حمله یک برنامه استفاده کنید. این دانش زمانی که نوبت به یافتن و بهره برداری از نقص های امنیتی در هدف شما می رسد، حیاتی خواهد بود.</p>
+<h2 id="sec-18">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">روش OPTIONS برای چیست؟</span></li><li><span class="li-text">هدرهای If-Modified-Since و If-None-Match برای چه مواردی استفاده می شود؟</span></li></ol>
+<p>چرا ممکن است هنگام حمله به یک برنامه به این موارد علاقه مند شوید؟ 3. هنگامی که یک سرور یک کوکی تنظیم می کند، پرچم امن چه اهمیتی دارد؟</p>
+<ol start="4"><li><span class="li-text">تفاوت کدهای وضعیت رایج 301 و 302 چیست؟</span></li><li><span class="li-text">چگونه یک مرورگر با یک پروکسی وب در هنگام استفاده از SSL کار می کند؟</span></li></ol>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="02.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۰۲ · سازوکارهای اصلی دفاعی</b><small lang="en" dir="ltr">Chapter 2 · Core Defense Mechanisms</small></a><a class="pager-link pager-next" href="04.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۰۴ · نقشه‌برداری از برنامه</b><small lang="en" dir="ltr">Chapter 4 · Mapping the Application</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

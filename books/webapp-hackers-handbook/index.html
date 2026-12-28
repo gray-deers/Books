@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto؛ ۵ بخش، ۲۱ فصل، ۵ آزمایشگاه تعاملی و منابع فارسی. ترجمه با ذکر نام نویسندگان و بر پایهٔ یادداشت استفادهٔ عمومی صفحهٔ دوم PDF منبع عرضه می‌شود.">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto؛ ۵ بخش، ۲۱ فصل، ۵ آزمایشگاه تعاملی و منابع فارسی. ترجمه با ذکر نام نویسندگان و بر پایهٔ یادداشت استفادهٔ عمومی صفحهٔ دوم PDF منبع عرضه می‌شود.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="index.html" class="active" aria-current="page">خانهٔ کتاب</a><a href="translation/index.html">متن کتاب</a><a href="index.html#roadmap">فصل‌ها</a><a href="labs.html">آزمایشگاه‌ها</a><a href="resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> PERSIAN TRANSLATION + STUDY GUIDE<span class="eyebrow-more"> · 2ND EDITION · 5 PARTS / 21 CHAPTERS</span></div>
+          <h1>راهنمای هکر <span class="grad">برنامه‌های وب</span></h1>
+          <p class="hero-en" lang="en" dir="ltr">The Web Application Hacker&#x27;s Handbook — 2nd Edition</p>
+          <p class="hero-sub-en" lang="en" dir="ltr">Finding and Exploiting Security Flaws</p>
+          <p class="hero-lead">ترجمهٔ فارسی کتاب کلاسیک دفید استوتارد و مارکوس پینتو دربارهٔ یافتن و بهره‌برداری از آسیب‌پذیری‌های برنامه‌های وب؛ از مبانی HTTP و نقشه‌برداری از برنامه تا احراز هویت، نشست، کنترل دسترسی، تزریق، XSS، بازبینی کد منبع و روش‌شناسی کامل آزمون نفوذ. در کنار ترجمه، پنج آزمایشگاه تعاملی مرورگری و منابع فارسی هم در دسترس است.</p>
+          <p class="hero-author">نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> <span>·</span> <span>ترجمهٔ فارسی برای مطالعهٔ آموزشی + آزمایشگاه‌های مرورگری</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-crimson" href="translation/00.html">شروع ترجمه از مقدمه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+            <a class="btn btn-ink js-continue" href="translation/00.html" hidden>ادامهٔ مطالعه</a>
+            <a class="btn btn-ghost" href="translation/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> یادداشت منبع و فهرست ترجمه</a>
+            <a class="btn btn-ghost" href="labs.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه‌های تعاملی</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>PARTS</dt><dd><b>۵</b><span>بخش</span></dd></div>
+            <div><dt>CHAPTERS</dt><dd><b>۲۱</b><span>فصل</span></dd></div>
+            <div><dt>LABS</dt><dd><b>۵</b><span>آزمایشگاه</span></dd></div>
+            <div><dt>UNITS</dt><dd><b>۲۲</b><span>واحد مطالعه</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-label="جلد کتاب راهنمای هکر برنامه‌های وب">
+          <div class="art-orbit orbit-a" aria-hidden="true"></div>
+          <div class="art-orbit orbit-b" aria-hidden="true"></div>
+          <div class="wahh-scene">
+            <div class="wahh-globe" aria-hidden="true"></div>
+            <span class="wahh-ticket" lang="en" dir="ltr" aria-hidden="true">GET /admin HTTP/1.1</span>
+            <div class="cover3d" data-tilt>
+              <div class="cover3d-inner">
+                <img src="assets/img/cover.jpg" alt="جلد کتاب The Web Application Hacker’s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto" width="795" height="1000">
+                <span class="cover-edge" aria-hidden="true"></span>
+              </div>
+              <span class="float-tag tag-1">۵ بخش · ۲۱ فصل</span>
+              <span class="float-tag tag-2">ترجمهٔ کامل فارسی</span>
+            </div>
+            <div class="wahh-window" aria-hidden="true">
+              <div class="wahh-window-bar"><i></i><i></i><i></i><span class="wahh-window-url">https://target.example/account?id=1004</span></div>
+              <div class="wahh-window-body">
+                <div><span class="k">GET</span> /account?id=<span class="b">1004</span> <span class="k">HTTP/1.1</span></div>
+                <div><span class="k">Cookie:</span> <span class="s">SESSION=…</span></div>
+                <div><span class="k">HTTP/1.1</span> <span class="b">200 OK</span></div>
+                <div><span class="s">{ "owner": "someone-else", "debug": true }</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS + NOTE -->
+    <section class="container home-band">
+      <div class="progress-card reveal">
+        <div class="progress-top">
+          <div>
+            <span class="mini-kicker">PROGRESS / پیشرفت مطالعه</span>
+            <h2>مسیر تو در کتاب</h2>
+          </div>
+          <p class="progress-num"><b data-progress-count>۰</b><span>از ۲۲ واحد</span></p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="پیشرفت مطالعه" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" data-progress-track><i data-progress-bar></i></div>
+        <p class="progress-hint" data-progress-hint>هنوز واحدی را علامت نزده‌ای؛ با مقدمه شروع کن و هر بخش را که تمام کردی علامت بزن.</p>
+      </div>
+      <aside class="safety-card reveal" style="--d:80ms">
+        <span class="mini-kicker">SOURCE NOTE / یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>صفحهٔ دوم فایل PDF منبع می‌گوید: «This book has been published for public use, completely free of charge.» این ترجمه با ذکر نام <b lang="en" dir="ltr">Dafydd Stuttard</b> و <b lang="en" dir="ltr">Marcus Pinto</b> و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+      </aside>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span> ROADMAP / نقشهٔ راه</div>
+            <h2>پنج بخش، ۲۱ فصل، یک مسیر پیوسته</h2>
+          </div>
+          <p>روی هر واحد کلیک کن تا مستقیم وارد متن فارسی شوی. فصل‌های دارای آزمایشگاه با نشان «آزمایشگاه» مشخص‌اند و پیشرفت مطالعه در همین مرورگر ذخیره می‌شود. برای مرور سریع‌تر می‌توانی بین «دارای آزمایشگاه»، «خوانده‌نشده» و «خوانده‌شده» جابه‌جا شوی.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search-box">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="chapterSearch" placeholder="جست‌وجو در عنوان، موضوع یا کلیدواژه‌ها…" aria-label="جست‌وجو در فصل‌ها" autocomplete="off">
+          </label>
+          <div class="filters" role="group" aria-label="پالایش فصل‌ها">
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">همه</button>
+            <button type="button" class="filter-chip" data-filter="lab" aria-pressed="false">دارای آزمایشگاه</button>
+            <button type="button" class="filter-chip" data-filter="unread" aria-pressed="false">خوانده‌نشده</button>
+            <button type="button" class="filter-chip" data-filter="read" aria-pressed="false">خوانده‌شده</button>
+          </div>
+          <span class="search-count" data-search-count>۲۲ واحد</span>
+        </div>
+        <p class="empty-search" data-empty-search hidden>واحدی با این مشخصات پیدا نشد. عبارت دیگری امتحان کن یا پالایش را روی «همه» بگذار.</p>
+
+        <div class="parts" data-parts>
+          <section class="part-block" data-part="0" aria-labelledby="part-0"><header class="part-head reveal"><span class="part-no">شروع</span><div class="part-title"><h2 id="part-0">مقدمه</h2><p class="part-en" lang="en" dir="ltr">Introduction</p></div><p class="part-desc">کتاب با مقدمه‌ای دربارهٔ هدف، مخاطبان، ساختار و روش مطالعه آغاز می‌شود؛ سپس فصل‌های ۱ تا ۲۱ در پنج بخش موضوعی دنبال می‌شوند.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/00.html" data-chapter="00" data-search="مقدمه introduction کتاب چه چیزی را پوشش می‌دهد و چطور از آن استفاده کنیم؟ برنامه‌های وب امنیت کاربردی ساختار کتاب روش مطالعه مقدمه introduction" data-has-lab="0" style="--d:0ms"><span class="ch-no">۰۰</span><div class="ch-body"><h3>مقدمه</h3><p class="ch-en" lang="en" dir="ltr">Introduction</p><p class="ch-tag">کتاب چه چیزی را پوشش می‌دهد و چطور از آن استفاده کنیم؟</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section>
+          <section class="part-block" data-part="1" aria-labelledby="part-1"><header class="part-head reveal"><span class="part-no">بخش ۰۱</span><div class="part-title"><h2 id="part-1">مبانی و نقشه‌برداری</h2><p class="part-en" lang="en" dir="ltr">Foundations &amp; Mapping</p></div><p class="part-desc">پیش از حمله باید بدانی با چه چیزی روبه‌رو هستی: مدل امنیتی برنامه‌های وب، سازوکارهای دفاعی، فناوری‌های پایه و روش نقشه‌برداری از سطح حمله.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/01.html" data-chapter="01" data-search="امنیت (و ناامنی) برنامه‌های وب web application (in)security چرا برنامه‌های وب ناامن‌اند و مسئلهٔ اصلی امنیتی چیست؟ سطح حمله ورودی کاربر مدیریت هویت چرخهٔ حیات داده مبانی و نقشه‌برداری foundations &amp; mapping" data-has-lab="0" style="--d:0ms"><span class="ch-no">۰۱</span><div class="ch-body"><h3>امنیت (و ناامنی) برنامه‌های وب</h3><p class="ch-en" lang="en" dir="ltr">Web Application (In)security</p><p class="ch-tag">چرا برنامه‌های وب ناامن‌اند و مسئلهٔ اصلی امنیتی چیست؟</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/02.html" data-chapter="02" data-search="سازوکارهای اصلی دفاعی core defense mechanisms کنترل دسترسی، احراز هویت، مدیریت نشست و پردازش ورودی کنترل دسترسی احراز هویت مدیریت نشست مدیریت ورودی مبانی و نقشه‌برداری foundations &amp; mapping" data-has-lab="0" style="--d:40ms"><span class="ch-no">۰۲</span><div class="ch-body"><h3>سازوکارهای اصلی دفاعی</h3><p class="ch-en" lang="en" dir="ltr">Core Defense Mechanisms</p><p class="ch-tag">کنترل دسترسی، احراز هویت، مدیریت نشست و پردازش ورودی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/03.html" data-chapter="03" data-search="فناوری‌های برنامه‌های وب web application technologies http، کوکی‌ها، زبان‌های سمت سرور و کدگذاری داده‌ها http کوکی سمت سرور کدگذاری داده مبانی و نقشه‌برداری foundations &amp; mapping" data-has-lab="0" style="--d:80ms"><span class="ch-no">۰۳</span><div class="ch-body"><h3>فناوری‌های برنامه‌های وب</h3><p class="ch-en" lang="en" dir="ltr">Web Application Technologies</p><p class="ch-tag">HTTP، کوکی‌ها، زبان‌های سمت سرور و کدگذاری داده‌ها</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/04.html" data-chapter="04" data-search="نقشه‌برداری از برنامه mapping the application فهرست‌کردن محتوا، یافتن نقاط ورود و شناسایی فناوری‌ها کشف محتوا نقاط ورود فهرست‌کردن شناسایی فناوری مبانی و نقشه‌برداری foundations &amp; mapping" data-has-lab="0" style="--d:120ms"><span class="ch-no">۰۴</span><div class="ch-body"><h3>نقشه‌برداری از برنامه</h3><p class="ch-en" lang="en" dir="ltr">Mapping the Application</p><p class="ch-tag">فهرست‌کردن محتوا، یافتن نقاط ورود و شناسایی فناوری‌ها</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="2" aria-labelledby="part-2"><header class="part-head reveal"><span class="part-no">بخش ۰۲</span><div class="part-title"><h2 id="part-2">سازوکارهای برنامه</h2><p class="part-en" lang="en" dir="ltr">Application Mechanisms</p></div><p class="part-desc">کنترل‌های سمت کاربر، احراز هویت، مدیریت نشست و کنترل دسترسی؛ ستون‌های اصلی دفاع که معمولاً ضعیف‌ترین حلقه‌های برنامه‌اند.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/05.html" data-chapter="05" data-search="دور زدن کنترل‌های سمت کاربر bypassing client-side controls چرا کنترل‌های مرورگر جای اعتبارسنجی سمت سرور را نمی‌گیرند کنترل سمت کاربر فیلد پنهان کوکی اعتبارسنجی سمت سرور سازوکارهای برنامه application mechanisms" data-has-lab="1" style="--d:0ms"><span class="ch-no">۰۵</span><div class="ch-body"><h3>دور زدن کنترل‌های سمت کاربر</h3><p class="ch-en" lang="en" dir="ltr">Bypassing Client-Side Controls</p><p class="ch-tag">چرا کنترل‌های مرورگر جای اعتبارسنجی سمت سرور را نمی‌گیرند</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/06.html" data-chapter="06" data-search="حمله به احراز هویت attacking authentication ورود، ثبت‌نام، تغییر گذرواژه و بازیابی حساب احراز هویت گذرواژه شمارش کاربران جست‌وجوی فراگیر سازوکارهای برنامه application mechanisms" data-has-lab="1" style="--d:40ms"><span class="ch-no">۰۶</span><div class="ch-body"><h3>حمله به احراز هویت</h3><p class="ch-en" lang="en" dir="ltr">Attacking Authentication</p><p class="ch-tag">ورود، ثبت‌نام، تغییر گذرواژه و بازیابی حساب</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/07.html" data-chapter="07" data-search="حمله به مدیریت نشست attacking session management توکن‌های نشست ضعیف، قابل پیش‌بینی و قابل ربایش نشست توکن نشست کوکی ربایش نشست سازوکارهای برنامه application mechanisms" data-has-lab="0" style="--d:80ms"><span class="ch-no">۰۷</span><div class="ch-body"><h3>حمله به مدیریت نشست</h3><p class="ch-en" lang="en" dir="ltr">Attacking Session Management</p><p class="ch-tag">توکن‌های نشست ضعیف، قابل پیش‌بینی و قابل ربایش</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/08.html" data-chapter="08" data-search="حمله به کنترل‌های دسترسی attacking access controls دسترسی افقی و عمودی، idor و دور زدن بررسی‌های دسترسی کنترل دسترسی idor دسترسی افقی دسترسی عمودی سازوکارهای برنامه application mechanisms" data-has-lab="1" style="--d:120ms"><span class="ch-no">۰۸</span><div class="ch-body"><h3>حمله به کنترل‌های دسترسی</h3><p class="ch-en" lang="en" dir="ltr">Attacking Access Controls</p><p class="ch-tag">دسترسی افقی و عمودی، IDOR و دور زدن بررسی‌های دسترسی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="3" aria-labelledby="part-3"><header class="part-head reveal"><span class="part-no">بخش ۰۳</span><div class="part-title"><h2 id="part-3">داده و منطق</h2><p class="part-en" lang="en" dir="ltr">Data &amp; Logic</p></div><p class="part-desc">ورودی کاربر کجا به داده، فرمان یا گردش‌کار تبدیل می‌شود؟ تزریق در مخازن داده، مؤلفه‌های پشتی و نقص‌های منطق برنامه.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/09.html" data-chapter="09" data-search="حمله به مخازن داده attacking data stores تزریق sql، تزریق کور و حمله به nosql، xpath و ldap تزریق sql پایگاه داده تزریق کور nosql داده و منطق data &amp; logic" data-has-lab="1" style="--d:0ms"><span class="ch-no">۰۹</span><div class="ch-body"><h3>حمله به مخازن داده</h3><p class="ch-en" lang="en" dir="ltr">Attacking Data Stores</p><p class="ch-tag">تزریق SQL، تزریق کور و حمله به NoSQL، XPath و LDAP</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/10.html" data-chapter="10" data-search="حمله به مؤلفه‌های پشت‌صحنه attacking back-end components تزریق فرمان، پیمایش مسیر، درج فایل و حمله به مؤلفه‌های پشتی تزریق فرمان پیمایش مسیر درج فایل xml و soap داده و منطق data &amp; logic" data-has-lab="0" style="--d:40ms"><span class="ch-no">۱۰</span><div class="ch-body"><h3>حمله به مؤلفه‌های پشت‌صحنه</h3><p class="ch-en" lang="en" dir="ltr">Attacking Back-End Components</p><p class="ch-tag">تزریق فرمان، پیمایش مسیر، درج فایل و حمله به مؤلفه‌های پشتی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/11.html" data-chapter="11" data-search="حمله به منطق برنامه attacking application logic وقتی گردش‌کار و قواعد کسب‌وکار، منطق نادرستی پیدا می‌کنند منطق برنامه گردش‌کار قواعد کسب‌وکار دور زدن مراحل داده و منطق data &amp; logic" data-has-lab="0" style="--d:80ms"><span class="ch-no">۱۱</span><div class="ch-body"><h3>حمله به منطق برنامه</h3><p class="ch-en" lang="en" dir="ltr">Attacking Application Logic</p><p class="ch-tag">وقتی گردش‌کار و قواعد کسب‌وکار، منطق نادرستی پیدا می‌کنند</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="4" aria-labelledby="part-4"><header class="part-head reveal"><span class="part-no">بخش ۰۴</span><div class="part-title"><h2 id="part-4">کاربران و خودکارسازی</h2><p class="part-en" lang="en" dir="ltr">Users &amp; Automation</p></div><p class="part-desc">حمله به کاربران از راه XSS و دیگر تکنیک‌های سمت مرورگر، و خودکارسازی هوشمندانهٔ حملات سفارشی برای هدف‌های واقعی.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/12.html" data-chapter="12" data-search="حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (xss) attacking users: cross-site scripting xss بازتابی، ذخیره‌شده و dom؛ بافت‌ها و کدگذاری xss xss ذخیره‌شده xss بازتابی xss مبتنی بر dom کاربران و خودکارسازی users &amp; automation" data-has-lab="1" style="--d:0ms"><span class="ch-no">۱۲</span><div class="ch-body"><h3>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</h3><p class="ch-en" lang="en" dir="ltr">Attacking Users: Cross-Site Scripting</p><p class="ch-tag">XSS بازتابی، ذخیره‌شده و DOM؛ بافت‌ها و کدگذاری</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/13.html" data-chapter="13" data-search="حمله به کاربران: سایر تکنیک‌ها attacking users: other techniques csrf، کلیک‌ربایی، تزریق هدر و حمله‌های سمت مرورگر csrf کلیک‌ربایی هم‌مبدأ تزریق هدر کاربران و خودکارسازی users &amp; automation" data-has-lab="0" style="--d:40ms"><span class="ch-no">۱۳</span><div class="ch-body"><h3>حمله به کاربران: سایر تکنیک‌ها</h3><p class="ch-en" lang="en" dir="ltr">Attacking Users: Other Techniques</p><p class="ch-tag">CSRF، کلیک‌ربایی، تزریق هدر و حمله‌های سمت مرورگر</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/14.html" data-chapter="14" data-search="خودکارسازی حملات سفارشی automating customized attacks خودکارسازی درخواست‌ها، کدگذاری، محدودیت نرخ و captcha خودکارسازی اسکریپت‌نویسی کدگذاری captcha کاربران و خودکارسازی users &amp; automation" data-has-lab="0" style="--d:80ms"><span class="ch-no">۱۴</span><div class="ch-body"><h3>خودکارسازی حملات سفارشی</h3><p class="ch-en" lang="en" dir="ltr">Automating Customized Attacks</p><p class="ch-tag">خودکارسازی درخواست‌ها، کدگذاری، محدودیت نرخ و CAPTCHA</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="5" aria-labelledby="part-5"><header class="part-head reveal"><span class="part-no">بخش ۰۵</span><div class="part-title"><h2 id="part-5">تکنیک‌های پیشرفته و روش‌شناسی</h2><p class="part-en" lang="en" dir="ltr">Advanced Techniques &amp; Methodology</p></div><p class="part-desc">افشای اطلاعات، برنامه‌های بومی، معماری و سرور، بازبینی کد منبع، جعبه‌ابزار و در نهایت روش‌شناسی کامل آزمون نفوذ.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/15.html" data-chapter="15" data-search="بهره‌برداری از افشای اطلاعات exploiting information disclosure بهره‌برداری از پیام‌های خطا، تفاوت پاسخ‌ها و کانال‌های جانبی افشای اطلاعات پیام خطا کانال جانبی استنتاج تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:0ms"><span class="ch-no">۱۵</span><div class="ch-body"><h3>بهره‌برداری از افشای اطلاعات</h3><p class="ch-en" lang="en" dir="ltr">Exploiting Information Disclosure</p><p class="ch-tag">بهره‌برداری از پیام‌های خطا، تفاوت پاسخ‌ها و کانال‌های جانبی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/16.html" data-chapter="16" data-search="حمله به برنامه‌های بومی کامپایل‌شده attacking native compiled applications سرریز بافر، آسیب‌پذیری قالب رشته و مؤلفه‌های بومی کد بومی سرریز بافر قالب رشته حافظه تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:40ms"><span class="ch-no">۱۶</span><div class="ch-body"><h3>حمله به برنامه‌های بومی کامپایل‌شده</h3><p class="ch-en" lang="en" dir="ltr">Attacking Native Compiled Applications</p><p class="ch-tag">سرریز بافر، آسیب‌پذیری قالب رشته و مؤلفه‌های بومی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/17.html" data-chapter="17" data-search="حمله به معماری برنامه attacking application architecture لایه‌بندی، مؤلفه‌های مشترک، جداسازی و جعبهٔ شنی معماری برنامه لایه‌بندی مؤلفه‌های مشترک جعبهٔ شنی تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:80ms"><span class="ch-no">۱۷</span><div class="ch-body"><h3>حمله به معماری برنامه</h3><p class="ch-en" lang="en" dir="ltr">Attacking Application Architecture</p><p class="ch-tag">لایه‌بندی، مؤلفه‌های مشترک، جداسازی و جعبهٔ شنی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/18.html" data-chapter="18" data-search="حمله به سرور برنامه attacking the application server پیکربندی سرور، میزبانی مشترک و نشتی اطلاعات سرور برنامه پیکربندی میزبانی مشترک دسترسی تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:120ms"><span class="ch-no">۱۸</span><div class="ch-body"><h3>حمله به سرور برنامه</h3><p class="ch-en" lang="en" dir="ltr">Attacking the Application Server</p><p class="ch-tag">پیکربندی سرور، میزبانی مشترک و نشتی اطلاعات</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/19.html" data-chapter="19" data-search="یافتن آسیب‌پذیری‌ها در کد منبع finding vulnerabilities in source code بازبینی کد، الگوهای ناامن و ردیابی داده‌ها کد منبع بازبینی کد الگوی ناامن ردیابی داده تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:160ms"><span class="ch-no">۱۹</span><div class="ch-body"><h3>یافتن آسیب‌پذیری‌ها در کد منبع</h3><p class="ch-en" lang="en" dir="ltr">Finding Vulnerabilities in Source Code</p><p class="ch-tag">بازبینی کد، الگوهای ناامن و ردیابی داده‌ها</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/20.html" data-chapter="20" data-search="جعبه‌ابزار هکر برنامه‌های وب a web application hacker’s toolkit پروکسی، مرورگر، اسکنر و ابزارهای روزمرهٔ آزمون نفوذ پروکسی اسکنر مرورگر جعبه‌ابزار تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:200ms"><span class="ch-no">۲۰</span><div class="ch-body"><h3>جعبه‌ابزار هکر برنامه‌های وب</h3><p class="ch-en" lang="en" dir="ltr">A Web Application Hacker’s Toolkit</p><p class="ch-tag">پروکسی، مرورگر، اسکنر و ابزارهای روزمرهٔ آزمون نفوذ</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/21.html" data-chapter="21" data-search="روش‌شناسی هکر برنامه‌های وب a web application hacker’s methodology از کشف و نقشه‌برداری تا بهره‌برداری، گزارش و پاک‌سازی روش‌شناسی نقشه‌برداری آزمون نفوذ گزارش تکنیک‌های پیشرفته و روش‌شناسی advanced techniques &amp; methodology" data-has-lab="0" style="--d:240ms"><span class="ch-no">۲۱</span><div class="ch-body"><h3>روش‌شناسی هکر برنامه‌های وب</h3><p class="ch-en" lang="en" dir="ltr">A Web Application Hacker’s Methodology</p><p class="ch-tag">از کشف و نقشه‌برداری تا بهره‌برداری، گزارش و پاک‌سازی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO READ -->
+    <section class="container method-section">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> METHOD / روش مطالعه</div>
+          <h2>چطور از این ترجمه بیشترین استفاده را ببریم؟</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article class="method-card reveal"><span class="method-no">۰۱</span><h3>ترجمه را بخوان</h3><p>هر واحد را از متن فارسی بخوان، سرعنوان‌ها و نمونه‌کدها را دنبال کن و پس از پایان آن را «خوانده‌شده» علامت بزن تا مسیر ادامه پیدا کند.</p></article>
+        <article class="method-card reveal" style="--d:70ms"><span class="method-no">۰۲</span><h3>آزمایشگاه را تمرین کن</h3><p>پنج آزمایشگاه مرورگری، مفاهیم دستکاری سمت کاربر، شمارش کاربران، IDOR، تزریق SQL و کدگذاری خروجی XSS را بی‌خطر و دیداری تمرین می‌دهند.</p></article>
+        <article class="method-card reveal" style="--d:140ms"><span class="method-no">۰۳</span><h3>واژه‌نامه و منابع را ببین</h3><p>در صفحهٔ منابع، واژه‌نامهٔ فارسی، اطلس ۲۲ واحد و چک‌لیست کوتاه روش‌شناسی را مرور کن تا تصویر کلی کتاب در ذهنت جمع شود.</p></article>
+        <article class="method-card reveal" style="--d:210ms"><span class="method-no">۰۴</span><h3>مسئولانه به کار ببر</h3><p>همه‌چیز اینجا آموزشی و آفلاین است. هر تمرین واقعی را فقط در محیط آزمایشگاهی مجاز، روی هدف‌های خودت یا با مجوز کتبی انجام بده و افشای هماهنگ را رعایت کن.</p></article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container cta-band">
+      <div class="cta-panel reveal">
+        <div>
+          <span class="mini-kicker">READY / آماده‌ای؟</span>
+          <h2>از مقدمه شروع کن و مسیر ۲۲ واحدی را باز کن</h2>
+          <p>ابتدا مقدمه را بخوان تا با ساختار کتاب و روش مطالعه آشنا شوی؛ سپس فصل‌های ۱ تا ۴ را برای ساختن پایه‌های امنیتی و نقشه‌برداری از برنامه دنبال کن.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-crimson" href="translation/00.html">شروع از مقدمه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <a class="btn btn-ghost" href="translation/index.html#toc">فهرست کامل ترجمه</a>
+        </div>
+      </div>
+    </section>
+    <script type="application/json" id="translatedUnits">["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]</script>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="index.html">خانهٔ کتاب</a>
+        <a href="translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

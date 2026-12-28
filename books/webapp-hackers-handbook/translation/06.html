@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۶ · حمله به احراز هویت — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۶ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به احراز هویت (Attacking Authentication).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۶ · حمله به احراز هویت — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۶ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به احراز هویت (Attacking Authentication).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html" class="current" aria-current="page"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="06" data-chapter-title="حمله به احراز هویت">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-2">بخش ۲ · سازوکارهای برنامه</a><span>/</span><span>فصل ۰۶</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۶ از ۲۱</span><span class="pill">بخش ۲ · سازوکارهای برنامه</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 6 · Attacking Authentication</p>
+          <h1>حمله به احراز هویت</h1>
+          <p class="chapter-tagline">ورود، ثبت‌نام، تغییر گذرواژه و بازیابی حساب</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="06"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><a class="btn btn-ghost" href="../labs.html#lab-auth"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه مرتبط</a><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۱۰۸ دقیقه · ۱۸٬۳۷۶ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">فن آوری های احراز هویت</a></li><li><a href="#sec-2">اشکالات طراحی در مکانیزم های احراز هویت</a></li><li><a href="#sec-3">رمزهای عبور بد</a></li><li><a href="#sec-4">ورود بی رحمانه-اجباری</a></li><li><a href="#sec-5">پیغام های ناموفق</a></li><li><a href="#sec-6">انتقال آسیب پذیر اعتبارنامه ها</a></li><li><a href="#sec-7">قابلیت تغییر رمز عبور</a></li><li><a href="#sec-8">عملکرد رمز فراموش شده</a></li><li><a href="#sec-9">عملکرد &quot;مرا به خاطر بسپار&quot;.</a></li><li><a href="#sec-10">عملکرد جعل هویت کاربر</a></li><li><a href="#sec-11">اعتبار سنجی ناقص اعتبارنامه ها</a></li><li><a href="#sec-12">نام های کاربری غیر منحصر به فرد</a></li><li><a href="#sec-13">نام های کاربری قابل پیش بینی</a></li><li><a href="#sec-14">رمزهای عبور اولیه قابل پیش بینی</a></li><li><a href="#sec-15">توزیع ناامن اعتبارنامه ها</a></li><li><a href="#sec-16">اشکالات پیاده سازی در احراز هویت</a></li><li><a href="#sec-17">مکانیسم‌های ورود با شکست</a></li><li><a href="#sec-18">نقص در مکانیسم های ورود چند مرحله ای</a></li><li><a href="#sec-19">ذخیره سازی ناامن اعتبارنامه ها</a></li><li><a href="#sec-20">ایمن کردن احراز هویت</a></li><li><a href="#sec-21">از اعتبارنامه های قوی استفاده کنید</a></li><li><a href="#sec-22">اعتبارنامه ها را مخفیانه اداره کنید</a></li><li><a href="#sec-23">اعتبارنامه ها را به درستی تأیید کنید</a></li><li><a href="#sec-24">جلوگیری از نشت اطلاعات</a><ul class="toc-sub"><li><a href="#sec-24-1">جلوگیری از حملات Brute-Force</a></li></ul></li><li><a href="#sec-25">جلوگیری از سوء استفاده از عملکرد تغییر رمز عبور</a></li><li><a href="#sec-26">جلوگیری از سوء استفاده از عملکرد بازیابی حساب</a></li><li><a href="#sec-27">ورود، نظارت و اطلاع رسانی</a></li><li><a href="#sec-28">خلاصه</a></li><li><a href="#sec-29">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>در ظاهر، احراز هویت از نظر مفهومی یکی از ساده‌ترین مکانیسم‌های امنیتی است که در برنامه‌های وب به کار می‌رود. در حالت معمولی، کاربر نام کاربری و رمز عبور خود را ارائه می‌کند و برنامه باید صحت این موارد را تأیید کند. اگر چنین است، به کاربر اجازه ورود می دهد.</p>
+<p>احراز هویت همچنین در قلب حفاظت برنامه در برابر حملات مخرب قرار دارد. این خط مقدم دفاع در برابر دسترسی غیرمجاز است. اگر مهاجم بتواند این دفاع ها را شکست دهد، اغلب کنترل کامل عملکرد برنامه و دسترسی نامحدود به داده های موجود در آن را به دست می آورد. بدون احراز هویت قوی که بتوان به آن تکیه کرد، هیچ یک از مکانیسم های اصلی امنیتی دیگر (مانند مدیریت جلسه و کنترل دسترسی) نمی تواند موثر باشد.</p>
+<p>در واقع، علیرغم سادگی ظاهری آن، ابداع یک تابع احراز هویت امن یک تجارت ظریف است. در برنامه‌های کاربردی وب دنیای واقعی، احراز هویت اغلب ضعیف‌ترین پیوند است که مهاجم را قادر می‌سازد تا دسترسی غیرمجاز به دست آورد. نویسندگان شمارش تعداد برنامه هایی را که ما اساساً به دلیل نقص های مختلف در منطق احراز هویت به خطر انداخته ایم، از دست داده اند.</p>
+<p>این فصل به طور مفصل به طیف گسترده ای از نقص های طراحی و پیاده سازی که معمولاً برنامه های کاربردی وب را مبتلا می کند نگاه می کند. اینها معمولاً به این دلیل به وجود می آیند که طراحان و توسعه دهندگان برنامه از پرسیدن یک سوال ساده کوتاهی می کنند: اگر یک مهاجم مکانیسم احراز هویت ما را هدف قرار دهد چه چیزی می تواند به دست آورد؟ در اکثر موارد، به محض اینکه این سوال به طور جدی از یک برنامه خاص پرسیده می شود، تعدادی آسیب پذیری احتمالی رخ می دهد که هر یک از آنها ممکن است برای شکستن برنامه کافی باشد.</p>
+<p>بسیاری از رایج‌ترین آسیب‌پذیری‌های احراز هویت، بی‌معنا هستند. هر کسی می‌تواند کلمات فرهنگ لغت را در فرم ورود تایپ کند تا رمزهای عبور معتبر را حدس بزند. در موارد دیگر، نقص‌های ظریف ممکن است در اعماق پردازش برنامه وجود داشته باشد که تنها پس از تجزیه و تحلیل دقیق مکانیزم ورود چند مرحله‌ای پیچیده قابل کشف و بهره‌برداری است. ما طیف کاملی از این حملات را شرح خواهیم داد، از جمله تکنیک‌هایی که موفق به شکستن اعتبار برخی از حیاتی‌ترین و قوی‌ترین برنامه‌های کاربردی وب روی کره زمین شده‌اند.</p>
+<h2 id="sec-1">فن آوری های احراز هویت</h2>
+<p>طیف گسترده ای از فناوری ها در هنگام پیاده سازی مکانیسم های احراز هویت در دسترس توسعه دهندگان برنامه های کاربردی وب هستند:</p>
+<ul><li><span class="li-text">احراز هویت مبتنی بر فرم های HTML</span></li><li><span class="li-text">مکانیسم های چند عاملی، مانند آنهایی که رمزهای عبور و نشانه های فیزیکی را ترکیب می کنند</span></li><li><span class="li-text">گواهینامه های SSL مشتری و/یا کارت های هوشمند</span></li><li><span class="li-text">احراز هویت اولیه و خلاصه HTTP</span></li><li><span class="li-text">احراز هویت یکپارچه ویندوز با استفاده از NTLM یا Kerberos</span></li><li><span class="li-text">خدمات احراز هویت</span></li></ul>
+<p>متداول‌ترین مکانیزم احراز هویت که توسط برنامه‌های کاربردی وب استفاده می‌شود، از فرم‌های HTML برای گرفتن نام کاربری و رمز عبور و ارسال آن‌ها به برنامه استفاده می‌کند. این مکانیسم بیش از 90٪ از برنامه هایی را که احتمالاً در اینترنت با آنها روبرو می شوید، تشکیل می دهد.</p>
+<p>در برنامه‌های کاربردی اینترنتی مهم‌تر از نظر امنیتی، مانند بانکداری آنلاین، این مکانیسم اساسی اغلب به چند مرحله گسترش می‌یابد و کاربر را ملزم می‌کند تا اعتبارنامه‌های اضافی مانند پین یا کاراکترهای انتخاب شده از یک کلمه مخفی را ارسال کند. فرم‌های HTML هنوز هم معمولاً برای گرفتن داده‌های مرتبط استفاده می‌شوند.</p>
+<p>در حیاتی ترین برنامه های کاربردی امنیتی، مانند بانکداری خصوصی برای افراد با ارزش بالا، مواجهه با مکانیسم های چند عاملی با استفاده از توکن های فیزیکی معمول است. این توکن‌ها معمولاً جریانی از رمزهای عبور یک‌باره تولید می‌کنند یا یک تابع چالش-پاسخ را بر اساس ورودی مشخص‌شده توسط برنامه انجام می‌دهند. از آنجایی که هزینه این فناوری در طول زمان کاهش می یابد، این احتمال وجود دارد که برنامه های کاربردی بیشتری از این نوع مکانیسم استفاده کنند. با این حال، بسیاری از این راه‌حل‌ها در واقع به تهدیداتی که برای آنها ابداع شده‌اند پاسخ نمی‌دهند - در درجه اول حملات فیشینگ و آنهایی که از تروجان‌های سمت مشتری استفاده می‌کنند.</p>
+<p>برخی از برنامه های کاربردی وب از گواهینامه های SSL سمت سرویس گیرنده یا مکانیسم های رمزنگاری که در کارت های هوشمند پیاده سازی شده اند استفاده می کنند. به دلیل هزینه های سربار مدیریت و توزیع این موارد، آنها معمولاً فقط در زمینه های امنیتی حیاتی استفاده می شوند که در آن پایگاه کاربر برنامه کوچک است، مانند VPN های مبتنی بر وب برای کارکنان اداری راه دور.</p>
+<p>مکانیسم های احراز هویت مبتنی بر HTTP (پایه، خلاصه و یکپارچه با ویندوز) به ندرت در اینترنت استفاده می شود. آنها معمولاً در محیط های اینترانتی که در آن کاربران داخلی سازمان با ارائه اعتبار شبکه یا دامنه معمولی خود به برنامه های کاربردی سازمانی دسترسی پیدا می کنند، مواجه می شوند. سپس برنامه این اعتبارنامه ها را با استفاده از یکی از این فناوری ها پردازش می کند.</p>
+<p>سرویس‌های احراز هویت شخص ثالث مانند پاسپورت مایکروسافت گاهی اوقات با آنها مواجه می‌شوند، اما در حال حاضر در مقیاس قابل توجهی مورد استفاده قرار نگرفته‌اند.</p>
+<p>بیشتر آسیب پذیری ها و حملاتی که در رابطه با احراز هویت ایجاد می شوند را می توان برای هر یک از فناوری های ذکر شده اعمال کرد. به دلیل تسلط بسیار زیاد احراز هویت مبتنی بر فرم‌های HTML، هر آسیب‌پذیری و حمله خاص را در آن زمینه توضیح خواهیم داد. در صورت لزوم، ما به تفاوت‌های خاص و روش‌های حمله مرتبط با سایر فناوری‌های موجود اشاره خواهیم کرد.</p>
+<h2 id="sec-2">اشکالات طراحی در مکانیزم های احراز هویت</h2>
+<p>عملکرد احراز هویت بیش از هر مکانیسم امنیتی دیگری که معمولاً در برنامه های کاربردی وب استفاده می شود، در معرض ضعف های طراحی است. حتی در مدل ظاهرا ساده و استاندارد که یک برنامه کاربردی کاربران را بر اساس نام کاربری و رمز عبور آنها احراز هویت می کند، کاستی در طراحی این مدل می تواند برنامه را در برابر دسترسی های غیرمجاز بسیار آسیب پذیر کند.</p>
+<h2 id="sec-3">رمزهای عبور بد</h2>
+<p>بسیاری از برنامه های کاربردی وب هیچ کنترلی بر روی کیفیت رمز عبور کاربران ندارند یا حداقل کنترل دارند. معمولاً با برنامه‌هایی مواجه می‌شویم که رمزهای عبور را مجاز می‌کنند:</p>
+<ul><li><span class="li-text">خیلی کوتاه یا خالی</span></li><li><span class="li-text">کلمات یا نام های رایج فرهنگ لغت</span></li><li><span class="li-text">همان نام کاربری</span></li><li><span class="li-text">هنوز روی یک مقدار پیش فرض تنظیم شده است</span></li></ul>
+<p>شکل 6-1 نمونه ای از قوانین کیفیت رمز عبور ضعیف را نشان می دهد. کاربران نهایی معمولاً آگاهی کمی از مسائل امنیتی نشان می دهند. از این رو، به احتمال زیاد برنامه‌ای که استانداردهای رمز عبور قوی را اعمال نمی‌کند، حاوی تعداد زیادی حساب کاربری با رمزهای عبور ضعیف باشد. مهاجم می تواند به راحتی این رمزهای عبور حساب را حدس بزند و به او اجازه دسترسی غیرمجاز به برنامه را بدهد.</p>
+<p class="fig-caption"><strong>شکل 6-1: برنامه ای که قوانین کیفیت رمز عبور ضعیف را اعمال می کند</strong></p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>سعی کنید قوانین مربوط به کیفیت رمز عبور را کشف کنید:</p></blockquote>
+<blockquote class="md-quote"><p>1. وب سایت را برای هرگونه توضیحی در مورد قوانین بررسی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>2. در صورت امکان ثبت نام خود، سعی کنید چندین اکانت را در آن ثبت کنید</p></blockquote>
+<blockquote class="md-quote"><p>انواع مختلف رمزهای عبور ضعیف برای کشف قوانین موجود.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر یک حساب کاربری را کنترل می کنید و تغییر رمز عبور امکان پذیر است، تلاش کنید</p></blockquote>
+<blockquote class="md-quote"><p>برای تغییر رمز عبور خود به مقادیر مختلف ضعیف</p></blockquote>
+<blockquote class="md-quote"><p>N O T E اگر قوانین کیفیت رمز عبور فقط از طریق سمت مشتری اجرا شود</p></blockquote>
+<blockquote class="md-quote"><p>ترولز، این خود یک مسئله امنیتی نیست، زیرا کاربران عادی همچنان خواهند بود</p></blockquote>
+<blockquote class="md-quote"><p>محافظت شده است. به طور معمول این یک تهدید برای امنیت یک برنامه کاربردی نیست</p></blockquote>
+<blockquote class="md-quote"><p>مهاجم می تواند رمز عبور ضعیفی را به خود اختصاص دهد.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/217/</code></pre></div>
+<h2 id="sec-4">ورود بی رحمانه-اجباری</h2>
+<p>عملکرد ورود به سیستم یک دعوت باز برای مهاجم ارائه می دهد تا سعی کند نام های کاربری و رمز عبور را حدس بزند و بنابراین دسترسی غیرمجاز به برنامه را به دست آورد. اگر برنامه به مهاجم اجازه دهد تا زمانی که رمز عبور صحیح را حدس بزند، تلاش های مکرر برای ورود به سیستم با گذرواژه های مختلف انجام دهد، حتی در برابر مهاجم آماتوری که به صورت دستی برخی از نام های کاربری و رمزهای عبور رایج را در مرورگر خود وارد می کند، بسیار آسیب پذیر است.</p>
+<p>به خطر انداختن اخیر سایت‌های پرمخاطب، دسترسی به صدها هزار رمز عبور واقعی را فراهم کرده است که در متن شفاف یا با استفاده از هش‌های بی‌رحمانه ذخیره شده‌اند. در اینجا محبوب ترین رمزهای عبور دنیای واقعی آمده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• password
+• website name
+• 12345678
+• qwerty
+• abc123
+• 111111
+• monkey
+• 12345
+• letmein</code></pre></div>
+<blockquote class="md-quote"><p>N O T E رمزهای عبور اداری ممکن است در واقع ضعیف تر از رمز عبور باشند</p></blockquote>
+<blockquote class="md-quote"><p>سیاست اجازه می دهد. ممکن است آنها قبل از اجرایی شدن خط مشی تنظیم شده باشند، یا آنها</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است از طریق برنامه یا رابط دیگری راه اندازی شده باشد.</p></blockquote>
+<p>در این شرایط، هر مهاجم جدی از تکنیک‌های خودکار برای تلاش برای حدس زدن رمزهای عبور، بر اساس فهرست‌های طولانی از مقادیر رایج استفاده می‌کند. با توجه به پهنای باند و قابلیت‌های پردازشی امروزی، می‌توان در هر دقیقه هزاران تلاش برای ورود از طریق یک کامپیوتر استاندارد و اتصال DSL انجام داد. حتی قوی ترین رمزهای عبور نیز در نهایت در این سناریو شکسته می شوند.</p>
+<p>تکنیک‌ها و ابزارهای مختلف برای استفاده از اتوماسیون در این راه به تفصیل در فصل 14 توضیح داده شده است. تلاش موفقیت آمیز ورود به سیستم را می توان به وضوح با تفاوت در کد پاسخ HTTP، طول پاسخ، و عدم وجود پیام "ورود نادرست" تشخیص داد.</p>
+<p>در برخی برنامه‌ها، کنترل‌های سمت سرویس گیرنده در تلاش برای جلوگیری از حملات حدس زدن رمز عبور استفاده می‌شوند. به عنوان مثال، یک برنامه ممکن است یک کوکی مانند faultlogins=1 تنظیم کند و پس از هر تلاش ناموفق آن را افزایش دهد. هنگامی که به آستانه مشخصی رسید، سرور این مورد را در کوکی ارسالی تشخیص می‌دهد و از پردازش تلاش برای ورود خودداری می‌کند. این نوع دفاع سمت سرویس گیرنده ممکن است از انجام یک حمله دستی تنها با استفاده از یک مرورگر جلوگیری کند، اما، البته، همانطور که در فصل 5 توضیح داده شد، می توان به راحتی از آن عبور کرد.</p>
+<p class="fig-caption"><strong>شکل 6-2: یک حمله موفق با حدس زدن رمز عبور</strong></p>
+<p>هنگامی که شمارنده ورود ناموفق در جلسه جاری نگه داشته می شود، تغییری در آسیب پذیری قبلی رخ می دهد. اگرچه ممکن است هیچ نشانه ای از این موضوع در سمت کلاینت وجود نداشته باشد، تنها کاری که مهاجم باید انجام دهد این است که یک جلسه جدید (مثلاً با نگه داشتن کوکی جلسه خود) به دست آورد و می تواند حمله حدس زدن رمز عبور خود را ادامه دهد.</p>
+<p>در نهایت، در برخی موارد، برنامه پس از تعداد مناسبی از ورود ناموفق، یک حساب هدفمند را قفل می کند. با این حال، به تلاش‌های اضافی برای ورود به سیستم با پیام‌هایی پاسخ می‌دهد که نشان می‌دهد (یا به مهاجم اجازه می‌دهد استنباط کند) آیا رمز عبور ارائه‌شده درست بوده است یا خیر. این بدان معنی است که مهاجم می تواند حمله حدس رمز عبور خود را انجام دهد حتی اگر حساب مورد نظر قفل شده باشد. اگر برنامه پس از تأخیر خاصی قفل حساب‌ها را به‌طور خودکار باز کند، مهاجم باید منتظر بماند تا این اتفاق بیفتد و سپس طبق معمول با رمز عبور کشف‌شده وارد سیستم شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. چندین تلاش برای ورود نامناسب برای حسابی که کنترل می کنید به صورت دستی ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>نظارت بر پیام های خطایی که دریافت می کنید</p></blockquote>
+<blockquote class="md-quote"><p>2. پس از حدود 10 بار ورود ناموفق، در صورتی که برنامه پیامی برگرداند</p></blockquote>
+<blockquote class="md-quote"><p>در مورد قفل حساب، سعی کنید به درستی وارد شوید. اگر این موفق شد، وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>احتمالاً هیچ سیاست قفل حساب وجود ندارد.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر حساب قفل شده است، تمرین را با استفاده از روش دیگری تکرار کنید</p></blockquote>
+<blockquote class="md-quote"><p>حساب کاربری این بار، اگر برنامه کوکی صادر کرد، از هر کوکی استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>تنها برای یک بار تلاش برای ورود به سیستم، و یک کوکی جدید برای هر زیر</p></blockquote>
+<blockquote class="md-quote"><p>تلاش برای ورود به سیستم</p></blockquote>
+<blockquote class="md-quote"><p>4. همچنین، اگر حساب قفل شده است، ببینید آیا ارسال پاس معتبر</p></blockquote>
+<blockquote class="md-quote"><p>کلمه باعث ایجاد تفاوت در رفتار برنامه در مقایسه با یک می شود</p></blockquote>
+<blockquote class="md-quote"><p>رمز عبور نامعتبر اگر چنین است، می‌توانید حتی یک حمله حدس رمز عبور را ادامه دهید</p></blockquote>
+<blockquote class="md-quote"><p>اگر حساب قفل شده باشد</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر هیچ حسابی را کنترل نمی کنید، سعی کنید یک کاربر معتبر را برشمارید.</p></blockquote>
+<blockquote class="md-quote"><p>نام (بخش بعدی را ببینید) و با استفاده از آن چندین لاگین بد ایجاد کنید.</p></blockquote>
+<blockquote class="md-quote"><p>برای هرگونه پیام خطا در مورد قفل شدن حساب نظارت کنید.</p></blockquote>
+<blockquote class="md-quote"><p>6. برای انجام یک حمله brute-force، ابتدا تفاوت در کاربرد را شناسایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>رفتار tion در پاسخ به ورود موفق و ناموفق. می توانید استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>این واقعیت برای تمایز بین موفقیت و شکست در طول دوره</p></blockquote>
+<blockquote class="md-quote"><p>حمله خودکار</p></blockquote>
+<blockquote class="md-quote"><p>7. فهرستی از نام های کاربری شمارش شده یا رایج و لیستی از نام های کاربری رایج را به دست آورید</p></blockquote>
+<blockquote class="md-quote"><p>رمزهای عبور از هر گونه اطلاعات به دست آمده در مورد قوانین کیفیت رمز عبور استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>لیست رمز عبور را طوری تنظیم کنید که از موارد آزمایشی اضافی جلوگیری شود.</p></blockquote>
+<blockquote class="md-quote"><p>8. از یک ابزار مناسب یا یک اسکریپت سفارشی برای ایجاد سریع درخواست های ورود استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از همه جایگشت های این نام های کاربری و رمز عبور. نظارت کنید</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ های سرور برای شناسایی تلاش های موفق ورود به سیستم. فصل 14</p></blockquote>
+<blockquote class="md-quote"><p>تکنیک ها و ابزارهای مختلف برای انجام سفارشی را به تفصیل شرح می دهد.</p></blockquote>
+<blockquote class="md-quote"><p>حملات ized با استفاده از اتوماسیون</p></blockquote>
+<blockquote class="md-quote"><p>9. اگر چندین نام کاربری را به طور همزمان هدف قرار می دهید، معمولاً ترجیح داده می شود</p></blockquote>
+<blockquote class="md-quote"><p>برای انجام این نوع حمله brute-force در یک وسعت و نه</p></blockquote>
+<blockquote class="md-quote"><p>روش اول عمق این شامل تکرار از طریق لیستی از رمزهای عبور است</p></blockquote>
+<blockquote class="md-quote"><p>(شروع با رایج ترین) و تلاش برای هر رمز عبور به نوبه خود</p></blockquote>
+<blockquote class="md-quote"><p>روی هر نام کاربری این رویکرد دو مزیت دارد. اول، شما کشف می کنید</p></blockquote>
+<blockquote class="md-quote"><p>حساب های دارای رمزهای عبور رایج سریع تر. دوم اینکه شما کمتر هستید</p></blockquote>
+<blockquote class="md-quote"><p>احتمالاً هرگونه دفاع قفل حساب را راه اندازی می کند، زیرا زمانی وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>تاخیر بین تلاش های متوالی با استفاده از هر حساب فردی.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/16/
+http://mdsec.net/auth/32/
+http://mdsec.net/auth/46/
+http://mdsec.net/auth/49/</code></pre></div>
+<h2 id="sec-5">پیغام های ناموفق</h2>
+<p>یک فرم ورود به سیستم معمولی از کاربر می خواهد که دو بخش از اطلاعات را وارد کند - نام کاربری و رمز عبور. برخی از برنامه ها به چندین مورد دیگر مانند تاریخ تولد، یک مکان به یاد ماندنی یا یک پین نیاز دارند.</p>
+<p>هنگامی که تلاش برای ورود به سیستم با شکست مواجه می شود، البته می توانید استنباط کنید که حداقل یک قسمت از اطلاعات نادرست بوده است. با این حال، اگر برنامه به شما بگوید کدام قسمت از اطلاعات نامعتبر است، می توانید از این رفتار برای کاهش قابل توجهی از اثربخشی مکانیسم ورود استفاده کنید.</p>
+<p>در ساده ترین حالت، جایی که یک ورود به سیستم نیاز به نام کاربری و رمز عبور دارد، یک برنامه ممکن است به تلاش ناموفق ورود با نشان دادن اینکه دلیل شکست نام کاربری ناشناخته یا رمز عبور اشتباه است، همانطور که در شکل 6-3 نشان داده شده است، پاسخ دهد.</p>
+<p class="fig-caption"><strong>شکل 6-3: پیام های ناموفق ورود به سیستم زمانی که یک نام کاربری معتبر حدس زده شده است.</strong></p>
+<p>در این مثال، می‌توانید از یک حمله خودکار برای تکرار فهرست بزرگی از نام‌های کاربری رایج استفاده کنید تا مشخص کنید کدام یک معتبر هستند. البته، نام‌های کاربری معمولاً یک راز تلقی نمی‌شوند (مثلاً هنگام ورود به سیستم پوشانده نمی‌شوند). با این حال، ارائه یک وسیله آسان برای مهاجم برای شناسایی نام‌های کاربری معتبر، احتمال اینکه او با توجه به زمان، مهارت و تلاش کافی، برنامه را به خطر بیاندازد، افزایش می‌دهد. فهرستی از نام های کاربری شمارش شده می تواند به عنوان مبنایی برای حملات بعدی مختلف، از جمله حدس زدن رمز عبور، حملات به داده ها یا جلسات کاربر، یا مهندسی اجتماعی استفاده شود.</p>
+<p>علاوه بر تابع ورود اولیه، شمارش نام کاربری می تواند در سایر اجزای مکانیسم احراز هویت ایجاد شود. در اصل، هر تابعی که در آن یک نام کاربری واقعی یا بالقوه ارسال می شود، می تواند برای این منظور مورد استفاده قرار گیرد. یکی از مکان هایی که معمولاً در آن شمارش نام کاربری یافت می شود، تابع ثبت نام کاربر است. اگر برنامه به کاربران جدید اجازه ثبت نام و تعیین نام کاربری خود را بدهد، اگر برنامه بخواهد از ثبت نام های کاربری تکراری جلوگیری کند، از شمارش نام کاربری تقریبا غیرممکن است. مکان های دیگری که گاهی اوقات شمارش نام کاربری در آنها یافت می شود، عملکردهای تغییر رمز عبور و رمز عبور فراموش شده است، همانطور که در ادامه این فصل توضیح داده شد.</p>
+<blockquote class="md-quote"><p>N O T E بسیاری از مکانیسم های احراز هویت نام های کاربری را آشکار می کنند.</p></blockquote>
+<blockquote class="md-quote"><p>به طور صریح یا آشکار در یک حساب ایمیل وب، نام کاربری اغلب ایمیل است</p></blockquote>
+<blockquote class="md-quote"><p>آدرس، که از نظر طراحی دانش رایج است. بسیاری از سایت های دیگر افشا می کنند</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری در برنامه بدون در نظر گرفتن مزیت این</p></blockquote>
+<blockquote class="md-quote"><p>به مهاجم اعطا می کند یا نام های کاربری را به گونه ای تولید می کند که قابل پیش بینی باشد</p></blockquote>
+<blockquote class="md-quote"><p>(به عنوان مثال، user1842، user1843، و غیره).</p></blockquote>
+<p>در مکانیسم‌های پیچیده‌تر ورود، جایی که یک برنامه کاربردی از کاربر می‌خواهد چندین بخش از اطلاعات را ارسال کند، یا از طریق چندین مرحله پیش برود، پیام‌های ناموفق یا دیگر متمایزکننده‌ها می‌توانند مهاجم را قادر سازند تا هر مرحله از فرآیند ورود را به نوبه خود هدف قرار دهد و احتمال دسترسی غیرمجاز را افزایش دهد.</p>
+<blockquote class="md-quote"><p>N O T E این آسیب پذیری ممکن است به روش های ظریف تری نسبت به آنچه در اینجا نشان داده شده است ایجاد شود.</p></blockquote>
+<blockquote class="md-quote"><p>حتی اگر پیام های خطا در پاسخ به یک نام کاربری معتبر و نامعتبر برگردد</p></blockquote>
+<blockquote class="md-quote"><p>از نظر ظاهری مشابه هستند، ممکن است تفاوت های کوچکی بین آنها وجود داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>برای شمارش نام های کاربری معتبر استفاده شود. به عنوان مثال، اگر مسیرهای کد متعدد</p></blockquote>
+<blockquote class="md-quote"><p>در برنامه پیام شکست "همان" را برگردانید، ممکن است جزئی وجود داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>تفاوت های چاپی بین هر نمونه از پیام. در برخی موارد،</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ های برنامه ممکن است روی صفحه یکسان باشند، اما دارای تفاوت های ظریف هستند</p></blockquote>
+<blockquote class="md-quote"><p>منابع پنهان در منبع HTML، مانند نظرات یا تفاوت های طرح. اگر</p></blockquote>
+<blockquote class="md-quote"><p>هیچ وسیله آشکاری برای برشمردن نام های کاربری خود را ارائه نمی دهد، شما باید انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>مقایسه ای نزدیک از پاسخ های برنامه به نام های کاربری معتبر و نامعتبر.</p></blockquote>
+<blockquote class="md-quote"><p>می توانید از ابزار Comparer در Burp Suite برای تجزیه و تحلیل خودکار استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>و همانطور که نشان داده شده است، تفاوت بین دو پاسخ برنامه را برجسته کنید</p></blockquote>
+<blockquote class="md-quote"><p>در شکل 6-4. این به شما کمک می کند تا سریعاً اعتبار نام کاربری را تشخیص دهید</p></blockquote>
+<blockquote class="md-quote"><p>منجر به هر گونه تفاوت سیستماتیک در پاسخ های برنامه می شود.</p></blockquote>
+<p class="fig-caption"><strong>شکل 6-4: شناسایی تفاوت های ظریف در پاسخ های برنامه با استفاده از Burp Comparer</strong></p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر قبلاً یک نام کاربری معتبر می‌دانید (به عنوان مثال، یک حساب کاربری شما</p></blockquote>
+<blockquote class="md-quote"><p>کنترل)، یک ورود به سیستم را با استفاده از این نام کاربری و رمز عبور نادرست ارسال کنید،</p></blockquote>
+<blockquote class="md-quote"><p>و ورود دیگری با استفاده از یک نام کاربری تصادفی.</p></blockquote>
+<blockquote class="md-quote"><p>2. تمام جزئیات پاسخ های سرور به هر تلاش برای ورود را ضبط کنید.</p></blockquote>
+<blockquote class="md-quote"><p>از جمله کد وضعیت، هرگونه تغییر مسیر، اطلاعات نمایش داده شده در</p></blockquote>
+<blockquote class="md-quote"><p>صفحه نمایش، و هر گونه تفاوت پنهان در منبع صفحه HTML. از خود استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>رهگیری پروکسی برای حفظ یک تاریخچه کامل از تمام ترافیک به و از آن</p></blockquote>
+<blockquote class="md-quote"><p>سرور</p></blockquote>
+<blockquote class="md-quote"><p>3. سعی کنید هر گونه تفاوت آشکار یا ظریف در سرور را کشف کنید</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ به دو تلاش برای ورود به سیستم.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر این کار انجام نشد، تمرین را در هر جایی از برنامه تکرار کنید</p></blockquote>
+<blockquote class="md-quote"><p>یک نام کاربری می تواند ارسال شود (به عنوان مثال، خود ثبت نام، رمز عبور</p></blockquote>
+<blockquote class="md-quote"><p>تغییر، و رمز عبور فراموش شده).</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر تفاوتی در پاسخ های سرور به معتبر و نامعتبر تشخیص داده شود</p></blockquote>
+<blockquote class="md-quote"><p>نام های کاربری، لیستی از نام های کاربری رایج را به دست آورید. از یک اسکریپت سفارشی استفاده کنید یا</p></blockquote>
+<blockquote class="md-quote"><p>ابزار خودکار برای ارسال سریع هر نام کاربری و فیلتر کردن پاسخ ها</p></blockquote>
+<blockquote class="md-quote"><p>که نشان دهنده معتبر بودن نام کاربری است (به فصل 14 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>6. قبل از شروع تمرین شمارش، بررسی کنید که آیا برنامه کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>cation هر گونه قفل حساب را پس از تعداد معینی از ورود ناموفق انجام می دهد</p></blockquote>
+<blockquote class="md-quote"><p>تلاش ها (به بخش قبل مراجعه کنید). اگر چنین است، مطلوب است که خود را طراحی کنید</p></blockquote>
+<blockquote class="md-quote"><p>با در نظر گرفتن این واقعیت به شمارش حمله کنید. به عنوان مثال، اگر برنامه</p></blockquote>
+<blockquote class="md-quote"><p>به شما فقط سه تلاش ناموفق برای ورود با هر حساب داده شده، شما را می دهد</p></blockquote>
+<blockquote class="md-quote"><p>برای هر نام کاربری که کشف می کنید، خطر "هدر رفتن" یکی از این موارد را دارید</p></blockquote>
+<blockquote class="md-quote"><p>از طریق شمارش خودکار بنابراین، هنگام انجام ennu-</p></blockquote>
+<blockquote class="md-quote"><p>حمله meration، با هر ورود یک رمز عبور دور از ذهن ارسال نکنید</p></blockquote>
+<blockquote class="md-quote"><p>تلاش درعوض، یک رمز عبور مشترک مانند pass- ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>word1 یا خود نام کاربری به عنوان رمز عبور. اگر رمز عبور قوانین کیفیت</p></blockquote>
+<blockquote class="md-quote"><p>ضعیف هستند، به احتمال زیاد برخی از لاگین‌هایی که تلاش کرده‌اید انجام دهید، بسیار زیاد است</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان بخشی از تمرین شمارش شما موفق خواهد شد و هر دو را فاش خواهد کرد</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری و رمز عبور در یک ضربه برای تنظیم فیلد رمز عبور به</p></blockquote>
+<blockquote class="md-quote"><p>همان نام کاربری باشد، می‌توانید از حمله “battering ram” استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>حالت در Burp Intruder برای وارد کردن محموله یکسان در چندین موقعیت</p></blockquote>
+<blockquote class="md-quote"><p>درخواست ورود شما</p></blockquote>
+<p>حتی اگر پاسخ‌های یک برنامه به تلاش‌های ورود به سیستم حاوی نام‌های کاربری معتبر و نامعتبر از هر نظر ذاتی یکسان باشد، ممکن است همچنان بتوان نام‌های کاربری را بر اساس زمان صرف شده برای پاسخگویی به درخواست ورود به سیستم برشمرد. برنامه‌ها اغلب پردازش‌های پشتیبان بسیار متفاوتی را در درخواست ورود انجام می‌دهند، بسته به اینکه آیا نام کاربری معتبری دارد یا خیر. به عنوان مثال، زمانی که یک نام کاربری معتبر ارسال می‌شود، برنامه ممکن است جزئیات کاربر را از یک پایگاه داده پشتیبان بازیابی کند، پردازش‌های مختلفی را روی این جزئیات انجام دهد (مثلاً بررسی کند که آیا حساب منقضی شده است)، و سپس رمز عبور (که ممکن است شامل یک الگوریتم هش پرمصرف منابع باشد) را قبل از بازگرداندن یک پیام عمومی در صورت نادرست بودن رمز عبور تأیید کند. تفاوت زمان بین این دو پاسخ ممکن است زمانی که فقط با یک مرورگر کار می کنید برای تشخیص خیلی ظریف باشد، اما یک ابزار خودکار ممکن است بتواند بین آنها تمایز قائل شود. حتی اگر نتایج چنین تمرینی حاوی نسبت زیادی از موارد مثبت کاذب باشد، باز هم بهتر است فهرستی متشکل از 100 نام کاربری داشته باشیم که تقریباً 50 درصد آنها معتبر هستند تا لیستی از 10000 نام کاربری که تقریباً 0.5 درصد آنها معتبر هستند. برای توضیح دقیق نحوه شناسایی و استفاده از این نوع تفاوت زمان برای استخراج اطلاعات از برنامه، به فصل 15 مراجعه کنید.</p>
+<blockquote class="md-quote"><p>T I P علاوه بر خود عملکرد ورود، ممکن است منابع دیگری نیز وجود داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی که در آن می توانید نام های کاربری معتبری را بدست آورید. تمام کد منبع را مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>نظرات کشف شده در طول نقشه برداری برنامه (به فصل 4 مراجعه کنید) برای شناسایی</p></blockquote>
+<blockquote class="md-quote"><p>هر نام کاربری آشکار هر گونه آدرس ایمیل توسعه دهندگان یا سایر پرسنل</p></blockquote>
+<blockquote class="md-quote"><p>در داخل سازمان ممکن است نام های کاربری معتبر، به طور کامل یا فقط کاربر وجود داشته باشد.</p></blockquote>
+<blockquote class="md-quote"><p>پیشوند خاص هر گونه عملکرد ورود به سیستم در دسترس ممکن است نام های کاربری را فاش کند.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/53/
+http://mdsec.net/auth/59/
+http://mdsec.net/auth/70/
+http://mdsec.net/auth/81/
+http://mdsec.net/auth/167/</code></pre></div>
+<h2 id="sec-6">انتقال آسیب پذیر اعتبارنامه ها</h2>
+<p>اگر یک برنامه کاربردی از یک اتصال HTTP رمزگذاری نشده برای انتقال اعتبار ورود استفاده کند، یک استراق سمع که در موقعیت مناسبی در شبکه قرار دارد، البته می تواند آنها را رهگیری کند. بسته به موقعیت مکانی کاربر، استراق سمع کنندگان بالقوه ممکن است ساکن باشند:</p>
+<ul><li><span class="li-text">در شبکه محلی کاربر</span></li><li><span class="li-text">در بخش فناوری اطلاعات کاربر</span></li><li><span class="li-text">در ISP کاربر</span></li><li><span class="li-text">در ستون فقرات اینترنت</span></li><li><span class="li-text">در داخل ISP میزبان برنامه</span></li><li><span class="li-text">در بخش فناوری اطلاعات که برنامه را مدیریت می کند</span></li></ul>
+<blockquote class="md-quote"><p>N O T E هر یک از این مکان ها ممکن است توسط پرسنل مجاز اشغال شود اما</p></blockquote>
+<blockquote class="md-quote"><p>همچنین به طور بالقوه توسط یک مهاجم خارجی که موارد مربوطه را به خطر انداخته است</p></blockquote>
+<blockquote class="md-quote"><p>زیرساخت ها از طریق روش های دیگر حتی اگر واسطه ها در یک سطح</p></blockquote>
+<blockquote class="md-quote"><p>اعتقاد بر این است که شبکه ticular قابل اعتماد است، استفاده از حمل و نقل ایمن ایمن تر است</p></blockquote>
+<blockquote class="md-quote"><p>مکانیسم هایی هنگام ارسال داده های حساس از روی آن</p></blockquote>
+<p>حتی اگر ورود به سیستم از طریق HTTPS انجام شود، اگر برنامه به روشی ناامن از آنها استفاده کند، ممکن است اعتبارنامه ها همچنان برای اشخاص غیرمجاز افشا شود:</p>
+<ul><li><span class="li-text">اگر اعتبارنامه‌ها به‌عنوان پارامترهای رشته پرس و جو منتقل شوند، بر خلاف متن درخواست POST، ممکن است در مکان‌های مختلفی مانند تاریخچه مرورگر کاربر، در گزارش‌های وب سرور و در گزارش‌های هر پروکسی معکوس استفاده شده در زیرساخت میزبانی ثبت شوند. اگر یک مهاجم موفق شود هر یک از این منابع را به خطر بیندازد، ممکن است بتواند با گرفتن اطلاعات کاربری ذخیره شده در آن، امتیازات را افزایش دهد.</span></li><li><span class="li-text">اگرچه اکثر برنامه های کاربردی وب از بدنه درخواست POST برای ارسال خود فرم ورود به HTML استفاده می کنند، به طور شگفت انگیزی مشاهده می شود که درخواست ورود از طریق یک تغییر مسیر به یک URL دیگر با همان اعتبارنامه هایی که به عنوان پارامترهای رشته پرس و جو ارسال می شود، انجام می شود. اینکه چرا توسعه‌دهندگان برنامه انجام این پرش‌ها را ضروری می‌دانند، مشخص نیست، اما پس از انتخاب برای انجام این کار، پیاده‌سازی آنها به‌عنوان تغییر مسیر 302 به یک URL آسان‌تر از درخواست‌های POST با استفاده از فرم دوم HTML ارسال شده از طریق جاوا اسکریپت است.</span></li><li><span class="li-text">برنامه‌های کاربردی وب گاهی اوقات اعتبار کاربر را در کوکی‌ها ذخیره می‌کنند، معمولاً برای پیاده‌سازی مکانیزم‌های طراحی ضعیف برای ورود، تغییر رمز عبور، «مرا به خاطر بسپار» و غیره. این اعتبارنامه‌ها از طریق حملاتی که کوکی‌های کاربر را به خطر می‌اندازند و در مورد کوکی‌های دائمی، توسط هر کسی که به سیستم فایل محلی مشتری دسترسی پیدا می‌کند، آسیب‌پذیر است. حتی اگر اعتبارنامه‌ها رمزگذاری شده باشند، مهاجم همچنان می‌تواند به سادگی کوکی را دوباره پخش کند و بنابراین به عنوان کاربر بدون اطلاع از اعتبار خود وارد سیستم شود. فصل‌های 12 و 13 روش‌های مختلفی را توضیح می‌دهند که مهاجم می‌تواند سایر کاربران را برای گرفتن کوکی‌های آنها هدف قرار دهد.</span></li></ul>
+<p>بسیاری از برنامه ها از HTTP برای نواحی احراز هویت نشده برنامه استفاده می کنند و در نقطه ورود به HTTPS تغییر می کنند. در این صورت، مکان صحیح تغییر به HTTPS زمانی است که صفحه ورود به سیستم در مرورگر بارگیری می‌شود و کاربر را قادر می‌سازد تا قبل از وارد کردن اعتبار، صحت صفحه را تأیید کند. با این حال، معمولاً با برنامه‌هایی مواجه می‌شویم که خود صفحه ورود را با استفاده از HTTP بارگیری می‌کنند و سپس در نقطه‌ای که اعتبارنامه‌ها ارسال می‌شود به HTTPS سوئیچ می‌کنند. این ناامن است، زیرا کاربر نمی تواند صحت خود صفحه ورود را تأیید کند و بنابراین هیچ اطمینانی ندارد که اعتبارنامه ها به صورت ایمن ارسال می شوند. یک مهاجم با موقعیت مناسب می‌تواند صفحه ورود را رهگیری کرده و تغییر دهد، و URL هدف فرم ورود را برای استفاده از HTTP تغییر دهد. زمانی که یک کاربر زیرک متوجه شود که اعتبارنامه ها با استفاده از HTTP ارسال شده است، آنها در معرض خطر قرار خواهند گرفت.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. ورود موفقیت آمیزی را همزمان با نظارت بر ترافیک در هر دو جهت انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>بین مشتری و سرور</p></blockquote>
+<blockquote class="md-quote"><p>2. هر موردی که در آن اعتبارنامه در هر یک از آنها مخابره شده است را شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>جهت می توانید قوانین رهگیری را در پروکسی رهگیری خود تنظیم کنید تا پرچم گذاری شود</p></blockquote>
+<blockquote class="md-quote"><p>پیام های حاوی رشته های خاص (به فصل 20 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر نمونه‌هایی یافت شد که اعتبارنامه‌ها در یک URL ارسال شده باشد</p></blockquote>
+<blockquote class="md-quote"><p>رشته پرس و جو یا به عنوان یک کوکی، یا از سرور به سرور منتقل می شوند</p></blockquote>
+<blockquote class="md-quote"><p>مشتری، درک کنید که چه اتفاقی در حال رخ دادن است، و سعی کنید مشخص کنید که چه هدفی دارد</p></blockquote>
+<blockquote class="md-quote"><p>توسعه دهندگان برنامه در حال تلاش برای رسیدن به. سعی کنید هر کدام را پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>به این معنی است که یک مهاجم ممکن است با منطق برنامه تداخل کند</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سایر کاربران را به خطر بیاندازد.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر هر گونه اطلاعات حساس از طریق یک کانال رمزگذاری نشده مخابره شود،</p></blockquote>
+<blockquote class="md-quote"><p>این البته در برابر رهگیری آسیب پذیر است.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر هیچ موردی از اعتبار واقعی که به صورت ناامن مخابره نشده است، شناسایی نشود.</p></blockquote>
+<blockquote class="md-quote"><p>به هر داده ای که به نظر می رسد کدگذاری شده است، توجه زیادی داشته باشید</p></blockquote>
+<blockquote class="md-quote"><p>مبهم اگر این شامل داده های حساس باشد، ممکن است امکان معکوس کردن</p></blockquote>
+<blockquote class="md-quote"><p>مهندسی الگوریتم مبهم سازی</p></blockquote>
+<blockquote class="md-quote"><p>6. اگر اعتبارنامه با استفاده از HTTPS ارسال شده باشد اما فرم ورود بارگیری شده باشد</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از HTTP، برنامه در برابر حمله انسان در وسط آسیب پذیر است،</p></blockquote>
+<blockquote class="md-quote"><p>که ممکن است برای گرفتن اعتبار استفاده شود.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/88/
+http://mdsec.net/auth/90/
+http://mdsec.net/auth/97/</code></pre></div>
+<h2 id="sec-7">قابلیت تغییر رمز عبور</h2>
+<p>با کمال تعجب، بسیاری از برنامه های کاربردی وب هیچ راهی برای تغییر رمز عبور خود در اختیار کاربران قرار نمی دهند. با این حال، این قابلیت برای یک مکانیسم احراز هویت به خوبی طراحی شده به دو دلیل ضروری است:</p>
+<ul><li><span class="li-text">تغییر اجباری دوره ای رمز عبور، تهدید به خطر افتادن رمز عبور را کاهش می دهد. پنجره ای را کاهش می دهد که در آن رمز عبور داده شده می تواند در یک حمله حدس زدن هدف قرار گیرد. همچنین پنجره ای را کاهش می دهد که در آن رمز عبور در معرض خطر بدون شناسایی توسط مهاجم قابل استفاده است.</span></li><li><span class="li-text">کاربرانی که گمان می‌کنند رمز عبور آنها ممکن است به خطر بیفتد، باید بتوانند به سرعت رمز عبور خود را تغییر دهند تا خطر استفاده غیرمجاز را کاهش دهند.</span></li></ul>
+<p>اگرچه این بخشی ضروری از یک مکانیزم احراز هویت موثر است، عملکرد تغییر رمز عبور اغلب به دلیل طراحی آسیب پذیر است. آسیب‌پذیری‌هایی که عمداً در عملکرد ورود به سیستم اصلی اجتناب می‌شوند، اغلب در عملکرد تغییر رمز عبور دوباره ظاهر می‌شوند. بسیاری از عملکردهای تغییر رمز عبور برنامه های وب بدون احراز هویت قابل دسترسی هستند و موارد زیر را انجام می دهند:</p>
+<ul><li><span class="li-text">یک پیام خطای کامل ارائه دهید که نشان می دهد نام کاربری درخواستی معتبر است یا خیر.</span></li><li><span class="li-text">حدس‌های نامحدود فیلد «گذرواژه موجود» را مجاز کنید.</span></li><li><span class="li-text">بررسی کنید که آیا فیلدهای «گذرواژه جدید» و «تأیید گذرواژه جدید» تنها پس از تأیید رمز عبور موجود دارای ارزش یکسانی هستند یا خیر، در نتیجه به حمله اجازه می‌دهد تا رمز عبور موجود را به صورت غیرتهاجمی کشف کند.</span></li></ul>
+<p>یک تابع تغییر رمز عبور معمولی شامل یک درخت تصمیم منطقی نسبتاً بزرگ است. برنامه باید کاربر را شناسایی کند، رمز عبور موجود ارائه شده را تأیید کند، با هرگونه دفاع قفل حساب ادغام شود، رمزهای عبور جدید ارائه شده را با یکدیگر و بر اساس قوانین کیفیت رمز عبور مقایسه کند، و هرگونه شرایط خطا را به روشی مناسب به کاربر بازگرداند. به همین دلیل، توابع تغییر رمز عبور اغلب حاوی نقص‌های منطقی ظریفی هستند که می‌توانند برای براندازی کل مکانیسم مورد سوء استفاده قرار گیرند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر گونه قابلیت تغییر رمز عبور را در برنامه شناسایی کنید. اگر</p></blockquote>
+<blockquote class="md-quote"><p>این به صراحت از محتوای منتشر شده پیوند داده نشده است، ممکن است هنوز هم لازم باشد-</p></blockquote>
+<blockquote class="md-quote"><p>ذکر شده است. فصل 4 تکنیک های مختلف برای کشف پنهان ها را توضیح می دهد</p></blockquote>
+<blockquote class="md-quote"><p>محتوای درون یک اپلیکیشن</p></blockquote>
+<blockquote class="md-quote"><p>2. درخواست های مختلفی برای تابع تغییر رمز عبور با استفاده از نامعتبر ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام‌های کاربری، گذرواژه‌های موجود نامعتبر، و «رمز عبور جدید» نامناسب</p></blockquote>
+<blockquote class="md-quote"><p>و مقادیر «تأیید رمز عبور جدید».</p></blockquote>
+<blockquote class="md-quote"><p>3. سعی کنید هر رفتاری را که می توان برای شمارش نام کاربری استفاده کرد، شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>یا حملات brute-force (همانطور که در "ورود به اجبار" و</p></blockquote>
+<blockquote class="md-quote"><p>بخش های "پیام های شکست کامل").</p></blockquote>
+<blockquote class="md-quote"><p>T I P اگر فرم تغییر رمز عبور فقط توسط کاربران احراز هویت شده قابل دسترسی باشد</p></blockquote>
+<blockquote class="md-quote"><p>و حاوی فیلد نام کاربری نیست، ممکن است همچنان بتوان آن را تهیه کرد</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری دلخواه فرم ممکن است نام کاربری را در یک فیلد مخفی ذخیره کند که</p></blockquote>
+<blockquote class="md-quote"><p>به راحتی قابل تغییر است. اگر نه، سعی کنید یک پارامتر اضافی حاوی</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری را با استفاده از همان نام پارامتری که در main استفاده می شود، وارد کنید</p></blockquote>
+<blockquote class="md-quote"><p>فرم ورود این ترفند گاهی اوقات موفق می شود نام کاربری را نادیده بگیرد</p></blockquote>
+<blockquote class="md-quote"><p>کاربر فعلی، به شما این امکان را می‌دهد که اعتبار سایر کاربران را حتی به زور بی‌رحمانه کنید</p></blockquote>
+<blockquote class="md-quote"><p>زمانی که در ورود اصلی این امکان وجود ندارد.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/104/
+http://mdsec.net/auth/117/
+http://mdsec.net/auth/120/
+http://mdsec.net/auth/125/
+http://mdsec.net/auth/129/
+http://mdsec.net/auth/135/</code></pre></div>
+<h2 id="sec-8">عملکرد رمز فراموش شده</h2>
+<p>مانند عملکرد تغییر رمز عبور، مکانیسم‌های بازیابی از وضعیت رمز فراموش شده اغلب مشکلاتی را ایجاد می‌کنند که ممکن است در عملکرد ورود به سیستم اصلی اجتناب شود، مانند شمارش نام کاربری.</p>
+<p>علاوه بر این طیف از نقص‌ها، ضعف‌های طراحی در توابع رمز فراموش شده اغلب این را به ضعیف‌ترین پیوندی برای حمله به منطق کلی احراز هویت برنامه تبدیل می‌کند. چندین نوع ضعف طراحی را اغلب می توان یافت:</p>
+<ul><li><span class="li-text">عملکرد رمز فراموش شده اغلب شامل ارائه یک چالش ثانویه به جای ورود اصلی به کاربر است، همانطور که در شکل 6-5 نشان داده شده است. پاسخ دادن به این چالش اغلب برای مهاجم بسیار ساده تر از تلاش برای حدس زدن رمز عبور کاربر است. سؤالات مربوط به نام دختر، تاریخ های به یاد ماندنی، رنگ های مورد علاقه و موارد مشابه، معمولاً دارای مجموعه بسیار کوچکتری از پاسخ های بالقوه نسبت به مجموعه رمزهای عبور احتمالی هستند. علاوه بر این، آنها اغلب به اطلاعاتی مربوط می شوند که به طور عمومی شناخته شده است یا یک مهاجم مصمم می تواند با تلاش اندکی کشف کند.</span></li></ul>
+<p class="fig-caption"><strong>شکل 6-5: چالش ثانویه مورد استفاده در عملکرد بازیابی حساب</strong></p>
+<p>در بسیاری از موارد، برنامه به کاربران اجازه می دهد تا چالش بازیابی رمز عبور و پاسخ خود را در حین ثبت نام تنظیم کنند. کاربران تمایل دارند چالش‌های بسیار ناامن را تنظیم کنند، احتمالاً با این فرض غلط که تنها آنها هرگز با آنها روبرو خواهند شد. یک مثال این است که "آیا من صاحب قایق هستم؟" در این شرایط، مهاجمی که می‌خواهد دسترسی پیدا کند، می‌تواند از یک حمله خودکار برای تکرار فهرستی از نام‌های کاربری شمارش شده یا رایج استفاده کند، همه چالش‌های بازیابی رمز عبور را ثبت کند و آن‌هایی را که به‌راحتی قابل حدس زدن به نظر می‌رسند انتخاب کند. (برای تکنیک های مربوط به نحوه گرفتن این نوع داده ها در یک حمله اسکریپت، به فصل 14 مراجعه کنید.)</p>
+<ul><li><span class="li-text">مانند عملکرد تغییر رمز عبور، توسعه دهندگان برنامه معمولاً امکان پاسخگویی به چالش بازیابی رمز عبور را نادیده می گیرند، حتی زمانی که این حمله را در صفحه ورود اصلی مسدود می کنند. اگر برنامه ای اجازه تلاش های نامحدود برای پاسخ به چالش های بازیابی رمز عبور را بدهد، به احتمال زیاد توسط یک مهاجم مصمم به خطر می افتد.</span></li><li><span class="li-text">در برخی از برنامه ها، چالش بازیابی با یک رمز عبور ساده "اشاره" جایگزین می شود که توسط کاربران در هنگام ثبت نام پیکربندی می شود. کاربران معمولاً نکات بسیار واضحی را تنظیم می‌کنند، شاید حتی یکی از آنها که با رمز عبور یکسان باشد، با این فرض نادرست که فقط آنها می‌توانند آنها را ببینند. باز هم، یک مهاجم با لیستی از نام های کاربری رایج یا شمارش شده می تواند به راحتی تعداد زیادی از نکات رمز عبور را ثبت کند و سپس شروع به حدس زدن کند.</span></li><li><span class="li-text">مکانیسمی که توسط آن یک برنامه به کاربران امکان می دهد پس از پاسخ صحیح به یک چالش، کنترل حساب خود را دوباره به دست آورند، اغلب آسیب پذیر است. یکی از ابزارهای مطمئن برای اجرای این امر، ارسال یک URL بازیابی منحصر به فرد، غیرقابل حدس زدن و با محدودیت زمانی به آدرس ایمیلی است که کاربر در هنگام ثبت نام ارائه کرده است. بازدید از این URL در عرض چند دقیقه، کاربر را قادر می‌سازد تا رمز عبور جدیدی تنظیم کند. با این حال، مکانیسم های دیگری برای بازیابی حساب اغلب با طراحی ناامن مواجه می شوند:</span></li><li><span class="li-text">برخی از برنامه‌ها پس از تکمیل موفقیت‌آمیز یک چالش، رمز عبور فراموش شده موجود را برای کاربر فاش می‌کنند و مهاجم را قادر می‌سازد تا بدون هیچ خطری برای شناسایی توسط مالک، از حساب کاربری به‌طور نامحدود استفاده کند. حتی اگر مالک حساب متعاقباً رمز عبور داده شده را تغییر دهد، مهاجم می تواند به سادگی همان چالش را برای به دست آوردن رمز عبور جدید تکرار کند.</span></li><li><span class="li-text">برخی از برنامه‌ها بلافاصله پس از انجام موفقیت‌آمیز چالش، کاربر را وارد یک جلسه تأیید اعتبار می‌کنند و دوباره به مهاجم این امکان را می‌دهند که بدون شناسایی و بدون نیاز به دانستن رمز عبور کاربر، به‌طور نامحدود از حساب کاربری استفاده کند.</span></li><li><span class="li-text">برخی از برنامه‌ها از مکانیزم ارسال URL بازیابی منحصربه‌فرد استفاده می‌کنند، اما آن را به آدرس ایمیلی که کاربر در زمان تکمیل چالش مشخص کرده است، ارسال می‌کند. این امر مطلقاً هیچ امنیت بیشتری را برای فرآیند بازیابی به جز ثبت آدرس ایمیل استفاده شده توسط مهاجم ارائه نمی دهد.</span></li></ul>
+<blockquote class="md-quote"><p>T I P حتی اگر برنامه یک فیلد روی صفحه را برای شما فراهم نمی کند تا</p></blockquote>
+<blockquote class="md-quote"><p>یک آدرس ایمیل برای دریافت URL بازیابی وارد کنید، برنامه ممکن است ارسال کند</p></blockquote>
+<blockquote class="md-quote"><p>آدرس را از طریق یک فیلد فرم مخفی یا کوکی. این یک فرصت مضاعف است:</p></blockquote>
+<blockquote class="md-quote"><p>می توانید آدرس ایمیل کاربری را که به خطر انداخته اید و شما را کشف کنید</p></blockquote>
+<blockquote class="md-quote"><p>می توانید مقدار آن را برای دریافت URL بازیابی در آدرسی که انتخاب می کنید تغییر دهید.</p></blockquote>
+<ul><li><span class="li-text">برخی از برنامه ها به کاربران این امکان را می دهند که ارزش رمز عبور خود را مستقیماً پس از انجام موفقیت آمیز چالش بازنشانی کنند و هیچ اعلان ایمیلی برای کاربر ارسال نکنند. این بدان معنی است که تا زمانی که مالک مجدداً اقدام به ورود به سیستم نکند، به خطر انداختن یک حساب توسط یک مهاجم متوجه نخواهد شد. حتی اگر مالک فرض کند که رمز عبور خود را فراموش کرده است و بنابراین آن را به همان روش بازنشانی می کند، ممکن است مورد توجه قرار نگیرد. مهاجمی که به سادگی می‌خواهد به برنامه دسترسی داشته باشد، می‌تواند حساب کاربری دیگری را برای مدتی در معرض خطر قرار دهد و بنابراین می‌تواند به طور نامحدود از برنامه استفاده کند.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر گونه عملکرد رمز عبور فراموش شده را در برنامه شناسایی کنید. اگر</p></blockquote>
+<blockquote class="md-quote"><p>این به صراحت از محتوای منتشر شده پیوند داده نشده است، ممکن است هنوز هم لازم باشد-</p></blockquote>
+<blockquote class="md-quote"><p>ذکر شده است (به فصل 4 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>2. نحوه عملکرد عملکرد رمز عبور فراموش شده را با انجام a</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از حسابی که شما کنترل می‌کنید، مسیر را کامل کنید.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر مکانیسم از چالش استفاده می کند، تعیین کنید که آیا کاربران می توانند یا را تنظیم کنند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>چالش و پاسخ خود را انتخاب کنید. اگر چنین است، از فهرستی از یا برشمرده شده استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام‌های کاربری رایج برای جمع‌آوری فهرستی از چالش‌ها و بررسی آن برای هر کدام</p></blockquote>
+<blockquote class="md-quote"><p>که به راحتی قابل حدس زدن به نظر می رسند.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر مکانیسم از رمز عبور "اشاره" استفاده می کند، همین تمرین را برای برداشت انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>فهرستی از نکات رمز عبور، و هر کدام را که به راحتی قابل حدس زدن هستند، هدف قرار دهید.</p></blockquote>
+<blockquote class="md-quote"><p>5. سعی کنید هر رفتاری را در مکانیزم رمز فراموش شده شناسایی کنید که</p></blockquote>
+<blockquote class="md-quote"><p>می تواند به عنوان مبنایی برای شمارش نام کاربری یا brute-force مورد سوء استفاده قرار گیرد</p></blockquote>
+<blockquote class="md-quote"><p>حملات (به جزئیات قبلی مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>6. اگر برنامه یک ایمیل حاوی URL بازیابی در</p></blockquote>
+<blockquote class="md-quote"><p>در پاسخ به درخواست رمز فراموش شده، تعدادی از این URL ها را دریافت کنید،</p></blockquote>
+<blockquote class="md-quote"><p>و سعی کنید الگوهایی را که ممکن است شما را قادر به پیش بینی آن کند شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>آدرس های اینترنتی صادر شده برای سایر کاربران از همان تکنیک هایی که مربوط به آن است استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>تجزیه و تحلیل نشانه های جلسه برای پیش بینی پذیری (به فصل 7 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/142/
+http://mdsec.net/auth/145/
+http://mdsec.net/auth/151/</code></pre></div>
+<h2 id="sec-9">عملکرد "مرا به خاطر بسپار".</h2>
+<p>برنامه ها اغلب توابع "مرا به خاطر بسپار" را به عنوان یک راحتی برای کاربران اجرا می کنند. به این ترتیب، کاربران هر بار که از یک رایانه خاص از برنامه استفاده می کنند، نیازی به وارد کردن نام کاربری و رمز عبور خود ندارند. این توابع اغلب به دلیل طراحی ناامن هستند و کاربر را در معرض حمله هم به صورت محلی و هم توسط کاربران در رایانه های دیگر قرار می دهند:</p>
+<ul><li><span class="li-text">برخی از توابع "مرا به خاطر بسپار" با استفاده از یک کوکی ثابت ساده، مانند RememberUser=daf اجرا می شوند (شکل 6-6 را ببینید). هنگامی که این کوکی به صفحه برنامه اولیه ارسال می شود، برنامه به کوکی برای احراز هویت کاربر اعتماد می کند و یک جلسه برنامه برای آن شخص ایجاد می کند و ورود به سیستم را دور می زند. مهاجم می‌تواند از فهرستی از نام‌های کاربری رایج یا شمارش‌شده برای دسترسی کامل به برنامه بدون هیچ‌گونه احراز هویت استفاده کند.</span></li></ul>
+<p class="fig-caption"><strong>شکل 6-6: یک تابع آسیب‌پذیر «مرا به خاطر بسپار»، که به طور خودکار کاربر را تنها بر اساس نام کاربری ذخیره شده در یک کوکی وارد می‌کند.</strong></p>
+<ul><li><span class="li-text">برخی از توابع "مرا به خاطر بسپار" یک کوکی تنظیم می کنند که شامل نام کاربری نیست، بلکه یک نوع شناسه جلسه دائمی است، مانند RememberUser=1328. هنگامی که شناسه به صفحه ورود ارسال می شود، برنامه کاربر مرتبط با آن را جستجو می کند و یک جلسه برنامه برای آن کاربر ایجاد می کند. همانند توکن‌های جلسه معمولی، اگر بتوان شناسه‌های جلسه سایر کاربران را پیش‌بینی یا تعمیم داد، مهاجم می‌تواند از طریق تعداد زیادی شناسه بالقوه برای یافتن شناسه‌های مرتبط با کاربران برنامه تکرار کند و بنابراین بدون احراز هویت به حساب‌های آنها دسترسی پیدا کند. برای تکنیک های انجام این حمله به فصل 7 مراجعه کنید.</span></li><li><span class="li-text">حتی اگر اطلاعات ذخیره شده برای شناسایی مجدد کاربران به طور مناسب محافظت شود (رمزگذاری شده) تا از تعیین یا حدس زدن آن توسط سایر کاربران جلوگیری شود، ممکن است اطلاعات همچنان در برابر اشکالی مانند اسکریپت بین سایتی (به فصل 12 مراجعه کنید) یا توسط مهاجمی که دسترسی محلی به رایانه کاربر دارد، آسیب پذیر باشد.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر قابلیت "مرا به خاطر بسپار" را فعال کنید و تعیین کنید که آیا</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد در واقع به طور کامل کاربر را "به خاطر می آورد" یا اینکه آیا آن را به یاد می آورد</p></blockquote>
+<blockquote class="md-quote"><p>فقط نام کاربری خود را نشان می دهد و همچنان از او می خواهد که یک رمز عبور در زیر</p></blockquote>
+<blockquote class="md-quote"><p>بازدیدهای متوالی اگر مورد دوم باشد، احتمال عملکرد بسیار کمتر است</p></blockquote>
+<blockquote class="md-quote"><p>برای افشای هرگونه نقص امنیتی</p></blockquote>
+<blockquote class="md-quote"><p>2. تمام کوکی‌های ثابت تنظیم شده و همچنین داده‌هایی را که تنظیم شده‌اند از نزدیک بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>در سایر مکانیسم های ذخیره سازی محلی مانند اینترنت اکسپلورر وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>userData، ذخیره سازی جدا شده Silverlight، یا فلش اشیاء مشترک محلی. نگاه کن</p></blockquote>
+<blockquote class="md-quote"><p>برای هر داده ذخیره شده ای که کاربر را به صراحت شناسایی می کند یا به نظر می رسد حاوی باشد</p></blockquote>
+<blockquote class="md-quote"><p>برخی از شناسه های قابل پیش بینی کاربر</p></blockquote>
+<blockquote class="md-quote"><p>3. حتی در جایی که به نظر می رسد داده های ذخیره شده به شدت کدگذاری شده یا مبهم هستند،</p></blockquote>
+<blockquote class="md-quote"><p>این را از نزدیک بررسی کنید نتایج "به خاطر سپردن" چندین مورد را بسیار مقایسه کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام‌های کاربری و/یا رمزهای عبور مشابه برای شناسایی فرصت‌ها</p></blockquote>
+<blockquote class="md-quote"><p>داده های اصلی را مهندسی معکوس کنید. در اینجا، از همان تکنیک هایی استفاده کنید که</p></blockquote>
+<blockquote class="md-quote"><p>در فصل 7 برای تشخیص معنا و الگوها در جلسه توضیح داده شده است</p></blockquote>
+<blockquote class="md-quote"><p>توکن ها</p></blockquote>
+<blockquote class="md-quote"><p>4. سعی کنید محتویات کوکی پایدار را تغییر دهید تا سعی کنید</p></blockquote>
+<blockquote class="md-quote"><p>با توجه به اینکه کاربر دیگری اطلاعات خود را در برنامه شما ذخیره کرده است</p></blockquote>
+<blockquote class="md-quote"><p>کامپیوتر</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/219/
+http://mdsec.net/auth/224/
+http://mdsec.net/auth/227/
+http://mdsec.net/auth/229/
+http://mdsec.net/auth/232/
+http://mdsec.net/auth/236/
+http://mdsec.net/auth/239/
+http://mdsec.net/auth/245/</code></pre></div>
+<h2 id="sec-10">عملکرد جعل هویت کاربر</h2>
+<p>برخی از برنامه‌ها این تسهیلات را برای کاربر ممتاز برنامه به منظور جعل هویت سایر کاربران به منظور دسترسی به داده‌ها و انجام اقدامات در چارچوب کاربری خود پیاده‌سازی می‌کنند. به عنوان مثال، برخی از برنامه های بانکی به اپراتورهای میز کمک اجازه می دهند تا به صورت شفاهی یک کاربر تلفن را احراز هویت کنند و سپس جلسه برنامه خود را در زمینه آن کاربر تغییر دهند تا به او کمک کنند.</p>
+<p>اشکالات طراحی مختلف معمولاً در عملکرد جعل هویت وجود دارد:</p>
+<ul><li><span class="li-text">ممکن است به عنوان یک تابع "مخفی" اجرا شود که تحت کنترل های دسترسی مناسب نیست. برای مثال، هر کسی که URL /admin/ImpersonateUser.jsp را می‌شناسد یا حدس می‌زند، ممکن است بتواند از این تابع استفاده کند و هویت هر کاربر دیگری را جعل کند (به فصل 8 مراجعه کنید).</span></li><li><span class="li-text">هنگام تعیین اینکه آیا کاربر جعل هویت را انجام می دهد، برنامه ممکن است به داده های قابل کنترل توسط کاربر اعتماد کند. به عنوان مثال، علاوه بر یک نشانه جلسه معتبر، یک کاربر ممکن است یک کوکی ارسال کند که مشخص کند جلسه او در حال حاضر از کدام حساب استفاده می کند. همانطور که در شکل 6-7 نشان داده شده است، یک مهاجم ممکن است بتواند این مقدار را تغییر دهد و بدون احراز هویت به حساب های کاربری دیگر دسترسی پیدا کند.</span></li><li><span class="li-text">اگر یک برنامه کاربردی اجازه جعل هویت کاربران اداری را بدهد، هرگونه ضعف در منطق جعل هویت ممکن است منجر به آسیب‌پذیری افزایش امتیاز عمودی شود. مهاجم به جای دسترسی ساده به داده های دیگر کاربران عادی، ممکن است کنترل کامل برنامه را به دست آورد.</span></li><li><span class="li-text">برخی از قابلیت های جعل هویت به عنوان یک "درپشتی" ساده پیاده سازی می شود</span></li></ul>
+<p>رمز عبور که می تواند به صفحه ورود استاندارد به همراه هر نام کاربری برای احراز هویت به عنوان آن کاربر ارسال شود. این طراحی به دلایل زیادی بسیار ناامن است، اما بزرگترین فرصت برای مهاجمان این است که آنها احتمالاً این رمز عبور را هنگام انجام حملات استاندارد مانند brute-forcing ورود پیدا می کنند. اگر رمز عبور در پشتی قبل از رمز عبور واقعی کاربر مطابقت داشته باشد، مهاجم احتمالاً عملکرد رمز عبور در پشتی را کشف کرده و بنابراین به حساب هر کاربر دسترسی پیدا می کند. به طور مشابه، یک حمله brute-force ممکن است منجر به دو ضربه مختلف شود که در نتیجه رمز عبور در پشتی را آشکار می کند، همانطور که در شکل 6-8 نشان داده شده است.</p>
+<p class="fig-caption"><strong>شکل 6-7: یک تابع جعل هویت کاربر آسیب پذیر</strong></p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر گونه قابلیت جعل هویت در برنامه را شناسایی کنید. اگر این است</p></blockquote>
+<blockquote class="md-quote"><p>به صراحت از محتوای منتشر شده پیوند داده نشده است، ممکن است همچنان اجرا شود</p></blockquote>
+<blockquote class="md-quote"><p>(به فصل 4 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>2. سعی کنید از قابلیت جعل هویت مستقیماً برای جعل هویت استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>سایر کاربران</p></blockquote>
+<blockquote class="md-quote"><p>3. تلاش برای دستکاری داده های ارائه شده توسط کاربر که توسط آن پردازش می شود</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد جعل هویت در تلاش برای جعل هویت سایر کاربران. پرداخت کنید</p></blockquote>
+<blockquote class="md-quote"><p>توجه ویژه به مواردی که نام کاربری شما ارسال می شود</p></blockquote>
+<blockquote class="md-quote"><p>به غیر از هنگام ورود عادی.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر در استفاده از عملکرد موفق شدید، سعی کنید جعل هویت کنید</p></blockquote>
+<blockquote class="md-quote"><p>هر کاربر اداری شناخته شده یا حدس زده برای بالا بردن امتیازات.</p></blockquote>
+<blockquote class="md-quote"><p>5. هنگام انجام حملات حدس رمز عبور (به «Brute-Forcible» مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>بخش ورود به سیستم)، بررسی کنید که آیا کاربران بیش از یک کاربر دارند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>رمز عبور معتبر، یا اینکه آیا رمز عبور خاصی با آن مطابقت داده شده است</p></blockquote>
+<blockquote class="md-quote"><p>چندین نام کاربری همچنین، به تعداد کاربران مختلف با اعتبارنامه وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>در یک حمله brute-force دستگیر شده و بررسی کنید که آیا همه چیز ظاهر می شود یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>عادی به هر پیام وضعیت "ورود به عنوان X" دقت کنید.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/272/
+http://mdsec.net/auth/290/</code></pre></div>
+<p class="fig-caption"><strong>شکل 6-8: یک حمله حدس زدن رمز عبور با دو ضربه، که نشان دهنده وجود رمز عبور در پشتی است.</strong></p>
+<h2 id="sec-11">اعتبار سنجی ناقص اعتبارنامه ها</h2>
+<p>مکانیسم‌های احراز هویت که به خوبی طراحی شده‌اند، الزامات مختلفی را برای رمزهای عبور اعمال می‌کنند، مانند حداقل طول یا وجود حروف بزرگ و کوچک. به همین ترتیب، برخی از مکانیسم‌های احراز هویت با طراحی ضعیف، نه تنها این شیوه‌های خوب را اجرا نمی‌کنند، بلکه تلاش‌های خود کاربران برای رعایت آنها را نیز در نظر نمی‌گیرند.</p>
+<p>به عنوان مثال، برخی از برنامه ها رمزهای عبور را کوتاه می کنند و بنابراین فقط n کاراکتر اول را تأیید می کنند. برخی از برنامه‌ها، گذرواژه‌ها را بررسی می‌کنند. برخی از برنامه‌ها قبل از بررسی رمزهای عبور، نویسه‌های غیرمعمول (گاهی به بهانه انجام اعتبارسنجی ورودی) را حذف می‌کنند. در زمان‌های اخیر، رفتارهایی از این دست در برخی از برنامه‌های کاربردی وب به طرز شگفت‌آوری شناسایی شده است که معمولاً در نتیجه آزمون و خطا توسط کاربران کنجکاو انجام می‌شود.</p>
+<p>هر یک از این محدودیت ها در تأیید اعتبار رمز عبور، تعداد تغییرات موجود در مجموعه رمزهای عبور ممکن را به ترتیبی کاهش می دهد. از طریق آزمایش، می‌توانید تعیین کنید که آیا یک رمز عبور کاملاً تأیید می‌شود یا محدودیت‌هایی وجود دارد یا خیر. سپس می‌توانید حملات خودکار خود را در برابر ورود به سیستم تنظیم کنید تا موارد آزمایشی غیرضروری را حذف کنید، در نتیجه تعداد درخواست‌های لازم برای به خطر انداختن حساب‌های کاربری را به شدت کاهش دهید.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با استفاده از حسابی که کنترل می کنید، سعی کنید با تغییراتی که در خود دارید وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>رمز عبور خود: حذف آخرین کاراکتر، تغییر حروف یک کاراکتر</p></blockquote>
+<blockquote class="md-quote"><p>بازیگر، و حذف هر گونه کاراکتر تایپی خاص. اگر هر کدام از اینها</p></blockquote>
+<blockquote class="md-quote"><p>تلاش ها موفقیت آمیز است، به آزمایش ادامه دهید تا بفهمید چیست</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سنجی در واقع در حال وقوع است.</p></blockquote>
+<blockquote class="md-quote"><p>2. هر نتیجه ای را به حملات خودکار حدس زدن رمز عبور خود برگردانید</p></blockquote>
+<blockquote class="md-quote"><p>موارد تست اضافی را حذف کنید و شانس موفقیت را افزایش دهید.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/293/</code></pre></div>
+<h2 id="sec-12">نام های کاربری غیر منحصر به فرد</h2>
+<p>برخی از برنامه هایی که از ثبت نام خود پشتیبانی می کنند به کاربران اجازه می دهند نام کاربری خود را مشخص کنند و الزامی برای منحصر به فرد بودن نام کاربری را اعمال نمی کنند. اگرچه این نادر است، نویسندگان با بیش از یک برنامه کاربردی با این رفتار مواجه شده اند.</p>
+<p>این نشان دهنده یک نقص طراحی به دو دلیل است:</p>
+<ul><li><span class="li-text">یکی از کاربرانی که نام کاربری را با کاربر دیگری به اشتراک می گذارد، ممکن است در هنگام ثبت نام یا در تغییر رمز عبور بعدی، رمز عبور مشابهی را با آن کاربر انتخاب کند. در این صورت، برنامه یا رمز عبور انتخابی کاربر دوم را رد می کند یا به دو حساب اجازه می دهد اعتبار یکسانی داشته باشند. در وهله اول، رفتار برنامه به طور موثر اعتبار کاربر دیگر را برای یک کاربر فاش می کند. در مورد دوم، ورودهای بعدی توسط یکی از کاربران منجر به دسترسی به حساب کاربری دیگر می شود.</span></li><li><span class="li-text">یک مهاجم ممکن است از این رفتار برای انجام یک حمله brute-force موفقیت آمیز سوء استفاده کند، حتی اگر به دلیل محدودیت در تلاش های ناموفق برای ورود به سیستم، این کار در جای دیگری ممکن نباشد. یک مهاجم می تواند یک نام کاربری خاص را ثبت کند</span></li></ul>
+<p>چندین بار با گذرواژه‌های مختلف در حین نظارت بر پاسخ تفاضلی که نشان می‌دهد حسابی با آن نام کاربری و رمز عبور قبلاً وجود دارد. مهاجم رمز عبور یک کاربر مورد نظر را بدون انجام یکبار تلاش برای ورود به عنوان آن کاربر مشخص خواهد کرد.</p>
+<p>عملکرد خود ثبت نام بد طراحی شده همچنین می تواند وسیله ای برای شمارش نام کاربری فراهم کند. اگر برنامه ای نام کاربری تکراری را ممنوع کند، مهاجم ممکن است سعی کند تعداد زیادی از نام های کاربری رایج را ثبت کند تا نام های کاربری موجود رد شده را شناسایی کند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. در صورت امکان ثبت نام خود، سعی کنید همان نام کاربری را ثبت کنید</p></blockquote>
+<blockquote class="md-quote"><p>دو بار با پسوردهای مختلف</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه دومین تلاش ثبت نام را مسدود کند، می توانید از آن سوء استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>این رفتار برای برشمردن نام های کاربری موجود حتی اگر این امکان پذیر نباشد</p></blockquote>
+<blockquote class="md-quote"><p>در صفحه ورود به سیستم اصلی یا هر جای دیگر. چندین تلاش برای ثبت نام انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>با لیستی از نام‌های کاربری رایج برای شناسایی نام‌های قبلاً ثبت‌شده</p></blockquote>
+<blockquote class="md-quote"><p>که برنامه مسدود می کند.</p></blockquote>
+<blockquote class="md-quote"><p>3. در صورت موفقیت آمیز بودن ثبت نام کاربری تکراری، اقدام به ثبت نام کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری یکسان دو بار با رمز عبور یکسان، و تعیین کنید</p></blockquote>
+<blockquote class="md-quote"><p>رفتار برنامه:</p></blockquote>
+<blockquote class="md-quote"><p>الف اگر پیام خطایی به وجود آمد، می‌توانید از این رفتار برای انجام a سوء استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>حمله brute-force، حتی اگر در صفحه ورود به سیستم اصلی امکان پذیر نباشد.</p></blockquote>
+<blockquote class="md-quote"><p>یک نام کاربری شمارش شده یا حدس زده را هدف قرار دهید و سعی کنید ثبت نام کنید</p></blockquote>
+<blockquote class="md-quote"><p>این نام کاربری چندین بار با لیستی از رمزهای عبور رایج. چه زمانی</p></blockquote>
+<blockquote class="md-quote"><p>برنامه رمز عبور خاصی را رد می کند، احتمالاً شما پیدا کرده اید</p></blockquote>
+<blockquote class="md-quote"><p>رمز عبور موجود برای حساب مورد نظر</p></blockquote>
+<blockquote class="md-quote"><p>ب اگر پیام خطایی به دست نیامد، با استفاده از اعتباری که مشخص کرده اید وارد شوید.</p></blockquote>
+<blockquote class="md-quote"><p>و ببینیم چی میشه ممکن است لازم باشد چندین کاربر ثبت نام کنید،</p></blockquote>
+<blockquote class="md-quote"><p>و تغییر داده های مختلف در هر حساب، برای درک</p></blockquote>
+<blockquote class="md-quote"><p>آیا می توان از این رفتار برای دستیابی به دسترسی غیرمجاز استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>حساب های کاربران دیگر</p></blockquote>
+<h2 id="sec-13">نام های کاربری قابل پیش بینی</h2>
+<p>برخی از برنامه‌ها به‌طور خودکار نام‌های کاربری حساب را بر اساس یک توالی قابل پیش‌بینی تولید می‌کنند (cust5331، cust5332، و غیره). هنگامی که یک برنامه به این شکل رفتار می کند، مهاجمی که می تواند دنباله را تشخیص دهد می تواند به سرعت به لیست کاملی از همه نام های کاربری معتبر برسد که می تواند به عنوان مبنایی برای حملات بعدی استفاده شود. بر خلاف روش‌های شمارش که بر درخواست‌های مکرر مبتنی بر فهرست‌های کلمه تکیه می‌کنند، این ابزار برای تعیین نام‌های کاربری می‌تواند به صورت غیرمستقیم و با کمترین تعامل با برنامه انجام شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر برنامه نام کاربری تولید می کند، سعی کنید به سرعت چندین نام کاربری را به دست آورید</p></blockquote>
+<blockquote class="md-quote"><p>توالی، و تعیین اینکه آیا هر دنباله یا الگوی می تواند باشد</p></blockquote>
+<blockquote class="md-quote"><p>تشخیص داد.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر می تواند، به عقب برون یابی کنید تا لیستی از کاربران معتبر احتمالی به دست آورید.</p></blockquote>
+<blockquote class="md-quote"><p>نام ها این می تواند به عنوان پایه ای برای یک حمله brute-force بر علیه استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>ورود به سیستم و سایر حملاتی که در آن نام های کاربری معتبر مورد نیاز است، مانند</p></blockquote>
+<blockquote class="md-quote"><p>بهره برداری از نقص های کنترل دسترسی (به فصل 8 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/169/</code></pre></div>
+<h2 id="sec-14">رمزهای عبور اولیه قابل پیش بینی</h2>
+<p>در برخی از برنامه ها، کاربران به یکباره یا در دسته های بزرگ ایجاد می شوند و به طور خودکار رمزهای عبور اولیه به آنها اختصاص داده می شود، که سپس از طریق برخی ابزارها به آنها توزیع می شود. ابزار تولید رمزهای عبور ممکن است مهاجم را قادر سازد تا رمز عبور سایر کاربران برنامه را پیش بینی کند. این نوع آسیب‌پذیری بیشتر در برنامه‌های شرکتی مبتنی بر اینترانت رایج است - برای مثال، جایی که هر کارمند یک حساب کاربری از طرف خود ایجاد کرده و یک اعلان چاپی از رمز عبور خود دریافت می‌کند.</p>
+<p>در آسیب پذیرترین موارد، همه کاربران رمز عبور یکسانی یا رمز عبوری که دقیقاً از نام کاربری یا عملکرد شغلی آنها مشتق شده است دریافت می کنند. در موارد دیگر، رمزهای عبور ایجاد شده ممکن است حاوی توالی هایی باشند که با دسترسی به نمونه بسیار کوچکی از رمزهای عبور اولیه قابل شناسایی یا حدس زدن هستند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر برنامه پسورد تولید می کند، سعی کنید به سرعت چندین کلمه عبور را به دست آورید</p></blockquote>
+<blockquote class="md-quote"><p>توالی، و تعیین اینکه آیا هر دنباله یا الگوی می تواند باشد</p></blockquote>
+<blockquote class="md-quote"><p>تشخیص داد.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر می تواند، الگو را برون یابی کنید تا لیستی از رمزهای عبور برای دیگران به دست آورید</p></blockquote>
+<blockquote class="md-quote"><p>کاربران برنامه</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر رمزهای عبور الگویی را نشان دهند که می تواند با کاربر مرتبط باشد.</p></blockquote>
+<blockquote class="md-quote"><p>نام‌ها، می‌توانید با استفاده از نام‌های کاربری شناخته شده یا حدس‌زده وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>رمزهای عبور استنباط شده مربوطه</p></blockquote>
+<blockquote class="md-quote"><p>4. در غیر این صورت، می توانید از لیست رمزهای عبور استنباط شده به عنوان مبنای الف استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>حمله brute-force با لیستی از نام های کاربری شمارش شده یا رایج.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/172/</code></pre></div>
+<h2 id="sec-15">توزیع ناامن اعتبارنامه ها</h2>
+<p>بسیاری از برنامه‌ها از فرآیندی استفاده می‌کنند که در آن اعتبارنامه‌های حساب‌های جدید ایجاد شده بین کاربران خارج از باند تعامل عادی آنها با برنامه توزیع می‌شود (به عنوان مثال، از طریق پست، ایمیل یا پیام متنی SMS). گاهی اوقات، این کار به دلایلی انجام می‌شود که به دلیل نگرانی‌های امنیتی، مانند ارائه اطمینان از اینکه آدرس پستی یا ایمیل ارائه شده توسط کاربر واقعاً متعلق به آن شخص است.</p>
+<p>در برخی موارد، این فرآیند می تواند یک خطر امنیتی ایجاد کند. به عنوان مثال، فرض کنید که پیام توزیع شده حاوی نام کاربری و رمز عبور است، محدودیت زمانی برای استفاده از آنها وجود ندارد و هیچ الزامی برای تغییر رمز عبور کاربر در اولین ورود به سیستم وجود ندارد. این احتمال وجود دارد که تعداد زیادی، حتی اکثریت کاربران برنامه، اعتبار اولیه خود را تغییر ندهند و پیام های توزیع برای مدت طولانی باقی بمانند، که در طی آن ممکن است توسط یک شخص غیرمجاز قابل دسترسی باشد.</p>
+<p>گاهی اوقات، آنچه توزیع می‌شود خود اعتبارنامه نیست، بلکه URL «فعال‌سازی حساب» است که به کاربران امکان می‌دهد رمز عبور اولیه خود را تنظیم کنند. اگر مجموعه ای از این URL ها که به کاربران متوالی ارسال می شوند، هر نوع توالی را نشان دهند، مهاجم می تواند با ثبت چندین کاربر پشت سر هم آن را شناسایی کند و سپس URL های فعال سازی ارسال شده به کاربران اخیر و آینده را استنباط کند.</p>
+<p>یک رفتار مرتبط توسط برخی از برنامه‌های کاربردی وب این است که به کاربران جدید اجازه می‌دهند حساب‌ها را به شیوه‌ای به ظاهر امن ثبت کنند و سپس برای هر کاربر جدید یک ایمیل خوش‌آمدگویی ارسال کنند که حاوی اطلاعات کاربری کامل ورود به سیستم است. در بدترین حالت، یک کاربر آگاه به امنیت که تصمیم می‌گیرد فوراً رمز عبور احتمالی به خطر افتاده خود را تغییر دهد، ایمیل دیگری حاوی رمز عبور جدید «برای مراجعات بعدی» دریافت می‌کند. این رفتار به قدری عجیب و غیر ضروری است که به کاربران توصیه می شود از استفاده از برنامه های کاربردی وب که در آن زیاده روی می کنند خودداری کنند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. یک حساب کاربری جدید دریافت کنید. اگر لازم نیست تمام اعتبارنامه ها را در طول تنظیم کنید</p></blockquote>
+<blockquote class="md-quote"><p>ثبت نام، ابزار توزیع برنامه را تعیین کنید</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار به کاربران جدید</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر از URL فعال سازی حساب استفاده می شود، سعی کنید چندین حساب جدید ثبت کنید</p></blockquote>
+<blockquote class="md-quote"><p>متوالی، و هر دنباله ای را در URL هایی که دریافت می کنید شناسایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>اگر می توان الگویی را تعیین کرد، سعی کنید URL های فعال سازی ارسال شده به آن را پیش بینی کنید</p></blockquote>
+<blockquote class="md-quote"><p>کاربران اخیر و آینده، و سعی کنید از این URL ها برای گرفتن خود استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات حساب های آنها</p></blockquote>
+<blockquote class="md-quote"><p>3. سعی کنید چندین بار از یک URL فعال سازی مجدد استفاده کنید و ببینید آیا برنامه کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>tion این اجازه را می دهد. اگر نه، سعی کنید قبل از استفاده مجدد، حساب مورد نظر را قفل کنید</p></blockquote>
+<blockquote class="md-quote"><p>URL، و ببینید که آیا اکنون کار می کند یا خیر.</p></blockquote>
+<h2 id="sec-16">اشکالات پیاده سازی در احراز هویت</h2>
+<p>حتی یک مکانیسم احراز هویت که به خوبی طراحی شده است ممکن است به دلیل اشتباهاتی که در اجرای آن انجام می شود، بسیار ناامن باشد. این اشتباهات ممکن است منجر به نشت اطلاعات، دور زدن کامل ورود به سیستم یا تضعیف امنیت کلی مکانیسم طراحی شده شود. عیوب پیاده‌سازی نسبت به نقص‌های طراحی مانند گذرواژه‌های بی‌کیفیت و bruteforcability، ظریف‌تر و سخت‌تر شناسایی می‌شوند. به همین دلیل، آنها اغلب یک هدف ثمربخش برای حملات علیه حیاتی ترین برنامه های کاربردی امنیتی هستند، جایی که مدل های تهدید متعدد و آزمایش های نفوذ احتمالاً هر گونه میوه کم آویزان را ادعا کرده اند. نویسندگان هر یک از نقص‌های پیاده‌سازی را که در اینجا در برنامه‌های کاربردی وب مستقر شده توسط بانک‌های بزرگ شرح داده شده است، شناسایی کرده‌اند.</p>
+<h2 id="sec-17">مکانیسم‌های ورود با شکست</h2>
+<p>منطق بازگشایی شکست نوعی نقص منطقی است (به تفصیل در فصل 11 توضیح داده شده است) که پیامدهای جدی در زمینه مکانیسم های احراز هویت دارد.</p>
+<p>در زیر یک نمونه کاملاً ساختگی از مکانیزم ورود به سیستم است که باز نمی شود. اگر فراخوانی به db.getUser() به دلایلی یک استثنا ایجاد کند (مثلاً یک استثنای اشاره گر تهی به دلیل عدم وجود پارامتر نام کاربری یا رمز عبور در درخواست کاربر)، ورود با موفقیت انجام می شود. اگرچه ممکن است جلسه به دست آمده به هویت کاربر خاصی محدود نشود و بنابراین ممکن است کاملاً کاربردی نباشد، این ممکن است همچنان مهاجم را قادر می‌سازد تا به برخی از داده‌ها یا عملکردهای حساس دسترسی داشته باشد.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">public Response checkLogin(Session session) {
+try {
+String uname = session.getParameter(“username”);
+String passwd = session.getParameter(“password”);
+User user = db.getUser(uname, passwd);
+if (user == null) {
+// invalid credentials
+session.setMessage(“Login failed. “);
+return doLogin(session);
+}
+}
+catch (Exception e) {}
+// valid user
+session.setMessage(“Login successful. “);
+return doMainMenu(session);
+}</code></pre></div>
+<p>در این زمینه، انتظار ندارید چنین کدی حتی از سطحی ترین بررسی امنیتی نیز عبور کند. با این حال، همان نقص مفهومی در مکانیسم‌های پیچیده‌تری که در آن فراخوانی‌های روش لایه‌ای متعددی انجام می‌شود، که در آن بسیاری از خطاهای احتمالی ممکن است رخ دهد و در مکان‌های مختلف مدیریت شوند، و جایی که منطق اعتبارسنجی پیچیده‌تر ممکن است شامل حفظ وضعیت قابل توجه در مورد پیشرفت ورود باشد، بسیار بیشتر است.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با استفاده از حسابی که کنترل می کنید، یک ورود کامل و معتبر انجام دهید. ضبط کنید</p></blockquote>
+<blockquote class="md-quote"><p>هر قطعه از داده های ارسال شده به برنامه و هر پاسخ</p></blockquote>
+<blockquote class="md-quote"><p>دریافت، با استفاده از پروکسی رهگیری شما.</p></blockquote>
+<blockquote class="md-quote"><p>2. فرآیند ورود را چندین بار تکرار کنید و قطعاتی از داده ها را تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>به روش های غیرمنتظره ارائه می شود. به عنوان مثال، برای هر پارامتر درخواست</p></blockquote>
+<blockquote class="md-quote"><p>یا کوکی ارسال شده توسط مشتری، موارد زیر را انجام دهید:</p></blockquote>
+<blockquote class="md-quote"><p>الف یک رشته خالی به عنوان مقدار ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>ب جفت نام/مقدار را به طور کلی حذف کنید.</p></blockquote>
+<blockquote class="md-quote"><p>ج مقادیر بسیار طولانی و بسیار کوتاه را ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>د رشته ها را به جای اعداد ارسال کنید و بالعکس.</p></blockquote>
+<blockquote class="md-quote"><p>ه. یک مورد را چندین بار با یکسان و متفاوت ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>ارزش ها</p></blockquote>
+<blockquote class="md-quote"><p>3. برای هر درخواست نادرست ارسال شده، درخواست را از نزدیک بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ برای شناسایی هر گونه واگرایی از مورد پایه.</p></blockquote>
+<blockquote class="md-quote"><p>4. این مشاهدات را در قالب بندی موارد آزمایشی خود برگردانید. وقتی یکی</p></blockquote>
+<blockquote class="md-quote"><p>اصلاح باعث تغییر در رفتار می شود، سعی کنید این را با موارد دیگر ترکیب کنید</p></blockquote>
+<blockquote class="md-quote"><p>تغییر می کند تا منطق برنامه را به حد خود برساند.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/300/</code></pre></div>
+<h2 id="sec-18">نقص در مکانیسم های ورود چند مرحله ای</h2>
+<p>برخی از برنامه‌ها از مکانیسم‌های ورود پیچیده‌ای که شامل مراحل متعددی است، مانند موارد زیر استفاده می‌کنند:</p>
+<ul><li><span class="li-text">وارد کردن نام کاربری و رمز عبور</span></li><li><span class="li-text">چالشی برای ارقام خاص از یک پین یا یک کلمه به یاد ماندنی</span></li><li><span class="li-text">ارسال یک مقدار نمایش داده شده در یک نشانه فیزیکی در حال تغییر</span></li></ul>
+<p>مکانیسم‌های ورود چند مرحله‌ای برای ارائه امنیت بیشتر نسبت به مدل ساده مبتنی بر نام کاربری و رمز عبور طراحی شده‌اند. به طور معمول، اولین مرحله از کاربران می‌خواهد که خود را با نام کاربری یا موارد مشابه شناسایی کنند و مراحل بعدی بررسی‌های احراز هویت مختلفی را انجام می‌دهند. چنین مکانیزم‌هایی اغلب حاوی آسیب‌پذیری‌های امنیتی هستند - به ویژه، نقص‌های منطقی مختلف (به فصل 11 مراجعه کنید).</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>اغلب فرض می شود که مکانیسم های ورود چند مرحله ای کمتر مستعد ابتلا به امنیت هستند.</p></blockquote>
+<blockquote class="md-quote"><p>rity از احراز هویت استاندارد نام کاربری/گذرواژه دور می زند. این باور</p></blockquote>
+<blockquote class="md-quote"><p>اشتباه می کند. انجام چندین بررسی احراز هویت ممکن است موارد قابل توجهی را افزایش دهد</p></blockquote>
+<blockquote class="md-quote"><p>امنیت مکانیزم اما در مقابل این، این روند بیشتر است</p></blockquote>
+<blockquote class="md-quote"><p>مستعد اشکال در اجرا در چندین مورد که ترکیبی از</p></blockquote>
+<blockquote class="md-quote"><p>fiaws وجود دارد، حتی می تواند منجر به راه حلی شود که از امنیت کمتری نسبت به یک nor-</p></blockquote>
+<blockquote class="md-quote"><p>ورود mal بر اساس نام کاربری و رمز عبور.</p></blockquote>
+<p>برخی از پیاده‌سازی مکانیسم‌های ورود چند مرحله‌ای، فرضیات بالقوه ناامنی را در هر مرحله در مورد تعامل کاربر با مراحل قبلی ایجاد می‌کنند:</p>
+<ul><li><span class="li-text">یک برنامه ممکن است فرض کند کاربری که به مرحله سه دسترسی دارد باید مراحل یک و دو را پاک کرده باشد. بنابراین، ممکن است مهاجمی را که مستقیماً از مرحله یک به مرحله سه می‌رود و به درستی آن را تکمیل می‌کند، احراز هویت کند و مهاجم را قادر می‌سازد تا تنها با یک بخش از اعتبارنامه‌های مختلف که معمولاً مورد نیاز است وارد شود.</span></li><li><span class="li-text">ممکن است یک برنامه کاربردی به برخی از داده‌هایی که در مرحله دو پردازش می‌شوند اعتماد کند، زیرا در مرحله یک تأیید شده است. با این حال، یک مهاجم ممکن است بتواند این داده ها را در مرحله دو دستکاری کند و به آن مقدار متفاوتی نسبت به اعتبارسنجی مرحله یک بدهد. به عنوان مثال، در مرحله یک، برنامه ممکن است تعیین کند که آیا حساب کاربر منقضی شده است، قفل شده است یا در گروه مدیریتی قرار دارد، یا اینکه آیا باید مراحل بیشتری از ورود به سیستم را فراتر از مرحله دوم تکمیل کند. اگر یک مهاجم بتواند در هنگام انتقال ورود به سیستم بین مراحل مختلف، با این پرچم‌ها تداخل داشته باشد، ممکن است بتواند رفتار برنامه را تغییر دهد و باعث شود که فقط با اعتبار بخشی جزئی، او را احراز هویت کند یا در غیر این صورت امتیازات را افزایش دهد.</span></li><li><span class="li-text">یک برنامه ممکن است فرض کند که از هویت کاربری یکسانی برای تکمیل هر مرحله استفاده می شود. با این حال، ممکن است به صراحت این را بررسی نکند. به عنوان مثال، مرحله یک ممکن است شامل ارسال یک نام کاربری و رمز عبور معتبر باشد، و مرحله دوم ممکن است شامل ارسال مجدد نام کاربری (اکنون در یک فیلد فرم پنهان) و یک مقدار از یک نشانه فیزیکی در حال تغییر باشد. اگر یک مهاجم جفت های داده معتبر را در هر مرحله ارسال کند، اما برای کاربران مختلف، برنامه ممکن است کاربر را به عنوان یکی از هویت های مورد استفاده در دو مرحله احراز هویت کند. این به مهاجمی که رمز فیزیکی خود را دارد و رمز عبور کاربر دیگری را کشف می‌کند، قادر می‌سازد تا به عنوان آن کاربر وارد شود (یا برعکس). اگرچه مکانیسم ورود بدون هیچ گونه اطلاعات قبلی نمی تواند به طور کامل به خطر بیفتد، وضعیت امنیتی کلی آن به طور قابل توجهی تضعیف شده است و هزینه و تلاش قابل توجهی برای اجرای مکانیزم دو عاملی مزایای مورد انتظار را ارائه نمی دهد.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با استفاده از حسابی که کنترل می کنید، یک ورود کامل و معتبر انجام دهید. ضبط هر</p></blockquote>
+<blockquote class="md-quote"><p>بخشی از داده های ارسال شده به برنامه با استفاده از پروکسی رهگیری شما.</p></blockquote>
+<blockquote class="md-quote"><p>2. هر مرحله مجزا از ورود و داده هایی که در آن جمع آوری می شود را شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>هر مرحله تعیین کنید که آیا تکه ای از اطلاعات جمع آوری شده است یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>بیش از یک بار یا همیشه به مشتری ارسال شده و مجددا ارسال شده است</p></blockquote>
+<blockquote class="md-quote"><p>از طریق یک فیلد فرم پنهان، کوکی، یا پارامتر URL از پیش تعیین شده (به فصل 5 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>3. فرآیند ورود را چندین بار با اشکال مختلف تکرار کنید</p></blockquote>
+<blockquote class="md-quote"><p>درخواست ها:</p></blockquote>
+<blockquote class="md-quote"><p>الف سعی کنید مراحل ورود به سیستم را به ترتیب دیگری انجام دهید.</p></blockquote>
+<blockquote class="md-quote"><p>ب سعی کنید مستقیماً به هر مرحله معینی بروید و از آنجا ادامه دهید.</p></blockquote>
+<blockquote class="md-quote"><p>ج سعی کنید هر مرحله را نادیده بگیرید و مرحله بعدی را ادامه دهید.</p></blockquote>
+<blockquote class="md-quote"><p>د از تخیل خود برای فکر کردن به راه های دیگری برای دسترسی به موارد مختلف استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>مراحلی که توسعه دهندگان ممکن است پیش بینی نکرده باشند.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر هر داده ای بیش از یک بار ارسال شده است، سعی کنید مقدار دیگری را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>در مراحل مختلف، و ببینید که آیا ورود هنوز موفق است. ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>زیرا برخی از موارد ارسالی اضافی هستند و در واقع نیستند</p></blockquote>
+<blockquote class="md-quote"><p>پردازش شده توسط برنامه ممکن است داده ها در یک مورد تایید شوند</p></blockquote>
+<blockquote class="md-quote"><p>مرحله و سپس اعتماد متعاقبا. در این مورد سعی کنید</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار یک کاربر در یک مرحله، و سپس در مرحله بعدی به actu- تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>ally به عنوان یک کاربر دیگر احراز هویت کنید. ممکن است همان قطعه باشد</p></blockquote>
+<blockquote class="md-quote"><p>داده ها در بیش از یک مرحله تایید می شوند، اما در برابر بررسی های مختلف. در</p></blockquote>
+<blockquote class="md-quote"><p>برای مثال، سعی کنید (به عنوان مثال) نام کاربری و رمز عبور را ارائه دهید</p></blockquote>
+<blockquote class="md-quote"><p>یک کاربر در مرحله اول و نام کاربری و پین یک کاربر دیگر</p></blockquote>
+<blockquote class="md-quote"><p>در مرحله دوم</p></blockquote>
+<blockquote class="md-quote"><p>5. به هر گونه داده ای که از طریق کلاینت منتقل می شود توجه دقیق داشته باشید</p></blockquote>
+<blockquote class="md-quote"><p>مستقیماً توسط کاربر وارد نشده است. برنامه ممکن است از این داده ها برای ذخیره استفاده کند</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی در مورد وضعیت پیشرفت ورود به سیستم و برنامه ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>وقتی دوباره به سرور ارسال شد به آن اعتماد کنید. به عنوان مثال، اگر درخواست</p></blockquote>
+<blockquote class="md-quote"><p>برای مرحله سه شامل پارامتر stage2complete=true، ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>با تنظیم این مقدار می توان مستقیماً به مرحله سوم رفت. سعی کن</p></blockquote>
+<blockquote class="md-quote"><p>مقادیر ارسالی را تغییر دهید و تعیین کنید که آیا این امکان را دارد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>شما برای پیشروی یا رد شدن از مراحل.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/195/
+http://mdsec.net/auth/199/
+http://mdsec.net/auth/203/
+http://mdsec.net/auth/206/
+http://mdsec.net/auth/211/</code></pre></div>
+<p>برخی از مکانیسم‌های ورود به سیستم، یک سوال به‌طور تصادفی متفاوت را در یکی از مراحل فرآیند ورود به‌کار می‌گیرند. برای مثال، پس از ارسال نام کاربری و رمز عبور، ممکن است از کاربران یکی از سؤالات «مخفی» مختلف (در مورد نام دختر، محل تولد، نام مدرسه اول) از کاربران پرسیده شود یا دو حرف تصادفی از یک عبارت مخفی ارسال کنند. منطق این رفتار این است که حتی اگر یک مهاجم همه چیزهایی را که کاربر در یک موقعیت وارد می‌کند ضبط کند، این کار او را قادر نمی‌سازد تا به عنوان آن کاربر در موقعیت دیگری وارد شود، زیرا سؤالات مختلفی پرسیده می‌شود.</p>
+<p>در برخی از پیاده سازی ها، این عملکرد شکسته شده و به اهداف خود نمی رسد:</p>
+<ul><li><span class="li-text">برنامه ممکن است یک سوال انتخابی تصادفی ارائه کند و جزئیات را به جای روی سرور، در یک فیلد یا کوکی فرم HTML مخفی ذخیره کند. کاربر متعاقباً هم پاسخ و هم خود سؤال را ارسال می کند. این به طور مؤثر به مهاجم اجازه می‌دهد تا به کدام سؤال پاسخ دهد و مهاجم را قادر می‌سازد تا پس از گرفتن ورودی کاربر در یک موقعیت، ورود به سیستم را تکرار کند.</span></li><li><span class="li-text">برنامه ممکن است در هر تلاش برای ورود به سیستم، یک سوال انتخابی تصادفی ارائه کند، اما به یاد نداشته باشد که اگر کاربر پاسخی را ارسال نکند، از کدام سوال پرسیده شده است. اگر همان کاربر یک لحظه بعد یک تلاش جدید برای ورود به سیستم را آغاز کند، یک سوال تصادفی متفاوت ایجاد می شود. این به طور مؤثر به مهاجم اجازه می‌دهد تا در میان سؤالات بچرخد تا زمانی که سؤالی را دریافت کند که پاسخ آن را بداند، و او را قادر می‌سازد تا با گرفتن ورودی کاربر در یک موقعیت، ورود به سیستم را تکرار کند.</span></li></ul>
+<blockquote class="md-quote"><p>N O T E دومین مورد از این شرایط واقعاً بسیار ظریف است و در نتیجه،</p></blockquote>
+<blockquote class="md-quote"><p>بسیاری از برنامه های کاربردی دنیای واقعی آسیب پذیر هستند. برنامه ای که الف را به چالش می کشد</p></blockquote>
+<blockquote class="md-quote"><p>کاربر برای دو حرف تصادفی از یک کلمه به یاد ماندنی ممکن است در نگاه اول ظاهر شود</p></blockquote>
+<blockquote class="md-quote"><p>به درستی کار کند و امنیت را افزایش دهد. با این حال، اگر</p></blockquote>
+<blockquote class="md-quote"><p>هر بار که مرحله احراز هویت قبلی انجام می شود، حروف به طور تصادفی انتخاب می شوند</p></blockquote>
+<blockquote class="md-quote"><p>عبور کرد، مهاجمی که در یک موقعیت ورود کاربر را گرفته است، می تواند</p></blockquote>
+<blockquote class="md-quote"><p>به سادگی تا این مرحله دوباره احراز هویت کنید تا زمانی که دو حرفی که او می داند هستند</p></blockquote>
+<blockquote class="md-quote"><p>درخواست شده، بدون خطر قفل شدن حساب.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر یکی از مراحل ورود به سیستم از یک سوال به طور تصادفی متفاوت استفاده می کند، بررسی کنید که آیا</p></blockquote>
+<blockquote class="md-quote"><p>جزئیات سوال همراه با پاسخ ارسال می شود.</p></blockquote>
+<blockquote class="md-quote"><p>اگر چنین است، سوال را تغییر دهید، پاسخ صحیح مربوط به آن را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>سوال کنید، و بررسی کنید که آیا ورود هنوز موفقیت آمیز است یا خیر.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه کاربردی مهاجم را قادر به ارسال دلخواه نمی کند</p></blockquote>
+<blockquote class="md-quote"><p>پرسش و پاسخ، چندین بار با یک لاگین جزئی انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>حساب، هر بار تا جایی که سوال متفاوت پیش می رود. اگر سوالات -</p></blockquote>
+<blockquote class="md-quote"><p>تغییر در هر موقعیت، مهاجم همچنان می تواند به طور موثر انتخاب کند</p></blockquote>
+<blockquote class="md-quote"><p>به کدام سوال پاسخ دهیم</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/178/
+http://mdsec.net/auth/182/</code></pre></div>
+<blockquote class="md-quote"><p>N O T E در برخی از برنامه ها که یکی از اجزای ورود به سیستم متفاوت است اجرا شد-</p></blockquote>
+<blockquote class="md-quote"><p>به طور معمول، برنامه تمام اطلاعات کاربری یک کاربر را در یک مرحله جمع آوری می کند.</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان مثال، صفحه ورود به سیستم اصلی ممکن است فرمی حاوی فیلدهایی برای آن ارائه دهد</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری، رمز عبور و یکی از سوالات مخفی مختلف. هر بار که</p></blockquote>
+<blockquote class="md-quote"><p>صفحه ورود بارگذاری می شود، سوال مخفی تغییر می کند. در این شرایط، ran-</p></blockquote>
+<blockquote class="md-quote"><p>domness از سوال مخفی هیچ مانعی برای جلوگیری از حمله کننده نمی کند</p></blockquote>
+<blockquote class="md-quote"><p>پخش مجدد یک درخواست ورود معتبر با گرفتن ورودی کاربر در یک مورد</p></blockquote>
+<blockquote class="md-quote"><p>sion فرآیند ورود به سیستم را نمی توان برای انجام این کار به شکل فعلی تغییر داد،</p></blockquote>
+<blockquote class="md-quote"><p>زیرا یک مهاجم به سادگی می تواند صفحه را بارگیری مجدد کند تا زمانی که متغیر را دریافت کند</p></blockquote>
+<blockquote class="md-quote"><p>سوالی که جوابش را می داند در یک تغییر در این سناریو،</p></blockquote>
+<blockquote class="md-quote"><p>برنامه ممکن است یک کوکی ماندگار را به گونه ای تنظیم کند که "اطمینان حاصل شود" که همان تغییر می کند</p></blockquote>
+<blockquote class="md-quote"><p>سوال به هر کاربر ارائه می شود تا زمانی که آن شخص به آن پاسخ دهد.</p></blockquote>
+<blockquote class="md-quote"><p>به طور مستقیم البته با اصلاح یا به راحتی می توان این اقدام را دور زد</p></blockquote>
+<blockquote class="md-quote"><p>حذف کوکی</p></blockquote>
+<h2 id="sec-19">ذخیره سازی ناامن اعتبارنامه ها</h2>
+<p>اگر برنامه ای اعتبارنامه ورود به سیستم را به طور ناامن ذخیره کند، امنیت مکانیسم ورود تضعیف می شود، حتی اگر ممکن است هیچ نقص ذاتی در خود فرآیند احراز هویت وجود نداشته باشد.</p>
+<p>معمولاً با برنامه های کاربردی وب مواجه می شوید که در آنها اعتبار کاربری به طور ناامن در پایگاه داده ذخیره می شود. این ممکن است شامل ذخیره رمزهای عبور در متن واضح باشد. اما اگر گذرواژه‌ها با استفاده از یک الگوریتم استاندارد مانند MD5 یا SHA-1 هش می‌شوند، این همچنان به مهاجم اجازه می‌دهد تا به سادگی هش‌های مشاهده شده را در پایگاه داده از پیش محاسبه‌شده مقادیر هش جستجو کند. از آنجایی که حساب پایگاه داده استفاده شده توسط برنامه باید دسترسی کامل خواندن/نوشتن به آن اعتبارنامه ها داشته باشد، بسیاری از انواع آسیب پذیری های دیگر در برنامه ممکن است برای دسترسی به این اعتبارنامه ها قابل سوء استفاده باشد، مانند نقص فرمان یا تزریق SQL (به فصل 9 مراجعه کنید) و ضعف های کنترل دسترسی (به فصل 8 مراجعه کنید).</p>
+<blockquote class="md-quote"><p>T I P برخی از پایگاه های داده آنلاین توابع هش رایج در اینجا موجود است:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://passcracking.com/index.php
+http://authsecu.com/decrypter-dechiffrer-cracker-hash-md5/
+script-hash-md5.php</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. تمام عملکردهای مرتبط با احراز هویت برنامه را نیز بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>مانند هر عملکرد مربوط به تعمیر و نگهداری کاربر. اگر نمونه ای در آن پیدا کردید</p></blockquote>
+<blockquote class="md-quote"><p>که رمز عبور کاربر به مشتری ارسال می شود، این نشان می دهد</p></blockquote>
+<blockquote class="md-quote"><p>که رمزهای عبور به صورت ناامن، چه در متن شفاف و چه با استفاده، ذخیره می شوند</p></blockquote>
+<blockquote class="md-quote"><p>رمزگذاری برگشت پذیر</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر هر نوع دستور دلخواه یا آسیب پذیری اجرای پرس و جو باشد</p></blockquote>
+<blockquote class="md-quote"><p>شناسایی شده در برنامه، سعی کنید مکان را در داخل برنامه پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>پایگاه داده یا فایل سیستم برنامه که در آن اطلاعات کاربری کاربر ذخیره می شود:</p></blockquote>
+<blockquote class="md-quote"><p>الف برای تعیین اینکه آیا گذرواژه‌ها در آن‌ها ذخیره می‌شوند یا خیر، از این موارد پرس و جو کنید</p></blockquote>
+<blockquote class="md-quote"><p>فرم رمزگذاری نشده</p></blockquote>
+<blockquote class="md-quote"><p>ب اگر رمزهای عبور به شکل هش ذخیره می شوند، val- غیر منحصر به فرد را بررسی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>ues، نشان می دهد که یک حساب دارای رمز عبور مشترک یا پیش فرض است</p></blockquote>
+<blockquote class="md-quote"><p>اختصاص داده شده است، و هش ها نمک نمی شوند.</p></blockquote>
+<blockquote class="md-quote"><p>ج اگر رمز عبور با یک الگوریتم استاندارد به شکل بدون نمک هش شده باشد،</p></blockquote>
+<blockquote class="md-quote"><p>پرس و جو از پایگاه های داده هش آنلاین برای تعیین متن شفاف مربوطه</p></blockquote>
+<blockquote class="md-quote"><p>مقدار رمز عبور</p></blockquote>
+<h2 id="sec-20">ایمن کردن احراز هویت</h2>
+<p>پیاده سازی یک راه حل احراز هویت ایمن شامل تلاش برای دستیابی به چندین هدف کلیدی امنیتی به طور همزمان و در بسیاری از موارد مبادله با اهداف دیگر مانند عملکرد، قابلیت استفاده و هزینه کل است. در برخی موارد، امنیت «بیشتر» در واقع می تواند نتیجه معکوس داشته باشد. به عنوان مثال، مجبور کردن کاربران به تنظیم رمزهای عبور بسیار طولانی و تغییر مکرر آنها اغلب باعث می شود که کاربران رمز عبور خود را یادداشت کنند.</p>
+<p>به دلیل تنوع بسیار زیاد آسیب‌پذیری‌های احراز هویت احتمالی، و دفاع‌های بالقوه پیچیده‌ای که ممکن است یک برنامه کاربردی برای کاهش در برابر همه آن‌ها نیاز به استقرار داشته باشد، بسیاری از طراحان و توسعه‌دهندگان برنامه‌ها تصمیم می‌گیرند که برخی از تهدیدات را به عنوان یک موضوع بپذیرند و روی جلوگیری از جدی‌ترین حملات تمرکز کنند. در اینجا عواملی وجود دارد که باید در ایجاد تعادل مناسب در نظر گرفته شوند:</p>
+<ul><li><span class="li-text">اهمیت امنیت با توجه به عملکردی که برنامه ارائه می دهد</span></li><li><span class="li-text">درجه ای که کاربران انواع مختلف کنترل های احراز هویت را تحمل می کنند و با آنها کار می کنند</span></li><li><span class="li-text">هزینه پشتیبانی از یک سیستم کمتر کاربر پسند</span></li><li><span class="li-text">هزینه مالی جایگزین های رقیب در رابطه با درآمدی که احتمالاً توسط برنامه ایجاد می شود یا ارزش دارایی هایی که محافظت می کند.</span></li></ul>
+<p>این بخش مؤثرترین راه‌ها برای شکست حملات مختلف علیه مکانیسم‌های احراز هویت را شرح می‌دهد. تصمیم گیری در مورد اینکه کدام نوع دفاع در هر مورد مناسب تر است را به شما واگذار می کنیم.</p>
+<h2 id="sec-21">از اعتبارنامه های قوی استفاده کنید</h2>
+<ul><li><span class="li-text">حداقل الزامات کیفیت رمز عبور مناسب باید اجرا شود.</span></li></ul>
+<p>اینها ممکن است شامل قوانین مربوط به حداقل طول باشد. ظاهر حروف الفبا، عددی و تایپوگرافیک؛ ظاهر حروف بزرگ و کوچک. اجتناب از کلمات فرهنگ لغت، نام ها، و دیگر رمزهای عبور رایج؛ جلوگیری از تنظیم رمز عبور به نام کاربری؛ و از شباهت یا تطابق با رمزهای عبور قبلی جلوگیری می کند. مانند بسیاری از اقدامات امنیتی، الزامات مختلف کیفیت رمز عبور ممکن است برای دسته های مختلف کاربران مناسب باشد.</p>
+<ul><li><span class="li-text">نام کاربری باید منحصر به فرد باشد.</span></li><li><span class="li-text">هر نام کاربری و رمز عبور تولید شده توسط سیستم باید با آنتروپی کافی ایجاد شود که امکان تعیین توالی یا پیش بینی آنها وجود نداشته باشد - حتی توسط مهاجمی که به نمونه بزرگی از نمونه های تولید شده متوالی دسترسی پیدا می کند.</span></li><li><span class="li-text">باید به کاربران اجازه داده شود تا رمزهای عبور به اندازه کافی قوی تنظیم کنند. به عنوان مثال، رمزهای عبور طولانی و طیف گسترده ای از کاراکترها باید مجاز باشند.</span></li></ul>
+<h2 id="sec-22">اعتبارنامه ها را مخفیانه اداره کنید</h2>
+<ul><li><span class="li-text">همه اعتبارنامه ها باید به گونه ای ایجاد، ذخیره و منتقل شوند که منجر به افشای غیرمجاز نشود.</span></li><li><span class="li-text">تمام ارتباطات مشتری و سرور باید با استفاده از یک فناوری رمزنگاری تثبیت شده مانند SSL محافظت شوند. راه حل های سفارشی برای محافظت از داده ها در حین حمل و نقل نه ضروری هستند و نه مطلوب.</span></li><li><span class="li-text">اگر ترجیح داده می شود که از HTTP برای مناطق احراز هویت نشده برنامه استفاده شود، مطمئن شوید که فرم ورود به سیستم با استفاده از HTTPS بارگیری شده است، نه اینکه در نقطه ارسال ورود به سیستم HTTPS تغییر دهید.</span></li><li><span class="li-text">فقط از درخواست های POST باید برای انتقال اعتبار به سرور استفاده شود.</span></li></ul>
+<p>اعتبارنامه ها هرگز نباید در پارامترهای URL یا کوکی ها (حتی موارد زودگذر) قرار گیرند. اعتبارنامه ها هرگز نباید به مشتری بازگردانده شوند، حتی در پارامترهای یک تغییر مسیر.</p>
+<ul><li><span class="li-text">همه اجزای برنامه سمت سرور باید اعتبارنامه ها را به گونه ای ذخیره کنند که اجازه ندهد مقادیر اصلی آنها به راحتی بازیابی شود، حتی توسط مهاجمی که به تمام داده های مربوطه در داخل دسترسی کامل دارد.</span></li></ul>
+<p>پایگاه داده برنامه ابزار معمول برای دستیابی به این هدف، استفاده از یک تابع هش قوی (مانند SHA-256 در زمان نگارش این مقاله) است که به طور مناسب برای کاهش اثربخشی حملات آفلاین از پیش محاسبه‌شده به کار می‌رود. نمک باید مختص حسابی باشد که دارای رمز عبور است، به طوری که مهاجم نتواند مقادیر هش را دوباره پخش یا جایگزین کند.</p>
+<ul><li><span class="li-text">عملکرد "مرا به خاطر بسپار" سمت مشتری به طور کلی باید فقط موارد غیرمحرمانه مانند نام های کاربری را به خاطر بسپارد. در برنامه‌های کاربردی که از نظر امنیتی اهمیت کمتری دارند، ممکن است این امکان در نظر گرفته شود که به کاربران اجازه داده شود تا تسهیلاتی را برای به خاطر سپردن رمزهای عبور انتخاب کنند. در این شرایط، هیچ اعتبار متن شفافی نباید روی کلاینت ذخیره شود (رمز عبور باید با رمزگذاری برگشت پذیر با استفاده از کلیدی که فقط برای سرور شناخته شده است ذخیره شود). همچنین، کاربران باید در مورد خطرات مهاجمی که به رایانه خود دسترسی فیزیکی دارد یا رایانه آنها را از راه دور به خطر می اندازد، هشدار داده شود. توجه ویژه باید به حذف آسیب‌پذیری‌های برنامه‌نویسی متقابل سایت در برنامه‌ای که ممکن است برای سرقت اطلاعات کاربری ذخیره‌شده مورد استفاده قرار گیرد، معطوف شود (به فصل 12 مراجعه کنید).</span></li><li><span class="li-text">یک تسهیلات تغییر رمز عبور باید اجرا شود (به بخش "جلوگیری از سوء استفاده از عملکرد تغییر رمز عبور" مراجعه کنید)، و کاربران باید به طور دوره ای رمز عبور خود را تغییر دهند.</span></li><li><span class="li-text">در مواردی که اعتبارنامه‌های حساب‌های جدید بین کاربران خارج از باند توزیع می‌شوند، باید تا حد امکان امن ارسال شوند و باید محدود به زمانی باشند. کاربر باید در اولین ورود به سیستم آنها را تغییر دهد و باید به کاربر گفته شود که پس از اولین استفاده ارتباط را از بین ببرد.</span></li><li><span class="li-text">در صورت لزوم، برخی از اطلاعات ورود به سیستم کاربر (به عنوان مثال، حروف تکی از یک کلمه به یاد ماندنی) را با استفاده از منوهای کشویی به جای فیلدهای متنی در نظر بگیرید. این کار از هر کی لاگر نصب شده بر روی کامپیوتر کاربر جلوگیری می کند تا تمام داده هایی را که کاربر ارسال می کند، بگیرد. (با این حال، توجه داشته باشید که یک کی لاگر ساده تنها وسیله ای است که مهاجم می تواند ورودی کاربر را به دست آورد. اگر قبلاً رایانه کاربر را به خطر انداخته باشد، در اصل یک مهاجم می تواند هر نوع رویدادی را ثبت کند، از جمله حرکات ماوس، ارسال های ارسالی از طریق HTTPS و تصویربرداری از صفحه نمایش.)</span></li></ul>
+<h2 id="sec-23">اعتبارنامه ها را به درستی تأیید کنید</h2>
+<ul><li><span class="li-text">گذرواژه‌ها باید به‌طور کامل تأیید شوند - یعنی به روشی حساس به حروف بزرگ، بدون فیلتر یا تغییر هیچ کاراکتری، و بدون کوتاه کردن رمز عبور.</span></li><li><span class="li-text">برنامه باید در دفاع از خود در برابر رویدادهای غیرمنتظره ای که در طول پردازش ورود به سیستم رخ می دهد، تهاجمی باشد. برای مثال، بسته به زبان توسعه مورد استفاده، برنامه باید از کنترل‌کننده‌های استثنای catch-all در اطراف همه تماس‌های API استفاده کند. اینها باید به صراحت همه را حذف کنند</span></li></ul>
+<p>داده‌های محلی جلسه و روش برای کنترل وضعیت پردازش ورود استفاده می‌شود و باید به صراحت جلسه فعلی را باطل کند، در نتیجه باعث خروج اجباری سرور می‌شود، حتی اگر احراز هویت به نحوی دور زده شود.</p>
+<ul><li><span class="li-text">همه منطق احراز هویت باید از نزدیک با کد بازبینی شوند، هم به عنوان کد شبه و هم به عنوان کد منبع واقعی برنامه، برای شناسایی خطاهای منطقی مانند شرایط باز کردن شکست.</span></li><li><span class="li-text">اگر قابلیت پشتیبانی از جعل هویت کاربر اجرا می شود، باید به شدت کنترل شود تا اطمینان حاصل شود که نمی توان از آن برای دسترسی غیرمجاز سوء استفاده کرد. به دلیل بحرانی بودن عملکرد، اغلب ارزشمند است که این عملکرد را از برنامه عمومی حذف کنیم و آن را فقط برای کاربران اداری داخلی اجرا کنیم که استفاده از جعل هویت باید به شدت کنترل و ممیزی شود.</span></li><li><span class="li-text">ورودهای چند مرحله ای باید به شدت کنترل شوند تا از دخالت مهاجم در انتقال و روابط بین مراحل جلوگیری شود:</span></li><li><span class="li-text">تمام داده‌های مربوط به پیشرفت مراحل و نتایج کارهای اعتبارسنجی قبلی باید در شی جلسه سمت سرور نگهداری شوند و هرگز نباید به مشتری منتقل یا از آن خوانده شوند.</span></li><li><span class="li-text">هیچ مورد اطلاعاتی نباید بیش از یک بار توسط کاربر ارسال شود و هیچ وسیله ای برای تغییر داده هایی که قبلاً جمع آوری و/یا تأیید شده اند نباید وجود داشته باشد. در جایی که یک مورد از داده‌ها مانند نام کاربری در چند مرحله استفاده می‌شود، زمانی که برای اولین بار جمع‌آوری و سپس از آنجا ارجاع داده شد، باید در یک متغیر جلسه ذخیره شود.</span></li><li><span class="li-text">اولین کاری که در هر مرحله انجام می شود باید تأیید شود که تمام مراحل قبلی به درستی تکمیل شده اند. اگر اینطور نیست، تلاش برای احراز هویت باید فوراً به عنوان بد علامت‌گذاری شود.</span></li><li><span class="li-text">برای جلوگیری از نشت اطلاعات در مورد اینکه کدام مرحله از ورود ناموفق بوده است (که مهاجم را قادر می‌سازد هر مرحله را به نوبه خود هدف قرار دهد)، برنامه همیشه باید در تمام مراحل ورود به سیستم پیش برود، حتی اگر کاربر مراحل قبلی را به درستی تکمیل نکرده باشد، و حتی اگر نام کاربری اصلی نامعتبر باشد. پس از گذراندن تمام مراحل، برنامه باید یک پیام عمومی "ورود ناموفق" را در پایان مرحله نهایی ارائه دهد، بدون اینکه اطلاعاتی در مورد محل وقوع خرابی ارائه کند.</span></li><li><span class="li-text">در جایی که یک فرآیند ورود شامل یک سوال به طور تصادفی متفاوت است، اطمینان حاصل کنید که مهاجم نمی تواند به طور موثر سؤال خود را انتخاب کند:</span></li><li><span class="li-text">همیشه از یک فرآیند چند مرحله ای استفاده کنید که در آن کاربران خود را در مرحله اولیه شناسایی می کنند و سؤالات به طور تصادفی متفاوت در مرحله بعد به آنها ارائه می شود.</span></li><li><span class="li-text">هنگامی که یک کاربر معین با یک سوال متفاوت ارائه شد، آن سوال را در نمایه کاربر دائمی او ذخیره کنید و اطمینان حاصل کنید که در هر بار تلاش برای ورود به کاربر، سوال مشابهی ارائه می شود تا زمانی که با موفقیت به آن پاسخ دهد.</span></li><li><span class="li-text">هنگامی که یک چالش به طور تصادفی متفاوت به کاربر ارائه می شود، سؤالی را که پرسیده شده است در یک متغیر جلسه سمت سرور، به جای یک فیلد پنهان در یک فرم HTML ذخیره کنید و پاسخ بعدی را در برابر آن سؤال ذخیره شده تأیید کنید.</span></li></ul>
+<blockquote class="md-quote"><p>N O T E ظرافت های ابداع مکانیزم احراز هویت امن اجرا می شود</p></blockquote>
+<blockquote class="md-quote"><p>اینجا عمیق اگر در پرسیدن سوالی که به طور تصادفی متفاوت است دقت نشود،</p></blockquote>
+<blockquote class="md-quote"><p>این می تواند به فرصت های جدیدی برای شمارش نام کاربری منجر شود. به عنوان مثال، به</p></blockquote>
+<blockquote class="md-quote"><p>مانع از انتخاب یک مهاجم برای سؤال خود شود، یک برنامه ممکن است ذخیره کند</p></blockquote>
+<blockquote class="md-quote"><p>در نمایه هر کاربر آخرین سوالی که از کاربر پرسیده شده است و ادامه دهید</p></blockquote>
+<blockquote class="md-quote"><p>ارائه آن سوال تا زمانی که کاربر به درستی به آن پاسخ دهد. مهاجمی که</p></blockquote>
+<blockquote class="md-quote"><p>چندین ورود را با استفاده از نام کاربری هر کاربر آغاز می کند، با آن مواجه می شود</p></blockquote>
+<blockquote class="md-quote"><p>همین سوال با این حال، اگر مهاجم همان فرآیند را با استفاده از</p></blockquote>
+<blockquote class="md-quote"><p>یک نام کاربری نامعتبر، برنامه ممکن است رفتار متفاوتی داشته باشد: زیرا خیر</p></blockquote>
+<blockquote class="md-quote"><p>نمایه کاربر با نام کاربری نامعتبر مرتبط است، هیچ نام کاربری ذخیره نخواهد شد</p></blockquote>
+<blockquote class="md-quote"><p>سوال، بنابراین یک سوال متفاوت ارائه خواهد شد. مهاجم می تواند از این استفاده کند</p></blockquote>
+<blockquote class="md-quote"><p>تفاوت در رفتار، که در چندین تلاش برای ورود به سیستم ظاهر می شود تا استنتاج شود</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار یک نام کاربری مشخص در یک حمله اسکریپت، او قادر به برداشت خواهد بود</p></blockquote>
+<blockquote class="md-quote"><p>نام های کاربری متعدد به سرعت</p></blockquote>
+<blockquote class="md-quote"><p>اگر برنامه ای بخواهد در برابر این احتمال از خود دفاع کند، باید به آن مراجعه کند</p></blockquote>
+<blockquote class="md-quote"><p>برخی از طول ها هنگامی که یک تلاش برای ورود با نام کاربری نامعتبر آغاز می شود،</p></blockquote>
+<blockquote class="md-quote"><p>برنامه باید سوال تصادفی ارائه شده را در جایی ثبت کند</p></blockquote>
+<blockquote class="md-quote"><p>برای آن نام کاربری نامعتبر و اطمینان حاصل کنید که تلاش برای ورود به سیستم بعدی استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری مشابه با همان سوال مواجه می شود. حتی فراتر رفتن،</p></blockquote>
+<blockquote class="md-quote"><p>برنامه می تواند به صورت دوره ای برای شبیه سازی به یک سوال متفاوت سوئیچ کند</p></blockquote>
+<blockquote class="md-quote"><p>کاربر غیر موجود به صورت عادی وارد سیستم شده است که منجر به تغییر در آن می شود</p></blockquote>
+<blockquote class="md-quote"><p>سوال بعدی! با این حال، در برخی موارد، طراح برنامه باید a را ترسیم کند</p></blockquote>
+<blockquote class="md-quote"><p>خط بکشید و قبول کنید که یک پیروزی کامل در برابر چنین مهاجم مصممی</p></blockquote>
+<blockquote class="md-quote"><p>ably امکان پذیر نیست</p></blockquote>
+<h2 id="sec-24">جلوگیری از نشت اطلاعات</h2>
+<ul><li><span class="li-text">مکانیسم‌های احراز هویت مختلف که توسط برنامه استفاده می‌شود، نباید هیچ اطلاعاتی را در مورد پارامترهای احراز هویت، از طریق پیام‌های آشکار یا استنتاج از جنبه‌های دیگر رفتار برنامه، افشا کنند. یک مهاجم نباید ابزاری برای تعیین اینکه کدام قطعه از موارد مختلف ارسال شده باعث ایجاد مشکل شده است داشته باشد.</span></li><li><span class="li-text">یک جزء کد واحد باید مسئول پاسخگویی به تمام تلاش های ناموفق برای ورود با یک پیام عمومی باشد. این از یک آسیب پذیری ظریف جلوگیری می کند</span></li></ul>
+<p>این می تواند زمانی رخ دهد که یک پیام ظاهراً غیر اطلاعاتی که از مسیرهای کد مختلف بازگردانده شده است، در واقع به دلیل تفاوت های تایپی در پیام، کدهای مختلف وضعیت HTTP، سایر اطلاعات پنهان در HTML و مواردی از این دست توسط مهاجم قابل مشاهده باشد.</p>
+<ul><li><span class="li-text">اگر برنامه نوعی قفل حساب را برای جلوگیری از حملات bruteforce اعمال می کند (همانطور که در بخش بعدی توضیح داده شد)، مراقب باشید که این امر منجر به نشت اطلاعات نشود. به عنوان مثال، اگر یک برنامه فاش کند که یک حساب خاص به دلیل ورود ناموفق Y برای X دقیقه به حالت تعلیق درآمده است، این رفتار به راحتی می تواند برای برشمردن نام های کاربری معتبر استفاده شود. علاوه بر این، افشای معیارهای دقیق خط‌مشی قفل، مهاجم را قادر می‌سازد تا هرگونه تلاشی برای ادامه حدس زدن گذرواژه‌ها را علی‌رغم این خط‌مشی بهینه کند. برای جلوگیری از شمارش نام‌های کاربری، برنامه باید به هر سری تلاش‌های ناموفق برای ورود به سیستم از همان مرورگر با یک پیام عمومی پاسخ دهد که به شما توصیه می‌کند در صورت بروز چندین مشکل، حساب‌ها به حالت تعلیق در می‌آیند و کاربر باید بعداً دوباره امتحان کند. این را می توان با استفاده از یک کوکی یا فیلد پنهان برای ردیابی خرابی های مکرر ناشی از همان مرورگر به دست آورد. (البته، این مکانیسم نباید برای اعمال هرگونه کنترل امنیتی واقعی استفاده شود - فقط برای ارائه یک پیام مفید به کاربران عادی که در تلاش برای به خاطر سپردن اعتبار خود هستند.)</span></li><li><span class="li-text">اگر برنامه از ثبت نام خود پشتیبانی می کند، می تواند از استفاده از این تابع برای شمارش نام های کاربری موجود به دو روش جلوگیری کند:</span></li><li><span class="li-text">به جای اجازه دادن به خود انتخاب نام های کاربری، برنامه می تواند یک نام کاربری منحصر به فرد (و غیرقابل پیش بینی) برای هر کاربر جدید ایجاد کند، در نتیجه نیاز به افشای وجود نام کاربری انتخاب شده را از بین می برد.</span></li><li><span class="li-text">برنامه می تواند از آدرس های ایمیل به عنوان نام کاربری استفاده کند. در اینجا، اولین مرحله از فرآیند ثبت نام، کاربر را ملزم می کند که آدرس ایمیل خود را وارد کند، پس از آن به او گفته می شود که به سادگی منتظر یک ایمیل باشد و دستورالعمل های موجود در آن را دنبال کند. اگر آدرس ایمیل قبلا ثبت شده باشد، کاربر می تواند از طریق ایمیل از این موضوع مطلع شود. اگر آدرس قبلاً ثبت نشده باشد، می‌توان یک URL منحصربه‌فرد و غیرقابل حدس زدن برای ادامه فرآیند ثبت‌نام در اختیار کاربر قرار داد. این امر مانع از برشمردن نام های کاربری معتبر توسط مهاجم می شود (مگر اینکه قبلاً تعداد زیادی از حساب های ایمیل را به خطر انداخته باشد).</span></li></ul>
+<h3 id="sec-24-1">جلوگیری از حملات Brute-Force</h3>
+<ul><li><span class="li-text">برای جلوگیری از حملاتی که تلاش می‌کنند با استفاده از اتوماسیون با آن چالش‌ها مقابله کنند، باید اقداماتی را در تمام چالش‌های مختلف اجرا شده توسط عملکرد احراز هویت اعمال کرد. این شامل خود ورود است،</span></li></ul>
+<p>و همچنین عملکردهایی برای تغییر رمز عبور، بازیابی از وضعیت رمز فراموش شده و موارد مشابه.</p>
+<ul><li><span class="li-text">استفاده از نام‌های کاربری غیرقابل پیش‌بینی و جلوگیری از شمارش آن‌ها، مانع مهمی در برابر حملات brute-force کاملاً کور می‌شود و مهاجم را ملزم می‌کند تا قبل از شروع حمله، یک یا چند نام کاربری خاص را کشف کرده باشد.</span></li><li><span class="li-text">برخی از برنامه های کاربردی مهم امنیتی (مانند بانک های آنلاین) به سادگی یک حساب را پس از تعداد کمی از ورود ناموفق (مانند سه مورد) غیرفعال می کنند. آنها همچنین از صاحب حساب می‌خواهند که برای فعال‌سازی مجدد حساب، مراحل مختلف خارج از باند را انجام دهد، مانند تماس تلفنی با پشتیبانی مشتری و پاسخ دادن به یک سری سؤالات امنیتی. معایب این خط‌مشی این است که به مهاجم اجازه می‌دهد با غیرفعال کردن مکرر حساب‌هایشان، سرویس را به کاربران قانونی انکار کند و هزینه ارائه خدمات بازیابی حساب را نیز به همراه دارد. یک سیاست متعادل تر، مناسب برای اکثر برنامه های کاربردی آگاه از امنیت، تعلیق حساب ها برای مدت کوتاهی (مانند 30 دقیقه) پس از تعداد کمی از تلاش های ناموفق برای ورود به سیستم (مانند سه مورد) است. این به کاهش شدید هر حمله حدس رمز عبور کمک می کند، در حالی که خطر حملات انکار سرویس را کاهش می دهد و همچنین کار مرکز تماس را کاهش می دهد.</span></li><li><span class="li-text">اگر سیاست تعلیق موقت حساب اجرا شود، باید مراقب اثربخشی آن بود:</span></li><li><span class="li-text">برای جلوگیری از نشت اطلاعات منجر به شمارش نام کاربری، برنامه هرگز نباید نشان دهد که هیچ حساب خاصی به حالت تعلیق درآمده است. بلکه باید به هر سری از ورودهای ناموفق پاسخ دهد، حتی آنهایی که از نام کاربری نامعتبر استفاده می‌کنند، با پیامی که به شما توصیه می‌کند در صورت بروز چندین خطا، حساب‌ها به حالت تعلیق در می‌آیند و کاربر باید بعداً دوباره امتحان کند (همانطور که قبلاً توضیح داده شد).</span></li><li><span class="li-text">معیارهای خط‌مشی نباید برای کاربران فاش شود. صرفاً گفتن به کاربران قانونی که «بعداً دوباره امتحان کنید» کیفیت خدمات آنها را به طور جدی کاهش نمی دهد. اما اطلاع دادن به مهاجم که دقیقاً چند تلاش ناموفق قابل تحمل است و مدت زمان تعلیق چقدر است، او را قادر می‌سازد تا هرگونه تلاشی را برای ادامه حدس زدن رمزهای عبور علی‌رغم این خط‌مشی بهینه کند.</span></li><li><span class="li-text">اگر حسابی به حالت تعلیق درآمده است، تلاش برای ورود باید حتی بدون بررسی اعتبار رد شود. برخی از برنامه‌هایی که یک خط‌مشی تعلیق را اجرا کرده‌اند، در برابر اعمال بی‌رحمانه آسیب‌پذیر می‌مانند، زیرا به پردازش کامل تلاش‌های ورود به سیستم در طول دوره تعلیق ادامه می‌دهند، و زمانی که اعتبارنامه‌های معتبر ارسال می‌شوند، پیامی متفاوت (یا نه چندان نامحسوس) برمی‌گردانند. این رفتار یک حمله brute-force موثر را قادر می‌سازد تا بدون توجه به سیاست تعلیق، با سرعت کامل ادامه یابد.</span></li><li><span class="li-text">اقدامات متقابل برای هر حساب، مانند قفل کردن حساب، به محافظت در برابر یک نوع حمله brute-force که اغلب بسیار مؤثر است کمک نمی کند - تکرار در لیست طولانی از نام های کاربری شمارش شده، بررسی یک رمز عبور ضعیف، مانند رمز عبور. به عنوان مثال، اگر پنج تلاش ناموفق باعث تعلیق حساب شود، این بدان معناست که مهاجم می‌تواند چهار رمز عبور مختلف را در هر حساب بدون ایجاد اختلال در کاربران امتحان کند. در یک برنامه معمولی حاوی گذرواژه‌های ضعیف بسیاری، چنین مهاجمی احتمالاً بسیاری از حساب‌ها را به خطر می‌اندازد.</span></li></ul>
+<p>البته اگر سایر بخش‌های مکانیسم احراز هویت به طور ایمن طراحی شوند، اثربخشی این نوع حمله به شدت کاهش می‌یابد. اگر نام‌های کاربری را نتوان شمارش کرد یا به طور قابل اعتماد پیش‌بینی کرد، مهاجم به دلیل نیاز به انجام یک تمرین brute-force در حدس زدن نام‌های کاربری کند می‌شود. و اگر الزامات قوی برای کیفیت رمز عبور وجود داشته باشد، احتمال کمتری وجود دارد که مهاجم رمز عبوری را برای آزمایش انتخاب کند که حتی یک کاربر از برنامه انتخاب کرده است.</p>
+<p>علاوه بر این کنترل‌ها، یک برنامه کاربردی می‌تواند به طور خاص با استفاده از چالش‌های CAPTCHA (تست تورینگ عمومی کاملاً خودکار برای تشخیص رایانه‌ها و انسان‌ها) در هر صفحه‌ای که ممکن است هدف حملات brute-force باشد، از خود در برابر این نوع حمله محافظت کند (شکل 6-9 را ببینید). در صورت موثر بودن، این اقدام می‌تواند از ارسال خودکار داده‌ها به هر صفحه برنامه جلوگیری کند، در نتیجه از اجرای دستی انواع حملات رمز عبور جلوگیری می‌کند. توجه داشته باشید که تحقیقات زیادی روی فناوری‌های CAPTCHA انجام شده است و حملات خودکار علیه آنها در برخی موارد قابل اعتماد بوده است. علاوه بر این، برخی از مهاجمان به طراحی مسابقات حل CAPTCHA که در آن اعضای ناخواسته مردم به عنوان هواپیماهای بدون سرنشین برای کمک به مهاجم استفاده می‌شوند، شناخته شده‌اند. با این حال، حتی اگر نوع خاصی از چالش به طور کامل مؤثر نباشد، باز هم بیشتر مهاجمان اتفاقی را به کنار گذاشتن و یافتن برنامه‌ای که از این تکنیک استفاده نمی‌کند، سوق می‌دهد.</p>
+<p class="fig-caption"><strong>شکل 6-9: یک کنترل CAPTCHA که برای جلوگیری از حملات خودکار طراحی شده است</strong></p>
+<blockquote class="md-quote"><p>T I P اگر به برنامه ای حمله می کنید که از کنترل های CAPTCHA استفاده می کند</p></blockquote>
+<blockquote class="md-quote"><p>der automation، همیشه منبع HTML را برای صفحه ای که در آن قرار دارد به دقت بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>تصویر ظاهر می شود نویسندگان با مواردی مواجه شده اند که راه حل</p></blockquote>
+<blockquote class="md-quote"><p>به پازل به صورت تحت اللفظی در ویژگی ALT تصویر ظاهر می شود</p></blockquote>
+<blockquote class="md-quote"><p>تگ، یا در یک فیلد فرم پنهان، یک حمله اسکریپت‌شده را قادر می‌سازد تا آن را شکست دهد</p></blockquote>
+<blockquote class="md-quote"><p>محافظت بدون حل واقعی پازل.</p></blockquote>
+<h2 id="sec-25">جلوگیری از سوء استفاده از عملکرد تغییر رمز عبور</h2>
+<ul><li><span class="li-text">یک تابع تغییر رمز عبور همیشه باید اجرا شود تا اجازه انقضای دوره ای رمز عبور (در صورت لزوم) را بدهد و به کاربران اجازه دهد در صورت تمایل به هر دلیلی رمز عبور را تغییر دهند. به عنوان یک مکانیسم امنیتی کلیدی، باید در برابر سوء استفاده به خوبی از آن دفاع کرد.</span></li><li><span class="li-text">تابع باید فقط از داخل یک جلسه تأیید شده قابل دسترسی باشد.</span></li><li><span class="li-text">هیچ امکانی برای ارائه یک نام کاربری، صراحتاً یا از طریق یک فیلد فرم مخفی یا کوکی، نباید وجود داشته باشد. کاربران هیچ نیاز قانونی به تلاش برای تغییر رمز عبور دیگران ندارند.</span></li><li><span class="li-text">به عنوان یک اقدام دفاعی عمیق، این تابع باید از دسترسی غیرمجاز به دست آمده از طریق برخی نقص های امنیتی دیگر در برنامه محافظت شود - مانند آسیب پذیری مربوط به ربودن جلسه، اسکریپت بین سایتی یا حتی یک ترمینال بدون نظارت. برای این منظور، کاربران باید دوباره رمز عبور موجود خود را وارد کنند.</span></li><li><span class="li-text">رمز عبور جدید باید دو بار وارد شود تا اشتباه نشود. برنامه باید فیلدهای «گذرواژه جدید» و «تأیید گذرواژه جدید» را به عنوان اولین مرحله خود مقایسه کند و در صورت عدم تطابق، یک خطای اطلاعاتی را برگرداند.</span></li><li><span class="li-text">عملکرد باید از حملات مختلفی که می تواند علیه مکانیسم ورود اصلی انجام شود جلوگیری کند. یک پیام خطای عمومی باید برای اطلاع کاربران از هرگونه خطا در اعتبارنامه‌های موجود استفاده شود و این عملکرد باید به‌دلیل تعداد کمی از تلاش‌های ناموفق برای تغییر رمز عبور موقتاً به حالت تعلیق درآید.</span></li><li><span class="li-text">کاربران باید خارج از باند (مانند از طریق ایمیل) اطلاع داده شوند که رمز عبور آنها تغییر کرده است، اما پیام نباید حاوی اطلاعات کاربری قدیمی یا جدید آنها باشد.</span></li></ul>
+<h2 id="sec-26">جلوگیری از سوء استفاده از عملکرد بازیابی حساب</h2>
+<ul><li><span class="li-text">در حیاتی ترین برنامه های امنیتی، مانند بانکداری آنلاین، بازیابی حساب در صورت فراموشی رمز عبور خارج از باند انجام می شود. کاربر باید یک تماس تلفنی برقرار کند و به یک سری سؤالات امنیتی پاسخ دهد، و اعتبارنامه های جدید یا یک کد فعال سازی مجدد نیز خارج از باند (از طریق پست معمولی) به آدرس خانه ثبت نام شده کاربر ارسال می شود. اکثر برنامه‌ها این سطح از امنیت را نمی‌خواهند یا به آن نیاز ندارند، بنابراین یک عملکرد بازیابی خودکار ممکن است مناسب باشد.</span></li><li><span class="li-text">یک مکانیسم بازیابی رمز عبور که به خوبی طراحی شده است باید از به خطر افتادن حساب ها توسط یک شخص غیرمجاز جلوگیری کند و هرگونه اختلال در کاربران قانونی را به حداقل برساند.</span></li><li><span class="li-text">ویژگی‌هایی مانند «اشاره‌های» رمز عبور هرگز نباید مورد استفاده قرار گیرند، زیرا آنها عمدتاً به مهاجم کمک می‌کنند تا حساب‌هایی را که دارای نکات واضحی هستند جستجو کند.</span></li><li><span class="li-text">بهترین راه حل خودکار برای اینکه کاربران بتوانند کنترل حساب ها را دوباره به دست آورند، ارسال یک آدرس اینترنتی بازیابی منحصر به فرد، با زمان محدود، غیرقابل حدس زدن و یک بار مصرف به کاربر است. این ایمیل باید به آدرسی که کاربر در هنگام ثبت نام ارائه کرده است ارسال شود. بازدید از URL به کاربر این امکان را می دهد که یک رمز عبور جدید تعیین کند. پس از انجام این کار، باید یک ایمیل دوم ارسال شود که نشان می دهد رمز عبور تغییر کرده است. برای جلوگیری از انکار یک مهاجم از خدمات به کاربران با درخواست مداوم ایمیل‌های فعال‌سازی مجدد رمز عبور، اعتبار کاربری موجود باید تا زمانی که تغییر نکند معتبر باقی بماند.</span></li><li><span class="li-text">برای محافظت بیشتر در برابر دسترسی های غیرمجاز، برنامه ها ممکن است کاربران را با یک چالش ثانویه روبرو کنند که باید قبل از دسترسی به عملکرد تنظیم مجدد رمز عبور، آن را تکمیل کنند. مطمئن باشید که طراحی این چالش آسیب پذیری های جدیدی را معرفی نمی کند:</span></li><li><span class="li-text">چالش باید همان سوال یا مجموعه ای از سوالات را برای همه اجرا کند که توسط برنامه در هنگام ثبت نام الزامی شده است. اگر کاربران چالش خود را ارائه کنند، احتمالاً برخی از آنها ضعیف خواهند بود، و این همچنین به مهاجم امکان می‌دهد تا حساب‌های معتبر را با شناسایی آنهایی که دارای مجموعه چالش هستند، شمارش کند.</span></li><li><span class="li-text">پاسخ به چالش باید دارای آنتروپی کافی باشد که به راحتی قابل حدس زدن نباشد. به عنوان مثال، پرسیدن نام اولین مدرسه از کاربر بر درخواست رنگ مورد علاقه او ارجحیت دارد.</span></li><li><span class="li-text">حساب‌ها باید به‌دلیل تعدادی از تلاش‌های ناموفق برای تکمیل چالش، برای جلوگیری از حملات brute-force موقتاً تعلیق شوند.</span></li><li><span class="li-text">در صورت پاسخ ناموفق به چالش - در مورد اعتبار نام کاربری، هرگونه تعلیق حساب، و غیره، برنامه نباید هیچ اطلاعاتی را فاش کند.</span></li><li><span class="li-text">تکمیل موفقیت آمیز چالش باید با فرآیندی که قبلا توضیح داده شد دنبال شود، که در آن پیامی به آدرس ایمیل ثبت شده کاربر حاوی URL فعال سازی مجدد ارسال می شود. برنامه تحت هیچ شرایطی نباید رمز عبور فراموش شده کاربر را فاش کند یا به سادگی کاربر را در یک جلسه تأیید شده رها کند. حتی ادامه مستقیم به عملکرد بازنشانی رمز عبور نامطلوب است. پاسخ به چالش بازیابی حساب به طور کلی برای مهاجم آسان تر از حدس زدن رمز عبور اصلی خواهد بود، بنابراین برای احراز هویت کاربر نباید به تنهایی به آن اعتماد کرد.</span></li></ul>
+<h2 id="sec-27">ورود، نظارت و اطلاع رسانی</h2>
+<ul><li><span class="li-text">برنامه باید همه رویدادهای مربوط به احراز هویت، از جمله ورود به سیستم، خروج از سیستم، تغییر رمز عبور، بازنشانی رمز عبور، تعلیق حساب و بازیابی حساب را ثبت کند. در صورت لزوم، هر دو تلاش ناموفق و موفق باید ثبت شوند. گزارش‌ها باید حاوی تمام جزئیات مرتبط (مانند نام کاربری و آدرس IP) باشند، اما هیچ اسرار امنیتی (مانند رمز عبور) وجود نداشته باشد. لاگ ها باید به شدت از دسترسی های غیرمجاز محافظت شوند، زیرا آنها منبع مهمی برای نشت اطلاعات هستند.</span></li><li><span class="li-text">ناهنجاری‌ها در رویدادهای احراز هویت باید توسط عملکرد هشدار و جلوگیری از نفوذ در زمان واقعی برنامه پردازش شوند. به عنوان مثال، مدیران برنامه باید از الگوهای نشان دهنده حملات brute-force آگاه شوند تا اقدامات دفاعی و تهاجمی مناسب در نظر گرفته شود.</span></li><li><span class="li-text">کاربران باید خارج از باند از هرگونه رویداد امنیتی مهم مطلع شوند. به عنوان مثال، برنامه باید هر زمان که کاربر رمز عبور خود را تغییر می دهد، به آدرس ایمیل ثبت شده او پیامی ارسال کند.</span></li><li><span class="li-text">کاربران باید در باند از رویدادهای امنیتی مکرر مطلع شوند.</span></li></ul>
+<p>به عنوان مثال، پس از ورود موفقیت آمیز، برنامه باید کاربران را از زمان و منبع IP/دامنه آخرین ورود و تعداد تلاش های نامعتبر برای ورود به سیستم از آن زمان به بعد اطلاع دهد. اگر به کاربر اطلاع داده شود که حساب کاربری او در معرض حمله حدس رمز عبور قرار گرفته است، به احتمال زیاد رمز عبور خود را مرتباً تغییر داده و آن را روی یک مقدار قوی تنظیم می کند.</p>
+<h2 id="sec-28">خلاصه</h2>
+<p>توابع احراز هویت شاید برجسته ترین هدف در سطح حمله یک برنامه معمولی باشد. طبق تعریف، کاربران غیرمجاز و ناشناس می توانند به آنها دسترسی پیدا کنند. اگر خراب شود، به عملکرد محافظت شده و داده های حساس دسترسی می دهند. آنها در هسته مکانیسم های امنیتی قرار دارند که یک برنامه کاربردی برای دفاع از خود به کار می گیرد و خط مقدم دفاع در برابر دسترسی های غیرمجاز هستند.</p>
+<p>مکانیسم‌های احراز هویت در دنیای واقعی حاوی تعداد بیشماری از نقص‌های طراحی و پیاده‌سازی هستند. یک حمله مؤثر علیه آنها باید به طور سیستماتیک و با استفاده از یک روش ساختارمند برای کار از طریق هر راه ممکن حمله انجام شود. در بسیاری از موارد، اهداف باز خود را نشان می‌دهند - رمزهای عبور بد، راه‌هایی برای پیدا کردن نام‌های کاربری، آسیب‌پذیری در برابر حملات brute-force. در انتهای دیگر طیف، کشف عیوب ممکن است بسیار سخت باشد. آنها ممکن است به بررسی دقیق یک فرآیند ورود به سیستم پیچیده نیاز داشته باشند تا مفروضات ساخته شده را ایجاد کنند و به شما کمک کنند تا نقص منطقی ظریفی را که می‌توان از آن برای عبور از درب استفاده کرد، شناسایی کرد.</p>
+<p>مهمترین درس هنگام حمله به عملکرد احراز هویت این است که به همه جا نگاه کنید. علاوه بر فرم ورود به سیستم اصلی، ممکن است عملکردهایی برای ثبت حساب های جدید، تغییر رمز عبور، به خاطر سپردن رمزهای عبور، بازیابی رمزهای عبور فراموش شده و جعل هویت سایر کاربران وجود داشته باشد. هر یک از اینها یک هدف غنی از نقایص بالقوه را ارائه می دهد، و مشکلاتی که به طور آگاهانه در یک عملکرد حذف شده اند، اغلب در عملکردهای دیگر ظاهر می شوند. برای بررسی دقیق و کاوش هر اینچ از سطح حمله که می توانید پیدا کنید، وقت بگذارید، و ممکن است پاداش های شما عالی باشد.</p>
+<h2 id="sec-29">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">هنگام آزمایش یک برنامه وب، با استفاده از اعتبارنامه جو و پاس خود وارد سیستم می شوید. در طول فرآیند ورود، می بینید که درخواستی برای URL زیر در پروکسی رهگیری شما ظاهر می شود:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://www.wahh-app.com/app?action=login&amp;uname=joe&amp;password=pass</code></pre></div>
+<p>چه سه آسیب‌پذیری را می‌توانید بدون بررسی بیشتر تشخیص دهید؟</p>
+<ol start="2"><li><span class="li-text">چگونه توابع خود ثبت نام می توانند آسیب پذیری های شمارش نام کاربری را معرفی کنند؟ چگونه می توان از این آسیب پذیری ها جلوگیری کرد؟</span></li><li><span class="li-text">مکانیزم ورود شامل مراحل زیر است:</span></li></ol>
+<p>(الف) برنامه نام کاربری و رمز عبور کاربر را درخواست می کند.</p>
+<p>(ب) برنامه دو حرف انتخاب شده تصادفی از کلمه به یاد ماندنی کاربر را درخواست می کند.</p>
+<p>چرا اطلاعات مورد نیاز در دو مرحله جداگانه درخواست می شود؟ اگر اینطور نبود مکانیسم دارای چه نقصی بود؟</p>
+<ol start="4"><li><span class="li-text">مکانیزم ورود چند مرحله ای ابتدا نام کاربری کاربر و سپس موارد مختلف دیگر را در مراحل متوالی درخواست می کند. اگر هر مورد ارائه شده نامعتبر باشد، کاربر بلافاصله به مرحله اول بازگردانده می شود.</span></li></ol>
+<p>اشکال این مکانیسم چیست و چگونه می توان آسیب پذیری را اصلاح کرد؟</p>
+<ol start="5"><li><span class="li-text">یک برنامه کاربردی مکانیزم ضد فیشینگ را در عملکرد ورود به سیستم خود گنجانده است. در طول ثبت نام، هر کاربر یک تصویر خاص را از یک بانک بزرگ از تصاویر به یاد ماندنی که برنامه به او ارائه می دهد انتخاب می کند. تابع ورود شامل مراحل زیر است:</span></li></ol>
+<p>(الف) کاربر نام کاربری و تاریخ تولد خود را وارد می کند.</p>
+<p>(ب) اگر این جزئیات درست باشد، برنامه تصویر انتخابی خود را به کاربر نشان می دهد. در غیر این صورت، یک تصویر تصادفی نمایش داده می شود.</p>
+<p>(ج) کاربر بررسی می کند که آیا تصویر صحیح نمایش داده شده است یا خیر. اگر اینطور باشد، رمز عبور خود را وارد می کند. ایده پشت این مکانیسم ضد فیشینگ این است که کاربر را قادر می‌سازد تا تأیید کند که با یک برنامه معتبر سروکار دارد، نه یک شبیه‌سازی، زیرا فقط برنامه واقعی می‌داند که تصویر صحیح را برای نمایش به کاربر نشان دهد. این مکانیسم ضد فیشینگ چه آسیب‌پذیری را وارد تابع ورود می‌کند؟ آیا این مکانیسم در جلوگیری از فیشینگ موثر است؟</p>
+
+        </div>
+
+        <aside class="lab-callout reveal"><div class="lab-callout-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></div><div><span class="mini-kicker">LAB / آزمایشگاه تعاملی</span><h2>شمارش نام کاربری</h2><p>پیام‌های خطای ورود را با هم مقایسه کن و ببین چگونه اختلاف کوچک در پیام‌ها وجود حساب‌ها را افشا می‌کند.</p><a class="btn btn-crimson btn-sm" href="../labs.html#lab-auth">رفتن به آزمایشگاه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></aside>
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="05.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۰۵ · دور زدن کنترل‌های سمت کاربر</b><small lang="en" dir="ltr">Chapter 5 · Bypassing Client-Side Controls</small></a><a class="pager-link pager-next" href="07.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۰۷ · حمله به مدیریت نشست</b><small lang="en" dir="ltr">Chapter 7 · Attacking Session Management</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

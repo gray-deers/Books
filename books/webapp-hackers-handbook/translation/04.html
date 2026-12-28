@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۴ · نقشه‌برداری از برنامه — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۴ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: نقشه‌برداری از برنامه (Mapping the Application).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۴ · نقشه‌برداری از برنامه — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۴ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: نقشه‌برداری از برنامه (Mapping the Application).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html" class="current" aria-current="page"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="04" data-chapter-title="نقشه‌برداری از برنامه">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-1">بخش ۱ · مبانی و نقشه‌برداری</a><span>/</span><span>فصل ۰۴</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۴ از ۲۱</span><span class="pill">بخش ۱ · مبانی و نقشه‌برداری</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 4 · Mapping the Application</p>
+          <h1>نقشه‌برداری از برنامه</h1>
+          <p class="chapter-tagline">فهرست‌کردن محتوا، یافتن نقاط ورود و شناسایی فناوری‌ها</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="04"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۹۰ دقیقه · ۱۵٬۲۵۲ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">شمارش محتوا و کارکرد</a></li><li><a href="#sec-2">وب اسپایدرینگ</a></li><li><a href="#sec-3">عنکبوتی به کارگردانی کاربر</a></li><li><a href="#sec-4">کشف محتوای پنهان</a><ul class="toc-sub"><li><a href="#sec-4-1">تکنیک های Brute-Force</a></li><li><a href="#sec-4-2">استفاده از وب سرور</a></li></ul></li><li><a href="#sec-5">صفحات برنامه در مقابل مسیرهای کاربردی</a></li><li><a href="#sec-6">کشف پارامترهای پنهان</a></li><li><a href="#sec-7">تجزیه و تحلیل برنامه</a></li><li><a href="#sec-8">شناسایی نقاط ورودی برای ورودی کاربر</a><ul class="toc-sub"><li><a href="#sec-8-1">پارامترهای درخواست</a></li><li><a href="#sec-8-2">کانال های خارج از باند</a></li></ul></li><li><a href="#sec-9">شناسایی فناوری های سمت سرور</a><ul class="toc-sub"><li><a href="#sec-9-1">گرفتن بنر</a></li><li><a href="#sec-9-2">اثر انگشت HTTP</a></li><li><a href="#sec-9-3">پسوند فایل</a></li><li><a href="#sec-9-4">نام دایرکتوری ها</a></li><li><a href="#sec-9-5">نشانه های جلسه</a></li><li><a href="#sec-9-6">اجزای کد شخص ثالث</a></li></ul></li><li><a href="#sec-10">شناسایی عملکرد سمت سرور</a><ul class="toc-sub"><li><a href="#sec-10-1">تشریح درخواست ها</a></li><li><a href="#sec-10-2">برون یابی رفتار برنامه</a></li><li><a href="#sec-10-3">جداسازی رفتار برنامه کاربردی منحصر به فرد</a></li></ul></li><li><a href="#sec-11">نقشه برداری از سطح حمله</a><ul class="toc-sub"><li><a href="#sec-11-1">نقشه برداری از برنامه خرید اینترنتی شدید</a></li></ul></li><li><a href="#sec-12">خلاصه</a></li><li><a href="#sec-13">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>اولین گام در فرآیند حمله به یک برنامه، جمع آوری و بررسی برخی اطلاعات کلیدی در مورد آن است تا درک بهتری از آنچه در مقابل آن قرار دارید به دست آورید.</p>
+<p>تمرین نقشه برداری با برشمردن محتوا و عملکرد برنامه شروع می شود تا بفهمیم برنامه چه کاری انجام می دهد و چگونه رفتار می کند. شناسایی بسیاری از این قابلیت‌ها آسان است، اما ممکن است برخی از آن‌ها پنهان باشند و کشف آن به حدس و گمان و شانس نیاز دارد.</p>
+<p>پس از جمع‌آوری کاتالوگ از عملکرد برنامه، وظیفه اصلی بررسی دقیق هر جنبه از رفتار، مکانیسم‌های امنیتی اصلی آن و فناوری‌های مورد استفاده (هم در کلاینت و هم در سرور) است. این به شما امکان می‌دهد سطح حمله کلیدی را که برنامه در معرض نمایش قرار می‌دهد شناسایی کنید و از این رو جالب‌ترین مناطقی را که باید کاوش‌های بعدی را برای یافتن آسیب‌پذیری‌های قابل بهره‌برداری هدف قرار دهید، شناسایی کنید. اغلب تمرین تجزیه و تحلیل می تواند آسیب پذیری ها را به خودی خود آشکار کند، همانطور که بعداً در فصل مورد بحث قرار گرفت.</p>
+<p>همانطور که برنامه ها بزرگتر و کاربردی تر می شوند، نقشه برداری موثر یک مهارت ارزشمند است. یک متخصص باتجربه می‌تواند به سرعت کل حوزه‌های عملکردی را تریاژ کند، به دنبال کلاس‌هایی از آسیب‌پذیری‌ها بر خلاف نمونه‌ها باشد، در حالی که زمان قابل‌توجهی را برای آزمایش سایر حوزه‌های خاص، با هدف کشف یک مسئله پرخطر، صرف می‌کند.</p>
+<p>این فصل مراحل عملی را که باید در طول نقشه‌برداری برنامه دنبال کنید، تکنیک‌ها و ترفندهای مختلفی که می‌توانید برای به حداکثر رساندن اثربخشی آن استفاده کنید، و برخی از ابزارهایی که می‌توانند به شما در این فرآیند کمک کنند، شرح می‌دهد.</p>
+<h2 id="sec-1">شمارش محتوا و کارکرد</h2>
+<p>در یک برنامه معمولی، اکثر محتوا و عملکرد را می توان از طریق مرور دستی شناسایی کرد. رویکرد اصلی این است که برنامه را از صفحه اصلی اصلی شروع کنید، هر پیوند را دنبال کنید و در تمام عملکردهای چند مرحله ای (مانند ثبت نام کاربر یا تنظیم مجدد رمز عبور) پیمایش کنید. اگر برنامه حاوی "نقشه سایت" باشد، این می تواند نقطه شروع مفیدی برای شمارش محتوا باشد.</p>
+<p>با این حال، برای انجام یک بازرسی دقیق از محتوای شمارش شده، و برای به دست آوردن یک رکورد جامع از همه چیز شناسایی شده، باید از تکنیک های پیشرفته تری نسبت به مرور ساده استفاده کنید.</p>
+<h2 id="sec-2">وب اسپایدرینگ</h2>
+<p>ابزارهای مختلف می توانند به صورت خودکار وب سایت ها را انجام دهند. این ابزارها با درخواست یک صفحه وب، تجزیه آن برای پیوندهای محتوای دیگر، درخواست این پیوندها و ادامه دادن به صورت بازگشتی تا زمانی که محتوای جدیدی کشف نشود، کار می کنند.</p>
+<p>با تکیه بر این تابع اساسی، عنکبوت های برنامه کاربردی وب تلاش می کنند تا با تجزیه فرم های HTML و ارسال مجدد آنها به برنامه با استفاده از مقادیر مختلف از پیش تعیین شده یا تصادفی، به سطح بالاتری از پوشش دست یابند. این می تواند آنها را قادر سازد تا از طریق عملکرد چند مرحله ای عبور کنند و پیمایش مبتنی بر فرم ها را دنبال کنند (مانند جایی که لیست های کشویی به عنوان منوهای محتوا استفاده می شوند). برخی از ابزارها همچنین جاوا اسکریپت سمت سرویس گیرنده را برای استخراج URL هایی که به محتوای بیشتر اشاره می کنند، تجزیه می کنند. ابزارهای رایگان متعددی در دسترس هستند که کار مناسبی را در برشمردن محتوا و عملکرد برنامه انجام می دهند، از جمله Burp Suite، WebScarab، Zed Attack Proxy و CAT (برای جزئیات بیشتر به فصل 20 مراجعه کنید).</p>
+<blockquote class="md-quote"><p>T I P بسیاری از وب سرورها حاوی فایلی به نام robots.txt در ریشه وب هستند که</p></blockquote>
+<blockquote class="md-quote"><p>حاوی لیستی از URL هایی است که سایت نمی خواهد عنکبوت های وب از آنها بازدید یا جستجو کنند</p></blockquote>
+<blockquote class="md-quote"><p>موتورها برای نمایه سازی گاهی اوقات، این فایل حاوی ارجاعاتی به عملکرد حساس است.</p></blockquote>
+<blockquote class="md-quote"><p>nationality، که مطمئناً به عنکبوت کردن علاقه دارید. چند ابزار عنکبوت</p></blockquote>
+<blockquote class="md-quote"><p>طراحی شده برای حمله به برنامه های کاربردی وب، فایل robots.txt را بررسی کرده و استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>همه URL های موجود در آن به عنوان دانه در فرآیند عنکبوتی. در این مورد robots.txt</p></blockquote>
+<blockquote class="md-quote"><p>فایل ممکن است برای امنیت برنامه وب مضر باشد.</p></blockquote>
+<p>این فصل از یک برنامه خیالی، خرید اینترنتی شدید (EIS)، برای ارائه نمونه هایی از اقدامات معمول نقشه برداری برنامه استفاده می کند. شکل 4-1 نشان می دهد که Burp Spider در برابر EIS در حال اجرا است. بدون ورود به سیستم، می توان دایرکتوری /shop و دو مقاله خبری در فهرست /media را ترسیم کرد. همچنین توجه داشته باشید که robots.txtfile نشان داده شده در شکل به دایرکتوری های /mdsecportal و /site-old اشاره می کند. اینها از هیچ نقطه ای در برنامه پیوند داده نمی شوند و توسط عنکبوت وب که فقط پیوندهای محتوای منتشر شده را دنبال می کند، فهرست نمی شوند.</p>
+<blockquote class="md-quote"><p>T I P برنامه هایی که از URL های سبک REST استفاده می کنند از بخش هایی از فایل URL استفاده می کنند</p></blockquote>
+<blockquote class="md-quote"><p>مسیری برای شناسایی منحصر به فرد داده ها و سایر منابع مورد استفاده در برنامه</p></blockquote>
+<blockquote class="md-quote"><p>(برای جزئیات بیشتر به فصل 3 مراجعه کنید). نمای وب عنکبوت وب سنتی مبتنی بر URL</p></blockquote>
+<blockquote class="md-quote"><p>برنامه در این مواقع مفید است. در برنامه EIS،</p></blockquote>
+<blockquote class="md-quote"><p>مسیرهای /shop و /pub از URLهای سبک REST استفاده می‌کنند و این نواحی را آسان می‌کنند.</p></blockquote>
+<blockquote class="md-quote"><p>ily پیوندهای منحصر به فردی را به موارد موجود در این مسیرها ارائه می دهد.</p></blockquote>
+<p class="fig-caption"><strong>شکل 4-1: نقشه برداری بخشی از برنامه با استفاده از Burp Spider</strong></p>
+<p>اگرچه اغلب می تواند مؤثر باشد، این نوع رویکرد کاملاً خودکار برای شمارش محتوا دارای محدودیت های قابل توجهی است:</p>
+<ul><li><span class="li-text">مکانیسم‌های ناوبری غیرمعمول (مانند منوهایی که به صورت پویا ایجاد شده و با استفاده از کدهای پیچیده جاوا اسکریپت مدیریت می‌شوند) اغلب به درستی توسط این ابزارها مدیریت نمی‌شوند، بنابراین ممکن است کل بخش‌های یک برنامه کاربردی را از دست بدهند.</span></li><li><span class="li-text">پیوندهای دفن شده در اشیاء کامپایل شده سمت کلاینت مانند اپلت های فلش یا جاوا ممکن است توسط یک عنکبوت انتخاب نشوند.</span></li><li><span class="li-text">عملکرد چند مرحله‌ای اغلب بررسی‌های اعتبارسنجی ورودی ریزدانه را اجرا می‌کند، که مقادیری را که ممکن است توسط یک ابزار خودکار ارسال شود، نمی‌پذیرد. به عنوان مثال، فرم ثبت نام کاربر ممکن است حاوی فیلدهایی برای نام، آدرس ایمیل، شماره تلفن و کد پستی باشد. یک خودکار</span></li></ul>
+<p>application spider معمولاً یک رشته آزمایشی را در هر فیلد فرم قابل ویرایش ارسال می‌کند و برنامه یک پیام خطا برمی‌گرداند که می‌گوید یک یا چند مورد از موارد ارسال‌شده نامعتبر هستند. از آنجا که عنکبوت به اندازه کافی هوشمند نیست که بتواند این پیام را درک کند و روی آن عمل کند، از فرم ثبت نام عبور نمی کند و بنابراین هیچ محتوا یا عملکرد دیگری را که فراتر از آن قابل دسترسی باشد کشف نمی کند.</p>
+<ul><li><span class="li-text">عنکبوت های خودکار معمولاً از URL ها به عنوان شناسه محتوای منحصر به فرد استفاده می کنند.</span></li></ul>
+<p>برای جلوگیری از ادامه spidering به طور نامحدود، آنها تشخیص می دهند که محتوای پیوندی قبلاً درخواست شده است و دوباره آن را درخواست نمی کنند. با این حال، بسیاری از برنامه ها از ناوبری مبتنی بر فرم استفاده می کنند که در آن URL یکسان ممکن است محتوا و عملکردهای بسیار متفاوتی را بازگرداند. به عنوان مثال، یک برنامه بانکی ممکن است هر اقدام کاربر را از طریق یک درخواست POST به /account.jsp پیاده سازی کند و از پارامترها برای برقراری ارتباط با عملکرد در حال انجام استفاده کند. اگر یک عنکبوت از ارسال چندین درخواست به این URL خودداری کند، بیشتر محتوای برنامه را از دست می دهد. برخی از عنکبوت های کاربردی سعی می کنند این وضعیت را مدیریت کنند. به عنوان مثال، Burp Spider را می توان به گونه ای پیکربندی کرد که فرم ارسالی را بر اساس نام و مقادیر پارامترها مشخص کند. با این حال، ممکن است هنوز شرایطی وجود داشته باشد که یک رویکرد کاملاً خودکار کاملاً مؤثر نباشد. ما در آینده در این فصل رویکردهای نقشه برداری این نوع عملکرد را مورد بحث قرار می دهیم.</p>
+<ul><li><span class="li-text">برعکس نکته قبلی، برخی از برنامه‌ها داده‌های فرار را در URLهایی قرار می‌دهند که در واقع برای شناسایی منابع یا توابع استفاده نمی‌شوند (به عنوان مثال، پارامترهای حاوی تایمر یا دانه‌های اعداد تصادفی). هر صفحه از برنامه ممکن است حاوی مجموعه‌ای از URL‌های جدید باشد که عنکبوت باید درخواست کند و باعث می‌شود که به‌طور نامحدود به اجرای آن ادامه دهد.</span></li><li><span class="li-text">در جایی که یک برنامه از احراز هویت استفاده می کند، یک عنکبوت برنامه کاربردی باید بتواند این امر را مدیریت کند تا به عملکردی که احراز هویت محافظت می کند دسترسی پیدا کند. عنکبوت‌هایی که قبلاً ذکر شد می‌توانند با پیکربندی دستی عنکبوت یا با یک توکن برای یک جلسه تأیید شده یا با اعتبارنامه برای ارسال به عملکرد ورود به این هدف دست یابند. با این حال، حتی زمانی که این کار انجام می شود، معمولاً می بینیم که عملیات عنکبوت به دلایل مختلف جلسه تأیید شده را می شکند:</span></li><li><span class="li-text">با دنبال کردن همه URL ها، در نقطه ای عنکبوت تابع خروج را درخواست می کند و باعث می شود جلسه آن شکسته شود.</span></li><li><span class="li-text">اگر عنکبوت ورودی نامعتبر را به یک تابع حساس ارسال کند، برنامه ممکن است به صورت دفاعی جلسه را خاتمه دهد.</span></li><li><span class="li-text">اگر برنامه از نشانه‌های هر صفحه استفاده می‌کند، احتمالاً عنکبوت با درخواست صفحات خارج از توالی مورد انتظارشان، نمی‌تواند به درستی این موارد را مدیریت کند، و احتمالاً باعث می‌شود کل جلسه خاتمه یابد.</span></li></ul>
+<blockquote class="md-quote"><p>W A R N I N G در برخی از برنامه ها، اجرای حتی یک عنکبوت وب ساده که</p></blockquote>
+<blockquote class="md-quote"><p>پیوندهای تجزیه و درخواست می تواند بسیار خطرناک باشد. به عنوان مثال، یک برنامه کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است دارای عملکرد مدیریتی باشد که کاربران را حذف می کند، a را خاموش می کند</p></blockquote>
+<blockquote class="md-quote"><p>پایگاه داده، سرور را مجددا راه اندازی می کند و مواردی از این قبیل. اگر از یک عنکبوت آگاه از برنامه استفاده شود،</p></blockquote>
+<blockquote class="md-quote"><p>اگر عنکبوت کشف کند و از عملکردهای حساس استفاده کند، آسیب بزرگی می تواند وارد شود.</p></blockquote>
+<blockquote class="md-quote"><p>ity نویسندگان با برنامه ای مواجه شده اند که حاوی مقداری محتوا است</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد سیستم مدیریت (CMS) برای ویرایش محتوای اصلی</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد. این قابلیت را می توان از طریق نقشه سایت کشف کرد و نشد</p></blockquote>
+<blockquote class="md-quote"><p>توسط هر گونه کنترل دسترسی محافظت می شود. اگر یک عنکبوت خودکار در برابر این اجرا شود</p></blockquote>
+<blockquote class="md-quote"><p>سایت، تابع ویرایش را پیدا می‌کند و شروع به ارسال داده‌های دلخواه می‌کند و در نتیجه</p></blockquote>
+<blockquote class="md-quote"><p>وب‌سایت اصلی در زمانی که عنکبوت در حال اجرا بود، در زمان واقعی خراب می‌شود.</p></blockquote>
+<h2 id="sec-3">عنکبوتی به کارگردانی کاربر</h2>
+<p>این یک تکنیک پیچیده تر و کنترل شده است که معمولاً به عنکبوت خودکار ترجیح داده می شود. در اینجا، کاربر با استفاده از یک مرورگر استاندارد به روش عادی برنامه را طی می کند و سعی می کند در تمام عملکردهای برنامه حرکت کند. همانطور که او این کار را انجام می دهد، ترافیک حاصل از طریق ابزاری که یک پروکسی رهگیری و عنکبوت را ترکیب می کند، منتقل می شود که همه درخواست ها و پاسخ ها را نظارت می کند. این ابزار نقشه‌ای از برنامه می‌سازد و تمام URL‌های بازدید شده توسط مرورگر را در خود جای می‌دهد. همچنین تمام پاسخ های برنامه را به همان روشی که یک عنکبوت آگاه از برنامه معمولی است تجزیه می کند و نقشه سایت را با محتوا و عملکردی که کشف می کند به روز می کند. عنکبوت های موجود در Burp Suite و WebScarab را می توان به این روش استفاده کرد (برای اطلاعات بیشتر به فصل 20 مراجعه کنید).</p>
+<p>در مقایسه با روش اصلی عنکبوتی، این تکنیک مزایای متعددی را ارائه می دهد:</p>
+<ul><li><span class="li-text">در جایی که برنامه از مکانیسم‌های غیرمعمول یا پیچیده برای پیمایش استفاده می‌کند، کاربر می‌تواند با استفاده از یک مرورگر به روش عادی آنها را دنبال کند. هر توابع و محتوایی که کاربر به آن دسترسی پیدا می کند توسط ابزار پروکسی/عنکبوت پردازش می شود.</span></li><li><span class="li-text">کاربر تمام داده های ارسال شده به برنامه را کنترل می کند و می تواند اطمینان حاصل کند که الزامات اعتبار سنجی داده ها برآورده شده است.</span></li><li><span class="li-text">کاربر می تواند به روش معمول وارد برنامه شود و اطمینان حاصل کند که جلسه تأیید شده در طول فرآیند نقشه برداری فعال باقی می ماند. اگر هر اقدامی انجام شده منجر به خاتمه جلسه شود، کاربر می تواند دوباره وارد سیستم شود و به مرور ادامه دهد.</span></li><li><span class="li-text">هر گونه عملکرد خطرناک، مانند deleteUser.jsp، به طور کامل شمارش شده و در نقشه سایت پروکسی گنجانده شده است، زیرا پیوندهای آن از پاسخ های برنامه تجزیه می شود. اما کاربر می‌تواند در تصمیم‌گیری اینکه کدام عملکرد را واقعاً درخواست یا انجام دهد، از صلاحدید استفاده کند.</span></li></ul>
+<p>در سایت Extreme Internet Shopping، قبلاً برای عنکبوت غیرممکن بود که محتوای داخل /home را فهرست کند، زیرا این محتوا تأیید شده است. درخواست ها به /home منجر به این پاسخ می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">HTTP/1.1 302 Moved Temporarily
+Date: Mon, 24 Jan 2011 16:13:12 GMT
+Server: Apache
+Location: /auth/Login?ReturnURL=/home/</code></pre></div>
+<p>با spidering هدایت شده توسط کاربر، کاربر می تواند به سادگی با استفاده از مرورگر خود وارد برنامه کاربردی شود، و ابزار proxy/spider جلسه حاصل را انتخاب می کند و تمام محتوای اضافی را که اکنون در دسترس کاربر است، شناسایی می کند. شکل 4-2 نقشه سایت EIS را زمانی نشان می دهد که کاربر با موفقیت در مناطق حفاظت شده برنامه احراز هویت شده است.</p>
+<p class="fig-caption"><strong>شکل 4-2: نقشه سایت Burp پس از اجرای عنکبوت هدایت شده توسط کاربر</strong></p>
+<p>این برخی منابع اضافی را در سیستم منوی اصلی نشان می دهد. شکل یک ارجاع به یک نمایه خصوصی را نشان می دهد که از طریق یک تابع جاوا اسکریپت راه اندازی شده با کنترل کننده رویداد onClick قابل دسترسی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;a href=”#” onclick=”ui_nav(‘profile’)”&gt;private profile&lt;/a&gt;</code></pre></div>
+<p>یک عنکبوت وب معمولی که به سادگی پیوندهای درون HTML را دنبال می کند، احتمالاً این نوع پیوند را از دست می دهد. حتی پیشرفته‌ترین خزنده‌های خودکار برنامه‌ها نیز از مکانیسم‌های ناوبری متعددی که توسط برنامه‌های کاربردی و افزونه‌های مرورگر امروزی استفاده می‌شود، عقب مانده‌اند. با این حال، با استفاده از عنکبوت هدایت‌شده توسط کاربر، کاربر به سادگی باید پیوند قابل مشاهده روی صفحه را با استفاده از مرورگر خود دنبال کند و ابزار proxy/spider محتوای حاصل را به نقشه سایت اضافه می‌کند.</p>
+<p>در مقابل، توجه داشته باشید که عنکبوت با موفقیت پیوند به /core/ sitestats موجود در یک نظر HTML را شناسایی کرده است، حتی اگر این پیوند روی صفحه به کاربر نشان داده نشود.</p>
+<blockquote class="md-quote"><p>T I P علاوه بر ابزارهای پراکسی/عنکبوت که توضیح داده شد، محدوده دیگری نیز وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>ابزارهایی که اغلب در حین نگاشت برنامه مفید هستند، متنوع هستند</p></blockquote>
+<blockquote class="md-quote"><p>افزونه های مرورگر که می توانند تجزیه و تحلیل HTTP و HTML را از داخل انجام دهند</p></blockquote>
+<blockquote class="md-quote"><p>رابط مرورگر به عنوان مثال، ابزار IEWatch نشان داده شده در شکل 4-3، که</p></blockquote>
+<blockquote class="md-quote"><p>در مایکروسافت اینترنت اکسپلورر اجرا می شود، تمام جزئیات درخواست ها را نظارت می کند و</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ ها، از جمله سرصفحه ها، پارامترهای درخواست و کوکی ها. تحلیل می کند</p></blockquote>
+<blockquote class="md-quote"><p>هر صفحه برنامه برای نمایش لینک‌ها، اسکریپت‌ها، فرم‌ها و ترکیب‌بندی ضخیم مشتری</p></blockquote>
+<blockquote class="md-quote"><p>توری ها البته، تمام این اطلاعات را می توان در پروکسی رهگیری شما مشاهده کرد،</p></blockquote>
+<blockquote class="md-quote"><p>اما داشتن یک رکورد دوم از داده های نقشه برداری مفید فقط می تواند به شما کمک کند</p></blockquote>
+<blockquote class="md-quote"><p>برنامه را درک کنید و تمام عملکردهای آن را برشمارید. به فصل 20 مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>برای اطلاعات بیشتر در مورد ابزارهایی از این دست</p></blockquote>
+<p class="fig-caption"><strong>شکل 4-3: IEWatch تجزیه و تحلیل HTTP و HTML را از داخل مرورگر انجام می دهد</strong></p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. مرورگر خود را طوری پیکربندی کنید که از Burp یا WebScarab به عنوان یک پروکسی محلی استفاده کند</p></blockquote>
+<blockquote class="md-quote"><p>(اگر مطمئن نیستید برای جزئیات خاص در مورد نحوه انجام این کار به فصل 20 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>2. کل برنامه را به طور معمول مرور کنید، سعی کنید از هر پیوند/URL بازدید کنید</p></blockquote>
+<blockquote class="md-quote"><p>شما کشف می کنید، هر فرم را ارسال می کنید، و از طریق همه چند</p></blockquote>
+<blockquote class="md-quote"><p>توابع مرحله تا تکمیل مرور را با جاوا اسکریپت فعال کنید و</p></blockquote>
+<blockquote class="md-quote"><p>غیر فعال و با کوکی ها فعال و غیرفعال شده است. بسیاری از برنامه ها می توانند</p></blockquote>
+<blockquote class="md-quote"><p>پیکربندی های مختلف مرورگر را مدیریت کنید، و ممکن است به تنظیمات مختلفی برسید</p></blockquote>
+<blockquote class="md-quote"><p>مسیرهای چادر و کد درون برنامه</p></blockquote>
+<blockquote class="md-quote"><p>3. نقشه سایت تولید شده توسط ابزار proxy/spider را بررسی کرده و شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>هر محتوای برنامه یا عملکردی که به صورت دستی مرور نکرده اید.</p></blockquote>
+<blockquote class="md-quote"><p>نحوه شمارش عنکبوت هر مورد را مشخص کنید. به عنوان مثال، در Burp</p></blockquote>
+<blockquote class="md-quote"><p>Spider، جزئیات Linked From را بررسی کنید. با استفاده از مرورگر خود، به آیتم دسترسی پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>به صورت دستی به طوری که پاسخ سرور توسط پراکسی/spi- تجزیه شود.</p></blockquote>
+<blockquote class="md-quote"><p>ابزار der برای شناسایی هر گونه محتوای بیشتر. این مرحله را به صورت بازگشتی تا زمان ادامه دهید</p></blockquote>
+<blockquote class="md-quote"><p>هیچ محتوا یا عملکرد دیگری مشخص نشده است.</p></blockquote>
+<blockquote class="md-quote"><p>4. به صورت اختیاری، به ابزار بگویید تا به طور فعال سایت را با استفاده از همه موارد قبلی، عنکبوت کند</p></blockquote>
+<blockquote class="md-quote"><p>محتوا را به عنوان نقطه شروع برشمرد. برای انجام این کار، ابتدا هر URL را شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>که خطرناک هستند یا ممکن است جلسه برنامه را خراب کنند و پیکربندی</p></blockquote>
+<blockquote class="md-quote"><p>باید عنکبوت اینها را از محدوده خود حذف کند. عنکبوت را اجرا کنید و مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>نتایج برای هر محتوای اضافی که کشف می کند.</p></blockquote>
+<blockquote class="md-quote"><p>نقشه سایت تولید شده توسط ابزار پروکسی/عنکبوت حاوی اطلاعات فراوانی است.</p></blockquote>
+<blockquote class="md-quote"><p>در مورد برنامه هدف، که بعداً در شناسایی مفید خواهد بود</p></blockquote>
+<blockquote class="md-quote"><p>سطوح مختلف حمله که توسط برنامه در معرض دید قرار می گیرند.</p></blockquote>
+<h2 id="sec-4">کشف محتوای پنهان</h2>
+<p>معمولاً برنامه‌ها حاوی محتوا و عملکردی هستند که مستقیماً به محتوای اصلی قابل مشاهده مرتبط یا قابل دسترسی نیستند. یک مثال رایج عملکردی است که برای اهداف آزمایش یا اشکال زدایی پیاده سازی شده است و هرگز حذف نشده است.</p>
+<p>مثال دیگر زمانی رخ می‌دهد که برنامه عملکردهای متفاوتی را برای دسته‌های مختلف کاربران (به عنوان مثال، کاربران ناشناس، کاربران عادی تأیید شده و مدیران) ارائه می‌کند. کاربران در یک سطح امتیاز که به طور کامل برنامه را اجرا می کنند ممکن است عملکردی را که برای کاربران در سطوح دیگر قابل مشاهده است از دست بدهند. مهاجمی که این عملکرد را کشف می کند ممکن است بتواند از آن برای بالا بردن امتیازات خود در برنامه سوء استفاده کند.</p>
+<p>موارد بی‌شماری دیگر وجود دارد که در آنها ممکن است محتوا و عملکرد جالبی وجود داشته باشد که تکنیک‌های نقشه‌برداری که قبلاً توضیح داده شد نمی‌توانند آن‌ها را شناسایی کنند:</p>
+<ul><li><span class="li-text">نسخه پشتیبان از فایل های زنده. در مورد صفحات پویا، پسوند فایل آنها ممکن است به صفحه ای تغییر کرده باشد که به عنوان قابل اجرا نگاشت نشده باشد و شما را قادر می سازد.</span></li></ul>
+<p>برای بررسی منبع صفحه برای آسیب‌پذیری‌هایی که می‌توانند در صفحه زنده مورد سوء استفاده قرار گیرند.</p>
+<ul><li><span class="li-text">بایگانی‌های پشتیبان‌گیری که حاوی یک عکس فوری کامل از فایل‌های درون (یا در واقع خارج) ریشه وب هستند، احتمالاً شما را قادر می‌سازد تا به راحتی تمام محتوا و عملکرد برنامه را شناسایی کنید.</span></li><li><span class="li-text">قابلیت جدیدی که برای آزمایش در سرور مستقر شده است اما هنوز از برنامه اصلی پیوند داده نشده است.</span></li><li><span class="li-text">عملکرد پیش فرض برنامه در یک برنامه خارج از قفسه که به طور سطحی از کاربر پنهان شده است اما همچنان در سرور وجود دارد.</span></li><li><span class="li-text">نسخه های قدیمی فایل هایی که از سرور حذف نشده اند. در مورد صفحات پویا، این صفحات ممکن است حاوی آسیب‌پذیری‌هایی باشند که در نسخه فعلی برطرف شده‌اند اما همچنان می‌توانند در نسخه قدیمی مورد سوء استفاده قرار گیرند.</span></li><li><span class="li-text">پیکربندی و شامل فایل های حاوی داده های حساس مانند اعتبار پایگاه داده.</span></li><li><span class="li-text">فایل های منبعی که عملکرد برنامه زنده از آنها کامپایل شده است.</span></li><li><span class="li-text">نظراتی در کد منبع که در موارد شدید ممکن است حاوی اطلاعاتی مانند نام کاربری و رمز عبور باشد، اما به احتمال زیاد اطلاعاتی در مورد وضعیت برنامه ارائه می دهد. عبارات کلیدی مانند "تست این عملکرد" ​​یا موارد مشابه، شاخص های قوی برای شروع جستجوی آسیب پذیری ها هستند.</span></li><li><span class="li-text">فایل‌های گزارشی که ممکن است حاوی اطلاعات حساسی مانند نام‌های کاربری معتبر، نشانه‌های جلسه، آدرس‌های اینترنتی بازدید شده و اقدامات انجام‌شده باشند.</span></li></ul>
+<p>کشف موثر محتوای پنهان به ترکیبی از تکنیک های خودکار و دستی نیاز دارد و اغلب به درجه ای از شانس متکی است.</p>
+<h3 id="sec-4-1">تکنیک های Brute-Force</h3>
+<p>فصل 14 توضیح می دهد که چگونه می توان از تکنیک های خودکار برای افزایش سرعت تقریباً هر حمله علیه یک برنامه استفاده کرد. در زمینه جمع‌آوری اطلاعات، از اتوماسیون می‌توان برای ایجاد تعداد زیادی درخواست به وب سرور، تلاش برای حدس زدن نام یا شناسه‌های عملکرد پنهان استفاده کرد.</p>
+<p>به عنوان مثال، فرض کنید که spidering هدایت شده توسط کاربر شما محتوای برنامه زیر را شناسایی کرده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/auth/Login
+http://eis/auth/ForgotPassword
+http://eis/home/
+http://eis/pub/media/100/view
+http://eis/images/eis.gif
+http://eis/include/eis.css</code></pre></div>
+<p>اولین گام در تلاش خودکار برای شناسایی محتوای پنهان ممکن است شامل درخواست‌های زیر باشد، برای یافتن فهرست‌های اضافی:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/About/
+http://eis/abstract/
+http://eis/academics/
+http://eis/accessibility/
+http://eis/accounts/
+http://eis/action/
+...</code></pre></div>
+<p>Burp Intruder می تواند برای تکرار از طریق لیستی از نام های دایرکتوری رایج و گرفتن جزئیات پاسخ های سرور استفاده شود، که می تواند برای شناسایی دایرکتوری های معتبر بررسی شود. شکل 4-4 نشان می دهد که Burp Intruder برای بررسی دایرکتوری های رایج در ریشه وب پیکربندی شده است.</p>
+<p class="fig-caption"><strong>شکل 4-4: Burp Intruder برای بررسی دایرکتوری های رایج پیکربندی شده است</strong></p>
+<p>هنگامی که حمله اجرا شد، کلیک کردن روی سربرگ‌های ستون مانند "وضعیت" و "طول" نتایج را بر این اساس مرتب می‌کند و شما را قادر می‌سازد تا به سرعت فهرستی از منابع احتمالی بیشتر را شناسایی کنید، همانطور که در شکل 4-5 نشان داده شده است.</p>
+<p>پس از اعمال brute-forced برای دایرکتوری ها و زیر شاخه ها، ممکن است بخواهید صفحات دیگری را در برنامه پیدا کنید. دایرکتوری /auth حاوی منبع ورود شناسایی شده در طی فرآیند spidering است که احتمالاً نقطه شروع خوبی برای یک مهاجم تایید نشده است. باز هم می توانید یک سری فایل را در این فهرست درخواست کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/auth/About/
+http://eis/auth/Aboutus/
+http://eis/auth/AddUser/
+http://eis/auth/Admin/
+http://eis/auth/Administration/
+http://eis/auth/Admins/
+...</code></pre></div>
+<p class="fig-caption"><strong>شکل 4-5: Burp Intruder که نتایج یک حمله brute-force دایرکتوری را نشان می دهد.</strong></p>
+<p>شکل 4-6 نتایج این حمله را نشان می دهد که چندین منبع را در دایرکتوری /auth شناسایی کرده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Login
+Logout
+Register
+Profile</code></pre></div>
+<p>توجه داشته باشید که درخواست نمایه کد وضعیت HTTP 302 را برمی گرداند. این نشان می دهد که دسترسی به این پیوند بدون احراز هویت، کاربر را به صفحه ورود هدایت می کند. نکته جالب دیگر این است که اگرچه صفحه ورود در طول عنکبوت کشف شد، صفحه ثبت نام کشف نشد. ممکن است این عملکرد اضافی عملیاتی باشد و مهاجم می تواند یک حساب کاربری در سایت ثبت کند.</p>
+<p class="fig-caption"><strong>شکل 4-6: Burp Intruder که نتایج یک حمله brute-force فایل را نشان می دهد.</strong></p>
+<blockquote class="md-quote"><p>N O T E فرض نکنید که برنامه با 200 OK پاسخ خواهد داد اگر a</p></blockquote>
+<blockquote class="md-quote"><p>منبع درخواستی وجود دارد و اگر وجود ندارد 404 یافت نشد. بسیاری از کاربردها-</p></blockquote>
+<blockquote class="md-quote"><p>اغلب، درخواست‌ها برای منابع موجود را به روشی سفارشی مدیریت می‌کنند</p></blockquote>
+<blockquote class="md-quote"><p>یک پیام خطای سفارشی و یک کد پاسخ 200 را برمی گرداند. علاوه بر این،</p></blockquote>
+<blockquote class="md-quote"><p>برخی از درخواست ها برای منابع موجود ممکن است پاسخی غیر از 200 دریافت کنند. مورد-</p></blockquote>
+<blockquote class="md-quote"><p>lowing یک راهنمای تقریبی برای معنای احتمالی کدهای پاسخ است</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است در طول یک تمرین brute-force به دنبال محتوای پنهان مواجه شوند:</p></blockquote>
+<blockquote class="md-quote"><p>• 302 Found — اگر تغییر مسیر به یک صفحه ورود باشد، ممکن است منبع باشد</p></blockquote>
+<blockquote class="md-quote"><p>فقط توسط کاربران تایید شده قابل دسترسی است. اگر تغییر مسیر به یک پیام خطا باشد-</p></blockquote>
+<blockquote class="md-quote"><p>حکیم، این ممکن است دلیل دیگری را نشان دهد. اگر به مکان دیگری باشد،</p></blockquote>
+<blockquote class="md-quote"><p>تغییر مسیر ممکن است بخشی از منطق مورد نظر برنامه باشد، و این باید باشد</p></blockquote>
+<blockquote class="md-quote"><p>بیشتر مورد بررسی قرار گیرد.</p></blockquote>
+<blockquote class="md-quote"><p>• 400 Bad Request — برنامه ممکن است از یک طرح نامگذاری سفارشی استفاده کند</p></blockquote>
+<blockquote class="md-quote"><p>برای دایرکتوری ها و فایل های داخل URL ها، که درخواست خاصی انجام نشده است</p></blockquote>
+<blockquote class="md-quote"><p>رعایت کرد. با این حال، احتمال بیشتری وجود دارد که فهرست کلماتی که شما استفاده می کنید</p></blockquote>
+<blockquote class="md-quote"><p>حاوی برخی از کاراکترهای فضای خالی یا دیگر نحو نامعتبر است.</p></blockquote>
+<blockquote class="md-quote"><p>• 401 غیر مجاز یا 403 ممنوع - این معمولاً نشان دهنده آن است</p></blockquote>
+<blockquote class="md-quote"><p>منبع درخواستی وجود دارد اما ممکن است هیچ کاربری به آن دسترسی نداشته باشد،</p></blockquote>
+<blockquote class="md-quote"><p>صرف نظر از وضعیت احراز هویت یا سطح امتیاز. اغلب زمانی اتفاق می افتد که</p></blockquote>
+<blockquote class="md-quote"><p>دایرکتوری ها درخواست می شوند، و ممکن است استنباط کنید که دایرکتوری وجود دارد.</p></blockquote>
+<blockquote class="md-quote"><p>• 500 خطای سرور داخلی — در هنگام کشف محتوا، معمولاً این اتفاق می افتد</p></blockquote>
+<blockquote class="md-quote"><p>نشان می دهد که برنامه انتظار دارد پارامترهای خاصی ارسال شود</p></blockquote>
+<blockquote class="md-quote"><p>هنگام درخواست منبع</p></blockquote>
+<p>پاسخ‌های احتمالی مختلف که ممکن است وجود محتوای جالب را نشان دهد به این معنی است که نوشتن یک اسکریپت کاملاً خودکار برای خروجی فهرستی از منابع معتبر دشوار است. بهترین روش این است که تا حد امکان اطلاعات بیشتری در مورد پاسخ های برنامه در طول تمرین brute-force بدست آورید و به صورت دستی آن را بررسی کنید.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. چند درخواست دستی برای منابع معتبر و نامعتبر شناخته شده و</p></blockquote>
+<blockquote class="md-quote"><p>شناسایی کنید که سرور چگونه مورد دوم را مدیریت می کند.</p></blockquote>
+<blockquote class="md-quote"><p>2. از نقشه سایت تولید شده از طریق عنکبوت هدایت شده توسط کاربر به عنوان پایه استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>کشف خودکار محتوای پنهان</p></blockquote>
+<blockquote class="md-quote"><p>3. درخواست های خودکار برای نام فایل ها و دایرکتوری های رایج در داخل</p></blockquote>
+<blockquote class="md-quote"><p>هر دایرکتوری یا مسیری که در برنامه وجود دارد. از Burp استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>Intruder یا یک اسکریپت سفارشی، همراه با لیست کلمات از فایل های رایج و</p></blockquote>
+<blockquote class="md-quote"><p>دایرکتوری ها، برای ایجاد سریع تعداد زیادی درخواست. اگر شناسه دارید</p></blockquote>
+<blockquote class="md-quote"><p>روش خاصی را ایجاد کرد که در آن برنامه درخواست های نامعتبر را رسیدگی می کند</p></blockquote>
+<blockquote class="md-quote"><p>منابع (مانند صفحه سفارشی «فایل یافت نشد»)، Intruder را پیکربندی کنید</p></blockquote>
+<blockquote class="md-quote"><p>یا اسکریپت خود را برای برجسته کردن این نتایج به طوری که می توان آنها را نادیده گرفت.</p></blockquote>
+<blockquote class="md-quote"><p>4. پاسخ های دریافتی از سرور را ضبط کرده و به صورت دستی بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>آنها منابع معتبر را شناسایی کنند.</p></blockquote>
+<blockquote class="md-quote"><p>5. تمرین را به صورت بازگشتی با کشف محتوای جدید انجام دهید.</p></blockquote>
+<blockquote class="md-quote"><p>استنباط از محتوای منتشر شده</p></blockquote>
+<p>اکثر برنامه ها از نوعی طرح نامگذاری برای محتوا و عملکرد خود استفاده می کنند. با استنباط از منابعی که قبلاً در برنامه شناسایی شده‌اند، می‌توانید تمرین شمارش خودکار خود را برای افزایش احتمال کشف محتوای پنهان بیشتر تنظیم کنید.</p>
+<p>در برنامه EIS، توجه داشته باشید که همه منابع در /auth با یک حرف بزرگ شروع می شوند. به همین دلیل است که فهرست کلمات استفاده شده در فایل brute force در بخش قبل عمداً با حروف بزرگ نوشته شده است. علاوه بر این، از آنجایی که قبلاً صفحه‌ای به نام ForgotPassword را در پوشه /auth شناسایی کرده‌ایم، می‌توانیم مواردی با نام مشابه را جستجو کنیم، مانند موارد زیر:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/auth/ResetPassword</code></pre></div>
+<p>علاوه بر این، نقشه سایت ایجاد شده در حین عنکبوت هدایت شده توسط کاربر، این منابع را شناسایی کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/pub/media/100
+http://eis/pub/media/117
+http://eis/pub/user/11</code></pre></div>
+<p>سایر مقادیر عددی در محدوده مشابه احتمالاً منابع و اطلاعات بیشتری را شناسایی می کنند.</p>
+<blockquote class="md-quote"><p>T I P Burp Intruder بسیار قابل تنظیم است و می توان از آن برای هدف قرار دادن هر پوره استفاده کرد.</p></blockquote>
+<blockquote class="md-quote"><p>درخواست HTTP شکل 4-7 نشان می دهد که Burp Intruder برای انجام</p></blockquote>
+<blockquote class="md-quote"><p>یک حمله brute-force در نیمه اول نام فایل ایجاد کنید تا درخواست ها را انجام دهید:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/auth/AddPassword
+http://eis/auth/ForgotPassword
+http://eis/auth/GetPassword
+http://eis/auth/ResetPassword
+http://eis/auth/RetrievePassword
+http://eis/auth/UpdatePassword
+...</code></pre></div>
+<p class="fig-caption"><strong>شکل 4-7: Burp Intruder برای انجام یک حمله brute-force سفارشی شده بر روی بخشی از نام فایل استفاده می شود.</strong></p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. نتایج جستجوی کاربر هدایت شده و brute-force اساسی خود را مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>تمرینات کامپایل لیست نام همه زیرشاخه های شمارش شده، فایل</p></blockquote>
+<blockquote class="md-quote"><p>ساقه و پسوند فایل</p></blockquote>
+<blockquote class="md-quote"><p>2. برای شناسایی طرح های نامگذاری در حال استفاده، این لیست ها را مرور کنید. به عنوان مثال، اگر</p></blockquote>
+<blockquote class="md-quote"><p>صفحاتی به نام AddDocument.jsp و ViewDocument.jsp وجود دارد</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">may also be pages called EditDocument.jsp and RemoveDocument.jsp.</code></pre></div>
+<blockquote class="md-quote"><p>شما اغلب می توانید فقط با خواندن یک عادات نامگذاری توسعه دهندگان احساس کنید</p></blockquote>
+<blockquote class="md-quote"><p>چند نمونه برای مثال، بسته به سبک شخصی آنها، توسعه</p></blockquote>
+<blockquote class="md-quote"><p>موارد ممکن است پرمخاطب (AddANewUser.asp)، مختصر (AddUser.asp)، استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>اختصارات (AddUsr.asp)، یا حتی رمزآلودتر (AddU.asp). گرفتن</p></blockquote>
+<blockquote class="md-quote"><p>احساس سبک های نامگذاری در حال استفاده ممکن است به شما در حدس زدن نام های دقیق کمک کند</p></blockquote>
+<blockquote class="md-quote"><p>محتوایی که قبلاً شناسایی نکرده اید.</p></blockquote>
+<blockquote class="md-quote"><p>3. گاهی اوقات، طرح نامگذاری مورد استفاده برای محتوای مختلف به کار می رود</p></blockquote>
+<blockquote class="md-quote"><p>شناسه هایی مانند اعداد و تاریخ که می توانند استنتاج را پنهان کنند</p></blockquote>
+<blockquote class="md-quote"><p>محتوا آسان است این بیشتر در نام های static دیده می شود</p></blockquote>
+<blockquote class="md-quote"><p>منابع، به جای اسکریپت های پویا. برای مثال، اگر وب یک شرکت</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">site links to AnnualReport2009.pdf and AnnualReport2010.pdf,</code></pre></div>
+<blockquote class="md-quote"><p>این باید گامی کوتاه برای شناسایی نام گزارش بعدی باشد.</p></blockquote>
+<blockquote class="md-quote"><p>تا حدودی باور نکردنی، موارد بدنام شرکت ها وجود داشته است</p></blockquote>
+<blockquote class="md-quote"><p>قرار دادن فایل های حاوی گزارش های مالی بر روی سرورهای وب خود قبل از آنها</p></blockquote>
+<blockquote class="md-quote"><p>علناً اعلام شد تا روزنامه نگاران زیرک آنها را کشف کنند</p></blockquote>
+<blockquote class="md-quote"><p>بر اساس طرح نامگذاری استفاده شده در سالهای قبل.</p></blockquote>
+<blockquote class="md-quote"><p>4. تمام کدهای سمت کلاینت مانند HTML و جاوا اسکریپت را برای شناسایی هر کدام مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>سرنخ هایی در مورد محتوای پنهان سمت سرور اینها ممکن است شامل HTML com- باشد</p></blockquote>
+<blockquote class="md-quote"><p>موارد مربوط به توابع محافظت شده یا بدون پیوند، فرم‌های HTML با دیسک</p></blockquote>
+<blockquote class="md-quote"><p>قابلیت SUBMIT عناصر و موارد مشابه. اغلب، نظرات به صورت خودکار هستند</p></blockquote>
+<blockquote class="md-quote"><p>تولید شده توسط نرم افزاری که برای تولید محتوای وب استفاده شده است،</p></blockquote>
+<blockquote class="md-quote"><p>یا توسط پلتفرمی که برنامه در آن اجرا می شود. ارجاع به</p></blockquote>
+<blockquote class="md-quote"><p>مواردی مانند فایل های شامل سمت سرور از جذابیت خاصی برخوردار هستند. اینها</p></blockquote>
+<blockquote class="md-quote"><p>فایل ها ممکن است در واقع به صورت عمومی قابل دانلود باشند و ممکن است حاوی موارد بسیار حساس باشند.</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی مانند رشته های اتصال پایگاه داده و رمزهای عبور. در</p></blockquote>
+<blockquote class="md-quote"><p>در موارد دیگر، نظرات توسعه دهندگان ممکن است حاوی انواع نکات مفید باشد،</p></blockquote>
+<blockquote class="md-quote"><p>مانند نام پایگاه داده، ارجاع به اجزای پشتیبان، پرس و جوی SQL</p></blockquote>
+<blockquote class="md-quote"><p>رشته ها و غیره اجزای کلاینت ضخیم مانند اپلت های جاوا و</p></blockquote>
+<blockquote class="md-quote"><p>کنترل‌های ActiveX ممکن است حاوی داده‌های حساسی باشند که می‌توانید استخراج کنید. ببینید</p></blockquote>
+<blockquote class="md-quote"><p>فصل 15 برای روش های بیشتر که برنامه ممکن است اطلاعات را فاش کند</p></blockquote>
+<blockquote class="md-quote"><p>در مورد خودش</p></blockquote>
+<p>ادامه یافت</p>
+<blockquote class="md-quote"><p>مراحل هک (ادامه دارد)</p></blockquote>
+<blockquote class="md-quote"><p>5. هر نام بالقوه دیگری را به لیست موارد برشمرده اضافه کنید</p></blockquote>
+<blockquote class="md-quote"><p>بر اساس مواردی که شما کشف کرده اید، ژکتور گرفته شده است. همچنین به</p></blockquote>
+<blockquote class="md-quote"><p>پسوند فایل پسوندهای رایج مانند txt، bak، src، inc را فهرست می کند.</p></blockquote>
+<blockquote class="md-quote"><p>و قدیمی، که ممکن است منبع نسخه های پشتیبان صفحات زنده را کشف کند.</p></blockquote>
+<blockquote class="md-quote"><p>همچنین افزونه های مرتبط با زبان های توسعه در حال استفاده را اضافه کنید،</p></blockquote>
+<blockquote class="md-quote"><p>مانند java. و .cs، که ممکن است فایل‌های منبعی را که قبلاً بوده‌اند را کشف کنند</p></blockquote>
+<blockquote class="md-quote"><p>در صفحات زنده گردآوری شده است. (برای شناسایی به نکات بعدی در این فصل مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>فن آوری های در حال استفاده.)</p></blockquote>
+<blockquote class="md-quote"><p>6. فایل های موقتی را جستجو کنید که ممکن است به طور ناخواسته توسط آنها ایجاد شده باشد</p></blockquote>
+<blockquote class="md-quote"><p>ابزارهای توسعه دهنده و ویرایشگرهای فایل به عنوان مثال می توان به فایل .DS_Store اشاره کرد،</p></blockquote>
+<blockquote class="md-quote"><p>که شامل یک فهرست فهرست تحت OS X، file.php~1 است که یک</p></blockquote>
+<blockquote class="md-quote"><p>زمانی که file.php ویرایش می شود، فایل موقت ایجاد می شود و فایل tmp.</p></blockquote>
+<blockquote class="md-quote"><p>sion که توسط ابزارهای نرم افزاری متعددی استفاده می شود.</p></blockquote>
+<blockquote class="md-quote"><p>7. انجام تمرینات خودکار بیشتر، با ترکیب فهرست دایرکتوری ها،</p></blockquote>
+<blockquote class="md-quote"><p>ساقه فایل و پسوند فایل برای درخواست تعداد زیادی پتانسیل</p></blockquote>
+<blockquote class="md-quote"><p>منابع به عنوان مثال، در یک دایرکتوری داده شده، درخواست هر فایل com-</p></blockquote>
+<blockquote class="md-quote"><p>با هر پسوند فایل باین شده است. یا نام هر دایرکتوری را به عنوان زیرشاخه درخواست کنید</p></blockquote>
+<blockquote class="md-quote"><p>دفتر هر دایرکتوری شناخته شده</p></blockquote>
+<blockquote class="md-quote"><p>8. در جایی که یک طرح نامگذاری ثابت شناسایی شده است، عملکرد را در نظر بگیرید</p></blockquote>
+<blockquote class="md-quote"><p>انجام یک تمرین بروت فورس متمرکزتر برای مثال، اگر AddDocument</p></blockquote>
+<blockquote class="md-quote"><p>jsp. و ViewDocument.jsp وجود دارند، می‌توانید ایجاد کنید</p></blockquote>
+<blockquote class="md-quote"><p>لیستی از اقدامات (ویرایش، حذف، ایجاد) و درخواست فرم</p></blockquote>
+<blockquote class="md-quote"><p>XxxDocument.jsp. همچنین، فهرستی از انواع آیتم ها (کاربر، حساب،</p></blockquote>
+<blockquote class="md-quote"><p>فایل) و از فرم AddXxx.jsp درخواست کنید.</p></blockquote>
+<blockquote class="md-quote"><p>9. هر تمرین را به صورت بازگشتی و با استفاده از محتوای جدید برشمرده شده و</p></blockquote>
+<blockquote class="md-quote"><p>الگوها به عنوان مبنایی برای عنکبوت بیشتر توسط کاربر و بیشتر خودکار</p></blockquote>
+<blockquote class="md-quote"><p>کشف محتوای جفت شده شما فقط توسط تخیل خود، زمان محدود شده اید</p></blockquote>
+<blockquote class="md-quote"><p>موجود است و اهمیتی که برای کشف محتوای پنهان قائل هستید</p></blockquote>
+<blockquote class="md-quote"><p>در برنامه مورد نظر شما</p></blockquote>
+<blockquote class="md-quote"><p>N O T E می توانید از ویژگی Content Discovery Burp Suite Pro برای خودکارسازی استفاده کنید.</p></blockquote>
+<blockquote class="md-quote"><p>اکثر وظایفی که تاکنون توضیح داده شده است. بعد از اینکه به صورت دستی یک نقشه برداری کردید</p></blockquote>
+<blockquote class="md-quote"><p>محتوای قابل مشاهده برنامه با استفاده از مرورگر خود، می توانید یک یا چند مورد را انتخاب کنید</p></blockquote>
+<blockquote class="md-quote"><p>شاخه های نقشه سایت Burp و شروع یک جلسه کشف محتوا در آن ها</p></blockquote>
+<blockquote class="md-quote"><p>شاخه ها</p></blockquote>
+<blockquote class="md-quote"><p>Burp هنگام تلاش برای کشف جدید از تکنیک های زیر استفاده می کند</p></blockquote>
+<blockquote class="md-quote"><p>محتوا:</p></blockquote>
+<blockquote class="md-quote"><p>• نیروی بی رحم با استفاده از لیست های داخلی از نام فایل ها و دایرکتوری های رایج</p></blockquote>
+<blockquote class="md-quote"><p>• تولید پویا لیست های کلمات بر اساس نام منابع مشاهده شده</p></blockquote>
+<blockquote class="md-quote"><p>در برنامه هدف</p></blockquote>
+<blockquote class="md-quote"><p>• برون یابی نام منابع حاوی اعداد و تاریخ</p></blockquote>
+<blockquote class="md-quote"><p>• آزمایش پسوندهای فایل جایگزین در منابع شناسایی شده</p></blockquote>
+<blockquote class="md-quote"><p>• عنکبوت از محتوای کشف شده</p></blockquote>
+<blockquote class="md-quote"><p>• انگشت نگاری خودکار از پاسخ های معتبر و نامعتبر برای کاهش نادرست</p></blockquote>
+<blockquote class="md-quote"><p>موارد مثبت</p></blockquote>
+<blockquote class="md-quote"><p>همه تمرین‌ها به صورت بازگشتی انجام می‌شوند، با وظایف کشف جدید</p></blockquote>
+<blockquote class="md-quote"><p>با کشف محتوای جدید برنامه برنامه ریزی شده است. شکل 4-8 نشان می دهد که</p></blockquote>
+<blockquote class="md-quote"><p>جلسه کشف چادر در برابر برنامه EIS در حال انجام است.</p></blockquote>
+<p class="fig-caption"><strong>شکل 4-8: یک جلسه کشف محتوا در برابر برنامه EIS در حال انجام است</strong></p>
+<blockquote class="md-quote"><p>پروژه DirBuster از OWASP نیز منبع مفیدی است زمانی که</p></blockquote>
+<blockquote class="md-quote"><p>تشکیل وظایف کشف محتوای خودکار این شامل لیست های بزرگی از دایرکتوری است</p></blockquote>
+<blockquote class="md-quote"><p>نام‌هایی که در طبیعت یافت شده‌اند، به ترتیب فراوانی وقوع.</p></blockquote>
+<blockquote class="md-quote"><p>استفاده از اطلاعات عمومی</p></blockquote>
+<p>برنامه ممکن است حاوی محتوا و عملکردهایی باشد که در حال حاضر از محتوای اصلی پیوند داده نشده اند اما در گذشته پیوند داده شده اند. در این شرایط، این احتمال وجود دارد که مخازن تاریخی مختلف همچنان حاوی ارجاعاتی به محتوای پنهان باشند. دو نوع اصلی از منابع در دسترس عموم در اینجا مفید هستند:</p>
+<ul><li><span class="li-text">موتورهای جستجو مانند گوگل، یاهو و MSN. اینها فهرستی دقیق از تمام محتوایی که عنکبوت‌های قدرتمندشان کشف کرده‌اند حفظ می‌کنند و همچنین کپی‌هایی از بسیاری از این محتوا را ذخیره می‌کنند، که حتی پس از حذف محتوای اصلی نیز باقی می‌ماند.</span></li><li><span class="li-text">آرشیوهای وب مانند WayBack Machine، واقع در www.archive.org/.</span></li></ul>
+<p>این آرشیوها سابقه تاریخی تعداد زیادی از وب سایت ها را حفظ می کنند. در بسیاری از موارد، آنها به کاربران اجازه می‌دهند یک عکس فوری کاملاً تکراری از یک سایت مشخص را همانطور که در تاریخ‌های مختلف چندین سال پیش وجود داشته، مرور کنند.</p>
+<p>علاوه بر محتوایی که در گذشته پیوند داده شده است، این منابع همچنین احتمالاً حاوی ارجاعاتی به محتوایی هستند که از سایت های شخص ثالث لینک شده اند، اما نه از داخل خود برنامه هدف. به عنوان مثال، برخی از برنامه ها دارای عملکرد محدود برای استفاده توسط شرکای تجاری خود هستند. آن شرکا ممکن است وجود این قابلیت را به گونه‌ای فاش کنند که خود برنامه این کار را نمی‌کند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. از چندین موتور جستجو و آرشیو وب مختلف استفاده کنید (فهرست قبلی)</p></blockquote>
+<blockquote class="md-quote"><p>برای کشف اینکه چه محتوایی را برای برنامه شما ایندکس کرده یا ذخیره کرده اند</p></blockquote>
+<blockquote class="md-quote"><p>حمله می کنند.</p></blockquote>
+<blockquote class="md-quote"><p>2. هنگام پرس و جو از یک موتور جستجو، می توانید از تکنیک های پیشرفته مختلف استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>تا اثربخشی تحقیقات خود را به حداکثر برسانید. پیشنهادات زیر</p></blockquote>
+<blockquote class="md-quote"><p>برای گوگل اعمال شود. می توانید پرس و جوهای مربوطه را در موتورهای دیگر پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>با انتخاب گزینه جستجوی پیشرفته آنها.</p></blockquote>
+<blockquote class="md-quote"><p>• site:www.wahh-target.com همه منابع موجود در هدف را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>سایتی که گوگل به آن ارجاع دارد.</p></blockquote>
+<blockquote class="md-quote"><p>• ورود به سایت:www.wahh-target.com همه صفحات حاوی</p></blockquote>
+<blockquote class="md-quote"><p>ورود به بیان در یک کاربرد بزرگ و پیچیده، این تکنیک می تواند</p></blockquote>
+<blockquote class="md-quote"><p>برای ورود سریع به منابع جالب، مانند نقشه های سایت، استفاده شود.</p></blockquote>
+<blockquote class="md-quote"><p>توابع بازنشانی رمز عبور و منوهای اداری.</p></blockquote>
+<blockquote class="md-quote"><p>• link:www.wahh-target.com تمام صفحات وب سایت های دیگر را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>و برنامه هایی که حاوی پیوندی به هدف هستند. این ممکن است شامل پیوندها باشد</p></blockquote>
+<blockquote class="md-quote"><p>به محتوای قدیمی یا عملکردی که فقط برای استفاده توسط سومین در نظر گرفته شده است</p></blockquote>
+<blockquote class="md-quote"><p>پیوندها، مانند پیوندهای شریک.</p></blockquote>
+<blockquote class="md-quote"><p>• related:www.wahh-target.com صفحاتی را که "شبیه" هستند را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>هدف و بنابراین شامل بسیاری از مطالب بی ربط است. با این حال، ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>همچنین در مورد هدف در سایت های دیگر که ممکن است جالب باشد بحث کنید.</p></blockquote>
+<blockquote class="md-quote"><p>3. انجام هر جستجو نه تنها در بخش وب پیش فرض گوگل، بلکه</p></blockquote>
+<blockquote class="md-quote"><p>همچنین در گروه ها و اخبار، که ممکن است حاوی نتایج متفاوتی باشد.</p></blockquote>
+<blockquote class="md-quote"><p>4. به آخرین صفحه نتایج جستجو برای یک پرس و جو معین بروید و انتخاب کنید</p></blockquote>
+<blockquote class="md-quote"><p>جستجو را با درج نتایج حذف شده تکرار کنید. به طور پیش فرض، گوگل</p></blockquote>
+<blockquote class="md-quote"><p>تلاش برای فیلتر کردن نتایج اضافی با حذف صفحاتی که معتقد است</p></blockquote>
+<blockquote class="md-quote"><p>به اندازه کافی مشابه سایر موارد موجود در نتایج هستند. نادیده گرفتن این</p></blockquote>
+<blockquote class="md-quote"><p>رفتار ممکن است صفحات متفاوتی را که مورد علاقه شما هستند آشکار کند</p></blockquote>
+<blockquote class="md-quote"><p>هنگام حمله به برنامه</p></blockquote>
+<blockquote class="md-quote"><p>5. مشاهده نسخه کش صفحات جالب، از جمله هر محتوایی که هست</p></blockquote>
+<blockquote class="md-quote"><p>دیگر در برنامه واقعی وجود ندارد. در برخی موارد، موتور جستجو</p></blockquote>
+<blockquote class="md-quote"><p>کش ها حاوی منابعی هستند که به طور مستقیم در برنامه قابل دسترسی نیستند.</p></blockquote>
+<blockquote class="md-quote"><p>بدون احراز هویت یا پرداخت.</p></blockquote>
+<blockquote class="md-quote"><p>6. همان پرس و جو را در نام دامنه های دیگر متعلق به همان انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>سازمان، که ممکن است حاوی اطلاعات مفیدی در مورد برنامه باشد</p></blockquote>
+<blockquote class="md-quote"><p>شما هدف قرار می دهید</p></blockquote>
+<blockquote class="md-quote"><p>اگر تحقیقات شما محتوای قدیمی و عملکردی را شناسایی کند که دیگر وجود ندارد</p></blockquote>
+<blockquote class="md-quote"><p>به برنامه اصلی مرتبط است، ممکن است همچنان وجود داشته باشد و قابل استفاده باشد. را</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد قدیمی ممکن است حاوی آسیب‌پذیری‌هایی باشد که در جای دیگر وجود ندارند</p></blockquote>
+<blockquote class="md-quote"><p>در داخل برنامه</p></blockquote>
+<blockquote class="md-quote"><p>حتی در جایی که محتوای قدیمی از برنامه زنده حذف شده است،</p></blockquote>
+<blockquote class="md-quote"><p>محتوای به دست آمده از کش موتور جستجو یا آرشیو وب ممکن است حاوی باشد</p></blockquote>
+<blockquote class="md-quote"><p>ارجاعات یا سرنخ هایی در مورد عملکردهای دیگری که هنوز در داخل وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>برنامه زنده و می توان از آن برای حمله به آن استفاده کرد.</p></blockquote>
+<p>یکی دیگر از منابع عمومی اطلاعات مفید در مورد برنامه هدف، هر پستی است که توسعه دهندگان و دیگران در تالارهای گفتگوی اینترنتی ارسال کرده اند. انجمن های متعددی وجود دارد که در آن طراحان و برنامه نویسان نرم افزار سوالات فنی را مطرح می کنند و به آنها پاسخ می دهند. اغلب، مواردی که در این انجمن‌ها ارسال می‌شوند حاوی اطلاعاتی درباره برنامه‌ای هستند که مستقیماً برای مهاجم مفید است، از جمله فن‌آوری‌های در حال استفاده، عملکرد پیاده‌سازی‌شده، مشکلات پیش‌آمده در طول توسعه، اشکالات امنیتی شناخته‌شده، پیکربندی و فایل‌های گزارش ارسال شده برای کمک به عیب‌یابی، و حتی استخراج کد منبع.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. فهرستی شامل هر نام و آدرس ایمیلی که می توانید پیدا کنید، تهیه کنید</p></blockquote>
+<blockquote class="md-quote"><p>مربوط به برنامه هدف و توسعه آن است. این باید شامل شود</p></blockquote>
+<blockquote class="md-quote"><p>توسعه دهندگان شناخته شده، نام هایی که در کد منبع HTML یافت می شوند، نام هایی که پیدا شده اند</p></blockquote>
+<blockquote class="md-quote"><p>در قسمت اطلاعات تماس سایت اصلی شرکت و هر کدام</p></blockquote>
+<blockquote class="md-quote"><p>نام های افشا شده در خود برنامه، مانند کارکنان اداری.</p></blockquote>
+<blockquote class="md-quote"><p>2. با استفاده از تکنیک های جستجو که قبلا توضیح داده شد، هر یک از هویت ها را جستجو کنید.</p></blockquote>
+<blockquote class="md-quote"><p>نام خود را برای یافتن هر گونه سؤال و پاسخی که در اینترنت ارسال کرده اند، نشان می دهد</p></blockquote>
+<blockquote class="md-quote"><p>انجمن ها هر گونه اطلاعات یافت شده را برای سرنخ هایی در مورد عملکرد یا vul- مرور کنید</p></blockquote>
+<blockquote class="md-quote"><p>ناتوانی در برنامه هدف</p></blockquote>
+<h3 id="sec-4-2">استفاده از وب سرور</h3>
+<p>ممکن است آسیب‌پذیری‌هایی در لایه وب سرور وجود داشته باشد که به شما امکان می‌دهد محتوا و عملکردهایی را که در خود برنامه وب مرتبط نیستند، کشف کنید. به عنوان مثال، باگ‌های موجود در نرم‌افزار وب سرور می‌توانند به مهاجم اجازه دهند تا محتوای دایرکتوری‌ها را فهرست کند یا منبع خام صفحات قابل اجرا توسط سرور را به دست آورد. برای نمونه هایی از این آسیب پذیری ها و راه هایی که می توانید آنها را شناسایی کنید، به فصل 18 مراجعه کنید. اگر چنین اشکالی وجود داشته باشد، ممکن است بتوانید از آن برای به دست آوردن مستقیم لیستی از تمام صفحات و سایر منابع درون برنامه سوء استفاده کنید.</p>
+<p>بسیاری از سرورهای برنامه با محتوای پیش فرض ارسال می شوند که ممکن است به شما در حمله به آنها کمک کند. برای مثال، اسکریپت‌های نمونه و تشخیصی ممکن است حاوی آسیب‌پذیری‌ها یا عملکردهای شناخته‌شده‌ای باشند که ممکن است برای یک هدف مخرب مورد استفاده قرار گیرند. علاوه بر این، بسیاری از برنامه‌های کاربردی وب از اجزای متداول شخص ثالث برای عملکرد استاندارد، مانند سبد خرید، انجمن‌های گفتگو، یا توابع سیستم مدیریت محتوا (CMS) استفاده می‌کنند. اینها اغلب در یک مکان ثابت نسبت به ریشه وب یا دایرکتوری شروع برنامه نصب می شوند.</p>
+<p>ابزارهای خودکار به طور طبیعی خود را به این نوع کارها اختصاص می دهند و بسیاری از یک پایگاه داده بزرگ از محتوای وب سرور پیش فرض شناخته شده، اجزای برنامه شخص ثالث و نام های دایرکتوری رایج درخواست ها را صادر می کنند. در حالی که این ابزارها به طور دقیق برای هیچ عملکرد سفارشی پنهانی آزمایش نمی‌کنند، اغلب می‌توانند در کشف منابع دیگری که در داخل برنامه مرتبط نیستند و ممکن است در فرمول‌بندی یک حمله مفید باشند، مفید باشند.</p>
+<p>Wikto یکی از بسیاری از ابزارهای رایگانی است که این نوع اسکن‌ها را انجام می‌دهد، به‌علاوه حاوی یک فهرست brute-force قابل تنظیم برای محتوا است. همانطور که در شکل 4-9 نشان داده شده است، هنگامی که در برابر سایت خرید اینترنتی Extreme استفاده می شود، برخی دایرکتوری ها را با استفاده از لیست کلمات داخلی خود شناسایی می کند. از آنجایی که دارای پایگاه داده بزرگی از نرم افزارها و اسکریپت های کاربردی وب رایج است، دایرکتوری زیر را نیز شناسایی کرده است که مهاجم از طریق spidering خودکار یا کاربر محور آن را کشف نمی کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/phpmyadmin/</code></pre></div>
+<p class="fig-caption"><strong>شکل 4-9: Wikto برای کشف محتوا و برخی از آسیب پذیری های شناخته شده استفاده می شود</strong></p>
+<p>علاوه بر این، اگرچه دایرکتوری /gb قبلاً از طریق spidering شناسایی شده بود، Wikto URL خاص را شناسایی کرده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/gb/index.php?login=true</code></pre></div>
+<p>Wikto این URL را بررسی می کند زیرا در برنامه gbook PHP استفاده می شود که حاوی یک آسیب پذیری شناخته شده عمومی است.</p>
+<blockquote class="md-quote"><p>W A R N I N G مانند بسیاری از اسکنرهای وب تجاری، ابزارهایی مانند Nikto و</p></blockquote>
+<blockquote class="md-quote"><p>Wikto حاوی لیست های گسترده ای از فایل ها و دایرکتوری های پیش فرض است و در نتیجه ظاهر می شود</p></blockquote>
+<blockquote class="md-quote"><p>در انجام تعداد زیادی چک سخت کوش باشید. با این حال، بزرگ</p></blockquote>
+<blockquote class="md-quote"><p>تعدادی از این چک ها اضافی هستند، و مثبت کاذب رایج است. بدتر</p></blockquote>
+<blockquote class="md-quote"><p>با این حال، اگر سروری برای مخفی کردن یک ممنوعیت پیکربندی شده باشد، ممکن است به طور منظم منفی کاذب رخ دهد.</p></blockquote>
+<blockquote class="md-quote"><p>اگر یک اسکریپت یا مجموعه ای از اسکریپت ها به دایرکتوری دیگری منتقل شود، یا اگر</p></blockquote>
+<blockquote class="md-quote"><p>کدهای وضعیت HTTP به شیوه ای سفارشی مدیریت می شوند. به همین دلیل اغلب است</p></blockquote>
+<blockquote class="md-quote"><p>بهتر است از ابزاری مانند Burp Intruder استفاده کنید که به شما امکان تفسیر خام را می دهد</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات پاسخ داده شده و سعی در استخراج مثبت و منفی ندارد</p></blockquote>
+<blockquote class="md-quote"><p>از طرف شما نتیجه می دهد</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>هنگام اجرای Nikto چندین گزینه مفید در دسترس است:</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر فکر می کنید که سرور از یک مکان غیر استاندارد برای علاقه استفاده می کند-</p></blockquote>
+<blockquote class="md-quote"><p>محتوایی را که نیکتو بررسی می کند (مانند /cgi/cgi-bin به جای</p></blockquote>
+<blockquote class="md-quote"><p>/cgi-bin)، می توانید این مکان جایگزین را با استفاده از گزینه –root مشخص کنید</p></blockquote>
+<blockquote class="md-quote"><p>/cgi/. برای مورد خاص دایرکتوری های CGI، این ها نیز می توانند مشخص شوند</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از گزینه –Cgidirs.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر سایت از صفحه سفارشی "فایل یافت نشد" استفاده می کند که آن را بر نمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>کد وضعیت HTTP 404، می توانید رشته خاصی را که شناسایی می کند مشخص کنید</p></blockquote>
+<blockquote class="md-quote"><p>این صفحه با استفاده از گزینه -404.</p></blockquote>
+<blockquote class="md-quote"><p>3. توجه داشته باشید که نیکتو هیچ گونه تایید هوشمندی را انجام نمی دهد</p></blockquote>
+<blockquote class="md-quote"><p>مسائل بالقوه و بنابراین مستعد گزارش مثبت کاذب است. همیشه</p></blockquote>
+<blockquote class="md-quote"><p>هر نتیجه ای را که نیکتو به صورت دستی برمی گرداند بررسی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>توجه داشته باشید که با ابزارهایی مانند Nikto می توانید یک برنامه هدف را با استفاده از آن مشخص کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام دامنه یا آدرس IP اگر ابزاری با استفاده از آدرس IP خود به صفحه ای دسترسی پیدا کند،</p></blockquote>
+<blockquote class="md-quote"><p>ابزار پیوندهایی را در آن صفحه که از نام دامنه آن استفاده می کنند به عنوان متعلق به یک صفحه تلقی می کند.</p></blockquote>
+<blockquote class="md-quote"><p>دامنه ferent، بنابراین پیوندها دنبال نمی شوند. این معقول است، زیرا برخی</p></blockquote>
+<blockquote class="md-quote"><p>برنامه ها به صورت مجازی میزبانی می شوند و نام های دامنه متعددی به اشتراک گذاشته می شود</p></blockquote>
+<blockquote class="md-quote"><p>همان آدرس IP مطمئن شوید که ابزارهای خود را با در نظر گرفتن این واقعیت پیکربندی کرده اید.</p></blockquote>
+<h2 id="sec-5">صفحات برنامه در مقابل مسیرهای کاربردی</h2>
+<p>تکنیک های شمارش توصیف شده تا کنون به طور ضمنی توسط یک تصویر خاص از نحوه مفهوم سازی و فهرست بندی محتوای برنامه های کاربردی وب هدایت شده اند. این تصویر از روزهای قبل از استفاده از وب جهانی به ارث رسیده است، که در آن سرورهای وب به عنوان مخازن اطلاعات ثابت عمل می کردند که با استفاده از URL هایی که در واقع نام فایل ها بودند، بازیابی می شدند. برای انتشار برخی از محتوای وب، یک نویسنده به سادگی مجموعه‌ای از فایل‌های HTML را تولید کرده و آن‌ها را در فهرست راهنمای مربوطه در یک وب سرور کپی می‌کند. هنگامی که کاربران لینک‌ها را دنبال می‌کردند، مجموعه فایل‌های ایجاد شده توسط نویسنده را هدایت می‌کردند و هر فایل را از طریق نام آن در درخت دایرکتوری موجود در سرور درخواست می‌کردند.</p>
+<p>اگرچه تکامل برنامه های کاربردی وب اساساً تجربه تعامل با وب را تغییر داده است، تصویری که توضیح داده شد هنوز برای اکثر محتوا و عملکرد برنامه های وب قابل استفاده است. توابع فردی معمولاً از طریق یک URL منحصر به فرد قابل دسترسی هستند، که معمولاً نام اسکریپت سمت سرور است که تابع را پیاده سازی می کند. پارامترهای درخواست (که در رشته پرس و جو URL یا بدنه درخواست POST قرار دارند) به برنامه نمی گویند که چه عملکردی را انجام دهد. آنها به آن می گویند که هنگام اجرای آن از چه اطلاعاتی استفاده کند. در این زمینه، روش ساخت یک نقشه مبتنی بر URL می تواند در فهرست نویسی عملکرد برنامه موثر باشد.</p>
+<p>در برنامه‌هایی که از URLهای سبک REST استفاده می‌کنند، بخش‌هایی از مسیر فایل URL حاوی رشته‌هایی هستند که در واقع به عنوان مقادیر پارامتر عمل می‌کنند. در این شرایط، با نگاشت URL ها، یک عنکبوت هم توابع برنامه و هم لیست مقادیر پارامترهای شناخته شده را به آن توابع نگاشت می کند.</p>
+<p>با این حال، در برخی از برنامه ها، تصویر مبتنی بر "صفحات" برنامه نامناسب است. اگرچه ممکن است بتوان ساختار هر برنامه ای را به این شکل از نمایش درآورد، در بسیاری از موارد یک تصویر متفاوت، بر اساس مسیرهای عملکردی، برای فهرست بندی محتوا و عملکرد آن بسیار مفیدتر است. برنامه ای را در نظر بگیرید که فقط با استفاده از درخواست های فرم زیر قابل دسترسی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /bank.jsp HTTP/1.1
+Host: wahh-bank.com
+Content-Length: 106
+servlet=TransferFunds&amp;method=confirmTransfer&amp;fromAccount=10372918&amp;to
+Account=
+3910852&amp;amount=291.23&amp;Submit=Ok</code></pre></div>
+<p>در اینجا، هر درخواست به یک URL واحد داده می شود. پارامترهای درخواست برای اینکه به برنامه بگوییم با نامگذاری سرور جاوا و روشی که باید چه عملکردی را انجام دهد، استفاده می شود. پارامترهای بیشتر اطلاعاتی را برای استفاده در انجام عملکرد فراهم می کند. در تصویر بر اساس صفحات برنامه، به نظر می رسد برنامه تنها یک عملکرد دارد و نقشه مبتنی بر URL عملکرد آن را روشن نمی کند. با این حال، اگر برنامه را از نظر مسیرهای عملکردی نقشه برداری کنیم، می توانیم کاتالوگ بسیار آموزنده و مفیدتری از عملکرد آن به دست آوریم. شکل 4-10 یک نقشه جزئی از مسیرهای عملکردی است که در برنامه وجود دارد.</p>
+<p>واه بانک.</p>
+<p>ورود به سیستم</p>
+<p>واه بانک.</p>
+<p>خانه</p>
+<p>انتقال وجوه پرداخت قبض پرداخت قبض واه بانک.</p>
+<p>SelectAccounts addPayee انتخاب Payee خروج از سیستم</p>
+<p>انتقال وجوه پرداخت قبض</p>
+<p>enterAmount enterAmount</p>
+<p>انتقال وجوه پرداخت قبض</p>
+<p>تایید انتقال تایید پرداخت</p>
+<p class="fig-caption"><strong>شکل 4-10: نقشه برداری از مسیرهای عملکردی در یک برنامه وب</strong></p>
+<p>نمایش عملکرد یک برنامه به این روش اغلب مفیدتر است حتی در مواردی که می توان تصویر معمولی بر اساس صفحات برنامه را بدون هیچ مشکلی اعمال کرد. روابط و وابستگی های منطقی بین توابع مختلف ممکن است با ساختار دایرکتوری مورد استفاده در URL ها مطابقت نداشته باشد. این روابط منطقی هستند که بیشتر مورد توجه شما هستند، هم در درک عملکرد اصلی برنامه و هم در فرمول بندی حملات احتمالی علیه آن. با شناسایی این موارد، می توانید انتظارات و مفروضات توسعه دهندگان برنامه را هنگام اجرای توابع بهتر درک کنید. همچنین می‌توانید سعی کنید راه‌هایی برای نقض این فرضیات پیدا کنید، که باعث رفتار غیرمنتظره در برنامه می‌شود.</p>
+<p>در برنامه‌هایی که توابع با استفاده از پارامتر درخواست شناسایی می‌شوند، به جای URL، این امر پیامدهایی برای شمارش محتوای برنامه دارد. در مثال قبلی، تمرین‌های کشف محتوا که تاکنون توضیح داده شد، بعید است که محتوای پنهانی را کشف کند. این تکنیک ها باید با مکانیسم هایی که واقعاً توسط برنامه برای دسترسی به عملکرد استفاده می شود، تطبیق داده شوند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. مواردی را شناسایی کنید که عملکرد برنامه توسط آنها قابل دسترسی نیست</p></blockquote>
+<blockquote class="md-quote"><p>درخواست یک صفحه خاص برای آن تابع (مانند /admin/editUser.jsp)</p></blockquote>
+<blockquote class="md-quote"><p>اما با ارسال نام یک تابع در یک پارامتر (مانند</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/admin.jsp?action=editUser).</code></pre></div>
+<blockquote class="md-quote"><p>2. تکنیک های خودکار شرح داده شده برای کشف URL مشخص شده را اصلاح کنید</p></blockquote>
+<blockquote class="md-quote"><p>محتوا برای کار بر روی مکانیسم های دسترسی به محتوا در حال استفاده در داخل</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد. برای مثال، اگر برنامه از پارامترهایی استفاده کند که</p></blockquote>
+<blockquote class="md-quote"><p>ify servlet و نام متدها، ابتدا رفتار آن را زمانی که an</p></blockquote>
+<blockquote class="md-quote"><p>servlet و/یا متد نامعتبر درخواست شده است، و زمانی که یک متد معتبر باشد</p></blockquote>
+<blockquote class="md-quote"><p>با سایر پارامترهای نامعتبر درخواست شده است. سعی کنید ویژگی های آن را شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ‌های سرور که نشان‌دهنده «Hits» هستند - سرولت‌ها و روش‌های معتبر. اگر</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است، راهی برای حمله به مشکل در دو مرحله بیابید، ابتدا شمارش کنید-</p></blockquote>
+<blockquote class="md-quote"><p>ating servlets و سپس متدهای درون آنها. با استفاده از روشی مشابه</p></blockquote>
+<blockquote class="md-quote"><p>موردی که برای محتوای مشخص شده URL استفاده می شود، فهرستی از موارد رایج را جمع آوری می کند،</p></blockquote>
+<blockquote class="md-quote"><p>با استنباط از اسامی مشاهده شده واقعی به این موارد اضافه کنید و تولید کنید</p></blockquote>
+<blockquote class="md-quote"><p>تعداد زیادی درخواست بر اساس این موارد.</p></blockquote>
+<blockquote class="md-quote"><p>3. در صورت امکان، نقشه محتوای برنامه را بر اساس عملکرد تهیه کنید</p></blockquote>
+<blockquote class="md-quote"><p>مسیرها، نشان دادن تمام توابع برشماری شده و مسیرهای منطقی و</p></blockquote>
+<blockquote class="md-quote"><p>وابستگی بین آنها</p></blockquote>
+<h2 id="sec-6">کشف پارامترهای پنهان</h2>
+<p>تغییر در وضعیتی که در آن یک برنامه کاربردی از پارامترهای درخواست استفاده می کند تا مشخص کند کدام عملکرد باید انجام شود، زمانی ایجاد می شود که از پارامترهای دیگر برای کنترل منطق برنامه به روش های قابل توجهی استفاده شود. برای مثال، اگر پارامتر debug=true به رشته جستجوی هر URL اضافه شود، یک برنامه ممکن است رفتار متفاوتی داشته باشد. ممکن است برخی از بررسی‌های اعتبارسنجی ورودی را خاموش کند، به کاربر اجازه دهد برخی از کنترل‌های دسترسی را دور بزند، یا اطلاعات اشکال زدایی مفصل را در پاسخ خود نمایش دهد. در بسیاری از موارد، این واقعیت که برنامه کاربردی این پارامتر را کنترل می کند، نمی تواند مستقیماً از محتوای آن استنباط شود (به عنوان مثال، در URL هایی که به عنوان لینک منتشر می کند، debug=false را شامل نمی شود). تأثیر پارامتر فقط با حدس زدن محدوده ای از مقادیر تا زمانی که مقدار صحیح ارسال شود قابل تشخیص است.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. استفاده از لیستی از نام پارامترهای رایج اشکال زدایی (اشکال زدایی، آزمایش، پنهان کردن، منبع،</p></blockquote>
+<blockquote class="md-quote"><p>و غیره) و مقادیر رایج (true، yes، on، 1، و غیره)، تعداد زیادی از</p></blockquote>
+<blockquote class="md-quote"><p>درخواست ها به یک صفحه برنامه یا تابع شناخته شده، در همه موارد تکرار می شود</p></blockquote>
+<blockquote class="md-quote"><p>تغییر نام و ارزش برای درخواست های POST، اضافه شده را درج کنید</p></blockquote>
+<blockquote class="md-quote"><p>پارامتر هم به رشته پرس و جو URL و هم بدنه پیام.</p></blockquote>
+<blockquote class="md-quote"><p>از Burp Intruder می توان برای انجام این تست با استفاده از بارهای متعدد استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>مجموعه ها و نوع حمله "بمب خوشه ای" (برای جزئیات بیشتر به فصل 14 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>2. تمام پاسخ های دریافتی را برای شناسایی هرگونه ناهنجاری که ممکن است نشان دهد، نظارت کنید</p></blockquote>
+<blockquote class="md-quote"><p>که پارامتر اضافه شده روی پردازش برنامه تاثیر گذاشته است.</p></blockquote>
+<blockquote class="md-quote"><p>3. بسته به زمان موجود، تعدادی صفحه مختلف یا</p></blockquote>
+<blockquote class="md-quote"><p>توابع برای کشف پارامترهای پنهان توابع را در جایی که هست انتخاب کنید</p></blockquote>
+<blockquote class="md-quote"><p>به احتمال زیاد توسعه دهندگان منطق اشکال زدایی را پیاده سازی کرده اند، مانند ورود،</p></blockquote>
+<blockquote class="md-quote"><p>جستجو و آپلود و دانلود فایل.</p></blockquote>
+<h2 id="sec-7">تجزیه و تحلیل برنامه</h2>
+<p>شمارش هر چه بیشتر محتوای برنامه تنها یکی از عناصر فرآیند نقشه برداری است. به همان اندازه، وظیفه تجزیه و تحلیل عملکرد، رفتار و فناوری‌های برنامه کاربردی برای شناسایی سطوح حمله کلیدی که در معرض آن قرار می‌گیرد و شروع فرمول‌بندی رویکردی برای بررسی برنامه برای آسیب‌پذیری‌های قابل بهره‌برداری، مهم است.</p>
+<p>در اینجا چند زمینه کلیدی برای بررسی وجود دارد:</p>
+<ul><li><span class="li-text">عملکرد اصلی برنامه - اقداماتی که می‌توان برای انجام آن‌ها در صورت استفاده به‌عنوان مورد نظر استفاده کرد</span></li><li><span class="li-text">سایر رفتارهای برنامه جانبی تر، از جمله پیوندهای خارج از سایت، پیام های خطا، عملکردهای مدیریتی و گزارش و استفاده از تغییر مسیرها</span></li><li><span class="li-text">مکانیسم های امنیتی اصلی و نحوه عملکرد آنها - به ویژه مدیریت وضعیت جلسه، کنترل های دسترسی، و مکانیسم های احراز هویت و منطق پشتیبانی (ثبت نام کاربر، تغییر رمز عبور و بازیابی حساب)</span></li><li><span class="li-text">همه مکان‌های متفاوتی که برنامه ورودی ارائه‌شده توسط کاربر را در آنها پردازش می‌کند - هر URL، پارامتر رشته جستجو، مورد داده‌های POST و کوکی</span></li><li><span class="li-text">فناوری‌های به کار رفته در سمت کلاینت، شامل فرم‌ها، اسکریپت‌های سمت کلاینت، مؤلفه‌های ضخیم کلاینت (برنامه‌های کاربردی جاوا، کنترل‌های ActiveX و فلش) و کوکی‌ها</span></li><li><span class="li-text">فناوری های به کار رفته در سمت سرور، از جمله صفحات استاتیک و پویا، انواع پارامترهای درخواست به کار گرفته شده، استفاده از SSL، نرم افزار وب سرور، تعامل با پایگاه های داده، سیستم های پست الکترونیکی و سایر اجزای پشتیبان</span></li><li><span class="li-text">هر جزئیات دیگری که ممکن است در مورد ساختار داخلی و عملکرد برنامه سمت سرور به دست آید - مکانیسم هایی که در پشت صحنه برای ارائه عملکرد و رفتاری که از دیدگاه مشتری قابل مشاهده است استفاده می کند.</span></li></ul>
+<h2 id="sec-8">شناسایی نقاط ورودی برای ورودی کاربر</h2>
+<p>اکثر روش‌هایی که برنامه از طریق آنها ورودی کاربر را برای پردازش سمت سرور دریافت می‌کند، باید هنگام بررسی درخواست‌های HTTP که هنگام عبور از عملکرد برنامه ایجاد می‌شوند، واضح باشد. در اینجا مکان های کلیدی که باید به آنها توجه کنید آمده است:</p>
+<ul><li><span class="li-text">هر رشته URL تا نشانگر رشته پرس و جو</span></li><li><span class="li-text">هر پارامتری که در رشته پرس و جو URL ارسال می شود</span></li><li><span class="li-text">هر پارامتری که در بدنه یک درخواست POST ارسال می شود</span></li><li><span class="li-text">هر کوکی</span></li><li><span class="li-text">هر هدر HTTP دیگری که برنامه ممکن است پردازش کند - به ویژه</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">lar, the User-Agent,Referer, Accept, Accept-Language, and Host headers</code></pre></div>
+<blockquote class="md-quote"><p>مسیرهای فایل URL</p></blockquote>
+<p>بخش هایی از URL که قبل از رشته پرس و جو قرار می گیرند اغلب به عنوان نقاط ورودی نادیده گرفته می شوند، زیرا فرض می شود که آنها فقط نام دایرکتوری ها و فایل های موجود در سیستم فایل سرور هستند. با این حال، در برنامه‌هایی که از URLهای سبک REST استفاده می‌کنند، بخش‌هایی از URL که قبل از رشته پرس‌وجو قرار می‌گیرند، در واقع می‌توانند به عنوان پارامترهای داده عمل کنند و به همان اندازه که خود رشته پرس و جو، برای ورودی کاربر اهمیت دارند.</p>
+<p>یک URL معمولی به سبک REST می تواند این قالب را داشته باشد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/shop/browse/electronics/iPhone3G/</code></pre></div>
+<p>در این مثال، رشته های الکترونیک و iPhone3G باید به عنوان پارامترهایی برای ذخیره یک تابع جستجو در نظر گرفته شوند.</p>
+<p>به طور مشابه، در این URL:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/updates/2010/12/25/my-new-iphone/</code></pre></div>
+<p>هر یک از اجزای URL به دنبال به روز رسانی ممکن است به روشی RESTful مدیریت شود.</p>
+<p>شناسایی اکثر برنامه هایی که از URL های سبک REST استفاده می کنند با توجه به ساختار URL و زمینه برنامه آسان است. با این حال، هنگام نقشه برداری یک برنامه، هیچ قانون سخت و سریعی نباید در نظر گرفته شود، زیرا این به نویسندگان برنامه بستگی دارد که کاربران چگونه باید با آن تعامل داشته باشند.</p>
+<h3 id="sec-8-1">پارامترهای درخواست</h3>
+<p>پارامترهای ارسال شده در رشته پرس و جو URL، متن پیام و کوکی های HTTP واضح ترین نقاط ورودی برای ورودی کاربر هستند. با این حال، برخی از برنامه ها از قالب استاندارد name=value برای این پارامترها استفاده نمی کنند. آنها ممکن است از طرح سفارشی خود استفاده کنند، که ممکن است از نشانگرهای رشته پرس و جو غیر استاندارد و جداکننده های فیلد استفاده کند، یا ممکن است طرح های داده دیگری مانند XML را در داده های پارامتری جاسازی کنند.</p>
+<p>در اینجا چند نمونه از فرمت‌های پارامتر غیر استانداردی که نویسندگان در طبیعت با آن‌ها مواجه شده‌اند، آمده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• /dir/file;foo=bar&amp;foo2=bar2
+• /dir/file?foo=bar$foo2=bar2
+• /dir/file/foo%3dbar%26foo2%3dbar2
+• /dir/foo.bar/file
+• /dir/foo=bar/file
+• /dir/file?param=foo:bar
+• /dir/file?data=%3cfoo%3ebar%3c%2ffoo%3e%3cfoo2%3ebar2%3c%2ffoo2%3e</code></pre></div>
+<p>اگر از یک فرمت پارامتر غیر استاندارد استفاده می شود، باید این را در هنگام بررسی برنامه برای انواع آسیب پذیری های رایج در نظر بگیرید. به عنوان مثال، فرض کنید که هنگام آزمایش URL نهایی در این لیست، فرمت سفارشی را نادیده می گیرید و به سادگی با رشته پرس و جو به عنوان حاوی یک پارامتر واحد به نام داده برخورد می کنید و بنابراین انواع مختلفی از بارهای حمله را به عنوان مقدار این پارامتر ارسال می کنید. بسیاری از آسیب‌پذیری‌ها را که ممکن است در پردازش رشته کوئری وجود داشته باشد، از دست خواهید داد. برعکس، اگر قالب را تشریح کنید و محموله های خود را در فیلدهای داده XML تعبیه شده قرار دهید، ممکن است فوراً یک اشکال مهم مانند تزریق SQL یا پیمایش مسیر را کشف کنید.</p>
+<blockquote class="md-quote"><p>هدرهای HTTP</p></blockquote>
+<p>بسیاری از برنامه ها عملکردهای ثبت سفارشی را انجام می دهند و ممکن است محتویات هدرهای HTTP مانند Referer و User-Agent را ثبت کنند. این هدرها باید همیشه به عنوان نقاط ورودی احتمالی برای حملات مبتنی بر ورودی در نظر گرفته شوند.</p>
+<p>برخی از برنامه ها پردازش های اضافی را روی سرصفحه Referer انجام می دهند. به عنوان مثال، یک برنامه کاربردی ممکن است تشخیص دهد که کاربر از طریق یک موتور جستجو وارد شده است و به دنبال ارائه یک پاسخ سفارشی متناسب با درخواست جستجوی کاربر باشد. برنامه ممکن است عبارت جستجو را بازتاب دهد یا ممکن است سعی کند عبارات منطبق را در پاسخ برجسته کند. برخی از برنامه‌ها با افزودن پویا محتوایی مانند کلمات کلیدی HTML، حاوی رشته‌هایی که بازدیدکنندگان اخیر موتورهای جستجو به دنبال آن بوده‌اند، به دنبال افزایش رتبه‌بندی جستجوی خود هستند. در این شرایط، ممکن است بتوان به طور مداوم محتوا را به پاسخ های برنامه تزریق کرد و با درخواست چندین بار حاوی یک طراحی مناسب</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Referer URL.</code></pre></div>
+<p>یک روند مهم در سال های اخیر این بوده است که اپلیکیشن ها محتوای متفاوتی را به کاربرانی که از طریق دستگاه های مختلف (لپ تاپ، تلفن همراه، تبلت) به اپلیکیشن دسترسی دارند، ارائه دهند. این با بررسی هدر User-Agent به دست می آید. این رفتار علاوه بر ایجاد مسیری برای حملات مبتنی بر ورودی مستقیماً در هدر User-Agent، فرصتی برای کشف سطح حمله اضافی در برنامه فراهم می‌کند. با جعل هدر User-Agent برای یک دستگاه تلفن همراه محبوب، ممکن است بتوانید به یک رابط کاربری ساده شده دسترسی داشته باشید که رفتاری متفاوت از رابط اصلی دارد. از آنجایی که این رابط از طریق مسیرهای کد مختلف در برنامه سمت سرور تولید می شود و ممکن است تحت آزمایش امنیتی کمتری قرار گرفته باشد، ممکن است اشکالاتی مانند اسکریپت بین سایتی را که در رابط برنامه اصلی وجود ندارد شناسایی کنید.</p>
+<blockquote class="md-quote"><p>T I P Burp Intruder حاوی یک لیست محموله داخلی است که شامل تعداد زیادی است</p></blockquote>
+<blockquote class="md-quote"><p>رشته های عامل کاربر برای انواع مختلف دستگاه ها. شما می توانید یک کار ساده را انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>حمله ای که یک درخواست GET را به صفحه اصلی برنامه ارائه می کند</p></blockquote>
+<blockquote class="md-quote"><p>رشته های عامل کاربر مختلف و سپس نتایج مزاحم را برای شناسایی بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>ناهنجاری هایی که نشان می دهد یک رابط کاربری متفاوت ارائه شده است.</p></blockquote>
+<p>علاوه بر هدف قرار دادن سرصفحه‌های درخواست HTTP که مرورگر شما به‌طور پیش‌فرض می‌فرستد، یا اجزای برنامه اضافه می‌کنند، در برخی شرایط می‌توانید با افزودن سرصفحه‌های بیشتری که برنامه همچنان آنها را پردازش می‌کند، حملات موفقیت‌آمیزی انجام دهید. به عنوان مثال، بسیاری از برنامه‌ها برخی از پردازش‌ها را روی آدرس IP مشتری انجام می‌دهند تا عملکردهایی مانند ورود به سیستم، کنترل دسترسی یا مکان‌یابی کاربر را انجام دهند. آدرس IP اتصال شبکه مشتری معمولاً از طریق APIهای پلت فرم برای برنامه‌ها در دسترس است. با این حال، برای رسیدگی به مواردی که برنامه در پشت یک متعادل کننده بار یا پروکسی قرار دارد، برنامه‌ها ممکن است از آدرس IP مشخص شده در هدر درخواست X-Forwarded-For استفاده کنند. سپس ممکن است توسعه دهندگان به اشتباه فرض کنند که مقدار آدرس IP آلوده نیست و آن را به روش های خطرناک پردازش کنند. با افزودن یک هدر X-Forwarded-For ساخته شده مناسب، ممکن است بتوانید حملاتی مانند تزریق SQL یا اسکریپت نویسی مداوم بین سایتی را انجام دهید.</p>
+<h3 id="sec-8-2">کانال های خارج از باند</h3>
+<p>آخرین کلاس از نقاط ورودی برای ورودی کاربر شامل هر کانال خارج از باندی است که توسط آن برنامه داده هایی را دریافت می کند که ممکن است بتوانید آنها را کنترل کنید. اگر به سادگی ترافیک HTTP تولید شده توسط برنامه را بررسی کنید، ممکن است برخی از این نقاط ورودی کاملاً غیرقابل شناسایی باشند و یافتن آنها معمولاً مستلزم درک زمینه وسیع تری از عملکردی است که برنامه پیاده سازی می کند. در اینجا چند نمونه از برنامه های کاربردی وب وجود دارد که داده های قابل کنترل توسط کاربر را از طریق یک کانال خارج از باند دریافت می کنند:</p>
+<ul><li><span class="li-text">یک برنامه ایمیل وب که پیام های ایمیل دریافتی از طریق SMTP را پردازش و ارائه می کند</span></li><li><span class="li-text">یک برنامه انتشار که حاوی تابعی برای بازیابی محتوا از طریق HTTP از سرور دیگری است</span></li><li><span class="li-text">یک برنامه تشخیص نفوذ که داده‌ها را با استفاده از ردیابی شبکه جمع‌آوری می‌کند و با استفاده از یک رابط برنامه وب ارائه می‌کند.</span></li><li><span class="li-text">هر نوع برنامه‌ای که یک رابط API را برای استفاده توسط عوامل کاربر غیرمرورگر، مانند برنامه‌های تلفن همراه، ارائه می‌کند، در صورتی که داده‌های پردازش شده از طریق این رابط با برنامه وب اولیه به اشتراک گذاشته شود.</span></li></ul>
+<h2 id="sec-9">شناسایی فناوری های سمت سرور</h2>
+<p>به طور معمول امکان انگشت نگاری فناوری های به کار رفته در سرور از طریق سرنخ ها و نشانگرهای مختلف وجود دارد.</p>
+<h3 id="sec-9-1">گرفتن بنر</h3>
+<p>بسیاری از وب سرورها اطلاعات نسخه دقیق را، هم در مورد خود نرم افزار وب سرور و هم در مورد سایر اجزای نصب شده، افشا می کنند. به عنوان مثال، هدر سرور HTTP مقدار زیادی از جزئیات را در مورد برخی از نصب ها آشکار می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Server: Apache/1.3.31 (Unix) mod_gzip/1.3.26.1a mod_auth_passthrough/
+1.8 mod_log_bytes/1.2 mod_bwlimited/1.4 PHP/4.3.9 FrontPage/
+5.0.2.2634a mod_ssl/2.8.20 OpenSSL/0.9.7a</code></pre></div>
+<p>علاوه بر هدر سرور، نوع و نسخه نرم افزار ممکن است در مکان های دیگر فاش شود:</p>
+<ul><li><span class="li-text">قالب هایی که برای ساخت صفحات HTML استفاده می شوند</span></li><li><span class="li-text">هدرهای سفارشی HTTP</span></li><li><span class="li-text">پارامترهای رشته پرس و جو URL</span></li></ul>
+<h3 id="sec-9-2">اثر انگشت HTTP</h3>
+<p>در اصل، هر مورد از اطلاعاتی که توسط سرور بازگردانده می شود ممکن است سفارشی سازی شود یا حتی عمداً جعل شود و بنرهایی مانند هدر Server نیز از این قاعده مستثنی نیستند. اکثر نرم افزارهای سرور کاربردی به مدیر اجازه می دهند تا بنر بازگشتی را در هدر HTTP سرور پیکربندی کند. با وجود چنین اقداماتی، معمولاً برای یک مهاجم مصمم ممکن است از جنبه‌های دیگر رفتار وب سرور برای تعیین نرم‌افزار مورد استفاده استفاده کند، یا حداقل دامنه احتمالات را محدود کند. مشخصات HTTP حاوی جزئیات زیادی است که اختیاری است یا به صلاحدید پیاده‌کننده واگذار می‌شود. همچنین، بسیاری از وب سرورها به طرق مختلف از مشخصات منحرف می شوند یا آن را گسترش می دهند. در نتیجه، یک وب سرور را می‌توان به روش‌های ظریف متعددی غیر از سروربانر آن، انگشت نگاری کرد. Httprecon یک ابزار مفید است که تعدادی آزمایش را در تلاش برای انگشت نگاری از نرم افزار سرور وب انجام می دهد. شکل 4-11 Httprecon را نشان می دهد که در برابر برنامه EIS اجرا می شود و سرورهای مختلف وب ممکن را با درجه های مختلف اطمینان گزارش می دهد.</p>
+<p class="fig-caption"><strong>شکل 4-11: اثر انگشت Httprecon برنامه EIS</strong></p>
+<h3 id="sec-9-3">پسوند فایل</h3>
+<p>پسوندهای فایل مورد استفاده در URL ها اغلب پلتفرم یا زبان برنامه نویسی مورد استفاده برای اجرای عملکرد مربوطه را آشکار می کنند. به عنوان مثال:</p>
+<ul><li><span class="li-text">asp - صفحات سرور فعال مایکروسافت</span></li><li><span class="li-text">aspx - Microsoft ASP.NET</span></li><li><span class="li-text">jsp - صفحات سرور جاوا</span></li><li><span class="li-text">cfm - همجوشی سرد</span></li><li><span class="li-text">php - زبان PHP</span></li><li><span class="li-text">d2w - WebSphere</span></li><li><span class="li-text">pl - زبان پرل</span></li><li><span class="li-text">py - زبان پایتون</span></li><li><span class="li-text">dll - معمولاً کدهای بومی کامپایل شده (C یا C++)</span></li><li><span class="li-text">nsf یا ntf - لوتوس دومینو</span></li></ul>
+<p>حتی اگر یک برنامه از پسوند فایل خاصی در محتوای منتشر شده خود استفاده نکند، معمولاً می توان بررسی کرد که آیا فناوری پشتیبانی کننده آن پسوند بر روی سرور پیاده سازی شده است یا خیر. به عنوان مثال، اگر ASP.NET نصب شده باشد، درخواست یک فایل .aspx که وجود ندارد، یک صفحه خطای سفارشی ایجاد شده توسط چارچوب ASP.NET را برمی گرداند، همانطور که در شکل 4-12 نشان داده شده است. همانطور که در شکل 4-13 نشان داده شده است، درخواست یک فایل موجود با پسوند متفاوت، یک پیام خطای عمومی ایجاد شده توسط وب سرور را برمی گرداند.</p>
+<p class="fig-caption"><strong>شکل 4-12: یک صفحه خطای سفارشی که نشان می دهد پلت فرم ASP.NET روی سرور وجود دارد.</strong></p>
+<p>با استفاده از تکنیک‌های کشف محتوای خودکار که قبلاً توضیح داده شد، می‌توان تعداد زیادی پسوند فایل رایج را درخواست کرد و به سرعت تأیید کرد که آیا هر یک از فناوری‌های مرتبط روی سرور پیاده‌سازی شده‌اند یا خیر.</p>
+<p>رفتار متفاوتی که شرح داده شد به این دلیل است که بسیاری از وب سرورها پسوندهای فایل خاصی را به اجزای سمت سرور خاص ترسیم می کنند. هر مؤلفه مختلف ممکن است خطاها (از جمله درخواست برای محتوای ناموجود) را به طور متفاوتی مدیریت کند. شکل 4-14 افزونه‌های مختلفی را نشان می‌دهد که در نصب پیش‌فرض IIS 5.0 به DLL‌های کنترل‌کننده مختلف نگاشت شده‌اند.</p>
+<p class="fig-caption"><strong>شکل 4-13: یک پیغام خطای عمومی که هنگام درخواست پسوند فایل ناشناخته ایجاد می شود.</strong></p>
+<p class="fig-caption"><strong>شکل 4-14: نگاشت پسوند فایل در IIS 5.0</strong></p>
+<p>تشخیص وجود هر نقشه پسوند فایل از طریق پیام های خطای مختلف تولید شده در هنگام درخواست پسوند فایل امکان پذیر است. در برخی موارد، کشف یک نقشه خاص ممکن است نشان دهنده وجود آسیب پذیری وب سرور باشد. به عنوان مثال، کنترل کننده های .printer و .ida/.idq در IIS در گذشته در برابر آسیب پذیری های سرریز بافر آسیب پذیر بوده اند.</p>
+<p>یکی دیگر از اثر انگشت های رایج که باید از آن آگاه بود، URL هایی هستند که به شکل زیر هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app/news/0,,2-421206,00.html</code></pre></div>
+<p>اعداد جدا شده با کاما در انتهای URL معمولاً توسط پلت فرم مدیریت محتوای Vignette تولید می شوند.</p>
+<h3 id="sec-9-4">نام دایرکتوری ها</h3>
+<p>معمولاً با نام‌های زیرمجموعه‌ای مواجه می‌شویم که حضور یک فناوری مرتبط را نشان می‌دهند. به عنوان مثال:</p>
+<ul><li><span class="li-text">servlet - سرولت های جاوا</span></li><li><span class="li-text">pls - دروازه PL/SQL سرور برنامه Oracle</span></li><li><span class="li-text">cfdocs یا cfide - Cold Fusion</span></li><li><span class="li-text">SilverStream - سرور وب SilverStream</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• WebObjects or {function}.woa — Apple WebObjects</code></pre></div>
+<ul><li><span class="li-text">ریل - روبی روی ریل</span></li></ul>
+<h3 id="sec-9-5">نشانه های جلسه</h3>
+<p>بسیاری از سرورهای وب و پلتفرم‌های برنامه کاربردی وب به طور پیش‌فرض توکن‌های جلسه را با نام‌هایی تولید می‌کنند که اطلاعاتی درباره فناوری مورد استفاده ارائه می‌دهند. به عنوان مثال:</p>
+<ul><li><span class="li-text">JSESSIONID - پلتفرم جاوا</span></li><li><span class="li-text">ASPSESSIONID - سرور Microsoft IIS</span></li><li><span class="li-text">ASP.NET_SessionId - Microsoft ASP.NET</span></li><li><span class="li-text">CFID/CFTOKEN - همجوشی سرد</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• PHPSESSID — PHP</code></pre></div>
+<h3 id="sec-9-6">اجزای کد شخص ثالث</h3>
+<p>بسیاری از برنامه های کاربردی وب از اجزای کد شخص ثالث برای پیاده سازی عملکردهای رایج مانند سبد خرید، مکانیسم های ورود به سیستم و تابلوهای پیام استفاده می کنند. اینها ممکن است منبع باز باشند یا ممکن است از یک توسعه دهنده نرم افزار خارجی خریداری شده باشند. در این صورت، همان مؤلفه‌ها اغلب در بسیاری از برنامه‌های کاربردی وب دیگر در اینترنت ظاهر می‌شوند، که می‌توانید برای درک نحوه عملکرد مؤلفه بررسی کنید. اغلب، برنامه‌های کاربردی دیگر از ویژگی‌های مختلف یک مؤلفه استفاده می‌کنند، که به شما امکان می‌دهد رفتار و عملکرد اضافی فراتر از آنچه مستقیماً در برنامه هدف قابل مشاهده است، شناسایی کنید. همچنین، این نرم افزار ممکن است حاوی آسیب پذیری های شناخته شده ای باشد که در جای دیگری در مورد آن صحبت شده است، یا ممکن است بتوانید خودتان مؤلفه را دانلود و نصب کنید و کد منبع را بازبینی کنید یا آن را به صورت کنترل شده برای عیوب بررسی کنید.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. همه نقاط ورودی برای ورودی کاربر، از جمله URL ها، پارامترهای رشته پرس و جو را شناسایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>eters، داده‌های POST، کوکی‌ها و سایر هدرهای HTTP پردازش شده توسط</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد.</p></blockquote>
+<blockquote class="md-quote"><p>2. فرمت رشته کوئری مورد استفاده توسط برنامه را بررسی کنید. اگر اینطور نیست</p></blockquote>
+<blockquote class="md-quote"><p>از فرمت استاندارد شرح داده شده در فصل 3 استفاده کنید، سعی کنید آن را درک کنید</p></blockquote>
+<blockquote class="md-quote"><p>چگونه پارامترها از طریق URL منتقل می شوند. تقریبا همه سفارشی</p></blockquote>
+<blockquote class="md-quote"><p>طرح‌ها همچنان از تغییراتی در مدل نام/مقدار استفاده می‌کنند، بنابراین سعی کنید</p></blockquote>
+<blockquote class="md-quote"><p>درک کنید که چگونه جفت‌های نام/مقدار در غیر کپسوله می‌شوند</p></blockquote>
+<blockquote class="md-quote"><p>URL های استانداردی که شناسایی کرده اید.</p></blockquote>
+<blockquote class="md-quote"><p>3. هر کانال خارج از مرزی را که از طریق آن توسط کاربر قابل کنترل است یا کانال دیگری شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>داده های شخص ثالث به پردازش برنامه وارد می شود.</p></blockquote>
+<blockquote class="md-quote"><p>4. بنر سرور HTTP که توسط برنامه برگردانده شده است را مشاهده کنید. توجه داشته باشید که در</p></blockquote>
+<blockquote class="md-quote"><p>برخی از موارد، مناطق مختلف برنامه توسط متفاوتی مدیریت می شود</p></blockquote>
+<blockquote class="md-quote"><p>اجزای back-end، بنابراین ممکن است هدرهای مختلف سرور دریافت شود.</p></blockquote>
+<blockquote class="md-quote"><p>6. هر گونه شناسه نرم افزار دیگری را که در هر سفارشی موجود است بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>سرصفحه های HTTP یا نظرات کد منبع HTML.</p></blockquote>
+<blockquote class="md-quote"><p>7. ابزار httprint را برای اثرانگشت وب سرور اجرا کنید.</p></blockquote>
+<blockquote class="md-quote"><p>8. اگر اطلاعات دقیقی در مورد وب سرور و سایر موارد به دست آید</p></blockquote>
+<blockquote class="md-quote"><p>مؤلفه‌ها، نسخه‌های نرم‌افزار در حال استفاده را برای شناسایی هر آسیب‌پذیر تحقیق کنید.</p></blockquote>
+<blockquote class="md-quote"><p>توانایی هایی که ممکن است برای پیشبرد یک حمله مورد سوء استفاده قرار گیرند (به فصل 18 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>9. نقشه URL های برنامه های کاربردی خود را مرور کنید تا هر ظاهر جالبی را شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>پسوند فایل ها، دایرکتوری ها یا سایر زیر توالی هایی که ممکن است سرنخ هایی را ارائه دهند</p></blockquote>
+<blockquote class="md-quote"><p>در مورد فناوری های مورد استفاده در سرور</p></blockquote>
+<blockquote class="md-quote"><p>10. نام تمام نشانه های جلسه صادر شده توسط برنامه را بررسی کنید تا شناسایی</p></blockquote>
+<blockquote class="md-quote"><p>فناوری های مورد استفاده را شناسایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>11. از لیستی از فناوری های رایج یا Google برای تعیین اینکه کدام فناوری استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>Gies ممکن است در سرور در حال استفاده باشد یا سایر وب سایت ها و برنامه های کاربردی را کشف کند</p></blockquote>
+<blockquote class="md-quote"><p>ابزارهایی که به نظر می رسد از همان فناوری ها استفاده می کنند.</p></blockquote>
+<blockquote class="md-quote"><p>12. نام کوکی‌های غیرمعمول را در گوگل جستجو کنید،</p></blockquote>
+<blockquote class="md-quote"><p>اسکریپت ها، هدرهای HTTP و مواردی از این قبیل که ممکن است متعلق به نرم افزارهای شخص ثالث باشند</p></blockquote>
+<blockquote class="md-quote"><p>اجزاء اگر برنامه های دیگری را پیدا کنید که در آنها ترکیب مشابه</p></blockquote>
+<blockquote class="md-quote"><p>در حال استفاده هستند، آنها را برای شناسایی هر گونه عملکرد اضافی بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>و پارامترهایی که مؤلفه ها از آنها پشتیبانی می کنند و بررسی کنید که آیا اینها</p></blockquote>
+<blockquote class="md-quote"><p>در برنامه هدف شما نیز وجود دارد. توجه داشته باشید که ترکیبات شخص ثالث</p></blockquote>
+<blockquote class="md-quote"><p>ننت ها ممکن است در هر پیاده سازی کاملاً متفاوت به نظر برسند، به دلیل</p></blockquote>
+<blockquote class="md-quote"><p>سفارشی سازی نام تجاری، اما عملکرد اصلی، از جمله اسکریپت و</p></blockquote>
+<blockquote class="md-quote"><p>نام پارامتر، اغلب یکسان است. در صورت امکان دانلود و نصب کنید</p></blockquote>
+<blockquote class="md-quote"><p>جزء و تجزیه و تحلیل آن برای درک کامل قابلیت های آن و در صورت امکان</p></blockquote>
+<blockquote class="md-quote"><p>خواهر، هر گونه آسیب پذیری را کشف کنید. با مخازن آسیب‌پذیرهای شناخته شده مشورت کنید</p></blockquote>
+<blockquote class="md-quote"><p>توانایی شناسایی هر گونه نقص شناخته شده در قطعه مورد نظر.</p></blockquote>
+<h2 id="sec-10">شناسایی عملکرد سمت سرور</h2>
+<p>اغلب می‌توان با مشاهده سرنخ‌هایی که برنامه در اختیار مشتری قرار می‌دهد، در مورد عملکرد و ساختار سمت سرور استنباط زیادی کرد، یا حداقل حدس دقیقی زد.</p>
+<h3 id="sec-10-1">تشریح درخواست ها</h3>
+<p>URL زیر را که برای دسترسی به یک تابع جستجو استفاده می شود در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/calendar.jsp?name=new%20applicants&amp;isExpired=
+0&amp;startDate=22%2F09%2F2010&amp;endDate=22%2F03%2F2011&amp;OrderBy=name</code></pre></div>
+<p>همانطور که مشاهده کردید، پسوند فایل .jsp نشان می دهد که صفحات سرور جاوا در حال استفاده هستند. ممکن است حدس بزنید که یک تابع جستجو اطلاعات خود را از یک سیستم نمایه سازی یا یک پایگاه داده بازیابی می کند. وجود پارامتر OrderBy نشان می دهد که یک پایگاه داده پشتیبان در حال استفاده است و مقداری که ارسال می کنید ممکن است به عنوان بند ORDER BY یک پرس و جوی SQL استفاده شود. این پارامتر ممکن است به خوبی در برابر تزریق SQL آسیب پذیر باشد، همانطور که هر یک از پارامترهای دیگر در صورت استفاده در پرس و جوهای پایگاه داده ممکن است آسیب پذیر باشد (به فصل 9 مراجعه کنید).</p>
+<p>همچنین مورد توجه در میان پارامترهای دیگر، فیلد isExpired است. به نظر می رسد این یک پرچم بولی است که مشخص می کند آیا عبارت جستجو باید حاوی محتوای منقضی شده باشد یا خیر. اگر طراحان برنامه انتظار نداشتند که کاربران عادی بتوانند محتوای منقضی شده را بازیابی کنند، تغییر این پارامتر از 0 به 1 می تواند آسیب پذیری کنترل دسترسی را شناسایی کند (به فصل 8 مراجعه کنید).</p>
+<p>URL زیر که به کاربران امکان دسترسی به یک سیستم مدیریت محتوا را می دهد، حاوی مجموعه ای متفاوت از سرنخ ها است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/workbench.aspx?template=NewBranch.tpl&amp;loc=
+/default&amp;ver=2.31&amp;edit=false</code></pre></div>
+<p>در اینجا، پسوند فایل .aspx نشان می دهد که این یک برنامه ASP.NET است. همچنین به نظر می رسد بسیار محتمل است که پارامتر الگو برای تعیین نام فایل و پارامتر loc برای تعیین دایرکتوری استفاده شود. پسوند فایل ممکن .tpl به نظر می رسد که این را تأیید می کند، همانطور که مکان / پیش فرض که به خوبی می تواند یک نام دایرکتوری باشد. این امکان وجود دارد که برنامه فایل الگوی مشخص شده را بازیابی کند و محتویات را در پاسخ خود قرار دهد. این پارامترها ممکن است در برابر حملات پیمایش مسیر آسیب‌پذیر باشند، و اجازه می‌دهند فایل‌های دلخواه از سرور خوانده شوند (به فصل 10 مراجعه کنید).</p>
+<p>همچنین پارامتر ویرایش است که روی false تنظیم شده است. ممکن است تغییر این مقدار به true عملکرد ثبت را تغییر دهد و به طور بالقوه مهاجم را قادر می سازد مواردی را ویرایش کند که توسعه دهنده برنامه قصد ویرایش آنها را نداشته است. پارامتر ver هیچ هدفی به راحتی قابل حدس زدن ندارد، اما ممکن است تغییر آن باعث شود که برنامه مجموعه متفاوتی از توابع را انجام دهد که مهاجم می تواند از آنها سوء استفاده کند.</p>
+<p>در نهایت، درخواست زیر را در نظر بگیرید، که برای ارسال سوال به مدیران برنامه استفاده می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /feedback.php HTTP/1.1
+Host: wahh-app.com
+Content-Length: 389
+from=user@wahh-mail.com&amp;to=helpdesk@wahh-app.com&amp;subject=
+Problem+logging+in&amp;message=Please+help...</code></pre></div>
+<p>مانند نمونه های دیگر، پسوند فایل .php نشان می دهد که تابع با استفاده از زبان PHP پیاده سازی شده است. همچنین، بسیار محتمل است که برنامه با یک سیستم ایمیل خارجی در ارتباط باشد، و به نظر می رسد که ورودی قابل کنترل توسط کاربر در تمام قسمت های مربوطه ایمیل به آن سیستم ارسال می شود. این تابع ممکن است برای ارسال پیام های دلخواه به هر گیرنده ای قابل سوء استفاده باشد و هر یک از فیلدها نیز ممکن است در برابر تزریق هدر ایمیل آسیب پذیر باشد (به فصل 10 مراجعه کنید).</p>
+<blockquote class="md-quote"><p>T I P اغلب لازم است که کل URL و زمینه برنامه در نظر گرفته شود</p></blockquote>
+<blockquote class="md-quote"><p>برای حدس زدن عملکرد بخش های مختلف یک درخواست آدرس زیر را به یاد بیاورید</p></blockquote>
+<blockquote class="md-quote"><p>از اپلیکیشن Extreme Internet Shopping:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/pub/media/117/view</code></pre></div>
+<blockquote class="md-quote"><p>مدیریت این URL احتمالاً از نظر عملکردی معادل است</p></blockquote>
+<blockquote class="md-quote"><p>زیر</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/manager?schema=pub&amp;type=media&amp;id=117&amp;action=view</code></pre></div>
+<blockquote class="md-quote"><p>در حالی که قطعی نیست، به نظر می رسد که منبع 117 در آن موجود باشد</p></blockquote>
+<blockquote class="md-quote"><p>مجموعه ای از رسانه های منابع و اینکه برنامه در حال انجام یک عمل است</p></blockquote>
+<blockquote class="md-quote"><p>در این منبع که معادل مشاهده است. بررسی سایر URL ها کمک خواهد کرد</p></blockquote>
+<blockquote class="md-quote"><p>این را تایید کنید</p></blockquote>
+<blockquote class="md-quote"><p>اولین ملاحظه این است که عمل را از دیدگاه به یک امکان تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>جایگزین، مانند ویرایش یا افزودن. با این حال، اگر آن را به افزودن و این تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>حدس درست است، احتمالاً با تلاشی برای افزودن یک منبع مطابقت دارد</p></blockquote>
+<blockquote class="md-quote"><p>یک شناسه 117. این احتمالاً ناموفق خواهد بود، زیرا قبلاً منبعی با یک وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>id of 117. بهترین روش این است که به دنبال عملیات افزودن با یک بگردید</p></blockquote>
+<blockquote class="md-quote"><p>مقدار id بالاتر از بالاترین مقدار مشاهده شده یا برای انتخاب یک مقدار زیاد دلخواه</p></blockquote>
+<blockquote class="md-quote"><p>ارزش به عنوان مثال، می توانید موارد زیر را درخواست کنید:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/pub/media/7337/add</code></pre></div>
+<blockquote class="md-quote"><p>همچنین ممکن است ارزشمند باشد که با تغییر به دنبال مجموعه‌های دیگر داده باشید</p></blockquote>
+<blockquote class="md-quote"><p>رسانه با حفظ ساختار URL مشابه:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://eis/pub/pages/1/view
+http://eis/pub/users/1/view</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. نام و مقادیر تمام پارامترهای ارسال شده به را بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه در زمینه عملکردی که آنها پشتیبانی می کنند.</p></blockquote>
+<blockquote class="md-quote"><p>2. سعی کنید مانند یک برنامه نویس فکر کنید، و تصور کنید که چه مکانیزم های سمت سرور</p></blockquote>
+<blockquote class="md-quote"><p>و احتمالاً از فناوری‌ها برای اجرای این رفتار استفاده شده است</p></blockquote>
+<blockquote class="md-quote"><p>می توانید مشاهده کنید</p></blockquote>
+<h3 id="sec-10-2">برون یابی رفتار برنامه</h3>
+<p>اغلب، یک برنامه کاربردی در محدوده عملکرد خود به طور مداوم رفتار می کند. این ممکن است به این دلیل باشد که توابع مختلف توسط یک توسعه‌دهنده یا با مشخصات طراحی یکسان نوشته شده‌اند یا برخی از اجزای کد مشترک را به اشتراک می‌گذارند. در این شرایط، ممکن است بتوان در مورد عملکرد سمت سرور در یک منطقه نتیجه‌گیری کرد و آن‌ها را به حوزه دیگری تعمیم داد.</p>
+<p>به عنوان مثال، برنامه ممکن است برخی از بررسی‌های اعتبارسنجی ورودی سراسری را اعمال کند، مانند پاکسازی انواع ورودی‌های بالقوه مخرب قبل از پردازش. پس از شناسایی یک آسیب‌پذیری کور تزریق SQL، ممکن است در بهره‌برداری از آن با مشکلاتی مواجه شوید، زیرا درخواست‌های دست‌ساز شما به روش‌های نامشخصی توسط منطق اعتبارسنجی ورودی اصلاح می‌شوند. با این حال، عملکردهای دیگر در برنامه ممکن است بازخورد خوبی در مورد نوع پاکسازی انجام شده ارائه دهند - به عنوان مثال، عملکردی که برخی از داده های ارائه شده توسط کاربر را به مرورگر بازتاب می دهد. ممکن است بتوانید از این تابع برای آزمایش کدگذاری های مختلف و تغییرات بار تزریق SQL خود استفاده کنید تا مشخص کنید که چه ورودی خامی باید برای دستیابی به رشته حمله مورد نظر پس از اعمال منطق اعتبارسنجی ورودی ارسال شود. اگر خوش شانس باشید، اعتبارسنجی در سراسر برنامه به همان شیوه عمل می کند و شما را قادر می سازد از نقص تزریق سوء استفاده کنید.</p>
+<p>برخی از برنامه‌ها از طرح‌های مبهم سازی سفارشی هنگام ذخیره داده‌های حساس روی کلاینت استفاده می‌کنند تا از بازرسی و اصلاح گاه به گاه این داده‌ها توسط کاربران جلوگیری کنند (به فصل 5 مراجعه کنید). رمزگشایی برخی از این طرح‌ها ممکن است با دسترسی به نمونه‌ای از داده‌های مبهم بسیار دشوار باشد. با این حال، ممکن است توابعی در برنامه وجود داشته باشد که در آن کاربر بتواند یک رشته مبهم را ارائه کند و اصل را بازیابی کند. برای مثال، یک پیام خطا ممکن است شامل داده‌های مبهم‌زدایی شده باشد که منجر به خطا شده است. اگر از همان طرح مبهم سازی در سراسر برنامه استفاده شود، ممکن است بتوان یک رشته مبهم را از یک مکان (مانند یک کوکی) گرفته و به تابع دیگر برای رمزگشایی معنای آن وارد کرد. همچنین ممکن است بتوان طرح مبهم سازی را با ارسال مقادیر مختلف سیستماتیک به تابع و نظارت بر معادل های ابهام زدایی شده، مهندسی معکوس کرد.</p>
+<p>در نهایت، خطاها اغلب به طور متناقض در برنامه مدیریت می شوند. برخی از نواحی خطاها را به خوبی به دام می اندازند و آنها را مدیریت می کنند، و سایر مناطق به سادگی خراب می شوند و اطلاعات اشکال زدایی مفصل را به کاربر باز می گرداند (به فصل 15 مراجعه کنید). در این شرایط، ممکن است بتوان اطلاعاتی را از پیام‌های خطای بازگردانده شده در یک منطقه جمع‌آوری کرد و آن را در مناطق دیگری که خطاها به خوبی مدیریت می‌شوند، اعمال کرد. به عنوان مثال، با دستکاری پارامترهای درخواست به روش های سیستماتیک و نظارت بر پیام های خطای دریافتی، ممکن است بتوان ساختار داخلی و منطق مؤلفه برنامه را تعیین کرد. اگر خوش شانس باشید، جنبه هایی از این ساختار ممکن است در مناطق دیگر تکرار شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. سعی کنید هر مکان را در برنامه که ممکن است حاوی سرنخ باشد شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>در مورد ساختار داخلی و عملکرد سایر مناطق.</p></blockquote>
+<blockquote class="md-quote"><p>2. ممکن است در اینجا نتوان نتیجه گیری قطعی کرد. با این حال،</p></blockquote>
+<blockquote class="md-quote"><p>موارد شناسایی شده ممکن است در مراحل بعدی حمله مفید باشد</p></blockquote>
+<blockquote class="md-quote"><p>شما سعی می کنید از هر گونه آسیب پذیری احتمالی سوء استفاده کنید.</p></blockquote>
+<h3 id="sec-10-3">جداسازی رفتار برنامه کاربردی منحصر به فرد</h3>
+<p>گاهی اوقات وضعیت برعکس آن چیزی است که توضیح داده شد. در بسیاری از برنامه‌های کاربردی با امنیت کامل یا بالغ، یک چارچوب سازگار استفاده می‌شود که از انواع متعدد حملات مانند اسکریپت‌نویسی بین سایتی، تزریق SQL و دسترسی غیرمجاز جلوگیری می‌کند. در این موارد، پربارترین مناطق برای شکار آسیب‌پذیری‌ها عموماً بخش‌هایی از برنامه هستند که به صورت گذشته‌نگر اضافه شده‌اند، یا «پیچ شده‌اند»، و از این رو توسط چارچوب امنیتی عمومی برنامه کنترل نمی‌شوند. علاوه بر این، ممکن است از طریق احراز هویت، مدیریت جلسه و کنترل دسترسی، به درستی به برنامه متصل نشوند. اینها اغلب از طریق تفاوت در ظاهر رابط کاربری گرافیکی، قراردادهای نامگذاری پارامترها، یا به صراحت از طریق نظرات در کد منبع قابل شناسایی هستند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر عملکردی را که با رابط کاربری گرافیکی استاندارد متفاوت است، یادداشت کنید</p></blockquote>
+<blockquote class="md-quote"><p>ظاهر، نامگذاری پارامتر، یا مکانیسم ناوبری مورد استفاده در داخل</p></blockquote>
+<blockquote class="md-quote"><p>بقیه برنامه</p></blockquote>
+<blockquote class="md-quote"><p>2. همچنین عملکردی را که احتمالاً به صورت گذشته اضافه شده است، یادداشت کنید.</p></blockquote>
+<blockquote class="md-quote"><p>به طور خاص. به عنوان مثال می توان به توابع اشکال زدایی، کنترل های CAPTCHA، استفاده اشاره کرد</p></blockquote>
+<blockquote class="md-quote"><p>ردیابی و کد شخص ثالث</p></blockquote>
+<blockquote class="md-quote"><p>3. بررسی کامل این حوزه ها را انجام دهید و استاندارد را فرض نکنید</p></blockquote>
+<blockquote class="md-quote"><p>دفاع های مورد استفاده در جاهای دیگر برنامه اعمال می شود.</p></blockquote>
+<h2 id="sec-11">نقشه برداری از سطح حمله</h2>
+<p>مرحله نهایی فرآیند نقشه برداری، شناسایی سطوح مختلف حمله ای است که توسط برنامه در معرض دید قرار می گیرند و آسیب پذیری های بالقوه ای که معمولاً با هر یک مرتبط هستند. در زیر یک راهنمای تقریبی برای برخی از انواع کلیدی رفتار و عملکردی که ممکن است شناسایی کنید، و انواع آسیب‌پذیری‌هایی که معمولاً در هر کدام یافت می‌شوند، ارائه شده است. بقیه این کتاب به جزئیات عملی مربوط به چگونگی شناسایی و بهره برداری از هر یک از این مشکلات مربوط می شود:</p>
+<ul><li><span class="li-text">اعتبار سنجی سمت مشتری - بررسی ها ممکن است روی سرور تکرار نشوند</span></li><li><span class="li-text">تعامل پایگاه داده - تزریق SQL</span></li><li><span class="li-text">بارگذاری و دانلود فایل - آسیب پذیری های پیمایش مسیر، اسکریپت نویسی بین سایتی ذخیره شده</span></li><li><span class="li-text">نمایش داده های ارائه شده توسط کاربر - برنامه نویسی بین سایتی</span></li><li><span class="li-text">تغییر مسیرهای پویا - حملات تغییر مسیر و تزریق هدر</span></li><li><span class="li-text">ویژگی های شبکه های اجتماعی - شمارش نام کاربری، اسکریپت های بین سایتی ذخیره شده</span></li><li><span class="li-text">ورود - شمارش نام کاربری، رمزهای عبور ضعیف، توانایی استفاده از نیروی بی رحم</span></li><li><span class="li-text">ورود چند مرحله ای - نقص های منطقی</span></li><li><span class="li-text">وضعیت جلسه - توکن‌های قابل پیش‌بینی، مدیریت ناامن توکن‌ها</span></li><li><span class="li-text">کنترل های دسترسی - افزایش امتیاز افقی و عمودی</span></li><li><span class="li-text">توابع جعل هویت کاربر - افزایش امتیاز</span></li><li><span class="li-text">استفاده از ارتباطات متن شفاف - ربودن جلسه، گرفتن اعتبار و سایر داده های حساس</span></li><li><span class="li-text">پیوندهای خارج از سایت - نشت پارامترهای رشته پرس و جو در هدر Referer</span></li><li><span class="li-text">رابط های سیستم های خارجی - میانبرهایی در مدیریت جلسات و/یا کنترل های دسترسی</span></li><li><span class="li-text">پیام های خطا - نشت اطلاعات</span></li><li><span class="li-text">تعامل با ایمیل - ایمیل و/یا تزریق دستور</span></li><li><span class="li-text">اجزای کد بومی یا تعامل - سرریز بافر</span></li><li><span class="li-text">استفاده از اجزای برنامه شخص ثالث — آسیب پذیری های شناخته شده</span></li><li><span class="li-text">نرم افزار وب سرور قابل شناسایی - ضعف های رایج پیکربندی، اشکالات نرم افزاری شناخته شده</span></li></ul>
+<h3 id="sec-11-1">نقشه برداری از برنامه خرید اینترنتی شدید</h3>
+<p>همانطور که در شکل 4-15 نشان داده شده است، پس از ترسیم محتوا و عملکرد برنامه EIS، می توان مسیرهای زیادی را برای حمله به برنامه دنبال کرد.</p>
+<p class="fig-caption"><strong>شکل 4-15: سطح حمله که توسط برنامه EIS در معرض دید قرار گرفته است</strong></p>
+<p>دایرکتوری /auth دارای قابلیت احراز هویت است. بررسی کامل همه عملکردهای احراز هویت، مدیریت جلسه و کنترل دسترسی، از جمله حملات بیشتر برای کشف محتوا، ارزشمند است.</p>
+<p>در مسیر هسته /، صفحه sitestats به نظر می‌رسد که آرایه‌ای از پارامترها را می‌پذیرد که با کاراکتر لوله (|) محدود شده‌اند. علاوه بر حملات متداول مبتنی بر ورودی، مقادیر دیگر نیز می‌توانند به صورت اجباری مانند منبع، مکان و IP در تلاش برای افشای اطلاعات بیشتر در مورد سایر کاربران یا در مورد صفحه مشخص‌شده در شناسه صفحه باشند. همچنین ممکن است بتوان اطلاعاتی در مورد منابع غیرقابل دسترسی پیدا کرد یا یک گزینه عام را در pageID امتحان کرد، مانند pageID=all یا pageID=*. در نهایت، از آنجایی که مقدار pageID مشاهده شده حاوی یک اسلش است، ممکن است نشان دهنده یک منبع در حال بازیابی از سیستم فایل باشد، در این صورت حملات پیمایش مسیر ممکن است امکان پذیر باشد.</p>
+<p>مسیر /gb شامل دفترچه مهمان سایت است. بازدید از این صفحه نشان می دهد که از آن به عنوان یک انجمن گفتگو استفاده می شود که توسط یک مدیر نظارت می شود. پیام‌ها تعدیل می‌شوند، اما login bypass login=true به این معنی است که مهاجم می‌تواند پیام‌های مخرب را تأیید کند (مثلاً برای ارائه حملات اسکریپت بین سایتی) و پیام‌های خصوصی کاربران دیگر را برای سرپرست بخواند.</p>
+<p>به نظر می رسد مسیر home / محتوای تأیید شده کاربر را در خود نگه می دارد. این می تواند مبنای خوبی برای تلاش برای راه اندازی یک حمله افقی افزایش امتیاز برای دسترسی به اطلاعات شخصی کاربر دیگر و اطمینان از وجود و اجرای کنترل های دسترسی در هر صفحه باشد.</p>
+<p>یک بررسی سریع نشان می دهد که مسیرهای /icon و /images محتوای ثابت را در خود نگه می دارند. ممکن است برای نام‌های آیکون‌هایی که می‌توانند نشان‌دهنده نرم‌افزار شخص ثالث باشند و بررسی فهرست‌بندی فهرست در این دایرکتوری‌ها ارزش بی‌حرمتی را داشته باشد، اما بعید است ارزش تلاش قابل توجهی را داشته باشند.</p>
+<p>مسیر /pub حاوی منابع به سبک REST در زیر /pub/media و /pub/ است. با هدف قرار دادن مقدار عددی در /pub/user/11، می توان از یک حمله brute-force برای یافتن صفحات نمایه سایر کاربران برنامه استفاده کرد. عملکرد شبکه‌های اجتماعی مانند این می‌تواند اطلاعات کاربر، نام‌های کاربری و وضعیت ورود سایر کاربران را نشان دهد.</p>
+<p>مسیر /shop شامل سایت خرید آنلاین است و تعداد زیادی URL دارد. با این حال، همه آنها ساختار مشابهی دارند و یک مهاجم احتمالاً می‌تواند تمام سطح حمله مربوطه را تنها با مشاهده یک یا دو مورد بررسی کند. فرآیند خرید ممکن است حاوی نقص‌های منطقی جالبی باشد که می‌توان از آنها برای دریافت تخفیف‌های غیرمجاز یا اجتناب از پرداخت استفاده کرد.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. درک عملکرد اصلی پیاده سازی شده در برنامه و</p></blockquote>
+<blockquote class="md-quote"><p>مکانیسم های امنیتی اصلی در حال استفاده</p></blockquote>
+<blockquote class="md-quote"><p>2. همه ویژگی های عملکرد و رفتار برنامه را شناسایی کنید که</p></blockquote>
+<blockquote class="md-quote"><p>اغلب با آسیب پذیری های رایج همراه هستند.</p></blockquote>
+<blockquote class="md-quote"><p>3. هر کد شخص ثالث را در برابر پایگاه داده های آسیب پذیری عمومی مانند</p></blockquote>
+<blockquote class="md-quote"><p>www.osvdb.org برای تعیین هرگونه مشکل شناخته شده.</p></blockquote>
+<blockquote class="md-quote"><p>4. یک طرح حمله را با اولویت دادن به جالب ترین کارها تدوین کنید.</p></blockquote>
+<blockquote class="md-quote"><p>ملیت و جدی ترین آسیب پذیری بالقوه مرتبط است.</p></blockquote>
+<h2 id="sec-12">خلاصه</h2>
+<p>نقشه برداری برنامه یک پیش نیاز کلیدی برای حمله به آن است. ممکن است غواصی و شروع به بررسی اشکالات وسوسه انگیز باشد، اما صرف زمان برای به دست آوردن درک درستی از عملکرد، فن آوری ها و سطح حمله برنامه، سود زیادی را به همراه خواهد داشت.</p>
+<p>مانند تقریباً تمام هک برنامه های وب، مؤثرترین روش استفاده از تکنیک های دستی است که در صورت لزوم با اتوماسیون کنترل شده تکمیل می شود. هیچ ابزار کاملاً خودکاری نمی‌تواند نقشه‌برداری کامل برنامه را به روشی ایمن انجام دهد. برای انجام این کار، باید از دستان خود استفاده کنید و از تجربه خود استفاده کنید. متدولوژی اصلی ما شامل موارد زیر است:</p>
+<ul><li><span class="li-text">مرور دستی و عنکبوت هدایت شده توسط کاربر برای برشمردن محتوای قابل مشاهده و عملکرد برنامه</span></li><li><span class="li-text">استفاده از نیروی بی رحم همراه با استنباط و شهود انسانی برای کشف هر چه بیشتر محتوای پنهان</span></li><li><span class="li-text">تجزیه و تحلیل هوشمند برنامه برای شناسایی عملکردهای کلیدی، رفتار، مکانیسم های امنیتی و فناوری های آن</span></li><li><span class="li-text">ارزیابی سطح حمله برنامه، برجسته‌سازی امیدوارکننده‌ترین عملکردها و رفتار برای کاوش متمرکزتر در مورد آسیب‌پذیری‌های قابل بهره‌برداری</span></li></ul>
+<h2 id="sec-13">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">هنگام نقشه برداری از یک برنامه، با URL زیر روبرو می شوید:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/CookieAuth.dll?GetLogon?curl=Z2Fdefault.
+aspx</code></pre></div>
+<p>چه اطلاعاتی می توانید در مورد فناوری های به کار رفته در سرور و نحوه رفتار احتمالی آن استنباط کنید؟</p>
+<ol start="2"><li><span class="li-text">برنامه مورد نظر شما عملکرد انجمن وب را پیاده سازی می کند.</span></li></ol>
+<p>این تنها آدرس اینترنتی است که شما کشف کرده اید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://wahh-app.com/forums/ucp.php?mode=register</code></pre></div>
+<p>چگونه می توانید لیستی از اعضای انجمن به دست آورید؟</p>
+<ol start="3"><li><span class="li-text">هنگام نقشه برداری یک برنامه، با URL زیر مواجه می شوید:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/public/profile/Address.
+asp?action=view&amp;location
+=default</code></pre></div>
+<p>چه اطلاعاتی را می توانید در مورد فناوری های سمت سرور استنباط کنید؟ در مورد سایر محتواها و عملکردهایی که ممکن است وجود داشته باشد، چه حدس می زنید؟</p>
+<ol start="4"><li><span class="li-text">پاسخ های یک وب سرور شامل هدر زیر است:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Server: Apache-Coyote/1.1</code></pre></div>
+<p>این در مورد فناوری های مورد استفاده در سرور چه چیزی را نشان می دهد؟</p>
+<ol start="5"><li><span class="li-text">شما در حال نقشه برداری از دو برنامه وب مختلف هستید و از هر برنامه URL /admin.cpff را درخواست می کنید. سرصفحه های پاسخی که توسط هر درخواست بازگردانده می شود در اینجا نشان داده شده است. تنها از این هدرها، چه چیزی می توانید در مورد وجود منبع درخواستی در هر برنامه استنباط کنید؟</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">HTTP/1.1 200 OK
+Server: Microsoft-IIS/5.0
+Expires: Mon, 20 Jun 2011 14:59:21 GMT
+Content-Location: http://wahh-
+app.com/includes/error.htm?404;http://wahh-app.com/admin.cpf
+Date: Mon, 20 Jun 2011 14:59:21 GMT
+Content-Type: text/html
+Accept-Ranges: bytes
+Content-Length: 2117
+HTTP/1.1 401 Unauthorized
+Server: Apache-Coyote/1.1
+WWW-Authenticate: Basic realm=”Wahh Administration Site”
+Content-Type: text/html;charset=utf-8
+Content-Length: 954
+Date: Mon, 20 Jun 2011 15:07:27 GMT
+Connection: close</code></pre></div>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="03.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۰۳ · فناوری‌های برنامه‌های وب</b><small lang="en" dir="ltr">Chapter 3 · Web Application Technologies</small></a><a class="pager-link pager-next" href="05.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۰۵ · دور زدن کنترل‌های سمت کاربر</b><small lang="en" dir="ltr">Chapter 5 · Bypassing Client-Side Controls</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

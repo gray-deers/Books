@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۵ · دور زدن کنترل‌های سمت کاربر — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۵ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: دور زدن کنترل‌های سمت کاربر (Bypassing Client-Side Controls).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۵ · دور زدن کنترل‌های سمت کاربر — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۵ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: دور زدن کنترل‌های سمت کاربر (Bypassing Client-Side Controls).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html" class="current" aria-current="page"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="05" data-chapter-title="دور زدن کنترل‌های سمت کاربر">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-2">بخش ۲ · سازوکارهای برنامه</a><span>/</span><span>فصل ۰۵</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۵ از ۲۱</span><span class="pill">بخش ۲ · سازوکارهای برنامه</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 5 · Bypassing Client-Side Controls</p>
+          <h1>دور زدن کنترل‌های سمت کاربر</h1>
+          <p class="chapter-tagline">چرا کنترل‌های مرورگر جای اعتبارسنجی سمت سرور را نمی‌گیرند</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="05"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><a class="btn btn-ghost" href="../labs.html#lab-client"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه مرتبط</a><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۹۱ دقیقه · ۱۵٬۴۲۶ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+    <section class="part-banner reveal" aria-label="آغاز بخش ۰۲">
+      <div class="part-banner-no"><span>PART</span><b>۰۲</b></div>
+      <div class="part-banner-body">
+        <p class="part-banner-en" lang="en" dir="ltr">Part 2 · Application Mechanisms</p>
+        <h2>بخش ۰۲ · سازوکارهای برنامه</h2>
+        <p class="part-banner-desc">کنترل‌های سمت کاربر، احراز هویت، مدیریت نشست و کنترل دسترسی؛ ستون‌های اصلی دفاع که معمولاً ضعیف‌ترین حلقه‌های برنامه‌اند.</p>
+      </div>
+    </section>
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">انتقال داده ها از طریق مشتری</a></li><li><a href="#sec-2">فیلدهای فرم پنهان</a><ul class="toc-sub"><li><a href="#sec-2-1">کوکی های HTTP</a></li><li><a href="#sec-2-2">پارامترهای URL</a></li><li><a href="#sec-2-3">سربرگ ارجاع دهنده</a></li></ul></li><li><a href="#sec-3">داده های مات</a></li><li><a href="#sec-4">ASP.NET ViewState</a></li><li><a href="#sec-5">گرفتن داده های کاربر: فرم های HTML</a></li><li><a href="#sec-6">محدودیت های طول</a></li><li><a href="#sec-7">اعتبار سنجی مبتنی بر اسکریپت</a></li><li><a href="#sec-8">عناصر غیر فعال</a></li><li><a href="#sec-9">گرفتن اطلاعات کاربر: برنامه های افزودنی مرورگر</a></li><li><a href="#sec-10">فن آوری های رایج افزونه مرورگر</a><ul class="toc-sub"><li><a href="#sec-10-1">نور نقره ای</a></li></ul></li><li><a href="#sec-11">رویکردهای برنامه‌های افزودنی مرورگر</a></li><li><a href="#sec-12">رهگیری ترافیک از برنامه های افزودنی مرورگر</a><ul class="toc-sub"><li><a href="#sec-12-1">مدیریت داده های سریال</a></li><li><a href="#sec-12-2">موانع رهگیری ترافیک از برنامه های افزودنی مرورگر</a></li></ul></li><li><a href="#sec-13">دیکامپایل پسوندهای مرورگر</a><ul class="toc-sub"><li><a href="#sec-13-1">دانلود بایت کد</a></li><li><a href="#sec-13-2">دیکامپایل بایت کد</a></li><li><a href="#sec-13-3">کار بر روی کد منبع</a></li><li><a href="#sec-13-4">مقابله با مبهم سازی بایت کد</a></li><li><a href="#sec-13-5">اپلت های جاوا: یک مثال کارآمد</a></li></ul></li><li><a href="#sec-14">پیوست کردن یک دیباگر</a></li><li><a href="#sec-15">مؤلفه های Native Client</a></li><li><a href="#sec-16">مدیریت ایمن داده های سمت مشتری</a></li><li><a href="#sec-17">انتقال داده ها از طریق مشتری</a></li><li><a href="#sec-18">اعتبارسنجی داده های تولید شده توسط مشتری</a></li><li><a href="#sec-19">ثبت و هشدار</a></li><li><a href="#sec-20">خلاصه</a></li><li><a href="#sec-21">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>فصل 1 توضیح داد که چگونه مشکل اصلی امنیتی با برنامه های کاربردی وب به وجود می آید زیرا مشتریان می توانند ورودی دلخواه را ارسال کنند. با وجود این واقعیت، بخش بزرگی از برنامه‌های کاربردی وب، با این وجود، برای کنترل داده‌هایی که به سرور ارسال می‌کنند، به اقدامات مختلفی که در سمت کلاینت اجرا می‌شوند، متکی هستند. به طور کلی، این نشان‌دهنده یک نقص امنیتی اساسی است: کاربر کنترل کاملی بر مشتری و داده‌هایی که ارسال می‌کند دارد و می‌تواند کنترل‌هایی را که در سمت کلاینت اجرا می‌شوند و روی سرور تکرار نمی‌شوند دور بزند.</p>
+<p>یک برنامه کاربردی ممکن است به کنترل های سمت کلاینت برای محدود کردن ورودی کاربر به دو روش کلی متکی باشد. اول، یک برنامه کاربردی ممکن است داده ها را از طریق مؤلفه مشتری با استفاده از مکانیزمی انتقال دهد که فرض می کند کاربر را از تغییر آن داده ها در زمانی که برنامه بعداً آن را می خواند، جلوگیری می کند. دوم، یک برنامه کاربردی ممکن است اقداماتی را در سمت کلاینت اجرا کند که تعامل کاربر با مشتری خودش را کنترل می‌کند، با هدف محدود کردن عملکرد و/یا اعمال کنترل‌ها در مورد ورودی کاربر قبل از ارسال. این ممکن است با استفاده از ویژگی‌های فرم HTML، اسکریپت‌های سمت سرویس گیرنده یا فناوری‌های افزونه مرورگر به دست آید.</p>
+<p>این فصل به نمونه‌هایی از هر نوع کنترل سمت مشتری نگاه می‌کند و راه‌هایی را توضیح می‌دهد که از طریق آنها می‌توان آنها را دور زد.</p>
+<h2 id="sec-1">انتقال داده ها از طریق مشتری</h2>
+<p>معمولاً مشاهده می‌شود که یک برنامه داده‌ها را به شکلی به مشتری ارسال می‌کند که کاربر نهایی نمی‌تواند مستقیماً آن را ببیند یا تغییر دهد، با این انتظار که این داده‌ها در یک درخواست بعدی به سرور ارسال شوند. اغلب، توسعه دهندگان برنامه به سادگی تصور می کنند که مکانیسم انتقال استفاده شده تضمین می کند که داده های ارسال شده از طریق مشتری در طول مسیر تغییر نخواهند کرد.</p>
+<p>از آنجایی که هر چیزی که از کلاینت به سرور ارسال می شود در کنترل کاربر است، این فرض که داده های ارسال شده از طریق کلاینت تغییر نخواهند کرد معمولا نادرست است و اغلب برنامه را در برابر یک یا چند حمله آسیب پذیر می کند.</p>
+<p>ممکن است به طور منطقی تعجب کنید که چرا، اگر سرور یک مورد خاص از داده را می‌داند و مشخص می‌کند، برنامه باید این مقدار را به مشتری ارسال کند و سپس آن را دوباره بخواند. در واقع، نوشتن برنامه‌ها به این روش برای توسعه‌دهندگان به دلایل مختلف آسان‌تر است:</p>
+<ul><li><span class="li-text">نیاز به پیگیری انواع داده ها در جلسه کاربر را از بین می برد. کاهش میزان داده های ذخیره شده در هر جلسه در سرور نیز می تواند عملکرد برنامه را بهبود بخشد.</span></li><li><span class="li-text">اگر برنامه بر روی چندین سرور مجزا مستقر شده باشد و کاربران به طور بالقوه با بیش از یک سرور برای انجام یک عمل چند مرحله ای تعامل داشته باشند، ممکن است به اشتراک گذاری داده های سمت سرور بین میزبان هایی که ممکن است درخواست های همان کاربر را انجام دهند کار ساده ای نباشد. استفاده از مشتری برای انتقال داده ها می تواند راه حلی وسوسه انگیز برای مشکل باشد.</span></li><li><span class="li-text">اگر برنامه از اجزای شخص ثالث روی سرور استفاده می کند، مانند سبد خرید، تغییر آنها ممکن است دشوار یا غیرممکن باشد، بنابراین انتقال داده ها از طریق مشتری ممکن است ساده ترین راه برای ادغام آنها باشد.</span></li><li><span class="li-text">در برخی شرایط، ردیابی یک قطعه جدید از داده در سرور ممکن است مستلزم به‌روزرسانی یک API سمت سرور باشد و در نتیجه یک فرآیند مدیریت تغییر رسمی و آزمایش رگرسیون را آغاز کند. اجرای یک راه حل جزئی تر که شامل انتقال داده در سمت مشتری می شود ممکن است از این امر جلوگیری کند و اجازه دهد ضرب الاجل های محدودی رعایت شود.</span></li></ul>
+<p>با این حال، انتقال داده های حساس به این روش معمولاً ناامن است و علت آسیب پذیری های بی شماری در برنامه ها بوده است.</p>
+<h2 id="sec-2">فیلدهای فرم پنهان</h2>
+<p>فیلدهای فرم پنهان HTML یک مکانیسم رایج برای انتقال داده ها از طریق مشتری به روشی غیرقابل تغییر هستند. اگر فیلدی به عنوان مخفی علامت گذاری شود، روی صفحه نمایش داده نمی شود. با این حال، نام و مقدار فیلد در فرم ذخیره می شود و زمانی که کاربر فرم را ارسال می کند، به برنامه بازگردانده می شود.</p>
+<p>نمونه کلاسیک این نقص امنیتی یک برنامه خرده فروشی است که قیمت محصولات را در فیلدهای فرم پنهان ذخیره می کند. در روزهای اولیه استفاده از برنامه های تحت وب، این آسیب پذیری بسیار گسترده بود و امروزه به هیچ وجه برطرف نشده است. شکل 5-1 یک فرم معمولی را نشان می دهد.</p>
+<p class="fig-caption"><strong>شکل 5-1: یک فرم معمولی HTML</strong></p>
+<p>کد پشت این فرم به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=1”&gt;
+Product: iPhone 5 &lt;br/&gt;
+Price: 449 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”hidden” name=”price” value=”449”&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>به فیلد فرمی به نام قیمت توجه کنید که به عنوان پنهان علامت گذاری شده است. این فیلد زمانی که کاربر فرم را ارسال می کند به سرور ارسال می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /shop/28/Shop.aspx?prod=1 HTTP/1.1
+Host: mdsec.net
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 20
+quantity=1&amp;price=449</code></pre></div>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/28/</code></pre></div>
+<p>اگرچه فیلد قیمت روی صفحه نمایش داده نمی شود و کاربر نمی تواند آن را ویرایش کند، این فقط به این دلیل است که برنامه به مرورگر دستور داده است که فیلد را پنهان کند. از آنجا که هر چیزی که در سمت مشتری رخ می دهد در نهایت در کنترل کاربر است، این محدودیت را می توان برای ویرایش قیمت دور زد.</p>
+<p>یکی از راه‌های رسیدن به این هدف، ذخیره کد منبع برای صفحه HTML، ویرایش مقدار فیلد، بارگیری مجدد منبع در مرورگر و کلیک بر روی دکمه خرید است. با این حال، یک روش ساده تر و ظریف تر، استفاده از یک پروکسی رهگیری برای تغییر داده های مورد نظر در حین پرواز است.</p>
+<p>یک پروکسی رهگیری هنگام حمله به یک برنامه وب بسیار مفید است و یکی از ابزارهای واقعا ضروری است که شما به آن نیاز دارید. چنین ابزارهای متعددی در دسترس است. ما از Burp Suite استفاده خواهیم کرد که توسط یکی از نویسندگان این کتاب نوشته شده است.</p>
+<p>پروکسی بین مرورگر وب شما و برنامه هدف قرار می گیرد. هر درخواستی که به برنامه صادر می شود و هر پاسخی که برای HTTP و HTTPS دریافت می شود را رهگیری می کند. می تواند هر پیام رهگیری شده را برای بازرسی یا اصلاح توسط کاربر به دام بیاندازد. اگر قبلاً از یک پراکسی رهگیری استفاده نکرده‌اید، می‌توانید در مورد نحوه عملکرد و نحوه پیکربندی و کارکرد آن‌ها در فصل 20 بیشتر بخوانید.</p>
+<p>همانطور که در شکل 5-2 نشان داده شده است، هنگامی که یک پروکسی رهگیری نصب شد و به طور مناسب پیکربندی شد، می‌توانید درخواستی را که فرم را ارسال می‌کند به دام بیاندازید و فیلد قیمت را به هر مقداری تغییر دهید.</p>
+<p class="fig-caption"><strong>شکل 5-2: تغییر مقادیر فیلدهای فرم پنهان با استفاده از یک پراکسی رهگیری</strong></p>
+<p>اگر برنامه معامله را بر اساس قیمت ارائه شده پردازش کند، می توانید محصول را با قیمت دلخواه خود خریداری کنید.</p>
+<blockquote class="md-quote"><p>T I P اگر برنامه ای را پیدا کردید که از این طریق آسیب پذیر است، ببینید که آیا شما</p></blockquote>
+<blockquote class="md-quote"><p>می تواند مبلغ منفی را به عنوان قیمت ارسال کند. در برخی موارد، برنامه های کاربردی دارند</p></blockquote>
+<blockquote class="md-quote"><p>در واقع معاملات را با استفاده از قیمت های منفی پذیرفته است. مهاجم الف دریافت می کند</p></blockquote>
+<blockquote class="md-quote"><p>بازپرداخت به کارت اعتباری او و همچنین کالایی که سفارش داده است - یک وضعیت برد-برد، اگر</p></blockquote>
+<blockquote class="md-quote"><p>همیشه یکی بود</p></blockquote>
+<h3 id="sec-2-1">کوکی های HTTP</h3>
+<p>یکی دیگر از مکانیسم های رایج برای انتقال داده ها از طریق مشتری، کوکی های HTTP است. مانند فیلدهای فرم پنهان، معمولاً این فیلدها روی صفحه نمایش داده نمی شوند و کاربر نمی تواند مستقیماً آنها را تغییر دهد. البته می‌توان آنها را با استفاده از یک پروکسی رهگیری، با تغییر پاسخ سروری که آنها را تنظیم می‌کند یا درخواست‌های مشتری بعدی که آنها را صادر می‌کند، تغییر داد.</p>
+<p>تغییر زیر را در مثال قبلی در نظر بگیرید. پس از اینکه مشتری وارد برنامه شد، پاسخ زیر را دریافت می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">HTTP/1.1 200 OK
+Set-Cookie: DiscountAgreed=25
+Content-Length: 1530
+...</code></pre></div>
+<p>این کوکی DiscountAgreed به یک مورد کلاسیک از تکیه بر کنترل‌های سمت سرویس گیرنده اشاره می‌کند (این واقعیت که کوکی‌ها معمولاً قابل تغییر نیستند) برای محافظت از داده‌های ارسال شده از طریق مشتری. اگر برنامه هنگام ارسال مجدد به سرور به ارزش کوکی DiscountAgreed اعتماد کند، مشتریان می توانند با تغییر مقدار آن تخفیف های دلخواه دریافت کنند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /shop/92/Shop.aspx?prod=3 HTTP/1.1
+Host: mdsec.net
+Cookie: DiscountAgreed=25
+Content-Length: 10
+quantity=1</code></pre></div>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/92/</code></pre></div>
+<h3 id="sec-2-2">پارامترهای URL</h3>
+<p>برنامه ها اغلب داده ها را از طریق مشتری با استفاده از پارامترهای URL از پیش تعیین شده ارسال می کنند. به عنوان مثال، هنگامی که یک کاربر کاتالوگ محصول را مرور می کند، برنامه ممکن است لینک هایی را به آدرس های اینترنتی مانند زیر در اختیار او قرار دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/?prod=3&amp;pricecode=32</code></pre></div>
+<p>هنگامی که یک URL حاوی پارامترها در نوار موقعیت مرورگر نمایش داده می شود، هر پارامتری را می توان به راحتی توسط هر کاربری بدون استفاده از ابزار تغییر داد. با این حال، در بسیاری از موارد یک برنامه ممکن است انتظار داشته باشد که کاربران عادی نتوانند پارامترهای URL را مشاهده یا تغییر دهند:</p>
+<ul><li><span class="li-text">جایی که تصاویر جاسازی شده با استفاده از URL های حاوی پارامترها بارگیری می شوند</span></li><li><span class="li-text">جایی که URL های حاوی پارامترها برای بارگیری محتوای یک فریم استفاده می شود</span></li><li><span class="li-text">جایی که یک فرم از روش POST استفاده می کند و URL هدف آن حاوی پارامترهای از پیش تعیین شده است</span></li><li><span class="li-text">جایی که یک برنامه از پنجره های بازشو یا تکنیک های دیگر برای پنهان کردن نوار مکان مرورگر استفاده می کند</span></li></ul>
+<p>البته، در هر صورت، مقادیر هر پارامتر URL را می توان همانطور که قبلاً با استفاده از یک پروکسی رهگیری مورد بحث قرار گرفت، تغییر داد.</p>
+<h3 id="sec-2-3">سربرگ ارجاع دهنده</h3>
+<p>مرورگرها شامل هدر Referer در اکثر درخواست های HTTP هستند. برای نشان دادن URL صفحه ای که درخواست فعلی از آن منشأ گرفته است استفاده می شود - یا به این دلیل که کاربر روی یک پیوند کلیک کرده یا فرمی را ارسال کرده است، یا به این دلیل که صفحه به منابع دیگری مانند تصاویر ارجاع داده است. از این رو، می توان از آن به عنوان مکانیزمی برای انتقال داده از طریق مشتری استفاده کرد. از آنجایی که URL های پردازش شده توسط برنامه تحت کنترل آن هستند، توسعه دهندگان ممکن است فرض کنند که هدر Referer می تواند به طور قابل اعتماد تعیین کند که کدام URL یک درخواست خاص را ایجاد کرده است.</p>
+<p>برای مثال، مکانیزمی را در نظر بگیرید که به کاربران امکان می‌دهد در صورت فراموش کردن رمز عبور خود، آن را بازنشانی کنند. این برنامه از کاربران می‌خواهد تا قبل از اینکه واقعاً مقدار رمز عبور خود را با درخواست زیر بازنشانی کنند، چندین مرحله را در یک توالی مشخص انجام دهند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">GET /auth/472/CreateUser.ashx HTTP/1.1
+Host: mdsec.net
+Referer: https://mdsec.net/auth/472/Admin.ashx</code></pre></div>
+<p>برنامه ممکن است از هدر Referer برای تأیید اینکه این درخواست از مرحله صحیح (Admin.ashx) نشات گرفته است استفاده کند. اگر این کار انجام شد، کاربر می تواند به عملکرد درخواستی دسترسی پیدا کند.</p>
+<p>با این حال، از آنجایی که کاربر تمام جنبه های هر درخواست، از جمله هدرهای HTTP را کنترل می کند، این کنترل را می توان با رفتن مستقیم به CreateUser.ashx و استفاده از یک پروکسی رهگیری برای تغییر مقدار هدر Referer به مقدار مورد نیاز برنامه، به راحتی دور زد.</p>
+<p>هدر Referer طبق استانداردهای w3.org کاملاً اختیاری است. از این رو، اگرچه اکثر مرورگرها آن را اجرا می کنند، استفاده از آن برای کنترل عملکرد برنامه باید به عنوان یک هک در نظر گرفته شود.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/472/</code></pre></div>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>اغلب فرض بر این است که هدرهای HTTP به نوعی "ضد دستکاری" تر هستند.</p></blockquote>
+<blockquote class="md-quote"><p>نسبت به سایر بخش های درخواست، مانند URL. این ممکن است توسعه دهندگان را به سمت</p></blockquote>
+<blockquote class="md-quote"><p>عملکردی را پیاده سازی کنید که به مقادیر ارسال شده در هدرها مانند</p></blockquote>
+<blockquote class="md-quote"><p>Cookie و Referer در حین انجام اعتبارسنجی مناسب سایر داده ها از جمله</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان پارامترهای URL با این حال، این تصور نادرست است. با توجه به کثرت</p></blockquote>
+<blockquote class="md-quote"><p>رهگیری ابزارهای پراکسی که آزادانه در دسترس هستند، هر هکر آماتوری که</p></blockquote>
+<blockquote class="md-quote"><p>اهداف یک برنامه می تواند تمام داده های درخواست را به راحتی تغییر دهد. بیشتر شبیه است</p></blockquote>
+<blockquote class="md-quote"><p>فرض کنید وقتی معلم برای جستجوی میز شما می آید، مخفی شدن امن تر است</p></blockquote>
+<blockquote class="md-quote"><p>تپانچه آب خود را در کشوی پایینی، زیرا او باید خم شود</p></blockquote>
+<blockquote class="md-quote"><p>دورتر برای کشف آن</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. همه نمونه‌های موجود در برنامه را که در آن فیلدهای فرم پنهان هستند، پیدا کنید.</p></blockquote>
+<blockquote class="md-quote"><p>کوکی‌ها و پارامترهای URL ظاهراً برای انتقال داده‌ها استفاده می‌شوند</p></blockquote>
+<blockquote class="md-quote"><p>از طریق مشتری</p></blockquote>
+<blockquote class="md-quote"><p>2. تلاش برای تعیین یا حدس زدن نقشی که مورد در برنامه ایفا می کند</p></blockquote>
+<blockquote class="md-quote"><p>منطق tion، بر اساس زمینه ای که در آن ظاهر می شود و بر سرنخ هایی مانند</p></blockquote>
+<blockquote class="md-quote"><p>نام پارامتر</p></blockquote>
+<blockquote class="md-quote"><p>3. ارزش مورد را به روشی تغییر دهید که با هدف آن در آن مرتبط باشد</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد. مطمئن شوید که آیا برنامه مقادیر دلخواه را پردازش می کند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>ارسال شده در پارامتر، و اینکه آیا این برنامه را در معرض قرار می دهد</p></blockquote>
+<blockquote class="md-quote"><p>هر گونه آسیب پذیری</p></blockquote>
+<h2 id="sec-3">داده های مات</h2>
+<p>گاهی اوقات، داده های ارسال شده از طریق مشتری به طور شفاف قابل درک نیستند زیرا به نوعی رمزگذاری یا مبهم شده اند. به عنوان مثال، به جای دیدن قیمت یک محصول که در یک فیلد پنهان ذخیره شده است، ممکن است یک مقدار رمزی در حال انتقال را ببینید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=4”&gt;
+Product: Nokia Infinity &lt;br/&gt;
+Price: 699 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”hidden” name=”price” value=”699”&gt;
+&lt;input type=”hidden” name=”pricing_token”
+value=”E76D213D291B8F216D694A34383150265C989229”&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>هنگامی که این مورد مشاهده می شود، ممکن است به طور منطقی استنباط کنید که وقتی فرم ارسال می شود، برنامه سمت سرور یکپارچگی رشته مات را بررسی می کند، یا حتی آن را رمزگشایی یا مبهم سازی می کند تا برخی از پردازش ها را روی مقدار متن ساده خود انجام دهد. این پردازش بیشتر ممکن است در برابر هر نوع باگ آسیب پذیر باشد. با این حال، برای بررسی و بهره برداری از این، ابتدا باید محموله خود را به طور مناسب بسته بندی کنید.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/48/</code></pre></div>
+<blockquote class="md-quote"><p>N O T E اقلام داده غیرشفاف که از طریق مشتری منتقل می شوند اغلب بخشی از آن هستند</p></blockquote>
+<blockquote class="md-quote"><p>مکانیسم رسیدگی به جلسه برنامه نشانه‌های جلسه ارسال شده در HTTP آشپزی-</p></blockquote>
+<blockquote class="md-quote"><p>ies، توکن‌های ضد CSRF که در فیلدهای مخفی ارسال می‌شوند، و نشانه‌های URL یک‌بار مصرف</p></blockquote>
+<blockquote class="md-quote"><p>برای دسترسی به منابع برنامه، همه اهداف بالقوه برای سمت مشتری هستند</p></blockquote>
+<blockquote class="md-quote"><p>دستکاری کردن ملاحظات متعددی به این نوع توکن ها اختصاص دارد</p></blockquote>
+<blockquote class="md-quote"><p>در فصل 7 به طور عمیق مورد بحث قرار گرفت.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>در مواجهه با داده‌های مبهم که از طریق مشتری منتقل می‌شوند، چندین راه وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>حمله ممکن است:</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر ارزش متن ساده پشت رشته مات را می دانید، می توانید</p></blockquote>
+<blockquote class="md-quote"><p>تلاش برای رمزگشایی الگوریتم مبهم سازی مورد استفاده.</p></blockquote>
+<blockquote class="md-quote"><p>2. همانطور که در فصل 4 توضیح داده شد، برنامه ممکن است دارای توابع دیگری باشد-</p></blockquote>
+<blockquote class="md-quote"><p>که در آن شما می توانید برای بازگرداندن رشته مات حاصل از a استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>تکه متن ساده ای که شما کنترل می کنید. در این شرایط، ممکن است بتوانید مستقیماً</p></blockquote>
+<blockquote class="md-quote"><p>رشته مورد نیاز برای تحویل یک بار دلخواه به تابع را بدست آورید</p></blockquote>
+<blockquote class="md-quote"><p>شما هدف قرار می دهید</p></blockquote>
+<blockquote class="md-quote"><p>3. حتی اگر رشته مات غیر قابل نفوذ باشد، ممکن است امکان پخش مجدد وجود داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>ارزش آن در زمینه های دیگر برای دستیابی به یک اثر مخرب. به عنوان مثال،</p></blockquote>
+<blockquote class="md-quote"><p>پارامتر pricing_token در فرم نشان داده شده قبلی ممکن است شامل باشد</p></blockquote>
+<blockquote class="md-quote"><p>نسخه رمزگذاری شده قیمت محصول هر چند ممکن نیست</p></blockquote>
+<blockquote class="md-quote"><p>معادل رمزگذاری شده را با قیمت دلخواه خود تولید کنید،</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است بتوانید قیمت رمزگذاری شده را از قیمتی متفاوت و ارزان تر کپی کنید</p></blockquote>
+<blockquote class="md-quote"><p>محصول و در جای خود ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر همه چیز شکست خورد، می توانید سعی کنید به منطق سمت سرور حمله کنید</p></blockquote>
+<blockquote class="md-quote"><p>رمزگشایی یا ابهام زدایی رشته مات با ارسال متغیرهای نادرست</p></blockquote>
+<blockquote class="md-quote"><p>مواردی از آن - برای مثال، حاوی مقادیر بیش از حد طولانی، کاراکترهای مختلف</p></blockquote>
+<blockquote class="md-quote"><p>مجموعه ها و مانند آن</p></blockquote>
+<h2 id="sec-4">ASP.NET ViewState</h2>
+<p>یکی از مکانیسم‌های رایج برای انتقال داده‌های غیر شفاف از طریق کلاینت، ASP.NET ViewState است. این یک فیلد مخفی است که به صورت پیش فرض صفحه فعلی ایجاد می شود. پلت فرم ASP.NET از ViewState برای بهبود عملکرد سرور استفاده می کند. سرور را قادر می سازد تا عناصر درون رابط کاربری را در طول درخواست های متوالی بدون نیاز به حفظ تمام اطلاعات وضعیت مربوطه در سمت سرور حفظ کند. به عنوان مثال، سرور ممکن است یک لیست کشویی را بر اساس پارامترهای ارسال شده توسط کاربر پر کند. هنگامی که کاربر درخواست های بعدی را انجام می دهد، مرورگر محتویات لیست را به سرور ارسال نمی کند. با این حال، مرورگر فیلد ViewState مخفی را ارسال می کند که حاوی فرم سریالی از لیست است. سرور ViewState را از حالت سریال خارج می کند و همان لیستی را که دوباره به کاربر ارائه می شود دوباره ایجاد می کند.</p>
+<p>علاوه بر این هدف اصلی ViewState، توسعه دهندگان می توانند از آن برای ذخیره اطلاعات دلخواه در درخواست های متوالی استفاده کنند. به عنوان مثال، به جای ذخیره قیمت محصول در یک فیلد فرم مخفی، یک برنامه ممکن است آن را به صورت زیر در ViewState ذخیره کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string price = getPrice(prodno);
+ViewState.Add(“price”, price);</code></pre></div>
+<p>فرمی که به کاربر بازگردانده شده اکنون چیزی شبیه به این است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=3”&gt;
+&lt;input type=”hidden” name=”__VIEWSTATE” id=”__VIEWSTATE”
+value=”/wEPDwULLTE1ODcxNjkwNjIPFgIeBXByaWNlBQMzOTlkZA==” /&gt;
+Product: HTC Avalanche &lt;br/&gt;
+Price: 399 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>هنگامی که کاربر فرم را ارسال می کند، مرورگر او موارد زیر را ارسال می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /shop/76/Shop.aspx?prod=3 HTTP/1.1
+Host: mdsec.net
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 77
+__VIEWSTATE=%2FwEPDwULLTE1ODcxNjkwNjIPFgIeBXByaWNlBQMzOTlkZA%3D%3D&amp;
+quantity=1</code></pre></div>
+<p>ظاهراً درخواست شامل قیمت محصول نیست - فقط مقدار سفارش داده شده و پارامتر ViewState مات است. تغییر آن پارامتر به صورت تصادفی منجر به پیام خطا می شود و خرید پردازش نمی شود.</p>
+<p>پارامتر ViewState در واقع یک رشته رمزگذاری شده با Base64 است که به راحتی می توان آن را رمزگشایی کرد تا پارامتر قیمت را که در آنجا قرار داده شده است مشاهده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">3D FF 01 0F 0F 05 0B 2D 31 35 38 37 31 36 39 30 ; =ÿ.....-15871690
+36 32 0F 16 02 1E 05 70 72 69 63 65 05 03 33 39 ; 62.....price..39</code></pre></div>
+<blockquote class="md-quote"><p>T I P هنگامی که سعی می کنید چیزی را رمزگشایی کنید که به نظر می رسد رمزگذاری شده با Base64 است</p></blockquote>
+<blockquote class="md-quote"><p>یک اشتباه رایج این است که رمزگشایی را در موقعیت اشتباهی در داخل رشته شروع می کنیم</p></blockquote>
+<blockquote class="md-quote"><p>رشته به دلیل نحوه عملکرد رمزگذاری Base64، اگر از موقعیت اشتباه شروع کنید</p></blockquote>
+<blockquote class="md-quote"><p>رشته رمزگشایی شده حاوی ابهام است. Base64 یک فرمت مبتنی بر بلوک است</p></blockquote>
+<blockquote class="md-quote"><p>که در آن هر 4 بایت داده رمزگذاری شده به 3 بایت داده رمزگشایی شده تبدیل می شود.</p></blockquote>
+<blockquote class="md-quote"><p>بنابراین، اگر تلاش شما برای رمزگشایی یک رشته Base64 چیزی را کشف نکرد</p></blockquote>
+<blockquote class="md-quote"><p>معنی دار است، سعی کنید از چهار افست مجاور به رشته کدگذاری شده شروع کنید.</p></blockquote>
+<p>به طور پیش فرض، پلتفرم ASP.NET با افزودن یک هش کلیددار به آن (معروف به حفاظت MAC) از ViewState در برابر دستکاری محافظت می کند. با این حال، برخی از برنامه‌ها این حفاظت پیش‌فرض را غیرفعال می‌کنند، به این معنی که می‌توانید مقدار ViewState را تغییر دهید تا تعیین کنید آیا تأثیری بر پردازش سمت سرور برنامه دارد یا خیر.</p>
+<p>Burp Suite شامل تجزیه کننده ViewState است که نشان می دهد ViewState از MAC محافظت می شود، همانطور که در شکل 5-3 نشان داده شده است. اگر محافظت نشده است، می توانید محتویات ViewState را در Burp با استفاده از ویرایشگر هگز زیر درخت ViewState ویرایش کنید. هنگامی که پیام را به سرور یا کلاینت ارسال می کنید، Burp ViewState به روز شده شما را ارسال می کند و در مثال حاضر به شما امکان می دهد قیمت کالای خریداری شده را تغییر دهید.</p>
+<p class="fig-caption"><strong>شکل 5-3: Burp Proxy می‌تواند ViewState را رمزگشایی و رندر کند، به شما امکان می‌دهد در صورت تنظیم نشدن گزینه EnableViewStateMac، محتویات آن را بازبینی و ویرایش کنید.</strong></p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/76/</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر به یک برنامه ASP.NET حمله می کنید، بررسی کنید که آیا MAC Protec-</p></blockquote>
+<blockquote class="md-quote"><p>tion برای ViewState فعال است. این با حضور a نشان داده می شود</p></blockquote>
+<blockquote class="md-quote"><p>هش 20 بایتی در انتهای ساختار ViewState است و می توانید از آن استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>تجزیه کننده ViewState در Burp Suite برای تأیید وجود این مورد.</p></blockquote>
+<blockquote class="md-quote"><p>2. حتی اگر ViewState محافظت شده است، از Burp برای رمزگشایی ViewState استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>در صفحات مختلف برنامه برای کشف اینکه آیا برنامه از آن استفاده می کند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>ViewState برای انتقال هرگونه داده حساس از طریق مشتری.</p></blockquote>
+<blockquote class="md-quote"><p>3. سعی کنید مقدار یک پارامتر خاص را در ViewState تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>بدون تداخل با ساختار آن، و ببینید که آیا یک پیام خطا</p></blockquote>
+<blockquote class="md-quote"><p>نتایج.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر بتوانید ViewState را بدون ایجاد خطا تغییر دهید، باید</p></blockquote>
+<blockquote class="md-quote"><p>بررسی عملکرد هر پارامتر در ViewState و</p></blockquote>
+<blockquote class="md-quote"><p>ببینید آیا برنامه از آن برای ذخیره داده های سفارشی استفاده می کند یا خیر. سعی کن</p></blockquote>
+<blockquote class="md-quote"><p>مقادیر دستکاری شده را به عنوان هر پارامتر برای بررسی آسیب‌پذیری رایج ارسال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>توانایی ها، همانطور که برای هر مورد دیگر از داده های در حال انتقال انجام می دهید</p></blockquote>
+<blockquote class="md-quote"><p>از طریق مشتری</p></blockquote>
+<blockquote class="md-quote"><p>5. توجه داشته باشید که حفاظت MAC ممکن است در هر صفحه فعال یا غیرفعال شود</p></blockquote>
+<blockquote class="md-quote"><p>اساس، بنابراین ممکن است لازم باشد هر صفحه قابل توجهی از برنامه آزمایش شود.</p></blockquote>
+<blockquote class="md-quote"><p>برای آسیب‌پذیری‌های هک ViewState. اگر از Burp Scanner استفاده می کنید</p></blockquote>
+<blockquote class="md-quote"><p>با فعال کردن اسکن غیرفعال، Burp به طور خودکار هر صفحه ای را گزارش می کند</p></blockquote>
+<blockquote class="md-quote"><p>از ViewState بدون فعال بودن حفاظت MAC استفاده کنید.</p></blockquote>
+<h2 id="sec-5">گرفتن داده های کاربر: فرم های HTML</h2>
+<p>روش اصلی دیگری که در آن برنامه‌ها از کنترل‌های سمت کلاینت برای محدود کردن داده‌های ارسال شده توسط کلاینت‌ها استفاده می‌کنند، با داده‌هایی است که در ابتدا توسط سرور مشخص نشده‌اند اما در خود رایانه مشتری جمع‌آوری شده‌اند.</p>
+<p>فرم های HTML ساده ترین و رایج ترین راه برای گرفتن ورودی از کاربر و ارسال آن به سرور است. با ابتدایی ترین کاربردهای این روش، کاربران داده ها را در فیلدهای متنی نامگذاری شده تایپ می کنند که به صورت جفت نام/مقدار به سرور ارسال می شود. با این حال، فرم ها را می توان به روش های دیگری نیز استفاده کرد. آنها می توانند محدودیت هایی را اعمال کنند یا بررسی های اعتبارسنجی را روی داده های ارائه شده توسط کاربر انجام دهند. هنگامی که یک برنامه کاربردی از این کنترل های سمت سرویس گیرنده به عنوان مکانیزم امنیتی برای دفاع از خود در برابر ورودی های مخرب استفاده می کند، معمولاً کنترل ها را می توان به راحتی دور زد و برنامه را به طور بالقوه در برابر حمله آسیب پذیر می کند.</p>
+<h2 id="sec-6">محدودیت های طول</h2>
+<p>تغییر زیر را در فرم اصلی HTML در نظر بگیرید، که حداکثر طول 1 را در قسمت کمیت اعمال می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=1”&gt;
+Product: iPhone 5 &lt;br/&gt;
+Price: 449 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity” maxlength=”1”&gt; &lt;br/&gt;
+&lt;input type=”hidden” name=”price” value=”449”&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>در اینجا، مرورگر کاربر را از وارد کردن بیش از یک کاراکتر در فیلد ورودی جلوگیری می‌کند، بنابراین برنامه سمت سرور ممکن است فرض کند که پارامتر کمیت دریافتی کمتر از 10 خواهد بود. با این حال، این محدودیت را می‌توان به راحتی یا با رهگیری درخواست حاوی فرم ارسالی برای وارد کردن یک مقدار دلخواه، یا با قطع پاسخ حاوی فرمت برای حذف ویژگی max دور زد.</p>
+<blockquote class="md-quote"><p>پاسخ های رهگیری</p></blockquote>
+<blockquote class="md-quote"><p>وقتی سعی می کنید پاسخ های سرور را رهگیری و تغییر دهید، ممکن است پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>که پیام مربوطه نمایش داده شده در پروکسی شما به این صورت است:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">HTTP/1.1 304 Not Modified
+Date: Wed, 6 Jul 2011 22:40:20 GMT
+Etag: “6c7-5fcc0900”
+Expires: Thu, 7 Jul 2011 00:40:20 GMT
+Cache-Control: max-age=7200</code></pre></div>
+<blockquote class="md-quote"><p>این پاسخ به این دلیل است که مرورگر قبلاً یک نسخه کش دارد</p></blockquote>
+<blockquote class="md-quote"><p>از منبع درخواستی هنگامی که مرورگر یک منبع ذخیره شده را درخواست می کند،</p></blockquote>
+<blockquote class="md-quote"><p>معمولاً دو هدر به درخواست اضافه می کند - If-Modified-Since و</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">If-None-Match:
+GET /scripts/validate.js HTTP/1.1
+Host: wahh-app.com
+If-Modified-Since: Sat, 7 Jul 2011 19:48:20 GMT
+If-None-Match: “6c7-5fcc0900”</code></pre></div>
+<blockquote class="md-quote"><p>این هدرها به سرور می گویند آخرین بار چه زمانی مرورگر نسخه ذخیره شده خود را به روز کرده است.</p></blockquote>
+<blockquote class="md-quote"><p>رشته Etag که سرور با آن کپی از منبع ارائه کرده است،</p></blockquote>
+<blockquote class="md-quote"><p>نوعی شماره سریال است که سرور به هر منبع قابل ذخیره سازی اختصاص می دهد.</p></blockquote>
+<blockquote class="md-quote"><p>هر بار که منبع اصلاح می شود به روز می شود. اگر سرور جدیدتر داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>نسخه منبع از تاریخ مشخص شده در If-Modified-Since</p></blockquote>
+<blockquote class="md-quote"><p>هدر، یا اگر Etag نسخه فعلی با آنچه در آن مشخص شده است مطابقت داشته باشد</p></blockquote>
+<blockquote class="md-quote"><p>هدر If-None-Match، سرور با آخرین نسخه پاسخ می دهد</p></blockquote>
+<blockquote class="md-quote"><p>منبع در غیر این صورت، همانطور که در اینجا نشان داده شده است، یک پاسخ 304 را برمی گرداند و به آن اطلاع می دهد</p></blockquote>
+<blockquote class="md-quote"><p>مرورگر که منبع تغییر نکرده است و مرورگر باید</p></blockquote>
+<blockquote class="md-quote"><p>از کپی کش آن استفاده کنید.</p></blockquote>
+<blockquote class="md-quote"><p>هنگامی که این اتفاق می افتد، و شما نیاز به رهگیری و تغییر منبع آن دارید</p></blockquote>
+<blockquote class="md-quote"><p>مرورگر کش شده است، می توانید درخواست مربوطه را رهگیری کرده و حذف کنید</p></blockquote>
+<blockquote class="md-quote"><p>هدرهای If-Modified-Since و If-None-Match. این باعث سرور می شود</p></blockquote>
+<blockquote class="md-quote"><p>برای پاسخگویی با نسخه کامل منبع درخواستی. Burp Proxy con-</p></blockquote>
+<blockquote class="md-quote"><p>گزینه ای برای حذف این سرصفحه ها از هر درخواست و در نتیجه نادیده گرفته می شود</p></blockquote>
+<blockquote class="md-quote"><p>تمام اطلاعات کش ارسال شده توسط مرورگر.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. به دنبال عناصر فرم حاوی ویژگی maxlength باشید. داده ها را ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>که بیشتر از این طول است اما در موارد دیگر به درستی قالب بندی شده است</p></blockquote>
+<blockquote class="md-quote"><p>احترام می گذارد (به عنوان مثال، اگر برنامه انتظار یک عدد را داشته باشد، عددی است).</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه داده های طولانی را بپذیرد، ممکن است استنباط کنید که کلاینت-</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سنجی جانبی روی سرور تکرار نمی شود.</p></blockquote>
+<blockquote class="md-quote"><p>3. بسته به پردازش بعدی که برنامه انجام می دهد</p></blockquote>
+<blockquote class="md-quote"><p>در پارامتر، ممکن است بتوانید از نقص های اعتبارسنجی استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>از آسیب پذیری های دیگر مانند تزریق SQL، اسکریپت بین سایتی یا</p></blockquote>
+<blockquote class="md-quote"><p>سرریز بافر</p></blockquote>
+<h2 id="sec-7">اعتبار سنجی مبتنی بر اسکریپت</h2>
+<p>مکانیسم‌های اعتبارسنجی ورودی که در فرم‌های HTML ساخته شده‌اند، بسیار ساده هستند و برای انجام اعتبارسنجی مربوط به انواع ورودی‌ها به اندازه کافی دقیق نیستند. به عنوان مثال، فرم ثبت نام کاربر ممکن است حاوی فیلدهایی برای نام، آدرس ایمیل، شماره تلفن و کد پستی باشد که همه آنها انواع مختلفی از ورودی را دارند. بنابراین، مشاهده اعتبار سنجی ورودی سمت مشتری سفارشی شده در اسکریپت ها معمول است. تغییر زیر را در مثال اصلی در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=2” onsubmit=”return
+validateForm(this)”&gt;
+Product: Samsung Multiverse &lt;br/&gt;
+Price: 399 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;
+&lt;script&gt;function validateForm(theForm)
+{
+var isInteger = /^\d+$/;
+var valid = isInteger.test(quantity) &amp;&amp;
+quantity &gt; 0 &amp;&amp; quantity &lt;= 50;
+if (!valid)
+alert(’Please enter a valid quantity’);
+return valid;
+}
+&lt;/script&gt;</code></pre></div>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/139/</code></pre></div>
+<p>ویژگی onsubmit تگ فرم به مرورگر دستور می دهد تا زمانی که کاربر روی دکمه ارسال کلیک می کند، تابع ValidateForm را اجرا کند و تنها در صورتی فرم را ارسال کند که این تابع true باشد. این مکانیزم منطق سمت مشتری را قادر می‌سازد تا فرم ارسالی را رهگیری کند، بررسی‌های اعتبارسنجی سفارشی‌شده را روی ورودی کاربر انجام دهد و تصمیم بگیرد که آیا آن ورودی را بپذیرد یا خیر. در مثال قبل، اعتبارسنجی ساده است. بررسی می کند که آیا داده های وارد شده در قسمت مقدار یک عدد صحیح است و بین 1 تا 50 است یا خیر.</p>
+<p>کنترل‌های سمت مشتری از این نوع معمولاً به راحتی قابل دور زدن هستند. معمولاً کافی است جاوا اسکریپت را در مرورگر غیرفعال کنید. اگر این کار انجام شود، ویژگی onsubmit نادیده گرفته می شود و فرم بدون هیچ گونه اعتبارسنجی سفارشی ارسال می شود.</p>
+<p>با این حال، غیرفعال کردن جاوا اسکریپت ممکن است برنامه را خراب کند اگر برای عملکرد عادی آن به اسکریپت سمت سرویس گیرنده (مانند ساخت بخش هایی از رابط کاربری) بستگی داشته باشد. یک رویکرد دقیق تر این است که یک مقدار خوش خیم (خوب شناخته شده) را در فیلد ورودی مرورگر وارد کنید، ارسال تایید شده را با پروکسی خود رهگیری کنید و داده ها را به مقدار دلخواه خود تغییر دهید. این اغلب ساده ترین و زیباترین راه برای شکست دادن اعتبارسنجی مبتنی بر جاوا اسکریپت است.</p>
+<p>از طرف دیگر، می‌توانید پاسخ سرور را که حاوی روال اعتبارسنجی جاوا اسکریپت است، رهگیری کنید و اسکریپت را برای خنثی کردن اثر آن تغییر دهید - در مثال قبلی، با تغییر تابع ValidateForm برای بازگشت true در هر مورد.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. مواردی را که جاوا اسکریپت سمت سرویس گیرنده برای انجام ورودی استفاده می شود، شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سنجی قبل از ارسال فرم</p></blockquote>
+<blockquote class="md-quote"><p>2. داده هایی را به سروری که اعتبار سنجی معمولاً دارد ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>مسدود شده است، یا با تغییر درخواست ارسال برای تزریق داده های نامعتبر</p></blockquote>
+<blockquote class="md-quote"><p>یا با تغییر کد اعتبارسنجی فرم برای خنثی کردن آن.</p></blockquote>
+<blockquote class="md-quote"><p>3. مانند محدودیت های طول، تعیین کنید که آیا کنترل های سمت مشتری هستند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>روی سرور تکرار می شود و اگر نه، آیا می توان از آن برای هر کدام سوء استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>هدف مخرب</p></blockquote>
+<blockquote class="md-quote"><p>4. توجه داشته باشید که اگر چندین فیلد ورودی در معرض اعتبار سنجی سمت مشتری باشد</p></blockquote>
+<blockquote class="md-quote"><p>قبل از ارسال فرم، باید هر فیلد را به صورت جداگانه آزمایش کنید</p></blockquote>
+<blockquote class="md-quote"><p>داده های نامعتبر در حالی که مقادیر معتبر را در تمام فیلدهای دیگر باقی می گذارند. اگر ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>داده‌های نامعتبر در چندین فیلد به طور همزمان، سرور ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>هنگامی که اولین فیلد نامعتبر را شناسایی می کند، فرم را حذف می کند. بنابراین، شما</p></blockquote>
+<blockquote class="md-quote"><p>آزمایش به همه مسیرهای کد ممکن در برنامه نخواهد رسید.</p></blockquote>
+<blockquote class="md-quote"><p>روال‌های جاوا اسکریپت سمت کلاینت برای اعتبارسنجی ورودی کاربر رایج هستند</p></blockquote>
+<blockquote class="md-quote"><p>برنامه های تحت وب، اما نتیجه نگیرید که هر برنامه ای آسیب پذیر است-</p></blockquote>
+<blockquote class="md-quote"><p>قادر است. این برنامه تنها در صورتی نمایش داده می شود که اعتبار سنجی سمت سرویس گیرنده تکرار نشود</p></blockquote>
+<blockquote class="md-quote"><p>روی سرور، و حتی پس از آن تنها در صورتی که ورودی ساخته شده باشد که سمت کلاینت را دور بزند</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سنجی می تواند برای ایجاد برخی رفتارهای نامطلوب توسط برنامه مورد استفاده قرار گیرد.</p></blockquote>
+<blockquote class="md-quote"><p>در اکثر موارد، اعتبار سنجی ورودی کاربر از سمت مشتری اثرات مفیدی دارد</p></blockquote>
+<blockquote class="md-quote"><p>بر روی عملکرد برنامه و کیفیت تجربه کاربر. برای</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان مثال، هنگام پر کردن یک فرم ثبت نام دقیق، یک کاربر عادی ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>مرتکب اشتباهات مختلف، مانند حذف فیلدهای مورد نیاز یا قالب بندی تله</p></blockquote>
+<blockquote class="md-quote"><p>شماره تلفن اشتباه است در غیاب اعتبار سنجی سمت مشتری، تصحیح</p></blockquote>
+<blockquote class="md-quote"><p>این اشتباهات ممکن است مستلزم بارگیری مجدد صفحه و پیام های رفت و برگشت باشد</p></blockquote>
+<blockquote class="md-quote"><p>به سرور اجرای بررسی های اعتبار سنجی اولیه در سمت مشتری باعث می شود</p></blockquote>
+<blockquote class="md-quote"><p>تجربه کاربر بسیار روان تر است و بار روی سرور را کاهش می دهد.</p></blockquote>
+<h2 id="sec-8">عناصر غیر فعال</h2>
+<p>اگر عنصری در یک فرم HTML به‌عنوان غیرفعال پرچم‌گذاری شود، روی صفحه ظاهر می‌شود اما معمولاً خاکستری است و نمی‌توان آن را به روشی که یک کنترل معمولی می‌تواند ویرایش یا استفاده کرد. همچنین هنگام ارسال فرم به سرور ارسال نمی شود. به عنوان مثال، فرم زیر را در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=5”&gt;
+Product: Blackberry Rude &lt;br/&gt;
+Price: &lt;input type=”text” disabled=”true” name=”price” value=”299”&gt;
+&lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>این شامل قیمت محصول به عنوان یک فیلد متنی غیرفعال است و همانطور که در شکل 5-4 نشان داده شده است، روی صفحه ظاهر می شود.</p>
+<p class="fig-caption"><strong>شکل 5-4: فرمی حاوی یک فیلد ورودی غیرفعال است</strong></p>
+<p>هنگامی که این فرم ارسال می شود، تنها پارامتر مقدار به سرور ارسال می شود. با این حال، وجود یک فیلد غیرفعال نشان می‌دهد که ممکن است یک پارامتر قیمت در ابتدا توسط برنامه مورد استفاده قرار گرفته باشد، شاید برای اهداف آزمایشی در طول توسعه. این پارامتر به سرور ارسال شده و ممکن است توسط برنامه پردازش شده باشد. در این شرایط، قطعاً باید آزمایش کنید که آیا برنامه سمت سرور همچنان این پارامتر را پردازش می کند یا خیر. اگر چنین کرد، به دنبال سوء استفاده از این واقعیت باشید.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/104/</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. به دنبال عناصر غیرفعال در هر فرم از برنامه باشید. هر زمان</p></blockquote>
+<blockquote class="md-quote"><p>یکی را پیدا کردید، سعی کنید آن را به همراه فرم دیگر به سرور ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>پارامترهایی برای تعیین اینکه آیا تأثیری دارد یا خیر.</p></blockquote>
+<blockquote class="md-quote"><p>2. اغلب، عناصر ارسال به عنوان غیرفعال علامت گذاری می شوند تا دکمه ها ظاهر شوند</p></blockquote>
+<blockquote class="md-quote"><p>هنگامی که کنش مربوطه در دسترس نیست، در زمینه ها خاکستری می شود. شما</p></blockquote>
+<blockquote class="md-quote"><p>همیشه باید سعی کنید نام این عناصر را برای تعیین ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>آیا برنامه قبل از تلاش یک بررسی سمت سرور انجام می دهد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>تا اقدام خواسته شده را انجام دهد.</p></blockquote>
+<blockquote class="md-quote"><p>3. توجه داشته باشید که مرورگرها عناصر فرم غیرفعال را در هنگام فرم ها شامل نمی شوند</p></blockquote>
+<blockquote class="md-quote"><p>ارائه می شوند. بنابراین، اگر به سادگی راه بروید، اینها را شناسایی نخواهید کرد</p></blockquote>
+<blockquote class="md-quote"><p>از طریق عملکرد برنامه، نظارت بر درخواست های صادر شده</p></blockquote>
+<blockquote class="md-quote"><p>توسط مرورگر برای شناسایی عناصر غیرفعال، باید بر روی آن نظارت کنید</p></blockquote>
+<blockquote class="md-quote"><p>پاسخ های سرور یا مشاهده منبع صفحه در مرورگر خود.</p></blockquote>
+<blockquote class="md-quote"><p>4. می توانید از ویژگی اصلاح HTML در Burp Proxy به صورت خودکار استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>فیلدهای غیرفعال استفاده شده در برنامه را دوباره فعال کنید.</p></blockquote>
+<h2 id="sec-9">گرفتن اطلاعات کاربر: برنامه های افزودنی مرورگر</h2>
+<p>علاوه بر فرم‌های HTML، روش اصلی دیگر برای جمع‌آوری، اعتبارسنجی و ارسال داده‌های کاربر استفاده از یک مؤلفه سمت کلاینت است که در یک برنامه افزودنی مرورگر اجرا می‌شود، مانند جاوا یا فلش. هنگامی که برای اولین بار در برنامه های کاربردی وب استفاده شد، افزونه های مرورگر اغلب برای انجام کارهای ساده و اغلب زیبایی استفاده می شدند. اکنون، شرکت‌ها به طور فزاینده‌ای از افزونه‌های مرورگر برای ایجاد اجزای کاملاً کاربردی سمت مشتری استفاده می‌کنند. اینها در مرورگر، در چندین پلتفرم مشتری اجرا می شوند و بازخورد، انعطاف پذیری و مدیریت یک برنامه دسکتاپ را ارائه می دهند. یک اثر جانبی این است که وظایف پردازشی که قبلاً روی سرور انجام می شد ممکن است به دلایل سرعت و تجربه کاربر بر روی مشتری بارگذاری شود. در برخی موارد، مانند برنامه های کاربردی تجارت آنلاین، سرعت آنقدر حیاتی است که بسیاری از منطق برنامه های کلیدی در سمت مشتری قرار می گیرند. طراحی برنامه ممکن است عمداً امنیت را به نفع سرعت قربانی کند، شاید با این باور اشتباه که معامله گران کاربران قابل اعتمادی هستند یا اینکه افزونه مرورگر شامل دفاعیات خاص خود است. با یادآوری مشکل امنیتی اصلی که در فصل 2 مورد بحث قرار گرفت و بخش‌های قبلی این فصل، می‌دانیم که مفهوم یک جزء سمت مشتری که از منطق تجاری خود دفاع می‌کند غیرممکن است.</p>
+<p>افزونه‌های مرورگر می‌توانند داده‌ها را به روش‌های مختلف ضبط کنند - از طریق فرم‌های ورودی و در برخی موارد با تعامل با سیستم فایل یا رجیستری سیستم عامل مشتری. آنها می توانند اعتبار سنجی پیچیده و دستکاری خودسرانه داده های گرفته شده را قبل از ارسال به سرور انجام دهند. علاوه بر این، از آنجایی که عملکرد داخلی آنها نسبت به فرم های HTML و جاوا اسکریپت شفافیت کمتری دارد، توسعه دهندگان احتمال بیشتری دارند که فرض کنند اعتبارسنجی که انجام می دهند قابل دور زدن نیست. به همین دلیل، افزونه‌های مرورگر اغلب یک هدف مفید برای کشف آسیب‌پذیری‌ها در برنامه‌های وب هستند.</p>
+<p>یک مثال کلاسیک از افزونه مرورگر که کنترل‌هایی را در سمت مشتری اعمال می‌کند، یک جزء کازینو است. با توجه به آنچه که در مورد ماهیت خطاپذیر کنترل‌های سمت مشتری مشاهده کرده‌ایم، ایده پیاده‌سازی یک برنامه قمار آنلاین با استفاده از یک افزونه مرورگر که به صورت محلی بر روی ماشین مهاجم بالقوه اجرا می‌شود، جالب است. اگر هر یک از جنبه‌های بازی به جای سرور، در داخل کلاینت کنترل شود، مهاجم می‌تواند بازی را با دقت دستکاری کند تا شانس‌ها را بهبود بخشد، قوانین را تغییر دهد یا امتیازهای ارسال شده به سرور را تغییر دهد. در این سناریو چندین نوع حمله ممکن است رخ دهد:</p>
+<ul><li><span class="li-text">برای حفظ حالت بازی می توان به مؤلفه مشتری اعتماد کرد. در این مثال، دستکاری محلی در وضعیت بازی به مهاجم مزیتی در بازی می دهد.</span></li><li><span class="li-text">یک مهاجم می تواند کنترل سمت مشتری را دور بزند و یک عمل غیرقانونی را انجام دهد که برای خود در بازی مزیت ایجاد می کند.</span></li><li><span class="li-text">یک مهاجم می تواند یک تابع، پارامتر یا منبع مخفی را پیدا کند که در صورت فراخوانی، امکان دسترسی غیرقانونی به منبع سمت سرور را فراهم کند.</span></li><li><span class="li-text">اگر بازی شامل همتایان یا یک بازیکن خانگی باشد، مولفه مشتری می‌تواند اطلاعاتی درباره بازیکنان دیگر دریافت و پردازش کند که در صورت شناخته شدن، می‌توان از آنها به نفع مهاجم استفاده کرد.</span></li></ul>
+<h2 id="sec-10">فن آوری های رایج افزونه مرورگر</h2>
+<p>فن آوری های افزونه مرورگر که به احتمال زیاد با آنها روبرو می شوید اپلت های جاوا، فلش و سیلورلایت هستند. از آنجایی که اینها برای دستیابی به اهداف مشابه با یکدیگر رقابت می کنند، ویژگی های مشابهی در معماری خود دارند که به امنیت مرتبط است:</p>
+<ul><li><span class="li-text">آنها به یک بایت کد میانی کامپایل می شوند.</span></li><li><span class="li-text">آنها در یک ماشین مجازی اجرا می کنند که یک محیط sandbox را برای اجرا فراهم می کند.</span></li><li><span class="li-text">آنها ممکن است از چارچوب های راه دور استفاده کنند که از سریال سازی برای انتقال ساختارهای داده یا اشیاء پیچیده از طریق HTTP استفاده می کنند.</span></li></ul>
+<blockquote class="md-quote"><p>جاوا</p></blockquote>
+<p>اپلت‌های جاوا در ماشین مجازی جاوا (JVM) اجرا می‌شوند و مشمول سندباکسینگ اعمال شده توسط خط‌مشی امنیتی جاوا هستند. از آنجایی که جاوا از اوایل تاریخ وب وجود داشته است، و مفاهیم اصلی آن نسبتاً بدون تغییر باقی مانده است، مجموعه وسیعی از دانش و ابزار برای حمله و دفاع از اپلت‌های جاوا در دسترس است، همانطور که در ادامه این فصل توضیح داده شد.</p>
+<blockquote class="md-quote"><p>فلش</p></blockquote>
+<p>اشیاء فلش در ماشین مجازی فلش اجرا می‌شوند و مانند اپلت‌های جاوا، از رایانه میزبان سندباکس می‌شوند. فلش زمانی که عمدتاً به عنوان روشی برای ارائه محتوای متحرک مورد استفاده قرار می گرفت، به کار خود ادامه داده است. با نسخه های جدیدتر اکشن اسکریپت،</p>
+<p>اکنون فلش کاملاً به عنوان قادر به ارائه برنامه های دسکتاپ تمام عیار است. یکی از تغییرات کلیدی اخیر در Flash ActionScript 3 و قابلیت ریموت آن با سریال سازی Action Message Format (AMF) است.</p>
+<h3 id="sec-10-1">نور نقره ای</h3>
+<p>Silverlight جایگزین مایکروسافت برای Flash است. این برنامه با هدف مشابه فعال کردن برنامه‌های کاربردی غنی و شبیه دسکتاپ طراحی شده است، و به برنامه‌های وب اجازه می‌دهد تا یک تجربه دات‌نت کوچک‌تر را در مرورگر، در یک محیط سندباکس ارائه کنند. از نظر فنی، برنامه های Silverlight را می توان در هر زبانی که با دات نت سازگار است، از سی شارپ گرفته تا پایتون توسعه داد، اگرچه C# بسیار رایج ترین است.</p>
+<h2 id="sec-11">رویکردهای برنامه‌های افزودنی مرورگر</h2>
+<p>هنگام هدف قرار دادن برنامه هایی که از اجزای افزونه مرورگر استفاده می کنند، باید از دو تکنیک گسترده استفاده کنید.</p>
+<p>ابتدا می توانید درخواست های ارسال شده توسط کامپوننت و پاسخ های دریافتی از سرور را رهگیری و اصلاح کنید. در بسیاری از موارد، این سریع ترین و ساده ترین راه برای شروع آزمایش کامپوننت است، اما ممکن است با محدودیت های متعددی روبرو شوید. داده‌های در حال انتقال ممکن است مبهم یا رمزگذاری شده باشند، یا ممکن است با استفاده از طرح‌هایی که مختص فناوری مورد استفاده هستند، سریال شوند. با نگاه کردن فقط به ترافیک ایجاد شده توسط مؤلفه، ممکن است برخی از عملکردهای کلیدی یا منطق تجاری را که فقط با تجزیه و تحلیل خود مؤلفه می توان کشف کرد، نادیده گرفت. علاوه بر این، ممکن است برای استفاده از پروکسی رهگیری خود در حالت عادی با موانعی روبرو شوید. با این حال، معمولاً می‌توان این موارد را با پیکربندی دقیق، همانطور که بعداً در این فصل توضیح داد، دور زد.</p>
+<p>دوم، شما می توانید خود مؤلفه را مستقیماً هدف قرار دهید و سعی کنید بایت کد آن را برای مشاهده منبع اصلی دیکامپایل کنید، یا با استفاده از یک اشکال زدا با مؤلفه به صورت پویا تعامل کنید. این رویکرد این مزیت را دارد که اگر به طور کامل انجام شود، تمام عملکردهایی را که مؤلفه پشتیبانی می کند یا ارجاع می دهد، شناسایی می کنید. همچنین به شما این امکان را می‌دهد که داده‌های کلیدی ارسال شده در درخواست‌ها به سرور را بدون توجه به هرگونه مکانیسم مبهم یا رمزگذاری مورد استفاده برای داده‌های در حال انتقال تغییر دهید. نقطه ضعف این روش این است که می تواند زمان بر باشد و ممکن است نیاز به درک دقیق فناوری ها و زبان های برنامه نویسی مورد استفاده در کامپوننت داشته باشد.</p>
+<p>در بسیاری از موارد، ترکیبی از این دو تکنیک مناسب است. بخش های بعدی به هر یک با جزئیات بیشتری نگاه می کنند.</p>
+<h2 id="sec-12">رهگیری ترافیک از برنامه های افزودنی مرورگر</h2>
+<p>اگر مرورگر شما قبلاً برای استفاده از یک پروکسی رهگیری پیکربندی شده است، و برنامه یک مؤلفه سرویس گیرنده را با استفاده از یک برنامه افزودنی مرورگر بارگیری می کند، ممکن است درخواست هایی از این مؤلفه را مشاهده کنید که از پروکسی شما عبور می کند. در برخی موارد، برای شروع آزمایش عملکرد مربوطه نیازی به انجام هیچ کاری ندارید، زیرا می توانید درخواست های مؤلفه را به روش معمول رهگیری و تغییر دهید.</p>
+<p>در زمینه دور زدن اعتبارسنجی ورودی سمت کلاینت که در یک برنامه افزودنی مرورگر پیاده‌سازی می‌شود، اگر مؤلفه داده‌های تأییدشده را به صورت شفاف به سرور ارسال کند، این داده‌ها را می‌توان با استفاده از یک پراکسی رهگیری به همان روشی که قبلاً برای داده‌های فرم HTML توضیح داده شد، تغییر داد. به عنوان مثال، یک برنامه افزودنی مرورگر که از مکانیزم احراز هویت پشتیبانی می‌کند، ممکن است اعتبار کاربر را بگیرد، برخی از آنها را تأیید کند و مقادیر را به عنوان پارامترهای متن ساده در درخواست به سرور ارسال کند. اعتبارسنجی را می توان به راحتی و بدون انجام هیچ گونه تجزیه و تحلیل یا حمله ای به خود مؤلفه دور زد.</p>
+<p>در موارد دیگر، همانطور که در بخش های بعدی توضیح داده شده است، ممکن است با موانع مختلفی روبرو شوید که آزمایش شما را دشوار می کند.</p>
+<h3 id="sec-12-1">مدیریت داده های سریال</h3>
+<p>برنامه ها ممکن است داده ها یا اشیاء را قبل از انتقال آنها در درخواست های HTTP سریال کنند. اگرچه ممکن است بتوان برخی از داده های مبتنی بر رشته را به سادگی با بازرسی داده های سریالی خام رمزگشایی کرد، به طور کلی باید داده های سریالی را قبل از اینکه به طور کامل درک شوند، باز کنید. و اگر می‌خواهید داده‌ها را به گونه‌ای تغییر دهید که در پردازش برنامه تداخل ایجاد کند، ابتدا باید محتوای سریال‌شده را باز کنید، آن را در صورت نیاز ویرایش کنید و دوباره آن را به درستی سریال‌سازی کنید. صرفاً ویرایش داده‌های سریالی خام تقریباً به طور قطع فرمت را شکسته و هنگام پردازش پیام، باعث خطای تجزیه می‌شود.</p>
+<p>هر فناوری افزونه مرورگر با طرح خاص خود برای سریال سازی داده ها در پیام های HTTP ارائه می شود. بنابراین، به طور کلی، می‌توانید فرمت سریال‌سازی را بر اساس نوع مؤلفه مشتری مورد استفاده استنباط کنید، اما قالب معمولاً در هر صورت از بررسی دقیق پیام‌های HTTP مربوطه مشهود است.</p>
+<blockquote class="md-quote"><p>سریال سازی جاوا</p></blockquote>
+<p>زبان جاوا شامل پشتیبانی بومی برای سریال سازی اشیا است، و اپلت های جاوا ممکن است از آن برای ارسال ساختارهای داده سریالی بین اجزای برنامه کلاینت و سرور استفاده کنند. پیام‌های حاوی اشیاء جاوای سریال‌سازی شده معمولاً قابل شناسایی هستند زیرا دارای هدر Content-Type زیر هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Content-Type: application/x-java-serialized-object</code></pre></div>
+<p>پس از رهگیری داده های سریال خام با استفاده از پروکسی خود، می توانید آن را با استفاده از خود جاوا از سریال خارج کنید تا به اقلام داده های اولیه موجود در آن دسترسی پیدا کنید.</p>
+<p>DSer یک افزونه مفید برای Burp Suite است که چارچوبی را برای مشاهده و دستکاری اشیاء سریالی جاوا که در Burp رهگیری شده اند، فراهم می کند. این ابزار برای ویرایش آسان، داده های اولیه درون شی رهگیری شده را به فرمت XML تبدیل می کند. هنگامی که داده های مربوطه را تغییر دادید، DSer سپس شی را مجدداً سریال می کند و درخواست HTTP را مطابق با آن به روز می کند.</p>
+<p>می‌توانید DSer را دانلود کنید و در مورد نحوه عملکرد آن بیشتر بدانید، در URL زیر:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://blog.andlabs.org/2010/09/re-visiting-java-de-serialization-it.html</code></pre></div>
+<blockquote class="md-quote"><p>سریال سازی فلش</p></blockquote>
+<p>Flash از فرمت سریال سازی مخصوص به خود استفاده می کند که می تواند برای انتقال ساختارهای داده پیچیده بین اجزای سرور و مشتری استفاده شود. قالب پیام اقدام (AMF) معمولاً از طریق هدر Content-Type زیر قابل شناسایی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Content-Type: application/x-amf</code></pre></div>
+<p>Burp به طور بومی از فرمت AMF پشتیبانی می کند. همانطور که در شکل 5-5 نشان داده شده است، هنگامی که درخواست یا پاسخ HTTP حاوی داده های سریال AMF را شناسایی می کند، محتوا را باز می کند و آن را به شکل درختی برای مشاهده و ویرایش ارائه می کند. هنگامی که آیتم های داده اولیه مربوطه را در ساختار تغییر دادید، Burp پیام را مجدداً سریال می کند و می توانید آن را به سرور یا مشتری ارسال کنید تا پردازش شود.</p>
+<p class="fig-caption"><strong>شکل 5-5: Burp Suite از فرمت AMF پشتیبانی می‌کند و به شما امکان می‌دهد داده‌های deserialized را مشاهده و ویرایش کنید.</strong></p>
+<blockquote class="md-quote"><p>سریال سازی Silverlight</p></blockquote>
+<p>برنامه های Silverlight می توانند از چارچوب راه دور Windows Communication Foundation (WCF) که در پلت فرم دات نت تعبیه شده است استفاده کنند. مؤلفه‌های مشتری Silverlight با استفاده از WCF معمولاً از فرمت دودویی دات‌نت مایکروسافت برای SOAP (NBFS) استفاده می‌کنند که می‌تواند از طریق هدر Content-Type زیر شناسایی شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Content-Type: application/soap+msbin1</code></pre></div>
+<p>افزونه‌ای برای Burp Proxy در دسترس است که به‌طور خودکار داده‌های NBFSencoded را قبل از نمایش در پنجره رهگیری Burp از حالت سریال خارج می‌کند. پس از مشاهده یا ویرایش داده‌های رمزگشایی شده، افزونه داده‌ها را قبل از ارسال به سرور یا کلاینت برای پردازش مجدداً رمزگذاری می‌کند.</p>
+<p>افزونه WCF SOAP باینری برای Burp توسط برایان هالیفیلد تولید شده است و برای دانلود در اینجا موجود است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.gdssecurity.com/l/b/2009/11/19/wcf-binary-soap-plug-in-for-burp/</code></pre></div>
+<h3 id="sec-12-2">موانع رهگیری ترافیک از برنامه های افزودنی مرورگر</h3>
+<p>اگر مرورگر خود را طوری تنظیم کرده‌اید که از یک پراکسی رهگیری استفاده کند، ممکن است متوجه شوید که درخواست‌های ارائه شده توسط اجزای برنامه افزودنی مرورگر توسط پروکسی شما رهگیری نمی‌شوند یا ناموفق هستند. این مشکل معمولاً به دلیل مشکلات مربوط به مدیریت مؤلفه با پراکسی های HTTP یا SSL (یا هر دو) است. معمولاً می‌توان آن را از طریق پیکربندی دقیق ابزارهای شما مدیریت کرد.</p>
+<p>اولین مشکل این است که ممکن است کامپوننت کلاینت پیکربندی پروکسی را که در تنظیمات مرورگر یا رایانه خود مشخص کرده اید رعایت نکند. این به این دلیل است که اجزا ممکن است درخواست‌های HTTP خود را خارج از APIهای ارائه شده توسط خود مرورگر یا چارچوب برنامه افزودنی صادر کنند. اگر این اتفاق می افتد، همچنان می توانید درخواست های مؤلفه را رهگیری کنید. برای دستیابی به رهگیری باید فایل میزبان کامپیوتر خود را تغییر دهید و پروکسی خود را برای پشتیبانی از پروکسی نامرئی و هدایت خودکار به میزبان مقصد صحیح پیکربندی کنید. برای جزئیات بیشتر در مورد نحوه انجام این کار به فصل 20 مراجعه کنید.</p>
+<p>مشکل دوم این است که مؤلفه مشتری ممکن است گواهی SSL ارائه شده توسط پروکسی رهگیری شما را نپذیرد. اگر پروکسی شما از یک گواهی عمومی خودامضا شده استفاده می‌کند، و شما مرورگر خود را طوری پیکربندی کرده‌اید که آن را بپذیرد، ممکن است جزء برنامه افزودنی مرورگر گواهی را رد کند. این ممکن است به این دلیل باشد که برنامه افزودنی مرورگر پیکربندی مرورگر را برای گواهینامه‌های موقتی قابل اعتماد انتخاب نمی‌کند، یا ممکن است به این دلیل باشد که خود مؤلفه از نظر برنامه‌ریزی نیاز به پذیرش گواهی‌های غیرقابل اعتماد دارد. در هر صورت، می‌توانید با پیکربندی پروکسی خود برای استفاده از گواهی CA اصلی، که برای امضای گواهینامه‌های معتبر هر میزبان برای هر سایتی که بازدید می‌کنید، و نصب گواهی CA در فروشگاه گواهی مطمئن رایانه‌تان، از این مشکل دور شوید. برای جزئیات بیشتر در مورد نحوه انجام این کار به فصل 20 مراجعه کنید.</p>
+<p>در برخی موارد نادر ممکن است متوجه شوید که اجزای سرویس گیرنده با استفاده از پروتکلی غیر از HTTP در حال ارتباط هستند، که به سادگی با استفاده از یک پروکسی رهگیری قابل مدیریت نیست. در این مواقع، همچنان ممکن است بتوانید با استفاده از یک sniffer شبکه یا یک ابزار قلاب عملکرد، ترافیک آسیب دیده را مشاهده و اصلاح کنید. یک مثال Echo Mirage است که می‌تواند به یک فرآیند تزریق کند و تماس‌ها را به سوکت‌های API رهگیری کند و به شما امکان می‌دهد داده‌ها را قبل از ارسال از طریق شبکه مشاهده و اصلاح کنید. Echo Mirage را می توان از آدرس زیر دانلود کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.bindshell.net/tools/echomirage</code></pre></div>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. مطمئن شوید که پروکسی شما به درستی تمام ترافیک مرورگر را رهگیری می کند</p></blockquote>
+<blockquote class="md-quote"><p>پسوند. در صورت لزوم، از یک sniffer برای شناسایی ترافیکی که نیست استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>به درستی پروکسی شدن</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر مؤلفه سرویس گیرنده از طرح سریال سازی استاندارد استفاده می کند، اطمینان حاصل کنید که</p></blockquote>
+<blockquote class="md-quote"><p>شما ابزار لازم برای باز کردن بسته بندی و اصلاح آن را دارید. اگر جزء</p></blockquote>
+<blockquote class="md-quote"><p>در حال استفاده از مکانیزم رمزگذاری یا رمزگذاری اختصاصی است، شما نیاز دارید</p></blockquote>
+<blockquote class="md-quote"><p>برای آزمایش کامل کامپوننت، آن را دیکامپایل یا اشکال زدایی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>3. بازبینی پاسخ‌هایی از سرور که منطق سمت کلاینت کلیدی را راه‌اندازی می‌کنند. اغلب،</p></blockquote>
+<blockquote class="md-quote"><p>رهگیری به موقع و اصلاح پاسخ سرور ممکن است به شما اجازه دهد</p></blockquote>
+<blockquote class="md-quote"><p>برای "باز کردن" رابط کاربری گرافیکی مشتری، که آشکار کردن و سپس اجرای آن را آسان می کند</p></blockquote>
+<blockquote class="md-quote"><p>اقدامات ممتاز پیچیده یا چند مرحله ای</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر برنامه هر منطق یا رویداد مهمی را انجام دهد که کلاینت</p></blockquote>
+<blockquote class="md-quote"><p>نباید به ponent برای اجرا (مانند کشیدن کارت یا چرخیدن) اعتماد کرد</p></blockquote>
+<blockquote class="md-quote"><p>تاس در یک برنامه قمار)، به دنبال هر گونه همبستگی بین اجرا باشید.</p></blockquote>
+<blockquote class="md-quote"><p>منطق انتقادی و ارتباط با سرور. اگر مشتری انجام دهد</p></blockquote>
+<blockquote class="md-quote"><p>عدم برقراری ارتباط با سرور برای تعیین نتیجه رویداد،</p></blockquote>
+<blockquote class="md-quote"><p>برنامه قطعا آسیب پذیر است.</p></blockquote>
+<h2 id="sec-13">دیکامپایل پسوندهای مرورگر</h2>
+<p>تا حد زیادی کامل‌ترین روش برای حمله به مؤلفه افزونه مرورگر، دیکامپایل کردن شی، انجام بازبینی کامل کد منبع، و در صورت لزوم تغییر کد برای تغییر رفتار شی و کامپایل مجدد آن است. همانطور که قبلاً بحث شد، پسوندهای مرورگر در بایت کد کامپایل می شوند. بایت کد یک نمایش باینری مستقل از پلتفرم سطح بالا است که می تواند توسط مفسر مربوطه (مانند ماشین مجازی جاوا یا فلش پلیر) اجرا شود و هر فناوری افزونه مرورگر از قالب بایت کد خاص خود استفاده می کند. در نتیجه، برنامه می تواند بر روی هر پلتفرمی که خود مفسر بتواند روی آن اجرا شود اجرا شود.</p>
+<p>ماهیت سطح بالای نمایش بایت به این معنی است که از نظر تئوری همیشه امکان کامپایل کردن بایت کد به چیزی شبیه کد منبع اصلی وجود دارد. با این حال، تکنیک‌های دفاعی مختلفی را می‌توان به کار برد تا باعث از کار افتادن دیکامپایلر یا خروجی کد دیکامپایل‌شده‌ای شود که پیگیری و تفسیر آن بسیار دشوار است.</p>
+<p>با توجه به این دفاع مبهم، کامپایل کردن بایت کد به طور معمول مسیر ترجیحی برای درک و حمله به اجزای افزونه مرورگر است. این به شما امکان می دهد منطق تجاری را بررسی کنید، عملکرد کامل برنامه سمت مشتری را ارزیابی کنید و رفتار آن را به روش های هدفمند اصلاح کنید.</p>
+<h3 id="sec-13-1">دانلود بایت کد</h3>
+<p>اولین قدم این است که بایت کد اجرایی را دانلود کنید تا بتوانید روی آن کار کنید. به طور کلی، بایت کد در یک فایل واحد از یک URL مشخص شده در کد منبع HTML برای صفحات برنامه‌ای که برنامه افزودنی مرورگر را اجرا می‌کنند، بارگذاری می‌شود. اپلت‌های جاوا معمولاً با استفاده از تگ &lt;applet&gt; بارگذاری می‌شوند و سایر اجزاء معمولاً با استفاده از تگ &lt;object&gt; بارگذاری می‌شوند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;applet code=”CheckQuantity.class” codebase=”/scripts”
+id=”CheckQuantityApplet”&gt;
+&lt;/applet&gt;</code></pre></div>
+<p>در برخی موارد، URL که بایت کد را بارگیری می کند ممکن است بلافاصله آشکار نباشد، زیرا ممکن است مولفه با استفاده از اسکریپت های بسته بندی مختلف ارائه شده توسط چارچوب های مختلف برنامه افزودنی مرورگر بارگیری شود. راه دیگر برای شناسایی URL برای بایت کد این است که پس از بارگیری افزونه مرورگر، در تاریخچه پروکسی خود جستجو کنید. اگر این رویکرد را در پیش بگیرید، باید از دو مانع بالقوه آگاه باشید:</p>
+<ul><li><span class="li-text">برخی از ابزارهای پراکسی فیلترهایی را در تاریخچه پروکسی اعمال می‌کنند تا مواردی مانند تصاویر و فایل‌های صفحه سبک را که معمولاً کمتر به آنها علاقه‌مند هستید، از دید پنهان کنند. اگر نمی‌توانید درخواستی برای بایت کد پسوند مرورگر پیدا کنید، باید فیلتر نمایش تاریخچه پروکسی را طوری تغییر دهید که همه موارد قابل مشاهده باشند.</span></li><li><span class="li-text">مرورگرها معمولاً بایت کد دانلود شده برای اجزای برنامه افزودنی را با شدت بیشتری نسبت به سایر منابع ثابت مانند تصاویر ذخیره می کنند. اگر مرورگر شما قبلاً بایت کد را برای یک مؤلفه بارگذاری کرده است، حتی انجام یک بازخوانی کامل برای صفحه ای که از مؤلفه استفاده می کند ممکن است باعث نشود که مرورگر دوباره مؤلفه را درخواست کند. در این صورت، ممکن است لازم باشد کش مرورگر خود را به طور کامل پاک کنید، هر نمونه از مرورگر را خاموش کنید، و سپس یک جلسه مرورگر جدید را شروع کنید تا مرورگر خود را مجبور کنید دوباره بایت کد را درخواست کند.</span></li></ul>
+<p>وقتی URL را برای بایت کد افزونه مرورگر شناسایی کردید، معمولاً می‌توانید این URL را در نوار آدرس مرورگر خود جای‌گذاری کنید. سپس مرورگر شما از شما می خواهد که فایل بایت کد را در سیستم فایل محلی خود ذخیره کنید.</p>
+<blockquote class="md-quote"><p>T I P اگر درخواست بایت کد را در Burp Proxy خود شناسایی کرده اید</p></blockquote>
+<blockquote class="md-quote"><p>تاریخچه، و پاسخ سرور حاوی بایت کد کامل (و نه یک ref-</p></blockquote>
+<blockquote class="md-quote"><p>در یک کپی ذخیره شده قبلی)، می توانید بایت کد را مستقیماً در فایل ذخیره کنید</p></blockquote>
+<blockquote class="md-quote"><p>از درون Burp مطمئن ترین راه برای انجام این کار، انتخاب تب Headers است</p></blockquote>
+<blockquote class="md-quote"><p>در نمایشگر پاسخ، روی قسمت پایینی حاوی پاسخ راست کلیک کنید</p></blockquote>
+<blockquote class="md-quote"><p>بدنه، و Copy to File را از منوی زمینه انتخاب کنید.</p></blockquote>
+<h3 id="sec-13-2">دیکامپایل بایت کد</h3>
+<p>بایت کد معمولاً در یک بسته تک فایلی توزیع می شود، که ممکن است نیاز به بازگشایی شود تا فایل های بایت کد جداگانه برای دیکامپایل کردن در کد منبع به دست آید.</p>
+<p>اپلت‌های جاوا معمولاً به‌عنوان فایل‌های jar (بایگانی جاوا) و اشیاء Silverlight به عنوان فایل‌های xap. بسته‌بندی می‌شوند. هر دوی این نوع فایل‌ها از فرمت آرشیو فشرده استفاده می‌کنند، بنابراین می‌توانید با تغییر نام فایل‌ها با پسوند zip و سپس با استفاده از هر zip reader، آن‌ها را در فایل‌های جداگانه‌ای که در آنها وجود دارد، باز کنید. بایت کد جاوا در فایل های .class و بایت کد Silverlight در فایل های .dll موجود است. پس از باز کردن بسته فایل مربوطه، باید این فایل ها را دیکامپایل کنید تا کد منبع را بدست آورید.</p>
+<p>اشیاء فلش به صورت فایل های .swf بسته بندی می شوند و قبل از استفاده از دیکامپایلر نیازی به باز کردن بسته بندی ندارند.</p>
+<p>برای انجام کامپایل کردن واقعی بایت کد، باید از برخی ابزارهای خاص استفاده کنید، بسته به نوع فناوری افزونه مرورگر مورد استفاده، همانطور که در بخش های زیر توضیح داده شده است.</p>
+<blockquote class="md-quote"><p>ابزارهای جاوا</p></blockquote>
+<p>بایت کد جاوا را می توان با استفاده از ابزاری به نام Jad (دکامپایلر جاوا) به کد منبع جاوا دکامپایل کرد که از طریق:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.varaneckas.com/jad</code></pre></div>
+<blockquote class="md-quote"><p>فلش تولز</p></blockquote>
+<p>بایت کد فلش را می توان در کد منبع اکشن اسکریپت دکامپایل کرد. یک رویکرد جایگزین، که اغلب مؤثرتر است، جدا کردن بایت کد به شکلی قابل خواندن برای انسان است، بدون اینکه در واقع به طور کامل آن را به کد منبع تجزیه کنید.</p>
+<p>برای دیکامپایل و جداسازی فلش، می توانید از ابزارهای زیر استفاده کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• Flasm — www.nowrap.de/flasm
+• Flare — www.nowrap.de/flare</code></pre></div>
+<ul><li><span class="li-text">SWFScan — www.hp.com/go/swfscan (این برای Actionscript 2 و 3 کار می کند)</span></li></ul>
+<blockquote class="md-quote"><p>ابزار Silverlight</p></blockquote>
+<p>بایت کد سیلورلایت را می توان با استفاده از ابزاری به نام .NET Reflector که از زیر در دسترس است به کد منبع تبدیل کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.red-gate.com/products/dotnet-development/reflector/</code></pre></div>
+<h3 id="sec-13-3">کار بر روی کد منبع</h3>
+<p>با به دست آوردن کد منبع برای مؤلفه یا چیزی شبیه به آن، می توانید رویکردهای مختلفی را برای حمله به آن در پیش بگیرید. اولین گام به طور کلی این است که کد منبع را بررسی کنید تا بفهمید این مؤلفه چگونه کار می کند و چه عملکردی دارد یا چه ارجاعی دارد. در اینجا مواردی وجود دارد که باید به دنبال آنها باشید:</p>
+<ul><li><span class="li-text">اعتبار سنجی ورودی یا دیگر منطق و رویدادهای مرتبط با امنیت که در سمت مشتری رخ می دهد</span></li><li><span class="li-text">روال های مبهم سازی یا رمزگذاری برای بسته بندی داده های ارائه شده توسط کاربر قبل از ارسال به سرور استفاده می شود.</span></li><li><span class="li-text">عملکرد سمت کلاینت «پنهان» که در رابط کاربری شما قابل مشاهده نیست اما ممکن است بتوانید با تغییر مؤلفه قفل آن را باز کنید</span></li><li><span class="li-text">ارجاعاتی به عملکرد سمت سرور که قبلاً از طریق نقشه برداری برنامه خود شناسایی نکرده اید</span></li></ul>
+<p>اغلب، مرور کد منبع، عملکردهای جالبی را در مؤلفه ای آشکار می کند که می خواهید آن ها را تغییر دهید یا دستکاری کنید تا آسیب پذیری های امنیتی بالقوه شناسایی شوند. این ممکن است شامل حذف اعتبار ورودی سمت سرویس گیرنده، ارسال داده های غیر استاندارد به سرور، دستکاری وضعیت یا رویدادهای سمت سرویس گیرنده، یا فراخوانی مستقیم عملکردهایی باشد که در مولفه وجود دارد.</p>
+<p>می‌توانید رفتار مؤلفه را به روش‌های مختلفی تغییر دهید، همانطور که در بخش‌های زیر توضیح داده شده است.</p>
+<blockquote class="md-quote"><p>کامپایل مجدد و اجرا در مرورگر</p></blockquote>
+<p>می توانید کد منبع دیکامپایل شده را تغییر دهید تا رفتار مؤلفه را تغییر دهید، آن را مجدداً به کد بایت کامپایل کنید و مؤلفه اصلاح شده را در مرورگر خود اجرا کنید. این رویکرد اغلب زمانی ترجیح داده می شود که شما نیاز به دستکاری رویدادهای کلیدی سمت مشتری، مانند انداختن تاس در یک برنامه بازی دارید.</p>
+<p>برای انجام کامپایل مجدد، باید از ابزارهای توسعه دهنده ای استفاده کنید که با فناوری مورد استفاده شما مرتبط هستند:</p>
+<ul><li><span class="li-text">برای جاوا، از برنامه javac در JDK برای کامپایل مجدد کد منبع اصلاح شده خود استفاده کنید.</span></li><li><span class="li-text">برای Flash، می‌توانید از flasm برای جمع‌آوری مجدد بایت کد اصلاح شده خود یا یکی از استودیوهای توسعه فلش از Adobe برای کامپایل مجدد کد منبع ActionScript اصلاح شده استفاده کنید.</span></li><li><span class="li-text">برای Silverlight، از ویژوال استودیو برای کامپایل مجدد کد منبع اصلاح شده خود استفاده کنید.</span></li></ul>
+<p>پس از کامپایل مجدد کد منبع خود در یک یا چند فایل بایت کد، ممکن است لازم باشد در صورت نیاز برای فناوری مورد استفاده، فایل قابل توزیع را دوباره بسته بندی کنید. برای جاوا و سیلورلایت، فایل های بایت کد اصلاح شده را در بایگانی بسته بندی نشده خود جایگزین کنید، با استفاده از یک ابزار zip دوباره بسته بندی کنید و سپس پسوند را به jar. یا xap. در صورت لزوم تغییر دهید.</p>
+<p>مرحله آخر این است که مؤلفه اصلاح شده خود را در مرورگر خود بارگذاری کنید تا تغییرات شما در برنامه ای که در حال آزمایش آن هستید اعمال شود. شما می توانید به روش های مختلف به این هدف برسید:</p>
+<ul><li><span class="li-text">اگر بتوانید فایل فیزیکی را در حافظه نهان روی دیسک مرورگر خود پیدا کنید که حاوی فایل اجرایی اصلی است، می توانید آن را با نسخه اصلاح شده خود جایگزین کنید و مرورگر خود را مجددا راه اندازی کنید. اگر مرورگر شما از یک فایل جداگانه برای هر منبع ذخیره شده استفاده نکند یا اگر کش کردن اجزای افزونه مرورگر فقط در حافظه اجرا شود، ممکن است این رویکرد دشوار باشد.</span></li><li><span class="li-text">با استفاده از پروکسی رهگیری خود، می‌توانید کد منبع صفحه‌ای را که مؤلفه را بارگیری می‌کند، تغییر دهید و URL دیگری را مشخص کنید، که به سیستم فایل محلی یا سرور وب که کنترل می‌کنید اشاره می‌کند. این رویکرد معمولاً دشوار است زیرا تغییر دامنه ای که مؤلفه از آن بارگیری می شود ممکن است خط مشی مبدا مرورگر را نقض کند و ممکن است نیاز به پیکربندی مجدد مرورگر یا روش های دیگر برای تضعیف این خط مشی داشته باشد.</span></li><li><span class="li-text">می‌توانید مرورگر خود را وادار کنید که مؤلفه را از سرور اصلی بارگیری مجدد کند (همانطور که در بخش قبلی «دانلود بایت کد» توضیح داده شد)، از پروکسی خود برای رهگیری پاسخ حاوی فایل اجرایی استفاده کنید و متن پیام را با نسخه اصلاح شده خود جایگزین کنید. در Burp Proxy می توانید از گزینه Paste from File menu context برای رسیدن به این هدف استفاده کنید. این رویکرد معمولاً ساده‌ترین و کمترین احتمال بروز مشکلاتی است که قبلاً توضیح داده شد.</span></li></ul>
+<blockquote class="md-quote"><p>کامپایل مجدد و اجرای خارج از مرورگر</p></blockquote>
+<p>در برخی موارد، نیازی به تغییر رفتار جزء در حین اجرا نیست. به عنوان مثال، برخی از اجزای برنامه افزودنی مرورگر ورودی های ارائه شده توسط کاربر را تأیید می کنند و سپس نتیجه را قبل از ارسال به سرور مبهم یا رمزگذاری می کنند. در این شرایط، ممکن است بتوانید کامپوننت را تغییر دهید تا مبهم سازی یا رمزگذاری مورد نیاز را در ورودی نامعتبر دلخواه انجام دهید و به سادگی نتیجه را به صورت محلی خارج کنید. سپس می‌توانید از پروکسی خود برای رهگیری درخواست مربوطه استفاده کنید، زمانی که مؤلفه اصلی ورودی تأیید شده را ارسال می‌کند، و می‌توانید آن را با مقداری که توسط مؤلفه اصلاح‌شده شما خروجی داده شده است، جایگزین کنید.</p>
+<p>برای انجام این حمله، باید فایل اجرایی اصلی را که برای اجرا در پسوند مرورگر مربوطه طراحی شده است، به یک برنامه مستقل که می تواند در خط فرمان اجرا شود، تغییر دهید. نحوه انجام این کار به زبان برنامه نویسی مورد استفاده بستگی دارد. به عنوان مثال، در جاوا شما به سادگی نیاز به پیاده سازی یک متد اصلی دارید. بخش «ابپلت‌های جاوا: یک مثال کارآمد» مثالی از نحوه انجام این کار ارائه می‌دهد.</p>
+<blockquote class="md-quote"><p>دستکاری کامپوننت اصلی با استفاده از جاوا اسکریپت</p></blockquote>
+<p>در برخی موارد، نیازی به تغییر بایت کد جزء نیست. در عوض، ممکن است بتوانید با اصلاح جاوا اسکریپت در صفحه HTML که با مؤلفه تعامل دارد، به اهداف خود برسید.</p>
+<p>پس از بررسی کد منبع مؤلفه، می‌توانید تمام روش‌های عمومی آن را که می‌توان مستقیماً از جاوا اسکریپت فراخوانی کرد، و روشی که در آن پارامترهای آن متدها مدیریت می‌شوند، شناسایی کنید. اغلب، روش‌های بیشتری نسبت به زمانی که از داخل صفحات برنامه فراخوانی شده‌اند در دسترس هستند، و همچنین ممکن است اطلاعات بیشتری در مورد هدف و نحوه عملکرد پارامترهای این روش‌ها پیدا کنید.</p>
+<p>به عنوان مثال، یک جزء ممکن است روشی را نشان دهد که می تواند برای فعال یا غیرفعال کردن بخش هایی از رابط کاربری قابل مشاهده استفاده شود. با استفاده از پروکسی رهگیری خود، ممکن است بتوانید صفحه HTML را که مؤلفه را بارگیری می کند ویرایش کنید و برخی جاوا اسکریپت را تغییر دهید یا اضافه کنید تا قفل قسمت هایی از رابط پنهان را باز کنید.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. از تکنیک های توضیح داده شده برای دانلود بایت کد کامپوننت استفاده کنید.</p></blockquote>
+<blockquote class="md-quote"><p>آن را باز کرده و به کد منبع تبدیل کنید.</p></blockquote>
+<blockquote class="md-quote"><p>2. کد منبع مربوطه را مرور کنید تا بفهمید پردازش در حال انجام است</p></blockquote>
+<blockquote class="md-quote"><p>انجام شد.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر کامپوننت حاوی هر روش عمومی باشد که بتوان آن را دستکاری کرد</p></blockquote>
+<blockquote class="md-quote"><p>به هدف خود برسید، یک پاسخ HTML را که با آن تعامل دارد، قطع کنید</p></blockquote>
+<blockquote class="md-quote"><p>جزء، و مقداری جاوا اسکریپت برای فراخوانی متدهای مناسب اضافه کنید</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از ورودی شما</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر نه، کد منبع مؤلفه را برای دستیابی به هدف خود تغییر دهید، و</p></blockquote>
+<blockquote class="md-quote"><p>سپس آن را مجدداً کامپایل کرده و آن را در مرورگر خود یا به صورت مستقل اجرا کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر مؤلفه برای ارسال داده های مبهم یا رمزگذاری شده استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>سرور، از نسخه اصلاح شده مؤلفه خود برای ارسال موارد مختلف استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>رشته های حمله به طور مناسبی مبهم به سرور برای بررسی آسیب پذیری</p></blockquote>
+<blockquote class="md-quote"><p>پیوندها، همانطور که برای هر پارامتر دیگری انجام می دهید.</p></blockquote>
+<h3 id="sec-13-4">مقابله با مبهم سازی بایت کد</h3>
+<p>به دلیل سهولت بازیابی بایت کد برای بازیابی منبع آن، تکنیک های مختلفی برای مبهم کردن خود بایت کد توسعه داده شده است. استفاده از این تکنیک‌ها منجر به بایت کدهایی می‌شود که کامپایل کردن آن سخت‌تر است یا تبدیل به کد منبع گمراه‌کننده یا نامعتبر می‌شود که ممکن است درک آن بسیار دشوار باشد و بدون تلاش قابل توجه کامپایل مجدد غیرممکن باشد. به عنوان مثال، منبع جاوا مبهم زیر را در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">package myapp.interface;
+import myapp.class.public;
+import myapp.throw.throw;
+import if.if.if.if.else;
+import java.awt.event.KeyEvent;
+public class double extends public implements strict
+{
+public double(j j1)
+{
+_mthif();
+_fldif = j1;
+}
+private void _mthif(ActionEvent actionevent)
+{
+_mthif(((KeyEvent) (null)));
+switch(_fldif._mthnew()._fldif)
+{
+case 0:
+_fldfloat.setEnabled(false);
+_fldboolean.setEnabled(false);
+_fldinstanceof.setEnabled(false);
+_fldint.setEnabled(false);
+break;
+...</code></pre></div>
+<p>تکنیک های مبهم سازی که معمولاً مورد استفاده قرار می گیرند به شرح زیر است:</p>
+<ul><li><span class="li-text">نام های معنی دار کلاس، متد و متغیرهای عضو با عبارات بی معنی مانند a، b و c جایگزین می شوند. این کار خواننده کدهای دیکامپایل شده را مجبور می کند تا با مطالعه نحوه استفاده از آن، هدف هر مورد را شناسایی کند. این می تواند ردیابی موارد مختلف را در حین ردیابی آنها از طریق کد منبع دشوار کند.</span></li><li><span class="li-text">در ادامه، برخی مبهم‌کننده‌ها نام آیتم‌ها را با کلمات کلیدی رزرو شده برای زبان، مانند new و int جایگزین می‌کنند. اگرچه این از نظر فنی بایت کد را غیرقانونی می کند، اکثر ماشین های مجازی (VM) کد غیرقانونی را تحمل می کنند و به طور معمول اجرا می شود. با این حال، حتی اگر یک دیکامپایلر بتواند بایت کد غیرقانونی را مدیریت کند، کد منبع حاصل حتی کمتر از آنچه که توضیح داده شد قابل خواندن است. مهمتر از آن، منبع را نمی توان بدون بازنگری گسترده برای تغییر نام مداوم مواردی که نام غیرقانونی دارند، دوباره کامپایل کرد.</span></li><li><span class="li-text">بسیاری از مبهم‌کننده‌ها اشکال‌زدایی و متا اطلاعات غیرضروری را از بایت کد حذف می‌کنند، از جمله نام فایل منبع و شماره خطوط (که باعث می‌شود ردپای پشته اطلاعات کمتری داشته باشد)، نام متغیرهای محلی (که اشکال‌زدایی را خنثی می‌کند) و اطلاعات کلاس داخلی (که بازتاب را به درستی کار نمی‌کند).</span></li><li><span class="li-text">ممکن است کد اضافی اضافه شود که انواع مختلفی از داده‌ها را به روش‌های مهمی ایجاد و دستکاری می‌کند، اما از داده‌های واقعی که واقعاً توسط عملکرد برنامه استفاده می‌شود، مستقل است.</span></li><li><span class="li-text">مسیر اجرا از طریق کد را می توان با استفاده از دستورالعمل های پرش به روش های پیچیده تغییر داد، به طوری که تشخیص توالی منطقی اجرا هنگام خواندن از طریق منبع دیکامپایل شده دشوار است.</span></li><li><span class="li-text">ساختارهای برنامه نویسی غیرقانونی ممکن است معرفی شوند، مانند دستورات غیرقابل دسترسی و مسیرهای کد با دستورات بازگشتی از دست رفته. اکثر ماشین های مجازی این پدیده ها را در بایت کد تحمل می کنند، اما منبع دیکامپایل شده بدون اصلاح کد غیرقانونی قابل کامپایل مجدد نیست.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>تاکتیک های موثر برای مقابله با مبهم سازی بایت کد به فناوری بستگی دارد</p></blockquote>
+<blockquote class="md-quote"><p>نکات استفاده شده و هدفی که منبع را برای آن تجزیه و تحلیل می کنید. اینجا هستند</p></blockquote>
+<blockquote class="md-quote"><p>چند پیشنهاد:</p></blockquote>
+<blockquote class="md-quote"><p>1. می‌توانید یک مؤلفه را برای روش‌های عمومی بررسی کنید بدون اینکه به طور کامل زیر</p></blockquote>
+<blockquote class="md-quote"><p>ایستاده منبع باید مشخص باشد که از چه روش هایی می توان استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>از جاوا اسکریپت، و امضای آن‌ها که به شما امکان می‌دهد آن را آزمایش کنید</p></blockquote>
+<blockquote class="md-quote"><p>رفتار روش ها با عبور در ورودی های مختلف</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر نام متغیرهای کلاس، متد و عضو با آنها جایگزین شده باشد</p></blockquote>
+<blockquote class="md-quote"><p>عبارات بی معنی (اما نه کلمات خاصی که توسط طرفدار رزرو شده است</p></blockquote>
+<blockquote class="md-quote"><p>زبان گرامر)، می توانید از عملکرد refactoring داخلی استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>بسیاری از IDE ها برای کمک به درک کد. با مطالعه نحوه اقلام</p></blockquote>
+<blockquote class="md-quote"><p>استفاده می شود، می توانید شروع به اختصاص نام های معنی دار به آنها کنید. اگر از</p></blockquote>
+<blockquote class="md-quote"><p>تغییر نام ابزار در IDE، کار زیادی برای شما انجام می دهد و آیتم را ردیابی می کند</p></blockquote>
+<blockquote class="md-quote"><p>استفاده از پایگاه کد و تغییر نام آن در همه جا.</p></blockquote>
+<blockquote class="md-quote"><p>3. در واقع می توانید با اجرای بایت مبهم، بسیاری از مبهم سازی ها را خنثی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>برای بار دوم از طریق یک مبهم کد کنید و گزینه های مناسب را انتخاب کنید.</p></blockquote>
+<blockquote class="md-quote"><p>یک مبهم کننده مفید برای جاوا Jode است. می تواند مسیرهای کد اضافی را حذف کند</p></blockquote>
+<blockquote class="md-quote"><p>توسط مبهم دیگری اضافه شده و فرآیند درک را تسهیل می کند</p></blockquote>
+<blockquote class="md-quote"><p>نام های مبهم با اختصاص نام های منحصر به فرد جهانی به اقلام.</p></blockquote>
+<h3 id="sec-13-5">اپلت های جاوا: یک مثال کارآمد</h3>
+<p>اکنون با مشاهده یک برنامه خرید که اعتبار سنجی ورودی را در یک اپلت جاوا انجام می دهد، مثال کوتاهی از دیکامپایل پسوندهای مرورگر را در نظر خواهیم گرفت.</p>
+<p>در این مثال، فرمی که مقدار سفارش درخواستی کاربر را ارسال می‌کند به شکل زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form method=”post” action=”Shop.aspx?prod=2” onsubmit=”return
+validateForm(this)”&gt;
+&lt;input type=”hidden” name=”obfpad”
+value=”klGSB8X9x0WFv9KGqilePdqaxHIsU5RnojwPdBRgZuiXSB3TgkupaFigj
+UQm8CIP5HJxpidrPOuQPw63ogZ2vbyiOevPrkxFiuUxA8Gn30o1ep2Lax6IyuyEU
+D9SmG7c”&gt;
+&lt;script&gt;
+function validateForm(theForm)
+{
+var obfquantity =
+document.CheckQuantityApplet.doCheck(
+theForm.quantity.value, theForm.obfpad.value);
+if (obfquantity == undefined)
+{
+alert(‘Please enter a valid quantity.’);
+return false;
+}
+theForm.quantity.value = obfquantity;
+return true;
+}
+&lt;/script&gt;
+&lt;applet code=”CheckQuantity.class” codebase=”/scripts” width=”0”
+height=”0”
+id=”CheckQuantityApplet”&gt;&lt;/applet&gt;
+Product: Samsung Multiverse &lt;br/&gt;
+Price: 399 &lt;br/&gt;
+Quantity: &lt;input type=”text” name=”quantity”&gt; (Maximum quantity is 50)
+&lt;br/&gt;
+&lt;input type=”submit” value=”Buy”&gt;
+&lt;/form&gt;</code></pre></div>
+<p>هنگامی که فرم با مقدار 2 ارسال می شود، درخواست زیر ارائه می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST /shop/154/Shop.aspx?prod=2 HTTP/1.1
+Host: mdsec.net
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 77
+obfpad=klGSB8X9x0WFv9KGqilePdqaxHIsU5RnojwPdBRgZuiXSB3TgkupaFigjUQm8CIP5
+HJxpidrPOuQ
+Pw63ogZ2vbyiOevPrkxFiuUxA8Gn30o1ep2Lax6IyuyEUD9SmG7c&amp;quantity=4b282c510f
+776a405f465
+877090058575f445b536545401e4268475e105b2d15055c5d5204161000</code></pre></div>
+<p>همانطور که از کد HTML می بینید، زمانی که فرم ارسال می شود، اسکریپت اعتبارسنجی مقدار ارائه شده کاربر و مقدار پارامتر obfpad را به یک اپلت جاوا به نام CheckQuantity ارسال می کند. اپلت ظاهراً اعتبار ورودی لازم را انجام می دهد و نسخه مبهم کمیت را به اسکریپت برمی گرداند که سپس به سرور ارسال می شود.</p>
+<p>از آنجایی که برنامه سمت سرور سفارش ما را برای دو واحد تأیید می کند، واضح است که پارامتر کمیت به نوعی حاوی مقدار درخواستی ما است. با این حال، اگر بخواهیم این پارامتر را بدون اطلاع از الگوریتم مبهم سازی تغییر دهیم، حمله شکست می خورد، احتمالاً به این دلیل که سرور نتواند مقدار مبهم ما را به درستی باز کند.</p>
+<p>در این شرایط، ما می‌توانیم از روشی که قبلاً توضیح داده شده است برای دیکامپایل کردن اپلت جاوا و درک نحوه عملکرد آن استفاده کنیم. ابتدا باید بایت کد اپلت را از URL مشخص شده در تگ اپلت صفحه HTML دانلود کنیم:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/scripts/CheckQuantity.class</code></pre></div>
+<p>از آنجایی که فایل اجرایی به صورت فایل jar بسته بندی نمی شود، نیازی به باز کردن آن نیست و می توانیم Jad را مستقیماً روی فایل .class دانلود شده اجرا کنیم:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\tmp&gt;jad CheckQuantity.class
+Parsing CheckQuantity.class...The class file version is 50.0 (only 45.3,
+46.0 and 47.0 are supported)
+Generating CheckQuantity.jad
+Couldn’t fully decompile method doCheck
+Couldn’t resolve all exception handlers in method doCheck</code></pre></div>
+<p>Jad کد منبع دیکامپایل شده را به صورت فایل jad. خروجی می دهد که می توانیم آن را در هر ویرایشگر متنی مشاهده کنیم:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">// Decompiled by Jad v1.5.8f. Copyright 2001 Pavel Kouznetsov.
+// Jad home page: http://www.kpdus.com/jad.html
+// Decompiler options: packimports(3)
+// Source File Name: CheckQuantity.java
+import java.applet.Applet;
+public class CheckQuantity extends Applet
+{
+public CheckQuantity()
+{
+}
+public String doCheck(String s, String s1)
+{
+int i = 0;
+i = Integer.parseInt(s);
+if(i &lt;= 0 || i &gt; 50)
+return null;
+break MISSING_BLOCK_LABEL_26;
+Exception exception;
+exception;
+return null;
+String s2 = (new StringBuilder()).append(“rand=”).append
+(Math.random()).append(“&amp;q=”).append(Integer.toString(i)).append
+(“&amp;checked=true”).toString();
+StringBuilder stringbuilder = new StringBuilder();
+for(int j = 0; j &lt; s2.length(); j++)
+{
+String s3 = (new StringBuilder()).append(‘0’).append
+(Integer.toHexString((byte)s1.charAt((j * 19 + 7) % s1.length()) ^
+s2.charAt(j))).toString();
+int k = s3.length();
+if(k &gt; 2)
+s3 = s3.substring(k - 2, k);
+stringbuilder.append(s3);
+}
+return stringbuilder.toString();
+}
+}</code></pre></div>
+<p>همانطور که از منبع دیکامپایل شده می بینید، Jad کار معقولی در دیکامپایل انجام داده است و کد منبع برای اپلت ساده است. هنگامی که متد doCheck با پارامترهای کمیت ارائه شده توسط کاربر و پارامترهای obfpad ارائه شده توسط برنامه فراخوانی می شود، اپلت ابتدا تأیید می کند که کمیت یک عدد معتبر است و بین 1 تا 50 است. در این صورت، یک رشته از جفت های نام/مقدار با استفاده از قالب querystring URL ایجاد می کند که شامل کمیت تایید شده است. در نهایت، با انجام عملیات XOR در برابر کاراکترها با رشته obfpad که برنامه ارائه کرده است، این رشته را مبهم می کند. این یک روش نسبتاً آسان و متداول برای افزودن مقداری مبهم سازی سطحی به داده ها برای جلوگیری از دستکاری بی اهمیت است.</p>
+<p>ما روش‌های مختلفی را شرح داده‌ایم که می‌توانید هنگام جداسازی و تجزیه و تحلیل کد منبع برای یک جزء برنامه افزودنی مرورگر اتخاذ کنید. در این مورد، ساده ترین راه برای براندازی اپلت به شرح زیر است:</p>
+<ol><li><span class="li-text">روش doCheck را تغییر دهید تا اعتبار ورودی حذف شود، و به شما امکان می دهد یک رشته دلخواه را به عنوان مقدار خود ارائه دهید.</span></li><li><span class="li-text">یک متد اصلی اضافه کنید که به شما امکان می دهد جزء اصلاح شده را از خط فرمان اجرا کنید. این روش به سادگی متد doCheck اصلاح شده را فراخوانی می کند و نتیجه مبهم را در کنسول چاپ می کند.</span></li></ol>
+<p>وقتی این تغییرات را انجام دادید، کد منبع اصلاح شده به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">public class CheckQuantity
+{
+public static void main(String[] a)
+{
+System.out.println(doCheck(“999”,
+“klGSB8X9x0WFv9KGqilePdqaxHIsU5RnojwPdBRgZuiXSB3TgkupaFigjUQm8CIP5HJxpi
+drPOuQPw63ogZ2vbyiOevPrkxFiuUxA8Gn30o1ep2Lax6IyuyEUD9 SmG7c”));
+}
+public static String doCheck(String s, String s1)
+{
+String s2 = (new StringBuilder()).append(“rand=”).append
+(Math.random()).append(“&amp;q=”).append(s).append
+(“&amp;checked=true”).toString();
+StringBuilder stringbuilder = new StringBuilder();
+for(int j = 0; j &lt; s2.length(); j++)
+{
+String s3 = (new StringBuilder()).append(‘0’).append
+(Integer.toHexString((byte)s1.charAt((j * 19 + 7) % s1.length()) ^
+s2.charAt(j))).toString();
+int k = s3.length();
+if(k &gt; 2)
+s3 = s3.substring(k - 2, k);
+stringbuilder.append(s3);
+}
+return stringbuilder.toString();
+}
+}</code></pre></div>
+<p>این نسخه از مؤلفه اصلاح‌شده یک رشته مبهم معتبر برای مقدار دلخواه 999 ارائه می‌کند. توجه داشته باشید که می‌توانید از ورودی غیرعددی در اینجا استفاده کنید، که به شما امکان می‌دهد برنامه را برای انواع مختلفی از آسیب‌پذیری‌های مبتنی بر ورودی بررسی کنید.</p>
+<blockquote class="md-quote"><p>T I P برنامه Jad کد منبع دیکامپایل شده خود را با .jad exten- ذخیره می کند.</p></blockquote>
+<blockquote class="md-quote"><p>sion با این حال، اگر می خواهید کد منبع را تغییر دهید و دوباره کامپایل کنید، نیاز دارید</p></blockquote>
+<blockquote class="md-quote"><p>برای تغییر نام هر فایل منبع با پسوند java.</p></blockquote>
+<p>تنها چیزی که باقی می ماند این است که کد منبع را با استفاده از کامپایلر javac که با Java SDK ارائه می شود دوباره کامپایل کنید و سپس جزء را از خط فرمان اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\tmp&gt;javac CheckQuantity.java
+C:\tmp&gt;java CheckQuantity
+4b282c510f776a455d425a7808015c555f42585460464d1e42684c414a152b1e0b5a520a
+145911171609</code></pre></div>
+<p>مؤلفه اصلاح شده ما اکنون مبهم سازی لازم را روی مقدار دلخواه ما 999 انجام داده است. برای تحویل حمله به سرور، فقط باید فرم سفارش را به روش عادی با استفاده از ورودی معتبر ارسال کنیم، درخواست حاصل را با استفاده از پروکسی خود رهگیری کنیم و مقدار مبهم را با مقدار ارائه شده توسط مؤلفه اصلاح شده جایگزین کنیم. توجه داشته باشید که اگر برنامه هر بار که فرم سفارش بارگیری می‌شود، یک پد مبهم جدید صادر می‌کند، باید مطمئن شوید که پد مبهم‌سازی که به سرور ارسال می‌شود، با صفحه‌ای که برای مبهم کردن مقدار ارسالی استفاده شده است مطابقت دارد.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<blockquote class="md-quote"><p>این مثال ها حمله ای را که توضیح داده شد و مربوط به آن را نشان می دهد</p></blockquote>
+<blockquote class="md-quote"><p>حملات با استفاده از فناوری های Silverlight و Flash:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/shop/154/
+http://mdsec.net/shop/167/
+http://mdsec.net/shop/179/</code></pre></div>
+<h2 id="sec-14">پیوست کردن یک دیباگر</h2>
+<p>کامپایل کردن کامل ترین روش برای درک و به خطر انداختن افزونه مرورگر است. با این حال، در مؤلفه‌های بزرگ و پیچیده که حاوی ده‌ها هزار خط کد هستند، تقریباً همیشه سریع‌تر می‌توان مؤلفه را در طول اجرا مشاهده کرد و روش‌ها و کلاس‌ها را با اقدامات کلیدی درون رابط مرتبط کرد. این رویکرد همچنین از مشکلاتی که ممکن است با تفسیر و کامپایل مجدد بایت کد مبهم ایجاد شود جلوگیری می کند. اغلب، دستیابی به یک هدف خاص به سادگی اجرای یک تابع کلیدی و تغییر رفتار آن برای دور زدن کنترل‌های پیاده‌سازی شده در جزء است.</p>
+<p>از آنجایی که دیباگر در سطح بایت کد کار می کند، به راحتی می توان از آن برای کنترل و درک جریان اجرا استفاده کرد. به طور خاص، اگر کد منبع را بتوان از طریق دیکامپایل به دست آورد، نقاط شکست را می توان در خطوط خاصی از کد تنظیم کرد، که اجازه می دهد درک به دست آمده از دیکامپایل با مشاهده عملی مسیر کد طی شده در طول اجرا پشتیبانی شود.</p>
+<p>اگرچه اشکال زداهای کارآمد برای همه فناوری های افزونه مرورگر به طور کامل بالغ نشده اند، اشکال زدایی برای اپلت های جاوا به خوبی پشتیبانی می شود. بهترین منبع برای این کار جاوا اسنوپ است، یک دیباگر جاوا که می تواند Jad را برای دیکامپایل کد منبع، ردیابی متغیرها از طریق یک برنامه کاربردی، و تعیین نقاط شکست در روش ها برای مشاهده و تغییر پارامترها، ادغام کند. شکل 5-6 نشان می دهد که جاوا اسنوپ برای اتصال مستقیم به یک اپلت جاوا در حال اجرا در مرورگر استفاده می شود. شکل 5-7 نشان می دهد که جاوا اسنوپ برای دستکاری مقدار برگشتی از یک متد استفاده می شود.</p>
+<p class="fig-caption"><strong>شکل 5-6: جاوا اسنوپ می تواند مستقیماً به یک اپلت در حال اجرا در مرورگر متصل شود</strong></p>
+<blockquote class="md-quote"><p>N O T E بهتر است JavaSnoop را قبل از بارگیری اپلت مورد نظر اجرا کنید.</p></blockquote>
+<blockquote class="md-quote"><p>جاوا اسنوپ محدودیت های تعیین شده توسط خط مشی امنیتی جاوا شما را خاموش می کند تا آن را</p></blockquote>
+<blockquote class="md-quote"><p>می تواند روی هدف عمل کند. در ویندوز، این کار را با دادن همه مجوزها انجام می دهد</p></blockquote>
+<blockquote class="md-quote"><p>به همه برنامه های جاوا در سیستم خود، بنابراین مطمئن شوید که جاوا اسنوپ خاموش می شود</p></blockquote>
+<blockquote class="md-quote"><p>به طور تمیز و پس از اتمام کار، مجوزها بازیابی می شوند.</p></blockquote>
+<p>یک ابزار جایگزین برای اشکال زدایی جاوا JSwat است که بسیار قابل تنظیم است. در پروژه‌های بزرگ که حاوی فایل‌های کلاس زیادی هستند، گاهی اوقات ترجیح داده می‌شود که یک فایل کلاس کلید را از حالت کامپایل، تغییر داده و مجدداً کامپایل کنید و سپس از JSwat برای hotswap آن در برنامه در حال اجرا استفاده کنید. برای استفاده از JSwat، باید یک اپلت را با استفاده از ابزار appletviewer موجود در JDK راه اندازی کنید و سپس JSwat را به آن متصل کنید. برای مثال می توانید از این دستور استفاده کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">appletviewer -J-Xdebug -J-Djava.compiler=NONE -J-
+Xrunjdwp:transport=dt_socket,
+server=y,suspend=n,address=5000 appletpage.htm</code></pre></div>
+<p class="fig-caption"><strong>شکل 5-7: هنگامی که یک روش مناسب شناسایی شد، می توان از جاوا اسنوپ برای دستکاری مقدار برگشتی از روش استفاده کرد.</strong></p>
+<p>هنگامی که روی اشیاء Silverlight کار می کنید، می توانید از ابزار Silverlight Spy برای نظارت بر اجرای کامپوننت در زمان اجرا استفاده کنید. این می تواند کمک زیادی به ارتباط مسیرهای کد مربوطه با رویدادهایی که در رابط کاربری رخ می دهند کمک کند. Silverlight Spy از آدرس زیر در دسترس است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://firstfloorsoftware.com/SilverlightSpy/</code></pre></div>
+<h2 id="sec-15">مؤلفه های Native Client</h2>
+<p>برخی از برنامه ها باید اقداماتی را در رایانه کاربر انجام دهند که نمی توانند از داخل یک جعبه ایمنی VM مبتنی بر مرورگر انجام شوند. از نظر کنترل های امنیتی سمت سرویس گیرنده، در اینجا چند نمونه از این عملکرد آورده شده است:</p>
+<ul><li><span class="li-text">تأیید اینکه یک کاربر دارای یک اسکنر ویروسی به‌روز است</span></li><li><span class="li-text">تأیید اینکه تنظیمات پراکسی و سایر پیکربندی‌های شرکتی معتبر هستند</span></li><li><span class="li-text">ادغام با کارتخوان هوشمند</span></li></ul>
+<p>به طور معمول، این نوع اقدامات نیاز به استفاده از مؤلفه های کد بومی دارند که عملکرد برنامه محلی را با عملکرد برنامه وب یکپارچه می کند. اجزای کلاینت اصلی اغلب از طریق کنترل های ActiveX تحویل داده می شوند. اینها افزونه های سفارشی مرورگر هستند که خارج از جعبه ایمنی مرورگر اجرا می شوند.</p>
+<p>رمزگشایی اجزای کلاینت اصلی ممکن است به طور قابل توجهی سخت تر از سایر برنامه های افزودنی مرورگر باشد، زیرا معادل بایت کد میانی وجود ندارد. با این حال، اصول دور زدن کنترل‌های سمت سرویس گیرنده همچنان اعمال می‌شود، حتی اگر این به مجموعه ابزار متفاوتی نیاز داشته باشد. در اینجا چند نمونه از ابزارهای محبوب مورد استفاده برای این کار آورده شده است:</p>
+<ul><li><span class="li-text">OllyDbg یک دیباگر ویندوز است که می تواند برای عبور از کدهای اجرایی بومی، تعیین نقاط شکست و اعمال وصله ها بر روی فایل های اجرایی، چه روی دیسک یا در زمان اجرا، استفاده شود.</span></li><li><span class="li-text">IDA Pro یک دمونتاژکننده است که می تواند کد اسمبلی قابل خواندن توسط انسان را از کدهای اجرایی بومی بر روی پلتفرم های مختلف تولید کند.</span></li></ul>
+<p>اگرچه شرح کامل خارج از محدوده این کتاب است، اگر می‌خواهید درباره مهندسی معکوس مؤلفه‌های کد بومی و موضوعات مرتبط بیشتر بدانید، منابع مفیدی در زیر آمده است:</p>
+<ul><li><span class="li-text">معکوس: رازهای مهندسی معکوس اثر الداد ایلام</span></li><li><span class="li-text">هکر جداسازی قطعات توسط کریس کسپرسکی کشف شد</span></li><li><span class="li-text">هنر ارزیابی امنیت نرم افزار توسط مارک داود، جان مک دونالد و جاستین شوه</span></li><li><span class="li-text">Fuzzing for Software Test Security and Quality Assurance (Artech House Information Security and Privacy) توسط Ari Takanen، Jared DeMott و Charlie Miller</span></li><li><span class="li-text">کتاب IDA Pro: راهنمای غیر رسمی محبوب ترین جداکننده قطعات جهان توسط کریس ایگل</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• www.acm.uiuc.edu/sigmil/RevEng
+• www.uninformed.org/?v=1&amp;a=7</code></pre></div>
+<h2 id="sec-16">مدیریت ایمن داده های سمت مشتری</h2>
+<p>همانطور که مشاهده کردید، مشکل اصلی امنیتی برنامه های وب به این دلیل است که اجزای سمت کلاینت و ورودی کاربر خارج از کنترل مستقیم سرور هستند. مشتری، و تمام داده های دریافت شده از آن، ذاتاً غیرقابل اعتماد هستند.</p>
+<h2 id="sec-17">انتقال داده ها از طریق مشتری</h2>
+<p>بسیاری از برنامه‌ها خود را در معرض دید قرار می‌دهند زیرا داده‌های حیاتی مانند قیمت محصول و نرخ تخفیف را از طریق مشتری به روشی ناامن منتقل می‌کنند.</p>
+<p>در صورت امکان، برنامه ها باید از انتقال این نوع داده ها از طریق مشتری خودداری کنند. تقریباً در هر سناریوی قابل تصور، امکان نگهداری چنین داده‌هایی بر روی سرور و ارجاع مستقیم به آن‌ها از منطق سمت سرور در صورت نیاز وجود دارد. به عنوان مثال، برنامه‌ای که سفارشات کاربران را برای محصولات مختلف دریافت می‌کند باید به کاربران اجازه دهد تا کد و مقدار محصول را ارسال کنند و قیمت هر محصول درخواستی را در یک پایگاه داده سمت سرور جستجو کنند. نیازی به ارسال مجدد قیمت اقلام توسط کاربران به سرور نیست. حتی در جایی که یک اپلیکیشن قیمت ها یا تخفیف های متفاوتی را به کاربران مختلف ارائه می دهد، نیازی به دور شدن از این مدل نیست. قیمت ها را می توان در پایگاه داده بر اساس هر کاربر نگه داشت، و نرخ های تخفیف را می توان در پروفایل های کاربر یا حتی اشیاء جلسه ذخیره کرد. برنامه از قبل دارای تمام اطلاعاتی است که برای محاسبه قیمت یک محصول خاص برای یک کاربر خاص نیاز دارد. باید. در غیر این صورت، در مدل ناامن، نمی تواند این قیمت را در یک فیلد فرم پنهان ذخیره کند.</p>
+<p>اگر توسعه دهندگان تصمیم بگیرند که هیچ جایگزینی جز انتقال داده های حیاتی از طریق مشتری ندارند، داده ها باید امضا و/یا رمزگذاری شوند تا از دستکاری کاربر جلوگیری شود. اگر این اقدام انجام شود، دو دام مهم وجود دارد که باید از آن اجتناب کرد:</p>
+<ul><li><span class="li-text">برخی از روش های استفاده از داده های امضا شده یا رمزگذاری شده ممکن است در برابر حملات مجدد آسیب پذیر باشند. به عنوان مثال، اگر قیمت محصول قبل از ذخیره در یک فیلد مخفی رمزگذاری شده باشد، ممکن است بتوان قیمت رمزگذاری شده یک محصول ارزان‌تر را کپی کرد و آن را به جای قیمت اصلی ارسال کرد. برای جلوگیری از این حمله، برنامه باید زمینه کافی را در داده های رمزگذاری شده گنجانده باشد تا از پخش مجدد آن در یک زمینه متفاوت جلوگیری کند. به عنوان مثال، برنامه می تواند کد محصول و قیمت را به هم متصل کند، نتیجه را به عنوان یک مورد رمزگذاری کند، و سپس تأیید کند که رشته رمزگذاری شده ارسال شده با یک سفارش در واقع با محصول سفارش شده مطابقت دارد.</span></li><li><span class="li-text">اگر کاربران مقدار متن ساده رشته های رمزگذاری شده ای که برای آنها ارسال می شود را بدانند و/یا کنترل کنند، ممکن است بتوانند حملات رمزنگاری مختلفی را برای کشف کلید رمزگذاری که سرور استفاده می کند، انجام دهند. با انجام این کار، آنها می توانند مقادیر دلخواه را رمزگذاری کنند و حفاظت ارائه شده توسط راه حل را به طور کامل دور بزنند.</span></li></ul>
+<p>در برنامه‌هایی که بر روی پلتفرم ASP.NET اجرا می‌شوند، توصیه می‌شود هرگز داده‌های سفارشی‌شده را در ViewState ذخیره نکنید - به‌ویژه هر چیزی حساس که نمی‌خواهید روی صفحه برای کاربران نمایش داده شود. گزینه فعال کردن ViewState MAC باید همیشه فعال باشد.</p>
+<h2 id="sec-18">اعتبارسنجی داده های تولید شده توسط مشتری</h2>
+<p>داده های تولید شده روی کلاینت و ارسال شده به سرور در اصل نمی توانند به طور ایمن بر روی کلاینت تایید شوند:</p>
+<ul><li><span class="li-text">کنترل های سبک سمت کلاینت مانند فیلدهای فرم HTML و جاوا اسکریپت را می توان به راحتی دور زد و هیچ اطمینانی در مورد ورودی دریافتی سرور ارائه نمی دهد.</span></li><li><span class="li-text">دور زدن کنترل‌های پیاده‌سازی‌شده در اجزای برنامه افزودنی مرورگر گاهی اوقات دشوارتر است، اما این ممکن است فقط یک مهاجم را برای مدت کوتاهی کند کند.</span></li><li><span class="li-text">استفاده از کد سمت مشتری به شدت مبهم یا بسته بندی شده موانع بیشتری را ایجاد می کند. با این حال، یک مهاجم مصمم همیشه می تواند بر این موارد غلبه کند. (نقطه مقایسه در سایر زمینه ها استفاده از فناوری های DRM برای جلوگیری از کپی کردن فایل های رسانه دیجیتال توسط کاربران است. بسیاری از شرکت ها سرمایه گذاری زیادی روی این کنترل های سمت مشتری انجام داده اند و هر راه حل جدید معمولاً در مدت کوتاهی شکسته می شود.)</span></li></ul>
+<p>تنها راه امن برای اعتبارسنجی داده های تولید شده توسط مشتری، سمت سرور برنامه است. هر مورد از داده های دریافت شده از مشتری باید آلوده و بالقوه مخرب تلقی شود.</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>گاهی اوقات اعتقاد بر این است که هرگونه استفاده از کنترل های سمت مشتری بد است. به ویژه</p></blockquote>
+<blockquote class="md-quote"><p>lar، برخی از تسترهای نفوذ حرفه ای حضور مشتری را گزارش می کنند</p></blockquote>
+<blockquote class="md-quote"><p>کنترل‌ها را به‌عنوان یک «یافته» بدون تأیید اینکه آیا آنها روی آن تکرار شده‌اند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>سرور یا اینکه آیا هیچ توضیحی غیر امنیتی برای وجود آنها وجود دارد یا خیر. در</p></blockquote>
+<blockquote class="md-quote"><p>در واقع، با وجود اخطارهای قابل توجه ناشی از حملات مختلف توصیف شده</p></blockquote>
+<blockquote class="md-quote"><p>در این فصل، با این وجود، راه هایی برای استفاده از کنترل های سمت سرویس گیرنده وجود دارد که این کار را انجام می دهند</p></blockquote>
+<blockquote class="md-quote"><p>هیچ گونه آسیب پذیری امنیتی ایجاد نمی کند:</p></blockquote>
+<blockquote class="md-quote"><p>• از اسکریپت های سمت کلاینت می توان برای اعتبارسنجی ورودی به عنوان ابزاری برای افزایش استفاده کرد.</p></blockquote>
+<blockquote class="md-quote"><p>قابلیت استفاده، اجتناب از نیاز به ارتباط رفت و برگشت با</p></blockquote>
+<blockquote class="md-quote"><p>سرور به عنوان مثال، اگر کاربر تاریخ تولد خود را اشتباه وارد کند</p></blockquote>
+<blockquote class="md-quote"><p>فرمت، هشدار دادن به مشکل از طریق یک اسکریپت سمت سرویس گیرنده، یک را فراهم می کند</p></blockquote>
+<blockquote class="md-quote"><p>تجربه بسیار یکپارچه تر البته، برنامه باید دوباره معتبر باشد</p></blockquote>
+<blockquote class="md-quote"><p>تاریخ ارسال آیتم زمانی که به سرور می رسد.</p></blockquote>
+<p>ادامه یافت</p>
+<blockquote class="md-quote"><p>افسانه رایج (ادامه دارد)</p></blockquote>
+<blockquote class="md-quote"><p>• گاهی اوقات اعتبارسنجی داده های سمت مشتری می تواند به عنوان یک امنیت موثر باشد</p></blockquote>
+<blockquote class="md-quote"><p>اندازه گیری - به عنوان مثال، به عنوان یک دفاع در برابر سایت متقابل مبتنی بر DOM</p></blockquote>
+<blockquote class="md-quote"><p>حملات اسکریپت نویسی با این حال، این مواردی است که تمرکز حمله است</p></blockquote>
+<blockquote class="md-quote"><p>یک کاربر دیگر برنامه است، به جای برنامه سمت سرور،</p></blockquote>
+<blockquote class="md-quote"><p>و بهره برداری از یک آسیب پذیری بالقوه لزوماً به آن بستگی ندارد</p></blockquote>
+<blockquote class="md-quote"><p>انتقال هرگونه داده مخرب به سرور فصل 12 و 13 را ببینید</p></blockquote>
+<blockquote class="md-quote"><p>برای جزئیات بیشتر در مورد این نوع سناریو.</p></blockquote>
+<blockquote class="md-quote"><p>• همانطور که قبلا توضیح داده شد، راه هایی برای انتقال داده های رمزگذاری شده وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>از طریق مشتری که در برابر حملات دستکاری یا پخش مجدد آسیب پذیر نیست.</p></blockquote>
+<h2 id="sec-19">ثبت و هشدار</h2>
+<p>هنگامی که یک برنامه از مکانیسم هایی مانند محدودیت های طول و اعتبار سنجی مبتنی بر جاوا اسکریپت برای افزایش کارایی و قابلیت استفاده استفاده می کند، این مکانیسم ها باید با دفاع های تشخیص نفوذ سمت سرور ادغام شوند. منطق سمت سرور که اعتبار سنجی داده های ارسال شده توسط مشتری را انجام می دهد باید از اعتبارسنجی که قبلاً در سمت مشتری رخ داده است آگاه باشد. اگر داده‌هایی که توسط اعتبارسنجی سمت سرویس گیرنده مسدود شده‌اند دریافت شوند، برنامه ممکن است استنباط کند که کاربر به طور فعال این اعتبارسنجی را دور می‌زند و بنابراین احتمالاً مخرب است. ناهنجاری‌ها باید ثبت شوند و در صورت لزوم، مدیران برنامه باید در زمان واقعی هشدار داده شوند تا بتوانند هرگونه حمله‌ای را تحت نظر داشته باشند و اقدامات مناسب را در صورت لزوم انجام دهند. این برنامه همچنین ممکن است با خاتمه دادن به جلسه کاربر یا حتی تعلیق حساب کاربری او به طور فعال از خود دفاع کند.</p>
+<blockquote class="md-quote"><p>N O T E در برخی موارد که جاوا اسکریپت استفاده می شود، برنامه همچنان می تواند</p></blockquote>
+<blockquote class="md-quote"><p>توسط کاربرانی که جاوا اسکریپت را در مرورگر خود غیرفعال کرده اند استفاده شود. در این</p></blockquote>
+<blockquote class="md-quote"><p>در شرایط، مرورگر به سادگی از کد اعتبار سنجی فرم مبتنی بر جاوا اسکریپت می گذرد و</p></blockquote>
+<blockquote class="md-quote"><p>ورودی خام وارد شده توسط کاربر ارسال می شود. برای جلوگیری از مثبت کاذب، log-</p></blockquote>
+<blockquote class="md-quote"><p>مکانیسم ging و هشدار باید از کجا و چگونه ایجاد شود.</p></blockquote>
+<h2 id="sec-20">خلاصه</h2>
+<p>تقریباً همه برنامه‌های کاربردی سرویس گیرنده/سرور باید این واقعیت را بپذیرند که نمی‌توان به مؤلفه مشتری و تمام پردازش‌هایی که روی آن انجام می‌شود، اعتماد کرد تا مطابق انتظار عمل کند. همانطور که مشاهده کردید، روش‌های ارتباطی شفاف که عموماً توسط برنامه‌های کاربردی وب به کار می‌روند به این معنی است که یک مهاجم مجهز به ابزارهای ساده و حداقل مهارت می‌تواند به راحتی اکثر کنترل‌های پیاده‌سازی شده روی کلاینت را دور بزند. حتی زمانی که یک برنامه سعی می کند داده ها و پردازش های موجود در سمت مشتری را مبهم کند، یک مهاجم مصمم می تواند این دفاع ها را به خطر بیندازد.</p>
+<p>در هر نمونه‌ای که داده‌هایی را که از طریق کلاینت منتقل می‌شوند شناسایی می‌کنید، یا اعتبار ورودی ارائه‌شده توسط کاربر بر روی کلاینت اجرا می‌شود، باید بررسی کنید که چگونه سرور به داده‌های غیرمنتظره‌ای که این کنترل‌ها را دور می‌زند، پاسخ می‌دهد. اغلب، آسیب‌پذیری‌های جدی در پشت مفروضات برنامه در مورد حفاظتی که توسط دفاع‌هایی که در مشتری پیاده‌سازی می‌شوند، پنهان می‌شوند.</p>
+<h2 id="sec-21">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">چگونه می توان داده ها را از طریق مشتری به گونه ای انتقال داد که از حملات دستکاری جلوگیری شود؟</span></li><li><span class="li-text">یک توسعه‌دهنده برنامه می‌خواهد مهاجم را از انجام حملات bruteforce علیه عملکرد ورود متوقف کند. از آنجایی که مهاجم ممکن است چندین نام کاربری را هدف قرار دهد، توسعه‌دهنده تصمیم می‌گیرد تعداد تلاش‌های ناموفق را در یک کوکی رمزگذاری‌شده ذخیره کند و اگر تعداد تلاش‌های ناموفق از پنج بیشتر شود، هرگونه درخواستی را مسدود می‌کند. چگونه می توان این دفاع را دور زد؟</span></li><li><span class="li-text">یک برنامه شامل یک صفحه اداری است که تحت کنترل های دسترسی دقیق است. این شامل پیوندهایی به عملکردهای تشخیصی است که در سرور وب دیگری قرار دارند. دسترسی به این توابع نیز باید فقط به مدیران محدود شود. بدون اجرای مکانیزم احراز هویت دوم، کدام یک از مکانیسم های سمت سرویس گیرنده زیر (در صورت وجود) می تواند برای کنترل ایمن دسترسی به عملکرد تشخیصی مورد استفاده قرار گیرد؟ آیا به اطلاعات بیشتری برای کمک به انتخاب راه حل نیاز دارید؟</span></li></ol>
+<p>(الف) توابع تشخیصی می‌توانند سربرگ ارجاع‌دهنده HTTP را بررسی کنند تا تأیید کنند که درخواست از صفحه اصلی مدیریتی منشا گرفته است.</p>
+<p>(ب) عملکردهای تشخیصی می‌توانند کوکی‌های ارائه‌شده را تأیید کنند تا تأیید کنند که این کوکی‌ها حاوی یک نشانه جلسه معتبر برای برنامه اصلی هستند.</p>
+<p>(ج) برنامه اصلی می تواند یک نشانه احراز هویت را در یک فیلد مخفی که در درخواست گنجانده شده است تنظیم کند. عملکرد تشخیصی می تواند این را تأیید کند تا تأیید کند که کاربر یک جلسه در برنامه اصلی دارد.</p>
+<ol start="4"><li><span class="li-text">اگر یک فیلد فرم شامل ویژگی disabled=true باشد، همراه با بقیه فرم ارسال نمی شود. چگونه می توانید این رفتار را تغییر دهید؟</span></li><li><span class="li-text">آیا ابزاری وجود دارد که از طریق آن یک برنامه بتواند اطمینان حاصل کند که یک منطق اعتبار سنجی ورودی روی کلاینت اجرا شده است؟</span></li></ol>
+
+        </div>
+
+        <aside class="lab-callout reveal"><div class="lab-callout-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></div><div><span class="mini-kicker">LAB / آزمایشگاه تعاملی</span><h2>دستکاری قیمت سمت کاربر</h2><p>در فیلد قیمتی که در سمت مرورگر قرار دارد دست ببر و ببین سرورِ بدون اعتبارسنجی دوباره چه پاسخی می‌دهد.</p><a class="btn btn-crimson btn-sm" href="../labs.html#lab-client">رفتن به آزمایشگاه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></aside>
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="04.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۰۴ · نقشه‌برداری از برنامه</b><small lang="en" dir="ltr">Chapter 4 · Mapping the Application</small></a><a class="pager-link pager-next" href="06.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۰۶ · حمله به احراز هویت</b><small lang="en" dir="ltr">Chapter 6 · Attacking Authentication</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

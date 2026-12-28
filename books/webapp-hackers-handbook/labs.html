@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمایشگاه‌های تعاملی — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="پنج آزمایشگاه تعاملی و آفلاین برای درک مفاهیم راهنمای هکر برنامه‌های وب: دستکاری سمت کاربر، شمارش کاربران، IDOR، تزریق SQL و کدگذاری خروجی XSS.">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="آزمایشگاه‌های تعاملی — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="پنج آزمایشگاه تعاملی و آفلاین برای درک مفاهیم راهنمای هکر برنامه‌های وب: دستکاری سمت کاربر، شمارش کاربران، IDOR، تزریق SQL و کدگذاری خروجی XSS.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-labs">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="index.html">خانهٔ کتاب</a><a href="translation/index.html">متن کتاب</a><a href="index.html#roadmap">فصل‌ها</a><a href="labs.html" class="active" aria-current="page">آزمایشگاه‌ها</a><a href="resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="pulse"></span> LABS / ۵ آزمایشگاه تعاملی</div>
+        <h1>آزمایشگاه‌های <span class="grad">مرورگری</span></h1>
+        <p class="page-hero-lead">این پنج آزمایشگاه مفاهیم کلیدی فصل‌های ۵، ۶، ۸، ۹ و ۱۲ را به‌صورت دیداری و تعاملی تمرین می‌دهند. همه‌چیز کاملاً در مرورگر و آفلاین اجرا می‌شود؛ هیچ درخواست شبکه‌ای فرستاده نمی‌شود، هیچ کد مخربی اجرا نمی‌شود و هیچ هدف واقعی وجود ندارد. برای یادگیری بهتر، ابتدا فصل مرتبط را بخوان، پیش‌بینی خودت را بنویس و بعد آزمایش کن.</p>
+        <nav class="lab-nav" aria-label="فهرست آزمایشگاه‌ها"><a class="lab-chip" href="#lab-client"><span>۰۱</span>دستکاری قیمت سمت کاربر</a><a class="lab-chip" href="#lab-auth"><span>۰۲</span>شمارش نام کاربری</a><a class="lab-chip" href="#lab-idor"><span>۰۳</span>شناسهٔ شیء مستقیم (IDOR)</a><a class="lab-chip" href="#lab-sqli"><span>۰۴</span>شبیه‌ساز تزریق SQL</a><a class="lab-chip" href="#lab-xss"><span>۰۵</span>کدگذاری خروجی در بافت‌های مختلف</a></nav>
+      </div>
+    </section>
+    <div class="container labs-stack">
+      
+        <section class="lab-panel reveal" id="lab-client" data-lab-panel="client">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۱</span>
+              <h2>دستکاری قیمت سمت کاربر</h2>
+              <p>در فیلد قیمتی که در سمت مرورگر قرار دارد دست ببر و ببین سرورِ بدون اعتبارسنجی دوباره چه پاسخی می‌دهد.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/05.html">فصل ۰۵ · دور زدن کنترل‌های سمت کاربر</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-client"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-client">
+          <h4>شبیه‌ساز سبد خرید — فیلد قیمت در سمت مرورگر</h4>
+          <p class="widget-hint">قیمت اصلی ۲۴۹٬۰۰۰ است. آن را به ۱۰۰ تغییر بده و «اعتبارسنجی سمت سرور» را یک بار روشن و یک بار خاموش امتحان کن.</p>
+          <div class="lab-row">
+            <label>قیمت ارسالی به سرور (ریال)
+              <input type="number" data-client-price value="249000" min="0" step="1000" dir="ltr" inputmode="numeric">
+            </label>
+            <label class="switch"><input type="checkbox" data-client-validate checked><span class="switch-ui" aria-hidden="true"></span><span>اعتبارسنجی قیمت در سمت سرور</span></label>
+            <button type="button" class="btn btn-sm btn-crimson" data-client-run>ارسال سفارش</button>
+          </div>
+          <div class="lab-out" data-client-out aria-live="polite">هنوز درخواستی ارسال نشده است. قیمت را تغییر بده و «ارسال سفارش» را بزن.</div>
+          <p class="lab-msg">در حالت واقعی، فیلد قیمت در HTML یا درخواست POST قابل تغییر است. اگر سرور قیمت را دوباره از کاتالوگ خودش نخواند، مهاجم می‌تواند کالا را با قیمت دلخواه بخرد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>تفاوت کنترل سمت کاربر و اعتبارسنجی سمت سرور؛ هر داده‌ای که از مرورگر می‌آید قابل دستکاری است و سرور باید خودش آن را بررسی کند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-auth" data-lab-panel="auth">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۲</span>
+              <h2>شمارش نام کاربری</h2>
+              <p>پیام‌های خطای ورود را با هم مقایسه کن و ببین چگونه اختلاف کوچک در پیام‌ها وجود حساب‌ها را افشا می‌کند.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/06.html">فصل ۰۶ · حمله به احراز هویت</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-auth"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-auth">
+          <h4>شبیه‌ساز ورود — پیام‌های خطای متفاوت</h4>
+          <p class="widget-hint">با admin و رمز اشتباه تست کن، سپس نام کاربری ناموجود مثل nobody را امتحان کن و بعد «پیام یکسان» را روشن کن. برای دیدن ورود موفق: admin / letmein.</p>
+          <div class="lab-row">
+            <label>نام کاربری
+              <input type="text" data-auth-user value="admin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </label>
+            <label>گذرواژه
+              <input type="text" data-auth-pass value="wrong-pass" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </label>
+            <label class="switch"><input type="checkbox" data-auth-unified><span class="switch-ui" aria-hidden="true"></span><span>پیام یکسان برای همهٔ خطاها</span></label>
+            <button type="button" class="btn btn-sm btn-crimson" data-auth-run>تلاش برای ورود</button>
+          </div>
+          <div class="lab-out" data-auth-out aria-live="polite">هنوز تلاشی انجام نشده است.</div>
+          <p class="lab-msg">کاربران نمونهٔ این شبیه‌سازی: <code>admin</code> و <code>alice</code>. وقتی «پیام یکسان» خاموش است، پاسخ سرور بین «رمز اشتباه» و «کاربر یافت نشد» فرق می‌گذارد و مهاجم می‌تواند فهرست کاربران معتبر را بسازد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>یکسان‌سازی پاسخ‌های خطا، محدودکردن تلاش‌ها و طراحی جریان بازیابی حساب برای جلوگیری از شمارش کاربران.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-idor" data-lab-panel="idor">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۳</span>
+              <h2>شناسهٔ شیء مستقیم (IDOR)</h2>
+              <p>با تغییر شناسهٔ فاکتور در درخواست، به منبع کاربر دیگری دست پیدا کن؛ سپس بررسی مالکیت را در سرور روشن کن.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/08.html">فصل ۰۸ · حمله به کنترل‌های دسترسی</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-idor"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-idor">
+          <h4>شبیه‌ساز سامانهٔ فاکتور — شناسهٔ قابل حدس</h4>
+          <p class="widget-hint">فاکتور خودت 1003 است. شناسهٔ 1004 را امتحان کن، سپس «بررسی مالکیت» را روشن کن و دوباره همان درخواست را بفرست.</p>
+          <div class="lab-row">
+            <label>شناسهٔ فاکتور
+              <input type="text" data-idor-id value="1004" dir="ltr" autocomplete="off" inputmode="numeric">
+            </label>
+            <label class="switch"><input type="checkbox" data-idor-check><span class="switch-ui" aria-hidden="true"></span><span>بررسی مالکیت منبع در سرور</span></label>
+            <button type="button" class="btn btn-sm btn-crimson" data-idor-run>دریافت فاکتور</button>
+          </div>
+          <div class="lab-out" data-idor-out aria-live="polite">شناسهٔ 1004 را امتحان کن، سپس «بررسی مالکیت» را روشن کن.</div>
+          <p class="lab-msg">در این شبیه‌سازی فرض کن با کاربر <code>gray-deer</code> وارد شده‌ای و فاکتور خودت شناسهٔ <code>1003</code> را دارد. اگر سرور به‌جای بررسی مالکیت فقط شناسه را چک کند، IDOR رخ می‌دهد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>کنترل دسترسی باید در سمت سرور و بر پایهٔ مالکیت واقعی منبع انجام شود، نه فقط با پنهان‌کردن یا غیرقابل‌حدس‌کردن شناسه.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-sqli" data-lab-panel="sqli">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۴</span>
+              <h2>شبیه‌ساز تزریق SQL</h2>
+              <p>یک ورودی نام کاربری بساز که شرط WHERE را دور بزند و همهٔ ردیف‌های جدول کاربران را برگرداند.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/09.html">فصل ۰۹ · حمله به مخازن داده</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-sqli"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-sqli">
+          <h4>شبیه‌ساز جست‌وجوی کاربر — پرس‌وجوی رشته‌ای</h4>
+          <p class="widget-hint">اول admin را جست‌وجو کن تا پرس‌وجوی سالم را ببینی؛ سپس ورودی «&#x27; OR &#x27;1&#x27;=&#x27;1» را امتحان کن.</p>
+          <div class="lab-row">
+            <label>نام کاربری برای جست‌وجو
+              <input type="text" data-sqli-user value="admin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </label>
+            <button type="button" class="btn btn-sm btn-crimson" data-sqli-run>اجرای جست‌وجو</button>
+          </div>
+          <div class="lab-out" data-sqli-out aria-live="polite">ورودی را بنویس و «اجرای جست‌وجو» را بزن.</div>
+          <p class="lab-msg">سرور فرضی این پرس‌وجو را می‌سازد: <code dir="ltr">SELECT id, name, role FROM users WHERE name = '&lt;ورودی&gt;'</code>. هدف این است که ببینی چگونه یک رشتهٔ ورودی می‌تواند شرط <code dir="ltr">WHERE</code> را دور بزند. این شبیه‌سازی هیچ پایگاه دادهٔ واقعی ندارد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>اینکه چگونه رشتهٔ ورودی می‌تواند منطق SQL را تغییر دهد و چرا پارامتردهی و پرس‌وجوهای آماده راه‌حل اصلی‌اند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-xss" data-lab-panel="xss">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۵</span>
+              <h2>کدگذاری خروجی در بافت‌های مختلف</h2>
+              <p>یک payload را در بافت‌های HTML، ویژگی، جاوااسکریپت و URL ببین و خروجی خام را با خروجی کدگذاری‌شده مقایسه کن.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/12.html">فصل ۱۲ · حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-xss"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-xss">
+          <h4>شبیه‌ساز کدگذاری خروجی — چهار بافت مختلف</h4>
+          <p class="widget-hint">payload پیش‌فرض را ببین، سپس بافت را عوض کن و مثلاً یک مقدار شامل کوتیشن یا علامت کوچک‌تر را امتحان کن.</p>
+          <div class="lab-row">
+            <label>Payload ورودی
+              <textarea data-xss-payload dir="ltr" spellcheck="false" rows="3">&lt;img src=x onerror=alert(1)&gt;</textarea>
+            </label>
+            <label>بافت خروجی
+              <select data-xss-context>
+                <option value="body">HTML body — &lt;div&gt;…&lt;/div&gt;</option>
+                <option value="attr">HTML attribute — value="…"</option>
+                <option value="js">JavaScript string — "…"</option>
+                <option value="url">URL attribute — href="…"</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-sm btn-crimson" data-xss-run>نمایش خروجی</button>
+          </div>
+          <div class="lab-out" data-xss-out aria-live="polite">یک payload بنویس، بافت را انتخاب کن و «نمایش خروجی» را بزن.</div>
+          <p class="lab-msg">خروجی این آزمایشگاه فقط متن است و هیچ اسکریپتی اجرا نمی‌شود. هدف، مقایسهٔ خروجی خام با خروجی کدگذاری‌شده و درک این نکته است که کدگذاری باید متناسب با بافت مقصد باشد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>کدگذاری خروجی باید متناسب با بافت مقصد باشد؛ یک کدگذاری واحد برای همهٔ بافت‌ها کافی نیست و برخی بافت‌ها قواعد سخت‌گیرانه‌تری دارند.</p></footer>
+        </section>
+      <aside class="safety-card reveal" style="margin-top:6px">
+        <span class="mini-kicker">SAFE BY DESIGN / امن به‌صورت طراحی</span>
+        <h2>شبیه‌سازی آموزشی، بدون هیچ هدف واقعی</h2>
+        <p>همهٔ داده‌ها، شناسه‌ها و پاسخ‌های سرور در این آزمایشگاه‌ها ساختگی‌اند و فقط برای درک مفهوم‌اند. یادگیری امنیت وب وقتی ارزشمند است که مسئولانه به کار برود: هر آزمون واقعی را فقط روی سامانه‌های خودت، محیط آزمایشگاهی مجاز یا با مجوز کتبی انجام بده و یافته‌ها را به‌صورت هماهنگ و مسئولانه افشا کن.</p>
+      </aside>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="index.html">خانهٔ کتاب</a>
+        <a href="translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

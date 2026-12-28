@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۱۹ · یافتن آسیب‌پذیری‌ها در کد منبع — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۱۹ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: یافتن آسیب‌پذیری‌ها در کد منبع (Finding Vulnerabilities in Source Code).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۱۹ · یافتن آسیب‌پذیری‌ها در کد منبع — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۱۹ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: یافتن آسیب‌پذیری‌ها در کد منبع (Finding Vulnerabilities in Source Code).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html" class="current" aria-current="page"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="19" data-chapter-title="یافتن آسیب‌پذیری‌ها در کد منبع">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-5">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</a><span>/</span><span>فصل ۱۹</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۱۹ از ۲۱</span><span class="pill">بخش ۵ · تکنیک‌های پیشرفته و روش‌شناسی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 19 · Finding Vulnerabilities in Source Code</p>
+          <h1>یافتن آسیب‌پذیری‌ها در کد منبع</h1>
+          <p class="chapter-tagline">بازبینی کد، الگوهای ناامن و ردیابی داده‌ها</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="19"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۸۳ دقیقه · ۱۴٬۱۸۰ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">رویکردهای بررسی کد</a></li><li><a href="#sec-2">تست جعبه سیاه در مقابل جعبه سفید</a></li><li><a href="#sec-3">روش بررسی کد</a></li><li><a href="#sec-4">امضای آسیب پذیری های رایج</a></li><li><a href="#sec-5">اسکریپت بین سایتی</a></li><li><a href="#sec-6">SQL Injection</a><ul class="toc-sub"><li><a href="#sec-6-1">پیمایش مسیر</a></li></ul></li><li><a href="#sec-7">تغییر مسیر دلخواه</a></li><li><a href="#sec-8">OS Command Injection</a></li><li><a href="#sec-9">پسوردهای درب پشتی</a></li><li><a href="#sec-10">اشکالات نرم افزار بومی</a><ul class="toc-sub"><li><a href="#sec-10-1">آسیب پذیری های سرریز بافر</a></li><li><a href="#sec-10-2">آسیب پذیری های عدد صحیح</a></li><li><a href="#sec-10-3">آسیب پذیری های رشته را قالب بندی کنید</a></li><li><a href="#sec-10-4">نظرات کد منبع</a></li></ul></li><li><a href="#sec-11">پلتفرم جاوا</a></li><li><a href="#sec-12">شناسایی داده های ارائه شده توسط کاربر</a><ul class="toc-sub"><li><a href="#sec-12-1">تعامل جلسه</a></li></ul></li><li><a href="#sec-13">API های بالقوه خطرناک</a><ul class="toc-sub"><li><a href="#sec-13-1">اجرای کد پویا</a></li><li><a href="#sec-13-2">اجرای فرمان سیستم عامل</a></li></ul></li><li><a href="#sec-14">پیکربندی محیط جاوا</a></li><li><a href="#sec-15">ASP.NET</a></li><li><a href="#sec-16">شناسایی داده های ارائه شده توسط کاربر</a><ul class="toc-sub"><li><a href="#sec-16-1">تعامل جلسه</a></li></ul></li><li><a href="#sec-17">API های بالقوه خطرناک</a><ul class="toc-sub"><li><a href="#sec-17-1">اجرای کد پویا</a></li><li><a href="#sec-17-2">اجرای فرمان سیستم عامل</a></li></ul></li><li><a href="#sec-18">پیکربندی محیط ASP.NET</a></li><li><a href="#sec-19">PHP</a></li><li><a href="#sec-20">شناسایی داده های ارائه شده توسط کاربر</a></li><li><a href="#sec-21">تعامل جلسه</a></li><li><a href="#sec-22">API های بالقوه خطرناک</a><ul class="toc-sub"><li><a href="#sec-22-1">اجرای کد پویا</a></li></ul></li><li><a href="#sec-23">پیکربندی محیط PHP</a><ul class="toc-sub"><li><a href="#sec-23-1">ثبت جهانی ها</a></li><li><a href="#sec-23-2">حالت ایمن</a></li><li><a href="#sec-23-3">نقل قول های جادویی</a></li><li><a href="#sec-23-4">متفرقه</a></li></ul></li><li><a href="#sec-24">پرل</a></li><li><a href="#sec-25">شناسایی داده های ارائه شده توسط کاربر</a></li><li><a href="#sec-26">تعامل جلسه</a></li><li><a href="#sec-27">API های بالقوه خطرناک</a><ul class="toc-sub"><li><a href="#sec-27-1">اجرای کد پویا</a></li><li><a href="#sec-27-2">اجرای فرمان سیستم عامل</a></li><li><a href="#sec-27-3">تغییر مسیر URL</a></li></ul></li><li><a href="#sec-28">پیکربندی محیط پرل</a></li><li><a href="#sec-29">جاوا اسکریپت</a></li><li><a href="#sec-30">اجزای کد پایگاه داده</a></li><li><a href="#sec-31">SQL Injection</a></li><li><a href="#sec-32">فراخوانی به عملکردهای خطرناک</a></li><li><a href="#sec-33">ابزارهایی برای مرور کد</a></li><li><a href="#sec-34">خلاصه</a></li><li><a href="#sec-35">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>تاکنون، تکنیک‌های حمله‌ای که توضیح دادیم، همگی شامل تعامل با یک برنامه کاربردی در حال اجرا بوده و عمدتاً شامل ارسال ورودی دست‌سازی شده به برنامه و نظارت بر پاسخ‌های آن بوده است. این فصل یک رویکرد کاملاً متفاوت برای یافتن آسیب‌پذیری‌ها را بررسی می‌کند - بررسی کد منبع برنامه.</p>
+<p>در موقعیت‌های مختلف ممکن است بتوان یک ممیزی کد منبع برای کمک به حمله به یک برنامه وب هدف انجام داد:</p>
+<ul><li><span class="li-text">برخی از برنامه‌ها منبع باز هستند یا از مؤلفه‌های منبع باز استفاده می‌کنند که به شما امکان می‌دهد کد آن‌ها را از مخزن مربوطه دانلود کنید و آن را برای آسیب‌پذیری جستجو کنید.</span></li><li><span class="li-text">اگر تست نفوذ را در زمینه مشاوره انجام می دهید، مالک برنامه ممکن است به شما اجازه دسترسی به کد منبع خود را بدهد تا اثربخشی حسابرسی خود را به حداکثر برسانید.</span></li><li><span class="li-text">ممکن است یک آسیب‌پذیری افشای فایل را در یک برنامه کشف کنید که به شما امکان می‌دهد کد منبع آن را (به طور جزئی یا کامل) دانلود کنید.</span></li><li><span class="li-text">اکثر برنامه ها از برخی کدهای سمت کلاینت مانند جاوا اسکریپت استفاده می کنند که بدون نیاز به هیچ گونه دسترسی ممتاز قابل دسترسی است.</span></li></ul>
+<p>اغلب اعتقاد بر این است که برای انجام بازبینی کد، باید یک برنامه نویس با تجربه باشید و دانش دقیقی از زبان مورد استفاده داشته باشید. با این حال، لازم نیست این مورد باشد. بسیاری از زبان‌های سطح بالاتر برای افرادی که تجربه برنامه‌نویسی محدودی دارند قابل خواندن و درک هستند. همچنین، بسیاری از انواع آسیب‌پذیری‌ها در تمام زبان‌هایی که معمولاً برای برنامه‌های کاربردی وب استفاده می‌شوند، خود را به یک شکل نشان می‌دهند. اکثر بررسی های کد را می توان با استفاده از یک روش استاندارد انجام داد. می‌توانید از یک برگه تقلب برای کمک به درک نحو و APIهای مربوط به زبان و محیطی که با آن سر و کار دارید استفاده کنید. این فصل متدولوژی اصلی را که باید دنبال کنید توضیح می‌دهد و برگه‌های تقلب را برای برخی از زبان‌هایی که احتمالاً با آنها روبرو می‌شوید ارائه می‌کند.</p>
+<h2 id="sec-1">رویکردهای بررسی کد</h2>
+<p>شما می‌توانید از روش‌های مختلفی برای بررسی کد استفاده کنید تا به حداکثر رساندن اثربخشی خود در کشف نقص‌های امنیتی در زمان موجود کمک کنید. علاوه بر این، اغلب می‌توانید بررسی کد خود را با روش‌های آزمایشی دیگر ادغام کنید تا از نقاط قوت ذاتی هر کدام استفاده کنید.</p>
+<h2 id="sec-2">تست جعبه سیاه در مقابل جعبه سفید</h2>
+<p>روش حمله توصیف شده در فصل های قبلی اغلب به عنوان یک رویکرد جعبه سیاه برای آزمایش توصیف می شود. این شامل حمله به برنامه از بیرون و نظارت بر ورودی ها و خروجی های آن، بدون اطلاع قبلی از عملکرد درونی آن است. در مقابل، یک رویکرد جعبه سفید شامل نگاه کردن به داخل برنامه، با دسترسی کامل به اسناد طراحی، کد منبع و سایر مواد است.</p>
+<p>انجام بازبینی کدهای جعبه سفید می‌تواند یک راه بسیار موثر برای کشف آسیب‌پذیری‌ها در یک برنامه باشد. با دسترسی به کد منبع، اغلب می توان به سرعت مشکلاتی را که تشخیص آنها بسیار دشوار یا وقت گیر است تنها با استفاده از تکنیک های جعبه سیاه پیدا کرد. به عنوان مثال، یک رمز عبور در پشتی که به هر حساب کاربری امکان دسترسی را می دهد، ممکن است با خواندن کد به راحتی قابل شناسایی باشد اما با استفاده از یک حمله حدس رمز عبور تشخیص آن تقریبا غیرممکن است.</p>
+<p>با این حال، بررسی کد معمولاً جایگزین مؤثری برای آزمایش جعبه سیاه نیست. البته، از یک جهت، تمام آسیب‌پذیری‌های یک برنامه «در کد منبع» هستند، بنابراین در اصل باید بتوان همه آن آسیب‌پذیری‌ها را از طریق بررسی کد شناسایی کرد. با این حال، بسیاری از آسیب‌پذیری‌ها را می‌توان با استفاده از روش‌های جعبه سیاه سریع‌تر و کارآمدتر کشف کرد. با استفاده از تکنیک‌های فازی خودکار که در فصل 14 توضیح داده شده است، می‌توان صدها مورد آزمایشی را در دقیقه برای یک برنامه ارسال کرد که در تمام مسیرهای کد مربوطه منتشر می‌شوند و بلافاصله یک پاسخ را برمی‌گردانند. با ارسال محرک‌هایی برای آسیب‌پذیری‌های رایج به هر زمینه به هر شکلی، اغلب می‌توان در عرض چند دقیقه انبوهی از مشکلات را پیدا کرد که کشف آنها از طریق بررسی کد روزها طول می‌کشد. علاوه بر این، بسیاری از برنامه‌های کاربردی کلاس سازمانی ساختار پیچیده‌ای با لایه‌های متعدد پردازش ورودی‌های ارائه‌شده توسط کاربر دارند. کنترل‌ها و بررسی‌های مختلفی در هر لایه اجرا می‌شود، و آنچه به نظر می‌رسد یک آسیب‌پذیری واضح در یک قطعه کد منبع است، ممکن است به طور کامل توسط کد در جای دیگر کاهش یابد.</p>
+<p>در بیشتر موقعیت‌ها، تکنیک‌های جعبه سیاه و جعبه سفید می‌توانند یکدیگر را تکمیل و تقویت کنند. اغلب، با پیدا کردن یک آسیب‌پذیری اولیه از طریق بررسی کد، ساده‌ترین و مؤثرترین راه برای تعیین واقعی بودن آن، آزمایش آن در برنامه در حال اجرا است. برعکس، با شناسایی برخی رفتارهای غیرعادی در یک برنامه در حال اجرا، اغلب ساده ترین راه برای بررسی علت اصلی آن، بررسی کد منبع مربوطه است. بنابراین، در صورت امکان، باید ترکیب مناسبی از تکنیک‌های جعبه سیاه و سفید را ترکیب کنید. اجازه دهید زمان و تلاشی که به هر کدام اختصاص می دهید بر اساس رفتار برنامه در طول آزمایش عملی و اندازه و پیچیدگی پایگاه کد هدایت شود.</p>
+<h2 id="sec-3">روش بررسی کد</h2>
+<p>هر برنامه کاربردی با عملکرد منطقی احتمالاً حاوی هزاران خط کد منبع است و در بیشتر موارد زمان در دسترس شما برای بررسی آن احتمالاً به چند روز محدود می شود. بنابراین، یک هدف کلیدی از بررسی مؤثر کد، شناسایی هر چه بیشتر آسیب‌پذیری‌های امنیتی با توجه به زمان و تلاش معینی است. برای دستیابی به این هدف، باید یک رویکرد ساختاریافته، با استفاده از تکنیک‌های مختلف برای اطمینان از اینکه «میوه کم‌آویز» در پایگاه کد به‌سرعت شناسایی می‌شود، در پیش بگیرید، و زمان را برای جستجوی مسائلی که شناسایی دقیق‌تر و سخت‌تر هستند، باقی بگذارید.</p>
+<p>در تجربه نویسندگان، یک رویکرد سه جانبه برای ممیزی یک پایگاه کد برنامه وب در شناسایی سریع و آسان آسیب‌پذیری‌ها مؤثر است. این متدولوژی شامل عناصر زیر است:</p>
+<ol><li><span class="li-text">ردیابی داده های قابل کنترل توسط کاربر از نقاط ورود آن به برنامه، و بررسی کد مسئول پردازش آن.</span></li><li><span class="li-text">جستجو در پایگاه کد برای امضاهایی که ممکن است وجود آسیب‌پذیری‌های رایج را نشان دهد، و بررسی این موارد برای تعیین اینکه آیا آسیب‌پذیری واقعی وجود دارد یا خیر.</span></li><li><span class="li-text">انجام بررسی خط به خط کد ذاتاً مخاطره آمیز برای درک منطق برنامه و یافتن هرگونه مشکلی که ممکن است در آن وجود داشته باشد.</span></li></ol>
+<p>اجزای عملکردی که ممکن است برای این بررسی دقیق انتخاب شوند عبارتند از مکانیسم‌های امنیتی کلیدی در برنامه (احراز هویت، مدیریت جلسه، کنترل دسترسی، و هر گونه اعتبارسنجی ورودی در سراسر برنامه)، رابط‌های مؤلفه‌های خارجی، و هر نمونه‌ای که از کد بومی استفاده می‌شود (معمولاً C/C++).</p>
+<p>ما با نگاهی به راه‌هایی که آسیب‌پذیری‌های مختلف برنامه‌های کاربردی وب در سطح کد منبع ظاهر می‌شوند و اینکه چگونه می‌توان آن‌ها را به آسانی هنگام انجام بازبینی شناسایی کرد، شروع خواهیم کرد. این روشی برای جستجوی پایگاه کد برای امضای آسیب‌پذیری‌ها (مرحله 2) و بررسی دقیق مناطق پرخطر کد (مرحله 3) فراهم می‌کند.</p>
+<p>سپس برخی از محبوب‌ترین زبان‌های توسعه وب را بررسی می‌کنیم تا راه‌هایی را که یک برنامه کاربردی داده‌های ارسال شده توسط کاربر (از طریق پارامترهای درخواست، کوکی‌ها و غیره) به دست می‌آورد، شناسایی کنیم. همچنین خواهیم دید که چگونه یک برنامه کاربردی با جلسه کاربر، APIهای بالقوه خطرناکی که در هر زبان وجود دارد، و راه هایی که پیکربندی و محیط هر زبان می تواند بر امنیت برنامه تاثیر بگذارد، خواهیم دید. این روشی برای ردیابی داده‌های قابل کنترل توسط کاربر از نقطه ورود آن به برنامه (مرحله 1) و همچنین ارائه برخی زمینه‌های زبانی برای کمک به سایر مراحل روش‌شناسی ارائه می‌کند. در نهایت، ما در مورد برخی از ابزارهایی که هنگام انجام بررسی کد مفید هستند صحبت خواهیم کرد.</p>
+<blockquote class="md-quote"><p>N O T E هنگام انجام ممیزی کد، همیشه باید در نظر داشته باشید</p></blockquote>
+<blockquote class="md-quote"><p>که برنامه ها ممکن است کلاس ها و رابط های کتابخانه را گسترش دهند، ممکن است پیاده سازی کنند</p></blockquote>
+<blockquote class="md-quote"><p>بسته‌بندی‌ها به فراخوانی‌های استاندارد API، و ممکن است مکانیزم‌های سفارشی را برای آن پیاده‌سازی کنند</p></blockquote>
+<blockquote class="md-quote"><p>وظایف مهم امنیتی مانند ذخیره اطلاعات در هر جلسه. قبل از راه اندازی -</p></blockquote>
+<blockquote class="md-quote"><p>با بررسی جزئیات یک کد، باید میزان آن را مشخص کنید</p></blockquote>
+<blockquote class="md-quote"><p>سفارشی سازی کنید و رویکرد خود را مطابق با بررسی تنظیم کنید.</p></blockquote>
+<h2 id="sec-4">امضای آسیب پذیری های رایج</h2>
+<p>بسیاری از انواع آسیب‌پذیری‌های برنامه وب دارای امضای نسبتاً ثابتی در پایگاه کد هستند. این بدان معنی است که شما معمولاً می توانید بخش خوبی از آسیب پذیری های یک برنامه را با اسکن سریع و جستجو در پایگاه کد شناسایی کنید. مثال‌های ارائه‌شده در اینجا به زبان‌های مختلف ظاهر می‌شوند، اما در بیشتر موارد امضای زبان خنثی است. آنچه مهم است تکنیک برنامه نویسی است که بیشتر از API ها و نحو واقعی استفاده می شود.</p>
+<h2 id="sec-5">اسکریپت بین سایتی</h2>
+<p>در بارزترین مثال‌های XSS، بخش‌هایی از HTML که به کاربر بازگردانده می‌شود به صراحت از داده‌های قابل کنترل توسط کاربر ساخته می‌شوند. در اینجا، هدف یک پیوند HREF با استفاده از رشته هایی که مستقیماً از رشته پرس و جو در درخواست گرفته شده است ساخته می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String link = “&lt;a href=” + HttpUtility.UrlDecode(Request.QueryString
+[“refURL”]) + “&amp;SiteID=” + SiteId + “&amp;Path=” + HttpUtility.UrlEncode
+(Request.QueryString[“Path”]) + “&lt;/a&gt;”;
+objCell.InnerHtml = link;</code></pre></div>
+<p>راه حل معمول برای اسکریپت نویسی متقابل سایت، که رمزگذاری HTML محتوای بالقوه مخرب است، نمی تواند متعاقباً روی رشته پیوسته ایجاد شده اعمال شود، زیرا از قبل دارای نشانه گذاری معتبر HTML است. هر تلاشی برای پاکسازی داده ها با رمزگذاری HTML که خود برنامه مشخص کرده است، برنامه را از بین می برد. از این رو، مثال مطمئناً آسیب‌پذیر است، مگر اینکه فیلترهایی در جای دیگری وجود داشته باشند که درخواست‌های حاوی اکسپلویت‌های XSS را در رشته کوئری مسدود کنند. این رویکرد مبتنی بر فیلتر برای توقف حملات XSS اغلب ناقص است. اگر وجود دارد، باید آن را از نزدیک بررسی کنید تا راه‌هایی برای حل آن شناسایی کنید (به فصل 12 مراجعه کنید).</p>
+<p>در موارد ظریف تر، داده های قابل کنترل توسط کاربر برای تنظیم مقدار متغیری استفاده می شود که بعداً برای ایجاد پاسخ به کاربر استفاده می شود. در اینجا، متغیر عضو کلاس m_pageTitle روی مقداری تنظیم می شود که از رشته درخواست درخواست گرفته شده است. احتمالاً بعداً برای ایجاد عنصر &lt;title&gt; در صفحه HTML برگشتی استفاده خواهد شد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">private void setPageTitle(HttpServletRequest request) throws
+ServletException
+{
+String requestType = request.getParameter(“type”);
+if (“3”.equals(requestType) &amp;&amp; null!=request.getParameter(“title”))
+m_pageTitle = request.getParameter(“title”);
+else m_pageTitle = “Online banking application”;
+}</code></pre></div>
+<p>هنگامی که با کدی مانند این روبرو می شوید، باید پردازشی را که بعداً روی متغیر m_pageTitle انجام می شود، از نزدیک بررسی کنید. باید ببینید که چگونه در صفحه برگشتی گنجانده شده است تا تعیین کنید که آیا داده ها به طور مناسب برای جلوگیری از حملات XSS کدگذاری شده اند یا خیر.</p>
+<p>مثال قبلی به وضوح ارزش بررسی کد را در یافتن برخی آسیب پذیری ها نشان می دهد. نقص XSS تنها در صورتی می تواند راه اندازی شود که یک پارامتر (نوع) متفاوت دارای یک مقدار خاص (3) باشد. تست فازی استاندارد و اسکن آسیب پذیری درخواست مربوطه ممکن است در شناسایی آسیب پذیری شکست بخورد.</p>
+<h2 id="sec-6">SQL Injection</h2>
+<p>آسیب‌پذیری‌های تزریق SQL معمولاً زمانی به وجود می‌آیند که رشته‌های کدگذاری سخت مختلف با داده‌های قابل کنترل توسط کاربر به هم متصل می‌شوند تا یک پرس و جوی SQL را تشکیل دهند که سپس در پایگاه داده اجرا می‌شود. در اینجا، یک پرس و جو با استفاده از داده هایی که مستقیماً از رشته درخواست درخواست گرفته شده ساخته می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">StringBuilder SqlQuery = newStringBuilder(“SELECT name, accno FROM
+TblCustomers WHERE “ + SqlWhere);
+if(Request.QueryString[“CID”] != null &amp;&amp;
+Request.QueryString[“PageId”] == “2”)
+{
+SqlQuery.Append(“ AND CustomerID = “);
+SqlQuery.Append(Request.QueryString[“CID”].ToString());
+}
+...</code></pre></div>
+<p>یک راه ساده برای شناسایی سریع این نوع میوه کم آویز در پایگاه کد، جستجوی منبع برای زیررشته‌های رمزگذاری شده است، که اغلب برای ساخت پرس‌و‌جوهایی از ورودی‌های ارائه‌شده توسط کاربر استفاده می‌شوند. این زیررشته‌ها معمولاً از تکه‌هایی از SQL تشکیل شده‌اند و در منبع ذکر می‌شوند، بنابراین جستجوی الگوهای مناسب متشکل از علامت‌های نقل قول، کلمات کلیدی SQL و فاصله‌ها می‌تواند سودآور باشد. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">“SELECT
+“INSERT
+“DELETE
+“ AND
+“ OR
+“ WHERE
+“ ORDER BY</code></pre></div>
+<p>در هر مورد، باید بررسی کنید که آیا این رشته‌ها به‌گونه‌ای با داده‌های قابل کنترل توسط کاربر الحاق می‌شوند که آسیب‌پذیری‌های تزریق SQL را معرفی کند. از آنجایی که کلمات کلیدی SQL به روشی حساس به حروف بزرگ و کوچک پردازش می شوند، جستجو برای این عبارات نیز باید به حروف بزرگ و کوچک حساس باشد. توجه داشته باشید که ممکن است یک فاصله به هر یک از این عبارات جستجو اضافه شود تا میزان بروز مثبت کاذب در نتایج کاهش یابد.</p>
+<h3 id="sec-6-1">پیمایش مسیر</h3>
+<p>امضای معمول برای آسیب‌پذیری‌های پیمایش مسیر شامل ورودی قابل کنترل کاربر به یک API سیستم فایل بدون هیچ گونه اعتبارسنجی ورودی یا تأیید انتخاب فایل مناسب است. در متداول‌ترین حالت، داده‌های کاربر به یک مسیر دایرکتوری با کد سخت یا مشخص شده توسط سیستم اضافه می‌شوند و مهاجم را قادر می‌سازد تا از دنباله‌های نقطه‌ای بریده بریده برای افزایش درخت دایرکتوری برای دسترسی به فایل‌های موجود در فهرست‌های دیگر استفاده کند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">public byte[] GetAttachment(HttpRequest Request)
+{
+FileStream fsAttachment = new FileStream(SpreadsheetPath +
+HttpUtility.UrlDecode(Request.QueryString[“AttachName”]),
+FileMode.Open, FileAccess.Read, FileShare.Read);
+byte[] bAttachment = new byte[fsAttachment.Length];
+fsAttachment.Read(FileContent, 0,
+Convert.ToInt32(fsAttachment.Length,
+CultureInfo.CurrentCulture));
+fsAttachment.Close();
+return bAttachment;
+}</code></pre></div>
+<p>شما باید هر گونه عملکرد برنامه ای را که به کاربران امکان آپلود یا دانلود فایل ها را می دهد، از نزدیک بررسی کنید. شما باید بدانید که چگونه API های سیستم فایل در پاسخ به داده های ارائه شده توسط کاربر فراخوانی می شوند و تعیین کنید که آیا ورودی ساخته شده می تواند برای دسترسی به فایل ها در یک مکان ناخواسته استفاده شود یا خیر. اغلب، شما می توانید به سرعت عملکردهای مرتبط را با جستجو در پایگاه کد برای نام هر پارامتر رشته پرس و جو که به نام فایل مربوط می شود شناسایی کنید (AttachName در مثال فعلی). همچنین می توانید همه APIهای فایل را به زبان مربوطه جستجو کنید و پارامترهای ارسال شده به آنها را بررسی کنید. (برای فهرست‌بندی APIهای مربوطه به زبان‌های رایج، بخش‌های بعدی را ببینید.)</p>
+<h2 id="sec-7">تغییر مسیر دلخواه</h2>
+<p>بردارهای فیشینگ مختلف مانند تغییر مسیرهای دلخواه اغلب از طریق امضاهای موجود در کد منبع به راحتی قابل تشخیص هستند. در این مثال، داده های ارائه شده توسط کاربر از رشته پرس و جو برای ساخت یک URL که کاربر به آن هدایت می شود استفاده می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">private void handleCancel()
+{
+httpResponse.Redirect(HttpUtility.UrlDecode(Request.QueryString[
+“refURL”]) + “&amp;SiteCode=” +
+Request.QueryString[“SiteCode”].ToString() +
+“&amp;UserId=” + Request.QueryString[“UserId”].ToString());
+}</code></pre></div>
+<p>اغلب، می توانید با بررسی کد سمت مشتری، تغییر مسیرهای دلخواه را بیابید، که البته نیازی به دسترسی خاصی به قسمت داخلی برنامه ندارد. در اینجا، جاوا اسکریپت برای استخراج یک پارامتر از رشته کوئری URL و در نهایت هدایت به آن استفاده می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">url = document.URL;
+index = url.indexOf(‘?redir=’);
+target = unescape(url.substring(index + 7, url.length));
+target = unescape(target);
+if ((index = target.indexOf(‘//’)) &gt; 0) {
+target = target.substring (index + 2, target.length);
+index = target.indexOf(‘/’);
+target = target.substring(index, target.length);
+}
+target = unescape(target);
+document.location = target;</code></pre></div>
+<p>همانطور که می بینید، نویسنده این اسکریپت می دانست که این اسکریپت یک هدف بالقوه برای حملات تغییر مسیر به یک URL مطلق در یک دامنه خارجی است. اسکریپت بررسی می کند که آیا URL تغییر مسیر دارای یک اسلش دوتایی است (مانند http://). اگر این کار را انجام دهد، اسکریپت از اسلش دوبل به اولین اسلش منفرد می گذرد و در نتیجه آن را به یک URL نسبی تبدیل می کند. با این حال، اسکریپت سپس یک فراخوان نهایی را با تابع unescape() انجام می دهد، که هر کاراکتر رمزگذاری شده با URL را باز می کند. انجام متعارف سازی پس از اعتبارسنجی اغلب منجر به آسیب پذیری می شود (به فصل 2 مراجعه کنید). در این مثال، یک مهاجم می‌تواند یک تغییر مسیر به یک URL مطلق دلخواه با رشته پرس و جو زیر ایجاد کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">?redir=http:%25252f%25252fwahh-attacker.com</code></pre></div>
+<h2 id="sec-8">OS Command Injection</h2>
+<p>کدهایی که با سیستم‌های خارجی ارتباط دارند، اغلب حاوی امضاهایی هستند که نقص‌های تزریق کد را نشان می‌دهند. در مثال زیر، پارامترهای پیام و آدرس از داده‌های فرم قابل کنترل توسط کاربر استخراج شده‌اند و مستقیماً به یک فراخوانی به API سیستم یونیکس ارسال می‌شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">void send_mail(const char *message, const char *addr)
+{
+char sendMailCmd[4096];
+snprintf(sendMailCmd, 4096, “echo ‘%s’ | sendmail %s”, message, addr);
+system(sendMailCmd);
+return;
+}</code></pre></div>
+<h2 id="sec-9">پسوردهای درب پشتی</h2>
+<p>گذرواژه‌های درپشتی که برای اهداف آزمایشی یا اداری استفاده شده‌اند، معمولاً هنگام بررسی منطق اعتبارسنجی اعتبار، مشخص می‌شوند، مگر اینکه عمداً توسط یک برنامه‌نویس مخرب پنهان شده باشند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">private UserProfile validateUser(String username, String password)
+{
+UserProfile up = getUserProfile(username);
+if (checkCredentials(up, password) ||
+“oculiomnium”.equals(password))
+return up;
+return null;
+}</code></pre></div>
+<p>موارد دیگری که ممکن است به راحتی از این طریق شناسایی شوند عبارتند از توابع ارجاع نشده و پارامترهای اشکال زدایی پنهان.</p>
+<h2 id="sec-10">اشکالات نرم افزار بومی</h2>
+<p>شما باید هر کد بومی مورد استفاده توسط برنامه را برای آسیب‌پذیری‌های کلاسیک که ممکن است برای اجرای کد دلخواه قابل سوءاستفاده باشند، از نزدیک بررسی کنید.</p>
+<h3 id="sec-10-1">آسیب پذیری های سرریز بافر</h3>
+<p>اینها معمولاً از یکی از APIهای بررسی نشده برای دستکاری بافر استفاده می کنند، که بسیاری از آنها وجود دارد، از جمله strcpy، strcat، memcpy، و sprintf، همراه با char گسترده و انواع دیگر. یک راه آسان برای شناسایی میوه های کم آویزان در پایگاه کد جستجو برای همه موارد استفاده از این API ها و بررسی اینکه آیا بافر منبع قابل کنترل توسط کاربر است یا خیر. همچنین باید بررسی کنید که آیا کد صریحاً اطمینان حاصل کرده است که بافر مقصد به اندازه کافی بزرگ است تا داده های کپی شده در آن را در خود جای دهد (زیرا خود API این کار را نمی کند).</p>
+<p>تماس های آسیب پذیر به API های ناامن اغلب به راحتی قابل شناسایی هستند. در مثال زیر، رشته pszName قابل کنترل توسط کاربر در یک بافر مبتنی بر پشته با اندازه ثابت بدون بررسی اینکه آیا بافر به اندازه کافی بزرگ است که آن را در خود جای دهد، کپی می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">BOOL CALLBACK CFiles::EnumNameProc(LPTSTR pszName)
+{
+char strFileName[MAX_PATH];
+strcpy(strFileName, pszName);
+...
+}</code></pre></div>
+<p>توجه داشته باشید که فقط به دلیل استفاده از جایگزین ایمن برای یک API چک نشده، این تضمینی برای عدم وقوع سرریز بافر نیست. گاهی اوقات، به دلیل یک اشتباه یا سوء تفاهم، یک API بررسی شده به شیوه ای ناامن استفاده می شود، مانند "اصلاح" آسیب پذیری قبلی:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">BOOL CALLBACK CFiles::EnumNameProc(LPTSTR pszName)
+{
+char strFileName[MAX_PATH];
+strncpy(strFileName, pszName, strlen(pszName));
+...
+}</code></pre></div>
+<p>بنابراین، یک ممیزی کد کامل برای آسیب‌پذیری‌های سرریز بافر معمولاً مستلزم بررسی دقیق خط به خط کل پایگاه کد، ردیابی هر عملیات انجام شده بر روی داده‌های قابل کنترل توسط کاربر است.</p>
+<h3 id="sec-10-2">آسیب پذیری های عدد صحیح</h3>
+<p>اینها اشکال مختلفی دارند و می توانند بسیار ظریف باشند، اما برخی از نمونه ها به راحتی از طریق امضاهای درون کد منبع شناسایی می شوند.</p>
+<p>مقایسه بین اعداد صحیح علامت دار و بدون علامت اغلب منجر به مشکلاتی می شود. در «اصلاح» آسیب‌پذیری قبلی، یک عدد صحیح علامت‌دار (len) با یک عدد صحیح بدون علامت (sizeof(strFileName)) مقایسه می‌شود. اگر کاربر بتواند موقعیتی را مهندسی کند که len مقدار منفی دارد، این مقایسه موفق خواهد شد و strcpy علامت‌نخورده همچنان رخ می‌دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">BOOL CALLBACK CFiles::EnumNameProc(LPTSTR pszName, int len)
+{
+char strFileName[MAX_PATH];
+if (len &lt; sizeof(strFileName))
+strcpy(strFileName, pszName);
+...
+}</code></pre></div>
+<h3 id="sec-10-3">آسیب پذیری های رشته را قالب بندی کنید</h3>
+<p>معمولاً می‌توانید با جستجوی کاربردهایی از خانواده‌های توابع printf و FormatMessage که در آن پارامتر رشته فرمت سخت‌کد نیست، اما توسط کاربر قابل کنترل است، اینها را به سرعت شناسایی کنید. فراخوانی زیر به fprintf یک مثال است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">void logAuthenticationAttempt(char* username);
+{
+char tmp[64];
+snprintf(tmp, 64, “login attempt for: %s\n”, username);
+tmp[63] = 0;
+fprintf(g_logFile, tmp);
+}</code></pre></div>
+<h3 id="sec-10-4">نظرات کد منبع</h3>
+<p>بسیاری از آسیب‌پذیری‌های نرم‌افزار در واقع در نظرات کد منبع ثبت می‌شوند. این اغلب به این دلیل اتفاق می‌افتد که توسعه‌دهندگان می‌دانند یک عملیات خاص ناامن است و یادآوری را برای رفع مشکل بعداً ضبط می‌کنند، اما هرگز به انجام این کار نمی‌رسند. در موارد دیگر، آزمایش برخی از رفتارهای غیرعادی را در برنامه شناسایی کرده است که در کد توضیح داده شده است اما هرگز به طور کامل بررسی نشده است. به عنوان مثال، نویسندگان در کد تولید برنامه با موارد زیر مواجه شدند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">char buf[200]; // I hope this is big enough
+...
+strcpy(buf, userinput);</code></pre></div>
+<p>جستجوی یک پایگاه کد بزرگ برای نظراتی که نشان‌دهنده مشکلات رایج هستند، اغلب یک منبع موثر برای میوه‌های کم آویزان است. در اینجا برخی از عبارات جستجو وجود دارد که مفید بودن آنها ثابت شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• bug
+• problem
+• bad
+• hope
+• todo
+• fix
+• overflow
+• crash
+• inject
+• xss
+• trust</code></pre></div>
+<h2 id="sec-11">پلتفرم جاوا</h2>
+<p>این بخش راه‌های به دست آوردن ورودی ارائه‌شده توسط کاربر، راه‌های تعامل با جلسه کاربر، APIهای بالقوه خطرناک و گزینه‌های پیکربندی مرتبط با امنیت در پلتفرم جاوا را شرح می‌دهد.</p>
+<h2 id="sec-12">شناسایی داده های ارائه شده توسط کاربر</h2>
+<p>برنامه های جاوا ورودی های ارسال شده توسط کاربر را از طریق javax.servlet.http دریافت می کنند.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">HttpServletRequest interface, which extends thejavax.servlet.ServletRequest</code></pre></div>
+<p>رابط کاربری این دو رابط شامل API های متعددی هستند که برنامه های کاربردی وب می توانند از آنها برای دسترسی به داده های ارائه شده توسط کاربر استفاده کنند. API های فهرست شده در جدول 19-1 می توانند برای به دست آوردن داده ها از درخواست کاربر استفاده شوند.</p>
+<p class="fig-caption"><strong>جدول 19-1: API های مورد استفاده برای به دست آوردن داده های ارائه شده توسط کاربر در پلتفرم جاوا</strong></p>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>پارامترهای getParameter در رشته پرس و جو URL و بدنه</p></blockquote>
+<blockquote class="md-quote"><p>یک درخواست POST به عنوان نقشه رشته ذخیره می شود</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getParameterNames String</code></pre></div>
+<blockquote class="md-quote"><p>نام مقادیر، که می توان به آنها دسترسی داشت</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getParameterValues using these APIs.
+getParameterMap</code></pre></div>
+<blockquote class="md-quote"><p>getQueryString کل رشته پرس و جو موجود در داخل را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>درخواست کنید و می تواند به عنوان جایگزینی برای</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getParameter APIs.</code></pre></div>
+<blockquote class="md-quote"><p>هدرهای HTTP getHeader در درخواست به صورت نقشه ذخیره می شوند</p></blockquote>
+<blockquote class="md-quote"><p>از نام رشته به مقادیر رشته و می تواند باشد</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getHeaders</code></pre></div>
+<blockquote class="md-quote"><p>با استفاده از این APIها قابل دسترسی است.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getHeaderNames</code></pre></div>
+<blockquote class="md-quote"><p>getRequestURI این APIها URL موجود در داخل را برمی‌گردانند</p></blockquote>
+<blockquote class="md-quote"><p>درخواست، از جمله رشته پرس و جو.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getRequestURL</code></pre></div>
+<blockquote class="md-quote"><p>getCookies آرایه ای از اشیاء کوکی را برمی گرداند که حاوی</p></blockquote>
+<blockquote class="md-quote"><p>جزئیات کوکی های دریافت شده در درخواست، از جمله</p></blockquote>
+<blockquote class="md-quote"><p>نام و ارزش های آنها</p></blockquote>
+<blockquote class="md-quote"><p>getRequestedSessionId در برخی به عنوان جایگزینی برای getCookies استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>موارد؛ مقدار شناسه جلسه ارسال شده را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>درخواست</p></blockquote>
+<blockquote class="md-quote"><p>getInputStream این APIها بازنمایی های مختلفی از</p></blockquote>
+<blockquote class="md-quote"><p>درخواست خام دریافت شده از مشتری و آنجا-</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getReader</code></pre></div>
+<blockquote class="md-quote"><p>fore می تواند برای دسترسی به هر یک از اطلاعات استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>توسط تمام API های دیگر به دست آمده است.</p></blockquote>
+<blockquote class="md-quote"><p>getMethod روش استفاده شده در درخواست HTTP را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>getProtocol پروتکل استفاده شده در درخواست HTTP را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>getServerName مقدار هدر HTTP Host را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>getRemoteUser اگر کاربر فعلی احراز هویت شود، این APIها برمی گردند</p></blockquote>
+<blockquote class="md-quote"><p>جزئیات کاربر، از جمله نام ورود او. اگر کاربران</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getUserPrincipal</code></pre></div>
+<blockquote class="md-quote"><p>می توانند نام کاربری خود را در هنگام ثبت نام خود انتخاب کنند</p></blockquote>
+<blockquote class="md-quote"><p>این ممکن است وسیله ای برای معرفی مخرب باشد</p></blockquote>
+<blockquote class="md-quote"><p>ورودی به پردازش برنامه</p></blockquote>
+<h3 id="sec-12-1">تعامل جلسه</h3>
+<p>برنامه های پلتفرم جاوا از رابط javax.servlet.http.HttpSession برای ذخیره و بازیابی اطلاعات در جلسه جاری استفاده می کنند. ذخیره سازی هر جلسه نقشه ای از نام رشته ها به مقادیر شی است. APIهای فهرست شده در جدول 19-2 برای ذخیره و بازیابی داده ها در جلسه استفاده می شوند.</p>
+<p class="fig-caption"><strong>جدول 19-2: APIهای مورد استفاده برای تعامل با جلسه کاربر در پلتفرم جاوا</strong></p>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>setAttribute برای ذخیره داده ها در جلسه جاری استفاده می شود.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">putValue</code></pre></div>
+<blockquote class="md-quote"><p>getAttribute برای پرس و جو داده های ذخیره شده در جلسه جاری استفاده می شود.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">getValue
+getAttributeNames
+getValueNames</code></pre></div>
+<h2 id="sec-13">API های بالقوه خطرناک</h2>
+<p>این بخش برخی از API های رایج جاوا را توضیح می دهد که می توانند آسیب پذیری های امنیتی را در صورت استفاده به شیوه ای ناامن معرفی کنند.</p>
+<blockquote class="md-quote"><p>دسترسی به فایل</p></blockquote>
+<p>کلاس اصلی مورد استفاده برای دسترسی به فایل ها و دایرکتوری ها در جاوا java.io.File است. از منظر امنیتی، جالب ترین کاربردهای این کلاس فراخوانی به سازنده آن است که ممکن است یک فهرست اصلی و نام فایل یا به سادگی یک نام مسیر داشته باشد.</p>
+<p>هر شکلی از سازنده استفاده می‌شود، اگر داده‌های قابل کنترل توسط کاربر بدون بررسی دنباله‌های نقطه-نقطه-اسلش به عنوان پارامتر نام فایل ارسال شود، آسیب‌پذیری‌های پیمایش مسیر ممکن است وجود داشته باشد. به عنوان مثال، کد زیر یک فایل را در ریشه درایو C:\ در ویندوز باز می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String userinput = “..\\boot.ini”;
+File f = new File(“C:\\temp”, userinput);</code></pre></div>
+<p>کلاس هایی که بیشتر برای خواندن و نوشتن محتوای فایل در جاوا استفاده می شوند عبارتند از:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• java.io.FileInputStream
+• java.io.FileOutputStream
+• java.io.FileReader
+• java.io.FileWriter</code></pre></div>
+<p>این کلاس‌ها یک شی File را در سازنده‌های خود می‌گیرند یا ممکن است خودشان یک فایل را از طریق یک رشته نام فایل باز کنند، که اگر داده‌های قابل کنترل توسط کاربر به عنوان این پارامتر ارسال شود، ممکن است آسیب‌پذیری‌های پیمایش مسیر را دوباره معرفی کند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String userinput = “..\\boot.ini”;
+FileInputStream fis = new FileInputStream(“C:\\temp\\” + userinput);</code></pre></div>
+<blockquote class="md-quote"><p>دسترسی به پایگاه داده</p></blockquote>
+<p>موارد زیر API هایی هستند که معمولاً برای اجرای یک رشته دلخواه به عنوان پرس و جوی SQL استفاده می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• java.sql.Connection.createStatement
+• java.sql.Statement.execute
+• java.sql.Statement.executeQuery</code></pre></div>
+<p>اگر ورودی قابل کنترل توسط کاربر بخشی از رشته ای باشد که به عنوان پرس و جو اجرا می شود، احتمالاً در برابر تزریق SQL آسیب پذیر است. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String username = “admin’ or 1=1--”;
+String password = “foo”;
+Statement s = connection.createStatement();
+s.executeQuery(“SELECT * FROM users WHERE username = “’ + username +
+“’ AND password = “’ + password + “’”);</code></pre></div>
+<p>این کوئری ناخواسته را اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’ or 1=1--’ AND password = ‘foo’</code></pre></div>
+<p>APIهای زیر جایگزین قوی‌تر و مطمئن‌تری نسبت به مواردی هستند که قبلاً توضیح داده شد. آنها به یک برنامه اجازه می دهند تا یک دستور SQL از پیش کامپایل شده ایجاد کند و مقدار متغیرهای پارامتر آن را به روشی ایمن و ایمن تنظیم کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• java.sql.Connection.prepareStatement
+• java.sql.PreparedStatement.setString
+• java.sql.PreparedStatement.setInt
+• java.sql.PreparedStatement.setBoolean
+• java.sql.PreparedStatement.setObject
+• java.sql.PreparedStatement.execute
+• java.sql.PreparedStatement.executeQuery</code></pre></div>
+<p>و غیره</p>
+<p>اگر همانطور که در نظر گرفته شده استفاده شود، اینها در برابر تزریق SQL آسیب پذیر نیستند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String username = “admin’ or 1=1--”;
+String password = “foo”;
+Statement s = connection.prepareStatement(
+“SELECT * FROM users WHERE username = ? AND password = ?”);
+s.setString(1, username);
+s.setString(2, password);
+s.executeQuery();</code></pre></div>
+<p>منجر به یک پرس و جو می شود که معادل زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’’ or 1=1--’ AND
+password = ‘foo’</code></pre></div>
+<h3 id="sec-13-1">اجرای کد پویا</h3>
+<p>خود زبان جاوا هیچ مکانیزمی برای ارزیابی پویا کد منبع جاوا ندارد، اگرچه برخی از پیاده‌سازی‌ها (به ویژه در محصولات پایگاه داده) تسهیلاتی را برای انجام این کار فراهم می‌کنند. اگر برنامه‌ای که در حال بررسی آن هستید هر کد جاوا را در حال ساخت می‌سازد، باید بدانید که چگونه این کار انجام می‌شود و تعیین کنید که آیا داده‌های قابل کنترل توسط کاربر به روشی ناامن استفاده می‌شوند یا خیر.</p>
+<h3 id="sec-13-2">اجرای فرمان سیستم عامل</h3>
+<p>APIهای زیر ابزاری برای اجرای دستورات سیستم عامل خارجی از داخل یک برنامه جاوا هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• java.lang.runtime.Runtime.getRuntime
+• java.lang.runtime.Runtime.exec</code></pre></div>
+<p>اگر کاربر بتواند پارامتر رشته ارسال شده به exec را به طور کامل کنترل کند، برنامه تقریباً مطمئناً در برابر اجرای دستور دلخواه آسیب پذیر است. به عنوان مثال، موارد زیر باعث می شود برنامه calc ویندوز اجرا شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String userinput = “calc”;
+Runtime.getRuntime.exec(userinput);</code></pre></div>
+<p>با این حال، اگر کاربر تنها بخشی از رشته ارسال شده به exec را کنترل کند، ممکن است برنامه آسیب پذیر نباشد. در مثال زیر، داده‌های قابل کنترل توسط کاربر به‌عنوان آرگومان‌های خط فرمان به فرآیند notepad ارسال می‌شود و باعث می‌شود که سندی به نام | کالک:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String userinput = “| calc”;
+Runtime.getRuntime.exec(“notepad “ + userinput);</code></pre></div>
+<p>خود exec API متاکاراکترهای پوسته مانند &amp; و | را تفسیر نمی کند، بنابراین این حمله با شکست مواجه می شود.</p>
+<p>گاهی اوقات، کنترل تنها بخشی از رشته ارسال شده به exec ممکن است همچنان برای اجرای دستور دلخواه کافی باشد، مانند مثال متفاوت زیر (به فضای خالی بعد از دفترچه یادداشت توجه کنید):</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String userinput = “\\..\\system32\\calc”;
+Runtime.getRuntime().exec(“notepad” + userinput);</code></pre></div>
+<p>اغلب، در این نوع شرایط، برنامه در برابر چیزی غیر از اجرای کد آسیب پذیر است. به عنوان مثال، اگر برنامه‌ای برنامه wget را با یک پارامتر قابل کنترل توسط کاربر به عنوان URL هدف اجرا کند، مهاجم ممکن است بتواند آرگومان‌های خط فرمان خطرناک را به فرآیند wget ارسال کند. به عنوان مثال، مهاجم ممکن است باعث شود wget یک سند را دانلود کند و آن را در یک مکان دلخواه در سیستم فایل ذخیره کند.</p>
+<blockquote class="md-quote"><p>تغییر مسیر URL</p></blockquote>
+<p>از API های زیر می توان برای صدور تغییر مسیر HTTP در جاوا استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• javax.servlet.http.HttpServletResponse.sendRedirect
+• javax.servlet.http.HttpServletResponse.setStatus
+• javax.servlet.http.HttpServletResponse.addHeader</code></pre></div>
+<p>روش معمول برای ایجاد پاسخ تغییر مسیر از طریق متد sendRedirect است که رشته ای حاوی URL نسبی یا مطلق را می گیرد. اگر مقدار این رشته توسط کاربر قابل کنترل باشد، برنامه احتمالاً در برابر یک بردار فیشینگ آسیب پذیر است.</p>
+<p>همچنین باید هر گونه استفاده از setStatus و addHeader API را بررسی کنید. با توجه به اینکه یک تغییر مسیر به سادگی شامل یک پاسخ 3xx حاوی سرصفحه مکان HTTP است، یک برنامه ممکن است با استفاده از این APIها تغییر مسیرها را اجرا کند.</p>
+<blockquote class="md-quote"><p>سوکت ها</p></blockquote>
+<p>کلاس java.net.Socket اشکال مختلفی از جزئیات میزبان و پورت هدف را در سازنده های خود می گیرد. اگر پارامترهای ارسال شده به هر طریقی توسط کاربر قابل کنترل باشند، برنامه ممکن است برای ایجاد اتصالات شبکه به میزبان های دلخواه، چه در اینترنت یا در DMZ خصوصی یا شبکه داخلی که برنامه روی آن میزبانی می شود، قابل سوء استفاده باشد.</p>
+<h2 id="sec-14">پیکربندی محیط جاوا</h2>
+<p>فایل web.xml حاوی تنظیمات پیکربندی محیط پلتفرم جاوا است و نحوه رفتار برنامه ها را کنترل می کند. اگر برنامه ای از امنیت مدیریت کانتینر استفاده می کند، احراز هویت و مجوز در web.xml در برابر هر منبع یا مجموعه ای از منابعی که قرار است ایمن شوند، خارج از کد برنامه اعلام می شود. جدول 19-3 گزینه های پیکربندی را نشان می دهد که ممکن است در فایل web.xml تنظیم شوند.</p>
+<p>Servlet ها می توانند بررسی های برنامه ای را با HttpServletRequest.isUserInRole برای دسترسی به اطلاعات نقش یکسان از داخل کد سرولت اعمال کنند. یک ورودی نقشه‌برداری امنیتی-نقش-ref بررسی نقش داخلی را با نقش ظرف مربوطه پیوند می‌دهد.</p>
+<p>علاوه بر web.xml، سرورهای برنامه های مختلف ممکن است از فایل های استقرار ثانویه (به عنوان مثال، weblogic.xml) که حاوی سایر تنظیمات مربوط به امنیت هستند استفاده کنند. هنگام بررسی پیکربندی محیط باید این موارد را لحاظ کنید.</p>
+<p class="fig-caption"><strong>جدول 19-3: تنظیمات پیکربندی مرتبط با امنیت برای محیط جاوا</strong></p>
+<blockquote class="md-quote"><p>شرح تنظیمات</p></blockquote>
+<blockquote class="md-quote"><p>login-config جزئیات احراز هویت را می توان در لاگین پیکربندی کرد</p></blockquote>
+<blockquote class="md-quote"><p>عنصر پیکربندی</p></blockquote>
+<blockquote class="md-quote"><p>دو دسته از احراز هویت مبتنی بر فرم هستند (the</p></blockquote>
+<blockquote class="md-quote"><p>صفحه با عنصر form-login-page مشخص می شود) و</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Basic Auth or Client-Cert, specified within the auth-</code></pre></div>
+<blockquote class="md-quote"><p>عنصر روش</p></blockquote>
+<blockquote class="md-quote"><p>اگر از احراز هویت مبتنی بر فرم استفاده می شود، فرم مشخص شده باید</p></blockquote>
+<blockquote class="md-quote"><p>عمل به عنوان j_security_check و باید تعریف شود</p></blockquote>
+<blockquote class="md-quote"><p>پارامترهای j_username و j_password را ارسال کنید. جاوا</p></blockquote>
+<blockquote class="md-quote"><p>برنامه ها این را به عنوان یک درخواست ورود می شناسند.</p></blockquote>
+<blockquote class="md-quote"><p>امنیت اگر عنصر login-config تعریف شده باشد، منابع می توانند باشند</p></blockquote>
+<blockquote class="md-quote"><p>محدودیت با استفاده از عنصر محدودیت امنیتی محدود شده است. این</p></blockquote>
+<blockquote class="md-quote"><p>می توان برای تعریف منابعی که باید محافظت شوند استفاده کرد.</p></blockquote>
+<blockquote class="md-quote"><p>در عنصر محدودیت امنیتی، سرفصل منابع</p></blockquote>
+<blockquote class="md-quote"><p>lection ها را می توان با استفاده از عنصر url-pattern تعریف کرد. برای</p></blockquote>
+<blockquote class="md-quote"><p>مثال:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;url-pattern&gt;/admin/*&lt;/url-pattern&gt;</code></pre></div>
+<blockquote class="md-quote"><p>اینها برای نقش ها و اصول تعریف شده در آن قابل دسترسی هستند</p></blockquote>
+<blockquote class="md-quote"><p>عناصر نام نقش و نام اصلی به ترتیب.</p></blockquote>
+<blockquote class="md-quote"><p>session-config زمان پایان جلسه (در دقیقه) را می توان در داخل پیکربندی کرد</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">session-timeout element.</code></pre></div>
+<blockquote class="md-quote"><p>error-page مدیریت خطای برنامه در داخل خطا تعریف شده است.</p></blockquote>
+<blockquote class="md-quote"><p>عنصر صفحه کدهای خطای HTTP و استثناهای جاوا می توانند باشند</p></blockquote>
+<blockquote class="md-quote"><p>به صورت فردی از طریق کد خطا و</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">exception-type elements.</code></pre></div>
+<blockquote class="md-quote"><p>init-param پارامترهای مختلف اولیه در داخل پیکربندی می شوند</p></blockquote>
+<blockquote class="md-quote"><p>عنصر init-param اینها ممکن است شامل مجموعه امنیتی خاص باشد</p></blockquote>
+<blockquote class="md-quote"><p>ting هایی مانند لیست ها که باید روی false تنظیم شوند و</p></blockquote>
+<blockquote class="md-quote"><p>اشکال زدایی که باید روی 0 تنظیم شود.</p></blockquote>
+<h2 id="sec-15">ASP.NET</h2>
+<p>این بخش روش های دریافت ورودی ارائه شده توسط کاربر، روش های تعامل با جلسه کاربر، API های بالقوه خطرناک و گزینه های پیکربندی مرتبط با امنیت در پلت فرم ASP.NET را شرح می دهد.</p>
+<h2 id="sec-16">شناسایی داده های ارائه شده توسط کاربر</h2>
+<p>برنامه های ASP.NET ورودی های ارسال شده توسط کاربر را از طریق کلاس System.Web .HttpRequest دریافت می کنند. این کلاس حاوی ویژگی ها و روش های متعددی است که برنامه های کاربردی وب می توانند از آنها برای دسترسی به داده های ارائه شده توسط کاربر استفاده کنند. API های فهرست شده در جدول 19-4 می توانند برای به دست آوردن داده ها از درخواست کاربر استفاده شوند.</p>
+<p class="fig-caption"><strong>جدول 19-4: API های مورد استفاده برای به دست آوردن داده های ارائه شده توسط کاربر در پلت فرم ASP.NET</strong></p>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>پارامترها پارامترهای درون رشته پرس و جو URL، بدنه</p></blockquote>
+<blockquote class="md-quote"><p>یک درخواست POST، کوکی های HTTP و موارد متفرقه</p></blockquote>
+<blockquote class="md-quote"><p>متغیرهای سرور به عنوان نقشه نام رشته ها ذخیره می شوند</p></blockquote>
+<blockquote class="md-quote"><p>مقادیر رشته این ویژگی یک مجموعه ترکیبی را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>تمام این انواع پارامتر.</p></blockquote>
+<blockquote class="md-quote"><p>آیتم مورد نامگذاری شده را از داخل Params برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>مجموعه</p></blockquote>
+<blockquote class="md-quote"><p>Form مجموعه ای از نام ها و مقادیر فرم را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>متغیرهای ارسال شده توسط کاربر</p></blockquote>
+<blockquote class="md-quote"><p>QueryString مجموعه ای از نام ها و مقادیر vari- را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>قادر در داخل رشته پرس و جو در درخواست.</p></blockquote>
+<blockquote class="md-quote"><p>ServerVariables مجموعه ای از نام ها و مقادیر a را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>تعداد زیادی از متغیرهای سرور ASP (مشابه CGI</p></blockquote>
+<blockquote class="md-quote"><p>متغیرها). این شامل داده های خام درخواست است،</p></blockquote>
+<blockquote class="md-quote"><p>رشته پرس و جو، روش درخواست، سربرگ میزبان HTTP و</p></blockquote>
+<blockquote class="md-quote"><p>به همین ترتیب</p></blockquote>
+<blockquote class="md-quote"><p>سرصفحه ها هدرهای HTTP در درخواست به عنوان نقشه ذخیره می شوند</p></blockquote>
+<blockquote class="md-quote"><p>نام رشته به مقادیر رشته و قابل دسترسی است</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از این خاصیت</p></blockquote>
+<blockquote class="md-quote"><p>URL جزئیات URL موجود در داخل را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>درخواست RawUrl، از جمله رشته پرس و جو.</p></blockquote>
+<blockquote class="md-quote"><p>UrlReferrer اطلاعات مربوط به URL مشخص شده در را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>هدر مرجع HTTP در درخواست.</p></blockquote>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>Cookies مجموعه ای از اشیاء کوکی را برمی گرداند که حاوی</p></blockquote>
+<blockquote class="md-quote"><p>جزئیات کوکی های دریافت شده در درخواست، از جمله</p></blockquote>
+<blockquote class="md-quote"><p>نام و ارزش های آنها</p></blockquote>
+<blockquote class="md-quote"><p>Files مجموعه ای از فایل های آپلود شده توسط کاربر را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>InputStream نمایش های مختلف درخواست خام را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>از مشتری دریافت می شود و بنابراین می توان از آن استفاده کرد</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">BinaryRead</code></pre></div>
+<blockquote class="md-quote"><p>برای دسترسی به هر یک از اطلاعات به دست آمده توسط همه</p></blockquote>
+<blockquote class="md-quote"><p>سایر API ها</p></blockquote>
+<blockquote class="md-quote"><p>HttpMethod روش استفاده شده در درخواست HTTP را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>مرورگر جزئیات مرورگر کاربر را برمی‌گرداند، همانطور که در آن ارسال شده است</p></blockquote>
+<blockquote class="md-quote"><p>هدر HTTP User-Agent.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">UserAgent</code></pre></div>
+<blockquote class="md-quote"><p>AcceptTypes آرایه رشته ای از انواع MIME پشتیبانی شده توسط مشتری را برمی گرداند،</p></blockquote>
+<blockquote class="md-quote"><p>همانطور که در هدر HTTP Accept ارسال شده است.</p></blockquote>
+<blockquote class="md-quote"><p>UserLanguages آرایه رشته ای حاوی زبان ها را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>همانطور که در HTTP ارسال شده توسط مشتری پذیرفته شده است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Accept-Language header.</code></pre></div>
+<h3 id="sec-16-1">تعامل جلسه</h3>
+<p>برنامه های ASP.NET می توانند برای ذخیره و بازیابی اطلاعات به روش های مختلف با جلسه کاربر تعامل داشته باشند.</p>
+<p>ویژگی Session یک راه ساده برای ذخیره و بازیابی اطلاعات در جلسه جاری ارائه می دهد. به همان روشی که هر مجموعه نمایه شده دیگری قابل دسترسی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Session[“MyName”] = txtMyName.Text; // store user’s name
+lblWelcome.Text = “Welcome “+Session[“MyName”]; // retrieve user’s name</code></pre></div>
+<p>نمایه‌های ASP.NET مانند ویژگی Session کار می‌کنند، با این تفاوت که به نمایه کاربر گره خورده‌اند و در نتیجه در جلسات مختلف متعلق به یک کاربر باقی می‌مانند. کاربران در طول جلسات یا از طریق احراز هویت یا از طریق یک کوکی دائمی منحصر به فرد شناسایی می شوند. داده ها به شرح زیر در پروفایل کاربر ذخیره و بازیابی می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Profile.MyName = txtMyName.Text; // store user’s name
+lblWelcome.Text = “Welcome “ + Profile.MyName; // retrieve user’s name
+The System.Web.SessionState.HttpSessionState class provides another</code></pre></div>
+<p>روشی برای ذخیره و بازیابی اطلاعات در جلسه این اطلاعات را به عنوان نگاشت از نام رشته ها به مقادیر شی ذخیره می کند، که می توان با استفاده از API های فهرست شده در جدول 19-5 به آنها دسترسی داشت.</p>
+<p class="fig-caption"><strong>جدول 19-5: API های مورد استفاده برای تعامل با جلسه کاربر در پلت فرم ASP.NET</strong></p>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>افزودن یک مورد جدید به مجموعه جلسه اضافه می کند.</p></blockquote>
+<blockquote class="md-quote"><p>آیتم مقدار یک مورد نامگذاری شده در مجموعه را دریافت یا تنظیم می کند.</p></blockquote>
+<blockquote class="md-quote"><p>کلیدها نام همه موارد موجود در مجموعه را برگردانید.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">GetEnumerator</code></pre></div>
+<blockquote class="md-quote"><p>CopyTo مجموعه مقادیر را در یک آرایه کپی می کند.</p></blockquote>
+<h2 id="sec-17">API های بالقوه خطرناک</h2>
+<p>این بخش برخی از API های رایج ASP.NET را توضیح می دهد که می توانند آسیب پذیری های امنیتی را در صورت استفاده به شیوه ای ناامن معرفی کنند.</p>
+<blockquote class="md-quote"><p>دسترسی به فایل</p></blockquote>
+<p>System.IO.File کلاس اصلی است که برای دسترسی به فایل ها در ASP.NET استفاده می شود. تمام متدهای مربوطه آن ثابت هستند و سازنده عمومی ندارد.</p>
+<p>37 متد این کلاس همگی یک نام فایل را به عنوان پارامتر می گیرند. آسیب‌پذیری‌های پیمایش مسیر ممکن است در هر نمونه‌ای وجود داشته باشد که داده‌های قابل کنترل توسط کاربر بدون بررسی دنباله‌های نقطه-نقطه-اسلش ارسال می‌شوند. به عنوان مثال، کد زیر یک فایل را در ریشه درایو C:\ در ویندوز باز می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string userinput = “..\\boot.ini”;
+FileStream fs = File.Open(“C:\\temp\\” + userinput,
+FileMode.OpenOrCreate);</code></pre></div>
+<p>کلاس های زیر بیشتر برای خواندن و نوشتن محتوای فایل استفاده می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• System.IO.FileStream
+• System.IO.StreamReader
+• System.IO.StreamWriter</code></pre></div>
+<p>آنها سازنده های مختلفی دارند که یک مسیر فایل را به عنوان پارامتر انتخاب می کنند. اگر داده‌های قابل کنترل توسط کاربر ارسال شوند، ممکن است آسیب‌پذیری‌های پیمایش مسیر را معرفی کنند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string userinput = “..\\foo.txt”;
+FileStream fs = new FileStream(“F:\\tmp\\” + userinput,
+FileMode.OpenOrCreate);</code></pre></div>
+<blockquote class="md-quote"><p>دسترسی به پایگاه داده</p></blockquote>
+<p>API های متعددی را می توان برای دسترسی به پایگاه داده در ASP.NET استفاده کرد. در زیر کلاس های اصلی وجود دارد که می توان برای ایجاد و اجرای یک دستور SQL استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• System.Data.SqlClient.SqlCommand
+• System.Data.SqlClient.SqlDataAdapter
+• System.Data.Oledb.OleDbCommand
+• System.Data.Odbc.OdbcCommand
+• System.Data.SqlServerCe.SqlCeCommand</code></pre></div>
+<p>هر یک از این کلاس ها سازنده ای دارند که رشته ای حاوی دستور SQL را می گیرد. همچنین، هر یک دارای یک ویژگی CommandText است که می تواند برای دریافت و تنظیم مقدار فعلی دستور SQL استفاده شود. هنگامی که یک شی فرمان به طور مناسب پیکربندی شده باشد، از طریق فراخوانی به یکی از روش های مختلف Execute اجرا می شود.</p>
+<p>اگر ورودی قابل کنترل توسط کاربر بخشی از رشته ای است که به عنوان پرس و جو اجرا می شود، برنامه احتمالاً در برابر تزریق SQL آسیب پذیر است. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string username = “admin’ or 1=1--”;
+string password = “foo”;
+OdbcCommand c = new OdbcCommand(“SELECT * FROM users WHERE username = ‘”
++ username + “’ AND password = “’ + password + “’”, connection);
+c.ExecuteNonQuery();</code></pre></div>
+<p>این کوئری ناخواسته را اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<p>هر یک از کلاس‌های فهرست‌شده از دستورات آماده‌شده از طریق ویژگی Parameters خود پشتیبانی می‌کنند، که به یک برنامه اجازه می‌دهد یک دستور SQL حاوی متغیرهای پارامتر ایجاد کند و مقادیر آن‌ها را به روشی امن و ایمن تنظیم کند. اگر همانطور که در نظر گرفته شده استفاده شود، این مکانیسم در برابر تزریق SQL آسیب پذیر نیست. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string username = “admin’ or 1=1--”;
+string password = “foo”;
+OdbcCommand c = new OdbcCommand(“SELECT * FROM users WHERE username =
+@username AND password = @password”, connection);
+c.Parameters.Add(new OdbcParameter(“@username”, OdbcType.Text).Value =
+username);
+c.Parameters.Add(new OdbcParameter(“@password”, OdbcType.Text).Value =
+password);
+c.ExecuteNonQuery();</code></pre></div>
+<p>منجر به یک پرس و جو می شود که معادل زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<h3 id="sec-17-1">اجرای کد پویا</h3>
+<p>تابع VBScript Eval یک آرگومان رشته ای حاوی عبارت VBScript می گیرد. تابع این عبارت را ارزیابی می کند و نتیجه را برمی گرداند. اگر داده‌های قابل کنترل توسط کاربر در عبارت مورد ارزیابی گنجانده شود، ممکن است بتوان دستورات دلخواه را اجرا کرد یا منطق برنامه را تغییر داد.</p>
+<p>توابع Execute و ExecuteGlobal رشته‌ای حاوی کد ASP را می‌گیرند که درست به‌گونه‌ای اجرا می‌کنند که گویی کد مستقیماً در خود اسکریپت ظاهر شده است. جداکننده کولون را می توان برای دسته بندی چند دستور استفاده کرد. اگر داده های قابل کنترل توسط کاربر به تابع Execute ارسال شود، برنامه احتمالاً در برابر اجرای دستور دلخواه آسیب پذیر است.</p>
+<h3 id="sec-17-2">اجرای فرمان سیستم عامل</h3>
+<p>API های زیر را می توان به روش های مختلفی برای راه اندازی یک فرآیند خارجی از داخل یک برنامه ASP.NET استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• System.Diagnostics.Start.Process
+• System.Diagnostics.Start.ProcessStartInfo</code></pre></div>
+<p>یک رشته نام فایل را می توان به روش استاتیک Process.Start ارسال کرد، یا ویژگی StartInfo یک شی Process را می توان قبل از فراخوانی Start روی شی، با نام فایل پیکربندی کرد. اگر کاربر بتواند رشته نام فایل را به طور کامل کنترل کند، برنامه تقریباً مطمئناً در برابر اجرای دستور دلخواه آسیب پذیر است. به عنوان مثال، موارد زیر باعث می شود برنامه calc ویندوز اجرا شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string userinput = “calc”;
+Process.Start(userinput);</code></pre></div>
+<p>اگر کاربر فقط بخشی از رشته ارسال شده به Start را کنترل کند، ممکن است برنامه همچنان آسیب پذیر باشد. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">string userinput = “..\\..\\..\\Windows\\System32\\calc”;
+Process.Start(“C:\\Program Files\\MyApp\\bin\\” + userinput);</code></pre></div>
+<p>API متاکاراکترهای پوسته مانند &amp; و | را تفسیر نمی کند و آرگومان های خط فرمان را در پارامتر نام فایل نمی پذیرد. بنابراین، این نوع حمله تنها موردی است که زمانی که کاربر تنها بخشی از پارامتر نام فایل را کنترل می‌کند، موفق می‌شود.</p>
+<p>آرگومان های خط فرمان برای فرآیند راه اندازی شده را می توان با استفاده از ویژگی Arguments کلاس ProcessStartInfo تنظیم کرد. اگر فقط پارامتر Arguments توسط کاربر قابل کنترل باشد، ممکن است برنامه همچنان در برابر چیزی غیر از اجرای کد آسیب پذیر باشد. برای مثال، اگر برنامه‌ای برنامه wget را با یک پارامتر قابل کنترل توسط کاربر به عنوان URL هدف اجرا کند، مهاجم ممکن است بتواند پارامترهای خط فرمان خطرناک را به فرآیند wget ارسال کند. برای مثال، فرآیند ممکن است یک سند را دانلود کرده و آن را در یک مکان دلخواه در سیستم فایل ذخیره کند.</p>
+<blockquote class="md-quote"><p>تغییر مسیر URL</p></blockquote>
+<p>از API های زیر می توان برای صدور تغییر مسیر HTTP در ASP.NET استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• System.Web.HttpResponse.Redirect
+• System.Web.HttpResponse.Status
+• System.Web.HttpResponse.StatusCode
+• System.Web.HttpResponse.AddHeader
+• System.Web.HttpResponse.AppendHeader
+• Server.Transfer</code></pre></div>
+<p>روش معمول برای ایجاد پاسخ تغییر مسیر از طریق HttpResponse است. روش ریدایرکت، که رشته ای حاوی URL نسبی یا مطلق را می گیرد. اگر مقدار این رشته توسط کاربر قابل کنترل باشد، برنامه احتمالاً در برابر یک بردار فیشینگ آسیب پذیر است.</p>
+<p>همچنین باید هر گونه استفاده از ویژگی های Status/StatusCode و روش های AddHeader/AppendHeader را بررسی کنید. با توجه به اینکه یک تغییر مسیر به سادگی شامل یک پاسخ 3xx حاوی سرصفحه مکان HTTP است، یک برنامه ممکن است با استفاده از این APIها تغییر مسیرها را اجرا کند.</p>
+<p>روش Server.Transfer نیز گاهی اوقات برای انجام تغییر مسیر استفاده می شود. با این حال، این در واقع باعث تغییر مسیر HTTP نمی شود. در عوض، به سادگی صفحه در حال پردازش روی سرور را در پاسخ به درخواست فعلی تغییر می دهد. بر این اساس، نمی توان آن را واژگون کرد تا باعث تغییر مسیر به یک URL خارج از سایت شود، بنابراین معمولاً برای یک مهاجم کمتر مفید است.</p>
+<blockquote class="md-quote"><p>سوکت ها</p></blockquote>
+<p>کلاس System.Net.Sockets.Socket برای ایجاد سوکت های شبکه استفاده می شود. پس از ایجاد یک شی Socket، از طریق فراخوانی به متد Connect متصل می شود، که IP و جزئیات پورت میزبان هدف را به عنوان پارامترهای خود می گیرد. اگر این اطلاعات میزبان به هر طریقی توسط کاربر قابل کنترل باشد، برنامه ممکن است برای ایجاد اتصالات شبکه به میزبان های دلخواه، چه در اینترنت یا در DMZ خصوصی یا شبکه داخلی که برنامه روی آن میزبانی می شود، قابل سوء استفاده باشد.</p>
+<h2 id="sec-18">پیکربندی محیط ASP.NET</h2>
+<p>فایل XML Web.config در فهرست اصلی وب حاوی تنظیمات پیکربندی محیط ASP.NET است که در جدول 19-6 فهرست شده است و نحوه رفتار برنامه ها را کنترل می کند.</p>
+<p class="fig-caption"><strong>جدول 19-6: تنظیمات پیکربندی مرتبط با امنیت برای محیط ASP.NET</strong></p>
+<blockquote class="md-quote"><p>شرح تنظیمات</p></blockquote>
+<blockquote class="md-quote"><p>httpCookies تنظیمات امنیتی مرتبط با کوکی ها را تعیین می کند. اگر</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی httpOnlyCookies روی درست تنظیم شده است، کوکی ها هستند</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان HttpOnly پرچم گذاری شده اند و بنابراین مستقیماً در دسترس نیستند</p></blockquote>
+<blockquote class="md-quote"><p>از اسکریپت های سمت سرویس گیرنده اگر ویژگی requireSSL روی تنظیم شود</p></blockquote>
+<blockquote class="md-quote"><p>درست است، کوکی‌ها به‌عنوان ایمن پرچم‌گذاری می‌شوند و بنابراین انتقال داده می‌شوند.</p></blockquote>
+<blockquote class="md-quote"><p>توسط مرورگرها فقط در درخواست های HTTPS ارسال می شود.</p></blockquote>
+<blockquote class="md-quote"><p>sessionState نحوه رفتار جلسات را تعیین می کند. ارزش تایم اوت</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی زمان را بر حسب دقیقه تعیین می کند که پس از آن یک حالت غیرفعال است</p></blockquote>
+<blockquote class="md-quote"><p>جلسه تمام خواهد شد اگر RegenerateExpiredSessio-</p></blockquote>
+<blockquote class="md-quote"><p>عنصر nId روی true تنظیم شده است (که پیش فرض است)، یک ses- جدید</p></blockquote>
+<blockquote class="md-quote"><p>sion ID زمانی صادر می شود که شناسه جلسه منقضی شده دریافت شود.</p></blockquote>
+<blockquote class="md-quote"><p>compilation تعیین می کند که آیا نمادهای اشکال زدایی در آنها کامپایل شده اند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>صفحات، منجر به اطلاعات خطای اشکال زدایی مفصل تر می شود.</p></blockquote>
+<blockquote class="md-quote"><p>اگر ویژگی debug روی true تنظیم شده باشد، نمادهای debug هستند</p></blockquote>
+<blockquote class="md-quote"><p>گنجانده شده است.</p></blockquote>
+<blockquote class="md-quote"><p>customErrors تعیین می کند که آیا برنامه خطای دقیق را برمی گرداند یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>پیام ها در صورت بروز خطای کنترل نشده اگر حالت حالت</p></blockquote>
+<blockquote class="md-quote"><p>bute روی روشن یا RemoteOnly تنظیم می شود، صفحه ای که توسط آن مشخص می شود</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی defaultRedirect به کاربران برنامه نمایش داده می شود</p></blockquote>
+<blockquote class="md-quote"><p>به جای پیام های دقیق تولید شده توسط سیستم.</p></blockquote>
+<blockquote class="md-quote"><p>httpRuntime تنظیمات مختلف زمان اجرا را تعیین می کند. اگر enableHeader-</p></blockquote>
+<blockquote class="md-quote"><p>بررسی ویژگی روی true (که پیش فرض است)، ASP تنظیم شده است.</p></blockquote>
+<blockquote class="md-quote"><p>NET هدرهای درخواست را برای حملات بالقوه تزریق بررسی می کند.</p></blockquote>
+<blockquote class="md-quote"><p>از جمله برنامه نویسی متقابل سایت. اگر EnableVersionHeader</p></blockquote>
+<blockquote class="md-quote"><p>مشخصه روی true تنظیم شده است (که پیش فرض است)، ASP.NET out-</p></blockquote>
+<blockquote class="md-quote"><p>یک رشته نسخه دقیق قرار می دهد که ممکن است برای یک مورد استفاده قرار گیرد</p></blockquote>
+<blockquote class="md-quote"><p>مهاجم در بررسی آسیب‌پذیری‌ها در نسخه‌های خاص</p></blockquote>
+<blockquote class="md-quote"><p>پلت فرم</p></blockquote>
+<p>اگر داده های حساس مانند رشته های اتصال پایگاه داده در فایل پیکربندی ذخیره می شود، باید با استفاده از ویژگی "پیکربندی محافظت شده" ASP.NET رمزگذاری شوند.</p>
+<h2 id="sec-19">PHP</h2>
+<p>این بخش راه‌های به دست آوردن ورودی ارائه‌شده توسط کاربر، راه‌های تعامل با جلسه کاربر، APIهای بالقوه خطرناک و گزینه‌های پیکربندی مرتبط با امنیت در پلتفرم PHP را شرح می‌دهد.</p>
+<h2 id="sec-20">شناسایی داده های ارائه شده توسط کاربر</h2>
+<p>PHP از طیفی از متغیرهای آرایه برای ذخیره داده های ارسالی توسط کاربر استفاده می کند، همانطور که در جدول 19-7 فهرست شده است.</p>
+<p class="fig-caption"><strong>جدول 19-7: متغیرهای مورد استفاده برای به دست آوردن داده های ارائه شده توسط کاربر در بستر PHP</strong></p>
+<blockquote class="md-quote"><p>توصیف متغیر</p></blockquote>
+<blockquote class="md-quote"><p>$_GET شامل پارامترهای ارسال شده در</p></blockquote>
+<blockquote class="md-quote"><p>رشته پرس و جو اینها قابل دسترسی است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$HTTP_GET_VARS</code></pre></div>
+<blockquote class="md-quote"><p>با نام برای مثال در ادامه مطلب</p></blockquote>
+<blockquote class="md-quote"><p>آدرس اینترنتی:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/search
+.php?query=foo</code></pre></div>
+<blockquote class="md-quote"><p>مقدار پارامتر query است</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$_GET[‘query’]</code></pre></div>
+<blockquote class="md-quote"><p>$_POST شامل پارامترهای ارسال شده در</p></blockquote>
+<blockquote class="md-quote"><p>بدن درخواست</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$HTTP_POST_VARS</code></pre></div>
+<blockquote class="md-quote"><p>$_COOKIE شامل کوکی های ارسال شده در</p></blockquote>
+<blockquote class="md-quote"><p>درخواست کنید.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$HTTP_COOKIE_VARS</code></pre></div>
+<blockquote class="md-quote"><p>$_REQUEST شامل تمام موارد موجود در $_GET، $_ است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span></div><pre><code class="language-http">POST, and $_COOKIE arrays.</code></pre></div>
+<blockquote class="md-quote"><p>$_FILES شامل فایل های آپلود شده در</p></blockquote>
+<blockquote class="md-quote"><p>درخواست کنید.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$HTTP_POST_FILES</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['REQUEST_METHOD'] حاوی روش مورد استفاده در HTTP است</p></blockquote>
+<blockquote class="md-quote"><p>درخواست کنید.</p></blockquote>
+<blockquote class="md-quote"><p>$_SERVER['QUERY_STRING'] شامل رشته کامل درخواست ارسال شده است</p></blockquote>
+<blockquote class="md-quote"><p>در درخواست</p></blockquote>
+<blockquote class="md-quote"><p>$_SERVER['REQUEST_URI'] حاوی URL کامل موجود در</p></blockquote>
+<blockquote class="md-quote"><p>درخواست کنید.</p></blockquote>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_ACCEPT'] حاوی محتوای HTTP است</p></blockquote>
+<blockquote class="md-quote"><p>هدر را قبول کنید</p></blockquote>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_ACCEPT_CHARSET'] حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Accept-charset header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_ACCEPT_ حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">ENCODING’] Accept-encoding header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_ACCEPT_ حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">LANGUAGE’] Accept-language header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_CONNECTION'] حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Connection header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_HOST'] حاوی محتویات میزبان HTTP است</p></blockquote>
+<blockquote class="md-quote"><p>هدر</p></blockquote>
+<p>ادامه یافت</p>
+<p>جدول 19-7 (ادامه)</p>
+<blockquote class="md-quote"><p>توصیف متغیر</p></blockquote>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_REFERER'] حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Referer header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['HTTP_USER_AGENT'] حاوی محتوای HTTP است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">User-agent header.</code></pre></div>
+<blockquote class="md-quote"><p>$_SERVER['PHP_SELF'] حاوی نام exe- فعلی است</p></blockquote>
+<blockquote class="md-quote"><p>برش اسکریپت اگرچه نام فیلمنامه</p></blockquote>
+<blockquote class="md-quote"><p>خود خارج از کنترل مهاجم است،</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات مسیر را می توان به ضمیمه کرد</p></blockquote>
+<blockquote class="md-quote"><p>این نام برای مثال، اگر یک اسکریپت</p></blockquote>
+<blockquote class="md-quote"><p>کد زیر را حفظ می کند:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;form action=”&lt;?= $_
+SERVER[‘PHP_SELF’] ?&gt;”&gt;</code></pre></div>
+<blockquote class="md-quote"><p>یک مهاجم می تواند یک اسکریپت متقابل سایت بسازد-</p></blockquote>
+<blockquote class="md-quote"><p>حمله به صورت زیر:</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">/search.php/”&gt;&lt;script&gt;</code></pre></div>
+<blockquote class="md-quote"><p>و غیره</p></blockquote>
+<p>هنگام تلاش برای شناسایی راه هایی که در آن یک برنامه PHP به ورودی های ارائه شده توسط کاربر دسترسی پیدا می کند، باید ناهنجاری های مختلفی را در نظر داشته باشید:</p>
+<ul><li><span class="li-text">$GLOBALS آرایه ای است که شامل ارجاع به همه متغیرهایی است که در محدوده جهانی اسکریپت تعریف شده اند. ممکن است برای دسترسی به سایر متغیرها با نام استفاده شود.</span></li><li><span class="li-text">اگر دستورالعمل پیکربندی register_globals فعال باشد، PHP متغیرهای سراسری را برای تمام پارامترهای درخواست ایجاد می کند - یعنی همه چیزهایی که در آرایه $_REQUEST موجود است. این بدان معنی است که یک برنامه کاربردی ممکن است به ورودی کاربر به سادگی با ارجاع به متغیری که همان نام پارامتر مربوطه را دارد، دسترسی پیدا کند. اگر برنامه‌ای از این روش برای دسترسی به داده‌های ارائه‌شده توسط کاربران استفاده می‌کند، ممکن است هیچ راهی برای شناسایی همه نمونه‌های آن وجود نداشته باشد جز از طریق بررسی دقیق خط به خط پایگاه کد برای یافتن متغیرهای استفاده شده در این روش.</span></li><li><span class="li-text">علاوه بر هدرهای استاندارد HTTP که قبلاً شناسایی شده بود، PHP یک ورودی به آرایه $_SERVER برای هر سرصفحه HTTP سفارشی دریافت شده در درخواست اضافه می کند. به عنوان مثال، تهیه هدر:</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Foo: Bar</code></pre></div>
+<p>علل:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$_SERVER[‘HTTP_FOO’] = “Bar”</code></pre></div>
+<ul><li><span class="li-text">پارامترهای ورودی که نام آنها حاوی زیرنویس در پرانتز است به طور خودکار به آرایه تبدیل می شوند. به عنوان مثال، درخواست این URL:</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://wahh-app.com/search.php?query[a]=foo&amp;query[b]=bar</code></pre></div>
+<p>باعث می شود که مقدار متغیر $_GET['query'] آرایه ای حاوی دو عضو باشد. اگر یک آرایه به تابعی ارسال شود که انتظار یک مقدار اسکالر را دارد، این ممکن است منجر به رفتار غیرمنتظره در برنامه شود.</p>
+<h2 id="sec-21">تعامل جلسه</h2>
+<p>PHP از آرایه $_SESSION به عنوان راهی برای ذخیره و بازیابی اطلاعات در جلسه کاربر استفاده می کند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$_SESSION[‘MyName’] = $_GET[‘username’]; // store user’s name
+echo “Welcome “ . $_SESSION[‘MyName’]; // retrieve user’s name</code></pre></div>
+<p>آرایه $HTTP_SESSION_VARS ممکن است به همین روش استفاده شود.</p>
+<p>اگر register_globals فعال باشد (همانطور که در بخش بعدی «پیکربندی محیط PHP» بحث شد)، متغیرهای سراسری ممکن است در جلسه جاری به صورت زیر ذخیره شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$MyName = $_GET[‘username’];
+session_register(“MyName”);</code></pre></div>
+<h2 id="sec-22">API های بالقوه خطرناک</h2>
+<p>این بخش برخی از API های رایج PHP را توضیح می دهد که می توانند آسیب پذیری های امنیتی را در صورت استفاده به شیوه ای ناامن معرفی کنند.</p>
+<blockquote class="md-quote"><p>دسترسی به فایل</p></blockquote>
+<p>PHP تعداد زیادی توابع را برای دسترسی به فایل‌ها پیاده‌سازی می‌کند، که بسیاری از آنها URLها و ساختارهای دیگری را می‌پذیرند که ممکن است برای دسترسی به فایل‌های راه دور استفاده شوند.</p>
+<p>توابع زیر برای خواندن یا نوشتن محتویات یک فایل مشخص استفاده می شود. اگر داده‌های قابل کنترل توسط کاربر به این APIها ارسال شود، مهاجم ممکن است بتواند از آنها برای دسترسی به فایل‌های دلخواه در سیستم فایل سرور استفاده کند.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• fopen
+• readfile
+• file
+• fpassthru
+• gzopen
+• gzfile
+• gzpassthru
+• readgzfile
+• copy
+• rename
+• rmdir
+• mkdir
+• unlink
+• file_get_contents
+• file_put_contents
+• parse_ini_file</code></pre></div>
+<p>توابع زیر برای گنجاندن و ارزیابی یک اسکریپت PHP مشخص استفاده می شود. اگر یک مهاجم بتواند برنامه را وادار کند که فایلی را که کنترل می کند ارزیابی کند، می تواند به اجرای دستور دلخواه بر روی سرور دست یابد.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• include
+• include_once
+• require
+• require_once
+• virtual</code></pre></div>
+<p>توجه داشته باشید که حتی اگر گنجاندن فایل‌های راه دور امکان‌پذیر نباشد، اگر راهی برای آپلود فایل‌های دلخواه در مکانی روی سرور وجود داشته باشد، اجرای دستور همچنان ممکن است.</p>
+<p>گزینه پیکربندی PHP allow_url_fopen را می توان برای جلوگیری از دسترسی برخی از توابع فایل به فایل های راه دور استفاده کرد. با این حال، به طور پیش فرض این گزینه روی 1 تنظیم شده است (به این معنی که فایل های راه دور مجاز هستند)، بنابراین پروتکل های فهرست شده در جدول 19-8 را می توان برای بازیابی یک فایل راه دور استفاده کرد.</p>
+<p>جدول 19-8: پروتکل های شبکه که می توانند برای بازیابی یک فایل از راه دور استفاده شوند</p>
+<blockquote class="md-quote"><p>مثال پروتکل</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">HTTP, HTTPS http://wahh-attacker.com/bad.php
+FTP ftp://user:password@wahh-attacker.com/bad.php
+SSH ssh2.shell://user:pass@wahh-attacker.com:22/
+xterm
+ssh2.exec://user:pass@wahh-attacker.com:22/cmd</code></pre></div>
+<p>حتی اگر allow_url_fopen روی 0 تنظیم شده باشد، روش های فهرست شده در جدول 19-9 همچنان ممکن است مهاجم را قادر به دسترسی به فایل های راه دور (بسته به پسوندهای نصب شده) کند.</p>
+<p class="fig-caption"><strong>جدول 19-9: روش هایی که امکان دسترسی به فایل های راه دور را فراهم می کند حتی اگر allow_url_fopen روی 0 تنظیم شده باشد</strong></p>
+<blockquote class="md-quote"><p>مثال روش</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">SMB \\wahh-attacker.com\bad.php
+PHP input/output php://filter/resource=http://wahh-attacker.
+streams com/bad.php
+Compression streams compress.zlib://http://wahh-attacker.com/
+bad.php
+Audio streams ogg://http://wahh-attacker.com/bad.php</code></pre></div>
+<blockquote class="md-quote"><p>N O T E PHP 5.2 و نسخه های بعدی دارای یک گزینه جدید هستند، allow_url_include،</p></blockquote>
+<blockquote class="md-quote"><p>که به صورت پیش فرض غیرفعال است. این پیکربندی پیش فرض از هر یک از موارد جلوگیری می کند</p></blockquote>
+<blockquote class="md-quote"><p>روش های قبلی برای تعیین یک فایل راه دور هنگام فراخوانی یک فایل استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>از فایل شامل توابع است.</p></blockquote>
+<blockquote class="md-quote"><p>دسترسی به پایگاه داده</p></blockquote>
+<p>توابع زیر برای ارسال یک پرس و جو به پایگاه داده و بازیابی نتایج استفاده می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• mysql_query
+• mssql_query
+• pg_query</code></pre></div>
+<p>دستور SQL به عنوان یک رشته ساده ارسال می شود. اگر ورودی قابل کنترل توسط کاربر بخشی از پارامتر رشته باشد، برنامه احتمالاً در برابر تزریق SQL آسیب پذیر است. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$username = “admin’ or 1=1--”;
+$password = “foo”;
+$sql=”SELECT * FROM users WHERE username = ‘$username’
+AND password = ‘$password’”;
+$result = mysql_query($sql, $link)</code></pre></div>
+<p>این کوئری ناخواسته را اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<p>توابع زیر را می توان برای ایجاد دستورات آماده استفاده کرد. این به یک برنامه اجازه می دهد تا یک پرس و جوی SQL حاوی متغیرهای پارامتر ایجاد کند و مقادیر آنها را به روشی ایمن و ایمن تنظیم کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• mysqli-&gt;prepare
+• stmt-&gt;prepare
+• stmt-&gt;bind_param
+• stmt-&gt;execute
+• odbc_prepare</code></pre></div>
+<p>اگر همانطور که در نظر گرفته شده استفاده شود، این مکانیسم در برابر تزریق SQL آسیب پذیر نیست. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$username = “admin’ or 1=1--”;
+$password = “foo”;
+$sql = $db_connection-&gt;prepare(
+“SELECT * FROM users WHERE username = ? AND password = ?”);
+$sql-&gt;bind_param(“ss”, $username, $password);
+$sql-&gt;execute();</code></pre></div>
+<p>منجر به یک پرس و جو می شود که معادل زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<h3 id="sec-22-1">اجرای کد پویا</h3>
+<p>برای ارزیابی پویا کد PHP می توان از توابع زیر استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• eval
+• call_user_func
+• call_user_func_array
+• call_user_method
+• call_user_method_array
+• create_function</code></pre></div>
+<p>جداکننده نقطه ویرگول را می توان برای دسته بندی چند دستور استفاده کرد. اگر داده های قابل کنترل توسط کاربر به هر یک از این توابع منتقل شود، برنامه احتمالاً در برابر تزریق اسکریپت آسیب پذیر است.</p>
+<p>تابع preg_replace که جستجو و جایگزینی عبارت منظم را انجام می دهد، در صورت فراخوانی با گزینه /e، می تواند برای اجرای یک کد خاص از کد PHP در برابر هر مسابقه استفاده شود. اگر داده های قابل کنترل توسط کاربر در PHP ظاهر شود که به صورت پویا اجرا می شود، برنامه احتمالاً آسیب پذیر است.</p>
+<p>یکی دیگر از ویژگی های جالب PHP امکان فراخوانی توابع به صورت پویا از طریق یک متغیر حاوی نام تابع است. به عنوان مثال، کد زیر تابع مشخص شده در پارامتر func رشته query را فراخوانی می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">&lt;?php
+$var=$_GET[‘func’];
+$var();
+?&gt;</code></pre></div>
+<p>در این شرایط، یک کاربر می تواند با تغییر مقدار پارامتر func، برنامه را وادار به فراخوانی یک تابع دلخواه (بدون پارامتر) کند. به عنوان مثال، فراخوانی تابع phpinfo باعث می‌شود که برنامه مقدار زیادی اطلاعات در مورد محیط PHP از جمله گزینه‌های پیکربندی، اطلاعات سیستم‌عامل و برنامه‌های افزودنی خروجی بگیرد.</p>
+<blockquote class="md-quote"><p>اجرای فرمان سیستم عامل</p></blockquote>
+<p>از این توابع می توان برای اجرای دستورات سیستم عامل استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• exec
+• passthru
+• popen
+• proc_open
+• shell_exec
+• system</code></pre></div>
+<ul><li><span class="li-text">عملگر بکتیک (`)</span></li></ul>
+<p>در تمام این موارد، دستورات را می توان با استفاده از | زنجیره ای به یکدیگر متصل کرد شخصیت اگر داده های قابل کنترل توسط کاربر بدون فیلتر به هر یک از این توابع ارسال شود، برنامه احتمالاً در برابر اجرای دستور دلخواه آسیب پذیر است.</p>
+<blockquote class="md-quote"><p>تغییر مسیر URL</p></blockquote>
+<p>API های زیر را می توان برای صدور تغییر مسیر HTTP در PHP استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• http_redirect
+• header
+• HttpMessage::setResponseCode
+• HttpMessage::setHeaders</code></pre></div>
+<p>راه معمول برای ایجاد تغییر مسیر از طریق تابع http_redirect است که رشته ای حاوی URL نسبی یا مطلق را می گیرد. اگر مقدار این رشته توسط کاربر قابل کنترل باشد، برنامه احتمالاً در برابر یک بردار فیشینگ آسیب پذیر است.</p>
+<p>ریدایرکت ها همچنین می توانند با فراخوانی تابع هدر با هدر موقعیت مکانی مناسب انجام شوند، که باعث می شود PHP استنباط کند که تغییر مسیر HTTP مورد نیاز است. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">header(“Location: /target.php”);</code></pre></div>
+<p>همچنین باید هر گونه استفاده از setResponseCode و APIهای setHeaders را بررسی کنید. با توجه به اینکه یک تغییر مسیر به سادگی شامل یک پاسخ 3xx حاوی سرصفحه مکان HTTP است، یک برنامه ممکن است با استفاده از این APIها تغییر مسیرها را اجرا کند.</p>
+<blockquote class="md-quote"><p>سوکت ها</p></blockquote>
+<p>برای ایجاد و استفاده از سوکت های شبکه در PHP می توان از API های زیر استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• socket_create
+• socket_connect
+• socket_write
+• socket_send
+• socket_recv
+• fsockopen
+• pfsockopen</code></pre></div>
+<p>پس از اینکه سوکت با استفاده از socket_create ایجاد شد، از طریق فراخوانی به socket_connect به یک میزبان راه دور متصل می‌شود، که جزئیات میزبان و پورت هدف را به عنوان پارامترهای آن در نظر می‌گیرد. اگر این اطلاعات میزبان به هر طریقی توسط کاربر قابل کنترل باشد، برنامه ممکن است برای ایجاد اتصالات شبکه به میزبان های دلخواه، چه در اینترنت عمومی یا در DMZ خصوصی یا شبکه داخلی که برنامه روی آن میزبانی می شود، قابل سوء استفاده باشد.</p>
+<p>توابع fsockopen و pfsockopen را می توان برای باز کردن سوکت ها به یک میزبان و پورت مشخص و برگرداندن یک اشاره گر فایل که می تواند با توابع فایل معمولی مانند fwrite و fgets استفاده شود، استفاده شود. اگر داده های کاربر به این توابع ارسال شود، برنامه ممکن است آسیب پذیر باشد، همانطور که قبلا توضیح داده شد.</p>
+<h2 id="sec-23">پیکربندی محیط PHP</h2>
+<p>گزینه های پیکربندی PHP در فایل php.ini مشخص شده است که از ساختاری مشابه فایل های INI ویندوز استفاده می کند. گزینه های مختلف می توانند بر امنیت یک برنامه تأثیر بگذارند. بسیاری از گزینه هایی که در طول تاریخ باعث ایجاد مشکل شده اند از آخرین نسخه PHP حذف شده اند.</p>
+<h3 id="sec-23-1">ثبت جهانی ها</h3>
+<p>اگر دستورالعمل register_globals فعال باشد، PHP متغیرهای سراسری را برای تمام پارامترهای درخواست ایجاد می کند. با توجه به اینکه PHP نیازی به مقداردهی اولیه متغیرها قبل از استفاده ندارد، این گزینه به راحتی می تواند منجر به آسیب پذیری های امنیتی شود که در آن مهاجم می تواند باعث شود که متغیر به مقدار دلخواه مقداردهی اولیه شود.</p>
+<p>برای مثال، کد زیر اعتبار یک کاربر را بررسی می کند و متغیر authenticated $ را در صورت معتبر بودن، روی 1 قرار می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">if (check_credentials($username, $password))
+{
+$authenticated = 1;
+}
+...
+if ($authenticated)
+{
+...</code></pre></div>
+<p>از آنجایی که متغیر $authenticated ابتدا به طور صریح روی 0 مقداردهی نشده است، مهاجم می تواند با ارسال پارامتر درخواست authenticated=1، ورود به سیستم را دور بزند. این باعث می شود PHP قبل از انجام بررسی اعتبار، متغیر جهانی $ authenticated را با مقدار 1 ایجاد کند.</p>
+<blockquote class="md-quote"><p>N O T E از PHP 4.2.0 به بعد، دستورالعمل register_globals غیرفعال است</p></blockquote>
+<blockquote class="md-quote"><p>به طور پیش فرض با این حال، از آنجایی که بسیاری از برنامه های کاربردی قدیمی به رجیستری وابسته هستند</p></blockquote>
+<blockquote class="md-quote"><p>ter_globals برای عملکرد عادی آنها، ممکن است اغلب متوجه شوید که این مسیر</p></blockquote>
+<blockquote class="md-quote"><p>tive به صراحت در php.ini فعال شده است. گزینه register_globals</p></blockquote>
+<blockquote class="md-quote"><p>در PHP 6 حذف شد.</p></blockquote>
+<h3 id="sec-23-2">حالت ایمن</h3>
+<p>اگر دستورالعمل thesafe_mode فعال باشد، PHP محدودیت هایی را برای استفاده از برخی از توابع خطرناک ایجاد می کند. برخی از عملکردها غیرفعال هستند و برخی دیگر مشمول محدودیت هایی در استفاده از آنها هستند. به عنوان مثال:</p>
+<ul><li><span class="li-text">تابع shell_exec غیرفعال است زیرا می توان از آن برای اجرای دستورات سیستم عامل استفاده کرد.</span></li><li><span class="li-text">تابع mail دارای پارامتر اضافی_پارامترها غیرفعال است زیرا استفاده ناایمن از این پارامتر ممکن است منجر به نقص تزریق SMTP شود (به فصل 10 مراجعه کنید).</span></li><li><span class="li-text">تابع exec را می توان فقط برای راه اندازی فایل های اجرایی در safe_mode_exec_dir پیکربندی شده استفاده کرد. متاکاراکترهای درون رشته فرمان به طور خودکار فرار می کنند.</span></li></ul>
+<blockquote class="md-quote"><p>N O T E همه عملکردهای خطرناک توسط حالت ایمن محدود نمی شوند و برخی از آنها</p></blockquote>
+<blockquote class="md-quote"><p>محدودیت ها تحت تأثیر سایر گزینه های پیکربندی قرار می گیرند. علاوه بر این، وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>راه های مختلفی برای دور زدن برخی از محدودیت های حالت ایمن وجود دارد. حالت ایمن باید</p></blockquote>
+<blockquote class="md-quote"><p>نوشدارویی برای مسائل امنیتی در برنامه های PHP در نظر گرفته نشود. امن</p></blockquote>
+<blockquote class="md-quote"><p>حالت از PHP نسخه 6 حذف شده است.</p></blockquote>
+<h3 id="sec-23-3">نقل قول های جادویی</h3>
+<p>اگر دستور magic_quotes_gpc فعال باشد، هر نویسه تک نقل قول، نقل قول دوگانه، بک اسلش و NULL موجود در پارامترهای درخواست به طور خودکار با استفاده از یک بک اسلش فرار می کند. اگر دستور magic_quotes_sybase فعال باشد، در عوض با استفاده از یک نقل قول، از تک نقل قول ها خارج می شوند. این گزینه برای محافظت از کدهای آسیب‌پذیر حاوی تماس‌های پایگاه داده ناامن در برابر سوء استفاده از طریق ورودی مخرب کاربر طراحی شده است. هنگام بررسی پایگاه کد برنامه برای شناسایی هرگونه نقص تزریق SQL، باید از فعال بودن نقل قول های جادویی آگاه باشید، زیرا این روی مدیریت برنامه از ورودی تأثیر می گذارد.</p>
+<p>استفاده از نقل قول های جادویی از همه حملات تزریق SQL جلوگیری نمی کند. همانطور که در فصل 9 توضیح داده شد، حمله ای که به یک فیلد عددی تزریق می شود نیازی به استفاده از علامت نقل قول ندارد. علاوه بر این، داده‌هایی که نقل قول‌های آن‌ها فرار شده است، ممکن است همچنان در یک حمله مرتبه دوم استفاده شوند، زمانی که متعاقباً از پایگاه داده بازخوانی شوند.</p>
+<p>هنگامی که داده ها در زمینه ای پردازش می شوند که نیازی به فرار نیست، گزینه نقل قول جادویی ممکن است منجر به تغییر نامطلوب ورودی کاربر شود. این می تواند منجر به اضافه شدن اسلش هایی شود که باید با استفاده از آن حذف شوند</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">stripslashes function.</code></pre></div>
+<p>برخی از برنامه‌ها تنها در مواقعی که نیاز باشد، با عبور دادن پارامترهای جداگانه از طریق تابع addslashes، از ورودی مربوطه فرار می‌کنند. اگر نقل قول جادویی در پیکربندی PHP فعال باشد، این رویکرد منجر به کاراکترهای دوگانه فرار می شود. اسلش‌های دوبرابر شده به‌عنوان اسلش‌های تحت اللفظی تفسیر می‌شوند و شخصیت مخرب بالقوه را رها نمی‌کنند.</p>
+<p>به دلیل محدودیت ها و ناهنجاری های گزینه جادویی نقل قول ها، توصیه می شود از دستورات آماده شده برای دسترسی ایمن به پایگاه داده استفاده شود و گزینه جادویی نقل قول ها غیرفعال شود.</p>
+<blockquote class="md-quote"><p>N O T E گزینه magic quotes از نسخه 6 PHP حذف شده است.</p></blockquote>
+<h3 id="sec-23-4">متفرقه</h3>
+<p>جدول 19-10 برخی از گزینه های پیکربندی متفرقه را فهرست می کند که می توانند بر امنیت برنامه های PHP تأثیر بگذارند.</p>
+<p class="fig-caption"><strong>جدول 19-10: گزینه های مختلف پیکربندی PHP</strong></p>
+<blockquote class="md-quote"><p>OPTION DESCRIPTION</p></blockquote>
+<blockquote class="md-quote"><p>allow_url_fopen اگر غیرفعال باشد، این دستورالعمل از برخی عملکردهای فایل جلوگیری می کند</p></blockquote>
+<blockquote class="md-quote"><p>از دسترسی به فایل های راه دور (همانطور که قبلا توضیح داده شد).</p></blockquote>
+<blockquote class="md-quote"><p>allow_url_include اگر غیرفعال باشد، این دستورالعمل از گنجاندن فایل PHP جلوگیری می کند</p></blockquote>
+<blockquote class="md-quote"><p>توابع از استفاده برای گنجاندن یک فایل راه دور.</p></blockquote>
+<blockquote class="md-quote"><p>display_errors اگر غیرفعال باشد، این دستورالعمل از وجود خطاهای PHP جلوگیری می کند</p></blockquote>
+<blockquote class="md-quote"><p>به مرورگر کاربر گزارش شده است. log_errors و</p></blockquote>
+<blockquote class="md-quote"><p>از گزینه های error_log می توان برای ثبت اطلاعات خطا استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>قرار دادن روی سرور برای اهداف تشخیصی.</p></blockquote>
+<blockquote class="md-quote"><p>file_uploads اگر فعال باشد، این دستورالعمل باعث می شود PHP اجازه آپلود فایل را بدهد</p></blockquote>
+<blockquote class="md-quote"><p>از طریق HTTP</p></blockquote>
+<blockquote class="md-quote"><p>upload_tmp_dir این دستورالعمل می تواند برای تعیین موقت استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>دایرکتوری مورد استفاده برای ذخیره فایل های آپلود شده از این می توان استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>برای اطمینان از اینکه فایل های حساس در جهان ذخیره نمی شوند-</p></blockquote>
+<blockquote class="md-quote"><p>مکان قابل خواندن</p></blockquote>
+<h2 id="sec-24">پرل</h2>
+<p>این بخش راه‌های به دست آوردن ورودی ارائه‌شده توسط کاربر، راه‌های تعامل با جلسه کاربر، APIهای بالقوه خطرناک و گزینه‌های پیکربندی مرتبط با امنیت در پلتفرم Perl را شرح می‌دهد.</p>
+<p>زبان پرل به این دلیل که به توسعه دهندگان اجازه می دهد کارهای مشابه را به روش های مختلف انجام دهند، بدنام است. علاوه بر این، ماژول های پرل متعددی را می توان برای برآوردن نیازهای مختلف استفاده کرد. هر ماژول غیرعادی یا اختصاصی در حال استفاده باید به دقت بررسی شود تا مشخص شود که آیا از عملکردهای قدرتمند یا خطرناکی استفاده می‌کنند و بنابراین ممکن است همان آسیب‌پذیری‌هایی را معرفی کنند که اگر برنامه مستقیماً از آن توابع استفاده می‌کند.</p>
+<p>CGI.pm یک ماژول پرل پرل برای ایجاد برنامه های کاربردی وب است. این برنامه API هایی را ارائه می دهد که به احتمال زیاد هنگام بررسی کد یک برنامه وب نوشته شده در Perl با آنها روبرو خواهید شد.</p>
+<h2 id="sec-25">شناسایی داده های ارائه شده توسط کاربر</h2>
+<p>توابع فهرست شده در جدول 19-11 همه اعضای شی پرس و جو CGI هستند.</p>
+<p class="fig-caption"><strong>جدول 19-11: اعضای پرس و جوی CGI که ​​برای به دست آوردن داده های ارائه شده توسط کاربر استفاده می شوند</strong></p>
+<blockquote class="md-quote"><p>شرح تابع</p></blockquote>
+<blockquote class="md-quote"><p>param که بدون پارامتر فراخوانی می شود، param لیستی از تمام موارد را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>نام پارامترها در درخواست</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">param_fetch</code></pre></div>
+<blockquote class="md-quote"><p>پارامتر که با نام یک پارامتر فراخوانی می شود، مقدار را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>مقدار آن پارامتر درخواست</p></blockquote>
+<blockquote class="md-quote"><p>متد param_fetch آرایه ای از نامگذاری شده را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>پارامترها</p></blockquote>
+<blockquote class="md-quote"><p>Vars نگاشت هش نام پارامترها را به مقادیر برمی‌گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>کوکی مقدار یک کوکی با نام را می توان تنظیم و بازیابی کرد</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از تابع کوکی</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">raw_cookie</code></pre></div>
+<blockquote class="md-quote"><p>تابع raw_cookie کل محتویات را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>هدر کوکی HTTP، بدون هیچ تجزیه ای</p></blockquote>
+<blockquote class="md-quote"><p>انجام شد.</p></blockquote>
+<blockquote class="md-quote"><p>self_url URL فعلی را برگردانید، در مورد اول شامل هر کدام</p></blockquote>
+<blockquote class="md-quote"><p>رشته پرس و جو</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">url</code></pre></div>
+<blockquote class="md-quote"><p>query_string رشته پرس و جو درخواست فعلی را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>referer مقدار HTTP Referer header را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>request_method مقدار روش HTTP استفاده شده در درخواست را برمی گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>user_agent مقدار HTTP User-agent را برمی‌گرداند.</p></blockquote>
+<blockquote class="md-quote"><p>http فهرستی از تمام متغیرهای محیط HTTP مشتق شده را برگردانید</p></blockquote>
+<blockquote class="md-quote"><p>از درخواست فعلی</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https</code></pre></div>
+<blockquote class="md-quote"><p>ReadParse آرایه‌ای به نام %in ایجاد می‌کند که شامل نام‌ها و</p></blockquote>
+<blockquote class="md-quote"><p>مقادیر تمام پارامترهای درخواست</p></blockquote>
+<h2 id="sec-26">تعامل جلسه</h2>
+<p>ماژول Perl CGISession.pm ماژول CGI.pm را گسترش می دهد و از ردیابی جلسه و ذخیره داده ها پشتیبانی می کند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$q-&gt;session_data(“MyName”=&gt;param(“username”)); // store user’s name
+print “Welcome “ . $q-&gt;session_data(“MyName”); // retrieve user’s name</code></pre></div>
+<h2 id="sec-27">API های بالقوه خطرناک</h2>
+<p>این بخش برخی از API های رایج Perl را توضیح می دهد که می توانند آسیب پذیری های امنیتی را در صورت استفاده به شیوه ای ناامن معرفی کنند.</p>
+<blockquote class="md-quote"><p>دسترسی به فایل</p></blockquote>
+<p>برای دسترسی به فایل ها در Perl می توان از API های زیر استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• open
+• sysopen</code></pre></div>
+<p>تابع open محتویات یک فایل مشخص شده را می خواند و می نویسد. اگر داده های قابل کنترل توسط کاربر به عنوان پارامتر نام فایل ارسال شود، مهاجم ممکن است بتواند به فایل های دلخواه در سیستم فایل سرور دسترسی داشته باشد.</p>
+<p>علاوه بر این، اگر پارامتر نام فایل با کاراکتر pipe شروع یا پایان یابد، محتویات این پارامتر به پوسته فرمان ارسال می شود. اگر یک مهاجم بتواند داده های حاوی متاکاراکترهای پوسته مانند لوله یا نقطه ویرگول را تزریق کند، ممکن است قادر به اجرای دستور دلخواه باشد. به عنوان مثال، در کد زیر، یک مهاجم می تواند برای اجرای دستورات سیستم به پارامتر $useraddr تزریق کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$useraddr = $query-&gt;param(“useraddr”);
+open (MAIL, “| /usr/bin/sendmail $useraddr”);
+print MAIL “To: $useraddr\n”;
+...</code></pre></div>
+<blockquote class="md-quote"><p>دسترسی به پایگاه داده</p></blockquote>
+<p>تابع selectall_arrayref یک پرس و جو را به پایگاه داده می فرستد و نتایج را به صورت آرایه ای از آرایه ها بازیابی می کند. تابع do یک پرس و جو را اجرا می کند و به سادگی تعداد ردیف های تحت تأثیر را برمی گرداند. در هر دو مورد، دستور SQL به عنوان یک رشته ساده ارسال می شود.</p>
+<p>اگر ورودی قابل کنترل توسط کاربر بخشی از پارامتر رشته را شامل شود، برنامه احتمالاً در برابر تزریق SQL آسیب پذیر است. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">my $username = “admin’ or 1=1--”;
+my $password = “foo”;
+my $sql=”SELECT * FROM users WHERE username = ‘$username’ AND password =
+‘$password’”;
+my $result = $db_connection-&gt;selectall_arrayref($sql)</code></pre></div>
+<p>این کوئری ناخواسته را اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<p>توابع آماده و اجرا را می توان برای ایجاد دستورات آماده استفاده کرد و به یک برنامه اجازه می دهد تا یک پرس و جوی SQL حاوی متغیرهای پارامتر ایجاد کند و مقادیر آنها را به روشی ایمن و ایمن تنظیم کند. اگر همانطور که در نظر گرفته شده استفاده شود، این مکانیسم در برابر تزریق SQL آسیب پذیر نیست. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">my $username = “admin’ or 1=1--”;
+my $password = “foo”;
+my $sql = $db_connection-&gt;prepare(“SELECT * FROM users
+WHERE username = ? AND password = ?”);
+$sql-&gt;execute($username, $password);</code></pre></div>
+<p>منجر به یک پرس و جو می شود که معادل زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">SELECT * FROM users WHERE username = ‘admin’’ or 1=1--’
+AND password = ‘foo’</code></pre></div>
+<h3 id="sec-27-1">اجرای کد پویا</h3>
+<p>از eval می توان برای اجرای پویا رشته ای حاوی کد پرل استفاده کرد. جداکننده نقطه ویرگول را می توان برای دسته بندی چند دستور استفاده کرد. اگر داده های قابل کنترل توسط کاربر به این تابع منتقل شود، برنامه احتمالاً در برابر تزریق اسکریپت آسیب پذیر است.</p>
+<h3 id="sec-27-2">اجرای فرمان سیستم عامل</h3>
+<p>برای اجرای دستورات سیستم عامل می توان از توابع زیر استفاده کرد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• system
+• exec
+• qx</code></pre></div>
+<ul><li><span class="li-text">عملگر بکتیک (`)</span></li></ul>
+<p>در تمام این موارد، دستورات را می توان با استفاده از | زنجیره ای به یکدیگر متصل کرد شخصیت اگر داده های قابل کنترل توسط کاربر بدون فیلتر به هر یک از این توابع ارسال شود، برنامه احتمالاً در برابر اجرای دستور دلخواه آسیب پذیر است.</p>
+<h3 id="sec-27-3">تغییر مسیر URL</h3>
+<p>تابع ریدایرکت که عضوی از شی پرس و جو CGI است، رشته ای حاوی یک URL نسبی یا مطلق می گیرد که کاربر به آن هدایت می شود. اگر مقدار این رشته توسط کاربر قابل کنترل باشد، برنامه احتمالاً در برابر یک بردار فیشینگ آسیب پذیر است.</p>
+<blockquote class="md-quote"><p>سوکت ها</p></blockquote>
+<p>پس از اینکه یک سوکت با استفاده از سوکت ایجاد شد، از طریق یک تماس برای اتصال به یک میزبان راه دور متصل می شود که ساختار sockaddr_in متشکل از جزئیات میزبان و پورت هدف را می گیرد. اگر این اطلاعات میزبان به هر طریقی توسط کاربر قابل کنترل باشد، برنامه ممکن است برای ایجاد اتصالات شبکه به میزبان های دلخواه، چه در اینترنت یا در DMZ خصوصی یا شبکه داخلی که برنامه روی آن میزبانی می شود، قابل سوء استفاده باشد.</p>
+<h2 id="sec-28">پیکربندی محیط پرل</h2>
+<p>Perl یک حالت لکه دار ارائه می دهد که به جلوگیری از ارسال ورودی های ارائه شده توسط کاربر به عملکردهای بالقوه خطرناک کمک می کند. می توانید برنامه های Perl را در حالت لکه دار با ارسال پرچم -T به مفسر Perl به صورت زیر اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">#!/usr/bin/perl -T</code></pre></div>
+<p>هنگامی که یک برنامه در حالت لکه دار در حال اجرا است، مفسر هر آیتم ورودی دریافت شده از خارج از برنامه را ردیابی می کند و آن را به عنوان آلوده تلقی می کند. اگر متغیر دیگری ارزش خود را بر اساس یک آیتم آلوده تخصیص داده باشد، آن نیز به عنوان آلوده تلقی می شود. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$path = “/home/pubs” # $path is not tainted
+$filename = param(“file”); # $filename is from request parameter and
+# is tainted
+$full_path = $path.$filename; # $full_path now tainted</code></pre></div>
+<p>متغیرهای آلوده را نمی توان به طیف وسیعی از دستورات قدرتمند از جمله eval، system، exec و open منتقل کرد. برای استفاده از داده‌های آلوده در عملیات حساس، داده‌ها باید با انجام عملیات تطبیق الگو و استخراج زیررشته‌های منطبق، «پاک‌سازی» شوند. به عنوان مثال:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$full_path =~ m/^([a-zA-Z1-9]+)$/; # match alphanumeric submatch
+# in $full_path
+$clean_full_path = $1; # set $clean_full_path to the
+# first submatch
+# $clean_full_path is untainted</code></pre></div>
+<p>اگرچه مکانیسم حالت لکه‌دار برای کمک به محافظت در برابر بسیاری از آسیب‌پذیری‌ها طراحی شده است، اما تنها در صورتی مؤثر است که توسعه‌دهندگان هنگام استخراج داده‌های تمیز از ورودی آلوده از عبارات منظم مناسب استفاده کنند. اگر عبارتی بیش از حد آزاد باشد و داده‌هایی را استخراج کند که ممکن است در زمینه استفاده از آن مشکلاتی ایجاد کند، محافظت از حالت لکه‌دار از کار می‌افتد و برنامه همچنان آسیب‌پذیر است. در واقع، مکانیسم حالت لکه‌دار به برنامه‌نویسان یادآوری می‌کند که قبل از استفاده از آن در عملیات خطرناک، اعتبارسنجی مناسبی را روی تمام ورودی‌ها انجام دهند. نمی تواند تضمین کند که اعتبار سنجی ورودی اجرا شده کافی خواهد بود.</p>
+<h2 id="sec-29">جاوا اسکریپت</h2>
+<p>البته می‌توان به جاوا اسکریپت سمت کلاینت بدون نیاز به دسترسی ممتاز به برنامه دسترسی داشت و شما را قادر می‌سازد در هر شرایطی کد امنیتی متمرکز را بررسی کنید. تمرکز اصلی این بررسی، شناسایی هر گونه آسیب‌پذیری مانند XSS مبتنی بر DOM است که در مؤلفه مشتری معرفی شده و کاربران را در برابر حمله آسیب‌پذیر می‌کند (به فصل 12 مراجعه کنید). دلیل دیگری برای بررسی جاوا اسکریپت این است که بفهمیم چه نوع اعتبار سنجی ورودی بر روی کلاینت اجرا می شود و همچنین چگونه رابط های کاربر به صورت پویا ایجاد می شوند.</p>
+<p>هنگام بررسی جاوا اسکریپت، باید مطمئن شوید که هم فایل‌های js. و هم اسکریپت‌های تعبیه‌شده در محتوای HTML را لحاظ کنید.</p>
+<p>APIهای کلیدی که باید روی آنها تمرکز کرد، آنهایی هستند که از داده های مبتنی بر DOM می خوانند و سند فعلی را می نویسند یا به شکل دیگری تغییر می دهند، همانطور که در جدول 19-12 نشان داده شده است.</p>
+<p class="fig-caption"><strong>جدول 19-12: API های جاوا اسکریپت که از داده های مبتنی بر DOM می خوانند</strong></p>
+<blockquote class="md-quote"><p>توضیحات API</p></blockquote>
+<blockquote class="md-quote"><p>document.location می تواند برای دسترسی به داده های DOM که ممکن است استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>از طریق یک URL دستکاری شده قابل کنترل است و ممکن است</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">document.URL</code></pre></div>
+<blockquote class="md-quote"><p>پیش نشان دهنده یک نقطه ورودی برای داده های دستکاری شده به</p></blockquote>
+<blockquote class="md-quote"><p>document.URLUnecoded به سایر کاربران برنامه حمله کند.</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">document.referrer
+window.location</code></pre></div>
+<blockquote class="md-quote"><p>document.write() می تواند برای به روز رسانی con- سند استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>چادرها و اجرای پویا جاوا اسکریپت</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">document.writeln()</code></pre></div>
+<blockquote class="md-quote"><p>کد اگر داده های قابل کنترل توسط مهاجم به</p></blockquote>
+<blockquote class="md-quote"><p>document.body.innerHtml هر یک از این APIها، ممکن است راهی برای آن فراهم کند</p></blockquote>
+<blockquote class="md-quote"><p>جاوا اسکریپت دلخواه را در یک قربانی اجرا کنید</p></blockquote>
+<blockquote class="md-quote"><p>مرورگر eval().</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">window.execScript()
+window.setInterval()
+window.setTimeout()</code></pre></div>
+<h2 id="sec-30">اجزای کد پایگاه داده</h2>
+<p>برنامه های کاربردی وب به طور فزاینده ای از پایگاه داده برای ذخیره سازی غیرفعال داده ها بیشتر استفاده می کنند. پایگاه داده های امروزی حاوی رابط های برنامه نویسی غنی هستند که امکان پیاده سازی منطق تجاری قابل توجهی را در خود لایه پایگاه داده فراهم می کند. توسعه دهندگان اغلب از مؤلفه های کد پایگاه داده مانند رویه های ذخیره شده، تریگرها و توابع تعریف شده توسط کاربر برای انجام وظایف کلیدی استفاده می کنند. بنابراین، هنگامی که کد منبع یک برنامه وب را بررسی می کنید، باید اطمینان حاصل کنید که تمام منطق پیاده سازی شده در پایگاه داده در محدوده بررسی گنجانده شده است.</p>
+<p>خطاهای برنامه نویسی در مؤلفه های کد پایگاه داده به طور بالقوه می تواند منجر به هر یک از نقص های امنیتی مختلفی شود که در این فصل توضیح داده شده است. با این حال، در عمل، باید مراقب دو حوزه اصلی آسیب‌پذیری باشید. اول، اجزای پایگاه داده ممکن است خود حاوی نقص های تزریق SQL باشند. دوم، ورودی کاربر ممکن است به روش‌های ناامن به عملکردهای بالقوه خطرناک منتقل شود.</p>
+<h2 id="sec-31">SQL Injection</h2>
+<p>فصل 9 توضیح داد که چگونه عبارات آماده شده می توانند به عنوان جایگزین ایمن برای دستورات SQL پویا برای جلوگیری از حملات تزریق SQL استفاده شوند. با این حال، حتی اگر عبارات آماده شده به درستی در سراسر کد برنامه وب مورد استفاده قرار گیرند، اگر اجزای کد پایگاه داده پرس و جوهایی را از ورودی کاربر به شیوه ای ناامن ایجاد کنند، ممکن است نقص های تزریق SQL همچنان وجود داشته باشد.</p>
+<p>در زیر نمونه ای از یک رویه ذخیره شده است که در برابر تزریق SQL در پارامتر @name آسیب پذیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">CREATE PROCEDURE show_current_orders
+(@name varchar(400) = NULL)
+AS
+DECLARE @sql nvarchar(4000)
+SELECT @sql = ‘SELECT id_num, searchstring FROM searchorders WHERE ‘ +
+‘searchstring = ‘’’ + @name + ‘’’’;
+EXEC (@sql)
+GO</code></pre></div>
+<p>حتی اگر برنامه مقدار نام ارائه شده توسط کاربر را به روشی ایمن به رویه ذخیره شده ارسال کند، خود رویه این را مستقیماً به یک جستجوی پویا ربط می دهد و بنابراین آسیب پذیر است.</p>
+<p>پلتفرم های مختلف پایگاه داده از روش های مختلفی برای اجرای پویا رشته های حاوی عبارات SQL استفاده می کنند. به عنوان مثال:</p>
+<ul><li><span class="li-text">MS-SQL - EXEC</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• Oracle — EXECUTE IMMEDIATE</code></pre></div>
+<ul><li><span class="li-text">Sybase - EXEC</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">• DB2 — EXEC SQL</code></pre></div>
+<p>هر ظاهری از این عبارات در اجزای کد پایگاه داده باید به دقت بررسی شود. اگر از ورودی کاربر برای ساخت رشته SQL استفاده شود، برنامه ممکن است در برابر تزریق SQL آسیب پذیر باشد.</p>
+<blockquote class="md-quote"><p>N O T E در اوراکل، رویه های ذخیره شده به طور پیش فرض با مجوز اجرا می شوند</p></blockquote>
+<blockquote class="md-quote"><p>تعریف کننده، به جای فراخوان (مانند برنامه های SUID در یونیکس). از این رو،</p></blockquote>
+<blockquote class="md-quote"><p>اگر برنامه از یک حساب کاربری کم امتیاز برای دسترسی به پایگاه داده استفاده کند، و</p></blockquote>
+<blockquote class="md-quote"><p>رویه های ذخیره شده با استفاده از یک حساب DBA، یک نقص تزریق SQL ایجاد شدند</p></blockquote>
+<blockquote class="md-quote"><p>در یک رویه ممکن است شما را قادر سازد که امتیازات را افزایش داده و به صورت آربی</p></blockquote>
+<blockquote class="md-quote"><p>پرس و جوهای پایگاه داده trary</p></blockquote>
+<h2 id="sec-32">فراخوانی به عملکردهای خطرناک</h2>
+<p>اجزای کد سفارشی شده مانند رویه های ذخیره شده اغلب برای انجام اقدامات غیرمعمول یا قدرتمند استفاده می شوند. اگر داده‌های ارائه‌شده توسط کاربر به روشی ناامن به یک عملکرد بالقوه خطرناک منتقل شود، بسته به ماهیت عملکرد، ممکن است به انواع آسیب‌پذیری‌ها منجر شود. به عنوان مثال، رویه ذخیره شده زیر در برابر تزریق دستور در پارامترهای @loadfile و @loaddir آسیب پذیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">sql</span></div><pre><code class="language-sql">Create import_data (@loadfile varchar(25), @loaddir varchar(25) )
+as
+begin
+select @cmdstring = “$PATH/firstload “ + @loadfile + “ “ + @loaddir
+exec @ret = xp_cmdshell @cmdstring
+...
+...
+End</code></pre></div>
+<p>عملکردهای زیر ممکن است به طور بالقوه خطرناک باشند اگر به روشی ناامن فراخوانی شوند:</p>
+<ul><li><span class="li-text">رویه های ذخیره شده پیش فرض قدرتمند در MS-SQL و Sybase که امکان اجرای دستورات، دسترسی به رجیستری و غیره را فراهم می کند.</span></li><li><span class="li-text">توابعی که دسترسی به فایل سیستم را فراهم می کند</span></li><li><span class="li-text">توابع تعریف شده توسط کاربر که به کتابخانه های خارج از پایگاه داده پیوند دارند</span></li><li><span class="li-text">عملکردهایی که منجر به دسترسی به شبکه می شوند، مانند از طریق OpenRowSet در MS-SQL یا پیوند پایگاه داده در اوراکل</span></li></ul>
+<h2 id="sec-33">ابزارهایی برای مرور کد</h2>
+<p>روشی که ما برای انجام بازبینی کد توضیح داده‌ایم اساساً شامل خواندن کد منبع و جستجوی الگوهایی است که نشان‌دهنده جذب ورودی کاربر و استفاده از APIهای بالقوه خطرناک است. برای انجام بازبینی کد به طور موثر، ترجیحاً از یک ابزار هوشمند برای مرور پایگاه کد استفاده کنید. شما به ابزاری نیاز دارید که ساختار کد را در یک زبان خاص درک کند، اطلاعات متنی در مورد APIها و عبارات خاص ارائه دهد و ناوبری شما را تسهیل کند.</p>
+<p>در بسیاری از زبان ها، می توانید از یکی از استودیوهای توسعه موجود مانند ویژوال استودیو، NetBeans یا Eclipse استفاده کنید. علاوه بر این، ابزارهای مختلف مرور کدهای عمومی از زبان های متعددی پشتیبانی می کنند و برای مشاهده کد به جای توسعه بهینه شده اند. ابزار ترجیحی نویسندگان Source Insight است که در شکل 19-1 نشان داده شده است. از مرور آسان درخت منبع، یک عملکرد جستجوی همه کاره، یک صفحه پیش نمایش برای نمایش اطلاعات متنی در مورد هر عبارت انتخاب شده و ناوبری سریع در پایگاه کد پشتیبانی می کند.</p>
+<p class="fig-caption"><strong>شکل 19-1: Source Insight برای جستجو و مرور کد منبع یک برنامه وب استفاده می شود</strong></p>
+<h2 id="sec-34">خلاصه</h2>
+<p>بسیاری از افرادی که تجربه قابل توجهی در آزمایش برنامه های کاربردی وب به صورت تعاملی دارند، ترس غیرمنطقی از نگاه کردن به پایگاه کد برنامه برای کشف مستقیم آسیب پذیری ها نشان می دهند. این ترس برای افرادی که برنامه نویس نیستند قابل درک است، اما به ندرت قابل توجیه است. هرکسی که با کامپیوتر آشنا باشد، می تواند با کمی سرمایه گذاری، دانش و اطمینان کافی برای انجام یک ممیزی کد موثر را به دست آورد. هدف شما از بررسی پایگاه کد یک برنامه، نیازی نیست که «همه» آسیب‌پذیری‌های موجود در آن را کشف کنید، بیش از این که هنگام انجام آزمایش عملی، این هدف غیرواقعی را برای خود تعیین کنید. منطقی‌تر، می‌توانید مشتاق درک برخی از پردازش‌های کلیدی که برنامه در ورودی ارائه‌شده توسط کاربر انجام می‌دهد و برخی از امضاهایی را که به مشکلات احتمالی اشاره می‌کنند، بشناسید. با این روش، بررسی کد می تواند مکمل بسیار مفیدی برای آزمایش آشناتر جعبه سیاه باشد. این می تواند کارایی آن آزمایش را بهبود بخشد و نقص هایی را آشکار کند که وقتی با یک برنامه کاملاً از بیرون سر و کار دارید، کشف آنها ممکن است بسیار دشوار باشد.</p>
+<h2 id="sec-35">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">سه دسته از آسیب پذیری های رایج را فهرست کنید که اغلب دارای امضاهای به راحتی قابل تشخیص در کد منبع هستند.</span></li><li><span class="li-text">چرا شناسایی همه منابع ورودی کاربر گاهی اوقات هنگام بررسی یک برنامه PHP می تواند چالش برانگیز باشد؟</span></li><li><span class="li-text">دو روش زیر را برای انجام یک پرس و جوی SQL که ورودی ارائه شده توسط کاربر را در بر می گیرد، در نظر بگیرید:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">// method 1
+String artist = request.getParameter(“artist”).replaceAll(“’”, “’’”);
+String genre = request.getParameter(“genre”).replaceAll(“’”, “’’”);
+String album = request.getParameter(“album”).replaceAll(“’”, “’’”);
+Statement s = connection.createStatement();
+s.executeQuery(“SELECT * FROM music WHERE artist = ‘” + artist +
+‘” AND genre = ‘” + genre + ‘” AND album = ‘” + album + “’”);
+// method 2
+String artist = request.getParameter(“artist”);
+String genre = request.getParameter(“genre”);
+String album = request.getParameter(“album”);
+Statement s = connection.prepareStatement(
+“SELECT * FROM music WHERE artist = ‘” + artist +
+“’ AND genre = ? AND album = ?”);
+s.setString(1, genre);
+s.setString(2, album);
+s.executeQuery();</code></pre></div>
+<p>کدام یک از این روش ها امن تر است و چرا؟</p>
+<ol start="4"><li><span class="li-text">شما در حال بررسی پایگاه کد یک برنامه جاوا هستید. در طول شناسایی اولیه، همه موارد استفاده از HttpServletRequest.getParameter API را جستجو می کنید. کد زیر نظر شما را جلب می کند:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">private void setWelcomeMessage(HttpServletRequest request) throws
+ServletException
+{
+String name = request.getParameter(“name”);
+if (name == null)
+name = “”;
+m_welcomeMessage = “Welcome “ + name +”!”;
+}</code></pre></div>
+<p>این کد ممکن است نشان دهنده چه آسیب پذیری احتمالی باشد؟ برای تأیید اینکه آیا برنامه واقعاً آسیب پذیر است یا خیر، باید چه تحلیل کد دیگری انجام دهید؟</p>
+<ol start="5"><li><span class="li-text">شما در حال بررسی مکانیزمی هستید که یک برنامه از آن برای تولید نشانه های جلسه استفاده می کند. کد مربوطه به شرح زیر است:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">public class TokenGenerator
+{
+private java.util.Random r = new java.util.Random();
+public synchronized long nextToken()
+{
+long l = r.nextInt();
+long m = r.nextInt();
+return l + (m &lt;&lt; 32);
+}
+}</code></pre></div>
+<p>آیا نشانه های جلسه برنامه به روشی قابل پیش بینی تولید می شوند؟ پاسخ خود را به طور کامل توضیح دهید.</p>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="18.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۱۸ · حمله به سرور برنامه</b><small lang="en" dir="ltr">Chapter 18 · Attacking the Application Server</small></a><a class="pager-link pager-next" href="20.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۲۰ · جعبه‌ابزار هکر برنامه‌های وب</b><small lang="en" dir="ltr">Chapter 20 · A Web Application Hacker’s Toolkit</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

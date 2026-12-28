@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۷ · حمله به مدیریت نشست — راهنمای هکر برنامه‌های وب</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۷ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به مدیریت نشست (Attacking Session Management).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#130b18">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۷ · حمله به مدیریت نشست — راهنمای هکر برنامه‌های وب">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۷ کتاب The Web Application Hacker&#x27;s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: حمله به مدیریت نشست (Attacking Session Management).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("wahh-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="راهنمای هکر برنامه‌های وب — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <b>راهنمای هکر برنامه‌های وب</b>
+          <small lang="en" dir="ltr">WEB APP HACKER’S HANDBOOK · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a><a href="00.html"><span class="side-no">۰۰</span><span>مقدمه</span></a></nav><p class="side-label">بخش ۰۱ · مبانی و نقشه‌برداری</p><nav class="side-nav"><a href="01.html"><span class="side-no">۰۱</span><span>امنیت (و ناامنی) برنامه‌های وب</span></a><a href="02.html"><span class="side-no">۰۲</span><span>سازوکارهای اصلی دفاعی</span></a><a href="03.html"><span class="side-no">۰۳</span><span>فناوری‌های برنامه‌های وب</span></a><a href="04.html"><span class="side-no">۰۴</span><span>نقشه‌برداری از برنامه</span></a></nav><p class="side-label">بخش ۰۲ · سازوکارهای برنامه</p><nav class="side-nav"><a href="05.html"><span class="side-no">۰۵</span><span>دور زدن کنترل‌های سمت کاربر</span></a><a href="06.html"><span class="side-no">۰۶</span><span>حمله به احراز هویت</span></a><a href="07.html" class="current" aria-current="page"><span class="side-no">۰۷</span><span>حمله به مدیریت نشست</span></a><a href="08.html"><span class="side-no">۰۸</span><span>حمله به کنترل‌های دسترسی</span></a></nav><p class="side-label">بخش ۰۳ · داده و منطق</p><nav class="side-nav"><a href="09.html"><span class="side-no">۰۹</span><span>حمله به مخازن داده</span></a><a href="10.html"><span class="side-no">۱۰</span><span>حمله به مؤلفه‌های پشت‌صحنه</span></a><a href="11.html"><span class="side-no">۱۱</span><span>حمله به منطق برنامه</span></a></nav><p class="side-label">بخش ۰۴ · کاربران و خودکارسازی</p><nav class="side-nav"><a href="12.html"><span class="side-no">۱۲</span><span>حمله به کاربران: اسکریپت‌نویسی میان‌پایگاه (XSS)</span></a><a href="13.html"><span class="side-no">۱۳</span><span>حمله به کاربران: سایر تکنیک‌ها</span></a><a href="14.html"><span class="side-no">۱۴</span><span>خودکارسازی حملات سفارشی</span></a></nav><p class="side-label">بخش ۰۵ · تکنیک‌های پیشرفته و روش‌شناسی</p><nav class="side-nav"><a href="15.html"><span class="side-no">۱۵</span><span>بهره‌برداری از افشای اطلاعات</span></a><a href="16.html"><span class="side-no">۱۶</span><span>حمله به برنامه‌های بومی کامپایل‌شده</span></a><a href="17.html"><span class="side-no">۱۷</span><span>حمله به معماری برنامه</span></a><a href="18.html"><span class="side-no">۱۸</span><span>حمله به سرور برنامه</span></a><a href="19.html"><span class="side-no">۱۹</span><span>یافتن آسیب‌پذیری‌ها در کد منبع</span></a><a href="20.html"><span class="side-no">۲۰</span><span>جعبه‌ابزار هکر برنامه‌های وب</span></a><a href="21.html"><span class="side-no">۲۱</span><span>روش‌شناسی هکر برنامه‌های وب</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۵ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="07" data-chapter-title="حمله به مدیریت نشست">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-2">بخش ۲ · سازوکارهای برنامه</a><span>/</span><span>فصل ۰۷</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۷ از ۲۱</span><span class="pill">بخش ۲ · سازوکارهای برنامه</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 7 · Attacking Session Management</p>
+          <h1>حمله به مدیریت نشست</h1>
+          <p class="chapter-tagline">توکن‌های نشست ضعیف، قابل پیش‌بینی و قابل ربایش</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="07"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۱۲۴ دقیقه · ۲۱٬۰۶۱ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+        </header>
+
+        
+
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">نیاز به دولت</a></li><li><a href="#sec-2">جایگزین های Sessions</a></li><li><a href="#sec-3">نقاط ضعف در تولید توکن</a></li><li><a href="#sec-4">نشانه های معنی دار</a><ul class="toc-sub"><li><a href="#sec-4-1">توکن های قابل پیش بینی</a></li><li><a href="#sec-4-2">توالی های پنهان</a></li><li><a href="#sec-4-3">وابستگی زمانی</a></li><li><a href="#sec-4-4">تست کیفیت تصادفی</a></li></ul></li><li><a href="#sec-5">توکن های رمزگذاری شده</a><ul class="toc-sub"><li><a href="#sec-5-1">رمزهای بانک مرکزی اروپا</a></li><li><a href="#sec-5-2">رمزهای CBC</a></li></ul></li><li><a href="#sec-6">نقاط ضعف در Session Token Handling</a><ul class="toc-sub"><li><a href="#sec-6-1">افشای توکن ها در شبکه</a></li></ul></li><li><a href="#sec-7">افشای توکن ها در لاگ ها</a></li><li><a href="#sec-8">نگاشت آسیب پذیر توکن ها به جلسات</a></li><li><a href="#sec-9">ختم جلسه آسیب پذیر</a></li><li><a href="#sec-10">قرار گرفتن مشتری در معرض ربودن توکن</a></li><li><a href="#sec-11">محدوده کوکی لیبرال</a></li><li><a href="#sec-12">ایمن سازی مدیریت جلسه</a></li><li><a href="#sec-13">توکن های قوی تولید کنید</a></li><li><a href="#sec-14">از توکن ها در طول چرخه زندگی آنها محافظت کنید</a><ul class="toc-sub"><li><a href="#sec-14-1">توکن های هر صفحه</a></li></ul></li><li><a href="#sec-15">ورود، نظارت، و هشدار</a></li><li><a href="#sec-16">خلاصه</a></li><li><a href="#sec-17">سوالات</a></li></ol>
+        </details>
+
+        <div class="translation-body">
+          <p>مکانیزم مدیریت جلسه یک جزء امنیتی اساسی در اکثر برنامه های کاربردی وب است. این چیزی است که برنامه را قادر می‌سازد تا یک کاربر معین را در تعدادی از درخواست‌های مختلف به‌طور منحصربه‌فرد شناسایی کند و داده‌هایی را که در مورد وضعیت تعامل آن کاربر با برنامه جمع‌آوری می‌کند، مدیریت کند. در جایی که یک برنامه کاربردی قابلیت ورود به سیستم را پیاده سازی می کند، مدیریت جلسه از اهمیت ویژه ای برخوردار است، زیرا آن چیزی است که برنامه را قادر می سازد تا از هویت هر کاربر خاصی فراتر از درخواستی که در آن اعتبار خود را ارائه می کند، اطمینان حاصل کند.</p>
+<p>به دلیل نقش کلیدی مکانیزم های مدیریت جلسه، آنها هدف اصلی حملات مخرب علیه برنامه هستند. اگر یک مهاجم بتواند مدیریت جلسه برنامه را بشکند، می‌تواند به طور موثر کنترل‌های احراز هویت آن را دور بزند و بدون اطلاع از اعتبار آنها، خود را مانند سایر کاربران برنامه بپوشاند. اگر یک مهاجم به این روش یک کاربر اداری را به خطر بیاندازد، مهاجم می تواند مالک کل برنامه باشد.</p>
+<p>همانند مکانیزم‌های احراز هویت، طیف گسترده‌ای از نقص‌ها معمولاً در عملکردهای مدیریت جلسه یافت می‌شوند. در آسیب‌پذیرترین موارد، یک مهاجم به سادگی نیاز دارد تا ارزش توکنی را که برنامه برای او صادر می‌کند افزایش دهد تا زمینه خود را به متن کاربر دیگری تغییر دهد. در این شرایط، برنامه برای هر کسی که بتواند به همه مناطق دسترسی داشته باشد کاملاً باز است. در انتهای دیگر طیف، یک مهاجم ممکن است مجبور شود بسیار سخت کار کند، چندین لایه مبهم را رمزگشایی کند و یک حمله خودکار پیچیده را طراحی کند، قبل از اینکه شکافی در زره برنامه پیدا کند.</p>
+<p>این فصل به تمام انواع ضعف‌هایی که نویسندگان در برنامه‌های کاربردی وب دنیای واقعی با آن‌ها مواجه شده‌اند، نگاه می‌کند. گام‌های عملی را که برای یافتن و بهره‌برداری از این نقص‌ها باید بردارید، به تفصیل بیان می‌کند. در نهایت، اقدامات دفاعی را که برنامه‌ها باید برای محافظت از خود در برابر این حملات انجام دهند، توصیف می‌کند.</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>ما از کارت‌های هوشمند برای احراز هویت استفاده می‌کنیم و جلسات کاربران نمی‌توانند</p></blockquote>
+<blockquote class="md-quote"><p>بدون آنها قول داده است.»</p></blockquote>
+<blockquote class="md-quote"><p>هر چند مکانیزم احراز هویت یک برنامه قوی باشد، پس از آن</p></blockquote>
+<blockquote class="md-quote"><p>درخواست‌های کاربران فقط از طریق نتیجه به آن احراز هویت مرتبط می‌شوند.</p></blockquote>
+<blockquote class="md-quote"><p>جلسه اگر مدیریت جلسه برنامه دارای نقص باشد، یک مهاجم</p></blockquote>
+<blockquote class="md-quote"><p>می تواند احراز هویت قوی را دور بزند و همچنان کاربران را به خطر بیاندازد.</p></blockquote>
+<h2 id="sec-1">نیاز به دولت</h2>
+<p>پروتکل HTTP اساساً بدون حالت است. این بر اساس یک مدل درخواست-پاسخ ساده است که در آن هر جفت پیام نشان دهنده یک تراکنش مستقل است. خود پروتکل هیچ مکانیزمی برای پیوند دادن سری درخواست‌های ایجاد شده توسط یک کاربر خاص و متمایز ساختن این درخواست‌ها از سایر درخواست‌های دریافت‌شده توسط وب سرور ندارد. در روزهای اولیه وب، نیازی به چنین مکانیزمی وجود نداشت: از وب سایت ها برای انتشار صفحات HTML ایستا برای مشاهده همه استفاده می شد. امروز اوضاع خیلی فرق کرده است.</p>
+<p>اکثر وب سایت ها در واقع برنامه های کاربردی وب هستند. آنها به شما اجازه ثبت نام و ورود به سیستم را می دهند. آنها به شما اجازه خرید و فروش کالا را می دهند. دفعه بعد که بازدید می کنید ترجیحات شما را به خاطر می آورند. آنها تجربیات چند رسانه ای غنی را با محتوای ایجاد شده به صورت پویا بر اساس آنچه کلیک می کنید و تایپ می کنید، ارائه می دهند. برای پیاده سازی هر یک از این قابلیت ها، برنامه های کاربردی وب باید از مفهوم یک جلسه استفاده کنند.</p>
+<p>بارزترین استفاده از جلسات در برنامه هایی است که از ورود به سیستم پشتیبانی می کنند. پس از وارد کردن نام کاربری و رمز عبور، می توانید از برنامه به عنوان کاربری که اعتبار آن را وارد کرده اید استفاده کنید تا زمانی که از سیستم خارج شوید یا جلسه به دلیل عدم فعالیت منقضی شود. بدون جلسه، کاربر باید رمز عبور خود را در هر صفحه برنامه دوباره وارد کند. از این رو، پس از یک بار احراز هویت کاربر، برنامه یک جلسه برای او ایجاد می کند و تمام درخواست های متعلق به آن جلسه را به عنوان دریافت از آن کاربر در نظر می گیرد.</p>
+<p>برنامه هایی که عملکرد ورود ندارند نیز معمولاً نیاز به استفاده از جلسات دارند. بسیاری از سایت‌های فروش کالا به مشتریان نیازی به ایجاد حساب کاربری ندارند. با این حال، آنها به کاربران اجازه می دهند کاتالوگ را مرور کنند، اقلام را به سبد خرید اضافه کنند، جزئیات تحویل را ارائه دهند و پرداختی را انجام دهند. در این سناریو، نیازی به احراز هویت کاربر نیست: در اکثر بازدیدهای کاربر، برنامه نمی‌داند یا اهمیتی نمی‌دهد که کاربر چه کسی است. اما برای انجام تجارت با او، باید بداند که کدام سری از درخواست‌ها از همان کاربر دریافت می‌شود.</p>
+<p>ساده‌ترین و رایج‌ترین روش اجرای جلسات، صدور یک نشانه یا شناسه جلسه منحصر به فرد برای هر کاربر است. در هر درخواست بعدی به برنامه، کاربر این رمز را دوباره ارسال می‌کند و برنامه را قادر می‌سازد تا تعیین کند درخواست فعلی به کدام دنباله از درخواست‌های قبلی مربوط می‌شود.</p>
+<p>در بیشتر موارد، برنامه ها از کوکی های HTTP به عنوان مکانیزم انتقال برای ارسال این نشانه های جلسه بین سرور و کلاینت استفاده می کنند. اولین پاسخ سرور به یک کلاینت جدید حاوی یک هدر HTTP مانند زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-Cookie: ASP.NET_SessionId=mza2ji454s04cwbgwb2ttj55</code></pre></div>
+<p>و درخواست های بعدی مشتری حاوی این هدر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Cookie: ASP.NET_SessionId=mza2ji454s04cwbgwb2ttj55</code></pre></div>
+<p>این مکانیسم استاندارد مدیریت جلسه ذاتاً در برابر انواع مختلف حملات آسیب پذیر است. هدف اصلی مهاجم از هدف قرار دادن مکانیسم این است که به نحوی جلسه یک کاربر قانونی را ربوده و در نتیجه خود را به عنوان آن شخص بپوشاند. اگر کاربر در برنامه احراز هویت شده باشد، مهاجم ممکن است بتواند به داده های خصوصی متعلق به کاربر دسترسی داشته باشد یا اقدامات غیرمجاز از طرف آن شخص انجام دهد. اگر کاربر احراز هویت نشده باشد، مهاجم ممکن است همچنان بتواند اطلاعات حساس ارسال شده توسط کاربر را در طول جلسه خود مشاهده کند.</p>
+<p>مانند مثال قبلی سرور مایکروسافت IIS که ASP.NET را اجرا می کند، اکثر وب سرورهای تجاری و پلتفرم های برنامه کاربردی وب راه حل مدیریت جلسه خود را بر اساس کوکی های HTTP پیاده سازی می کنند. آنها API هایی را ارائه می دهند که توسعه دهندگان برنامه های وب می توانند از آنها برای ادغام عملکرد وابسته به جلسه خود با این راه حل استفاده کنند.</p>
+<p>مشخص شده است که برخی از پیاده سازی های خارج از قفسه مدیریت جلسه در برابر حملات مختلف آسیب پذیر هستند که منجر به به خطر افتادن جلسات کاربران می شود (این موارد بعداً در این فصل مورد بحث قرار خواهند گرفت). علاوه بر این، برخی از توسعه‌دهندگان متوجه می‌شوند که به کنترل دقیق‌تری بر رفتار جلسه نسبت به آنچه که راه‌حل‌های داخلی برایشان ارائه می‌شود، نیاز دارند، یا می‌خواهند از برخی آسیب‌پذیری‌های ذاتی راه‌حل‌های مبتنی بر کوکی جلوگیری کنند. به این دلایل، مشاهده مکانیسم‌های مدیریت جلسه سفارشی و/یا غیرکوکی که در برنامه‌های کاربردی حیاتی امنیتی مانند بانکداری آنلاین استفاده می‌شوند، نسبتاً رایج است.</p>
+<p>آسیب‌پذیری‌هایی که در مکانیسم‌های مدیریت جلسه وجود دارد، عمدتاً به دو دسته تقسیم می‌شوند:</p>
+<ul><li><span class="li-text">نقاط ضعف در تولید نشانه های جلسه</span></li><li><span class="li-text">ضعف در مدیریت توکن های جلسه در طول چرخه زندگی آنها</span></li></ul>
+<p>ما به نوبه خود به هر یک از این حوزه ها نگاه خواهیم کرد و انواع مختلف نقص هایی را که معمولاً در مکانیسم های مدیریت جلسه در دنیای واقعی یافت می شوند و تکنیک های عملی برای کشف و بهره برداری از آنها را شرح می دهیم. در نهایت، اقداماتی را که برنامه‌ها می‌توانند برای دفاع از خود در برابر این حملات انجام دهند، شرح می‌دهیم.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>در بسیاری از برنامه هایی که از مکانیسم استاندارد کوکی برای انتقال استفاده می کنند</p></blockquote>
+<blockquote class="md-quote"><p>نشانه‌های جلسه، تشخیص اینکه کدام مورد از داده‌ها شامل می‌شود، ساده است</p></blockquote>
+<blockquote class="md-quote"><p>نشانه با این حال، در موارد دیگر این ممکن است به برخی کارآگاهی نیاز داشته باشد.</p></blockquote>
+<blockquote class="md-quote"><p>1. برنامه اغلب ممکن است چندین مورد مختلف از داده ها را به کار گیرد.</p></blockquote>
+<blockquote class="md-quote"><p>بطور کلی به عنوان یک نشانه، شامل کوکی ها، پارامترهای URL و فرم پنهان</p></blockquote>
+<blockquote class="md-quote"><p>زمینه ها برخی از این موارد ممکن است برای حفظ وضعیت جلسه در حالت مختلف استفاده شوند</p></blockquote>
+<blockquote class="md-quote"><p>اجزای back-end ferent. فرض نکنید که یک پارامتر خاص</p></blockquote>
+<blockquote class="md-quote"><p>نشانه جلسه بدون اثبات آن است یا اینکه جلسات در حال پیگیری هستند</p></blockquote>
+<blockquote class="md-quote"><p>تنها با استفاده از یک مورد</p></blockquote>
+<blockquote class="md-quote"><p>2. گاهی اوقات، مواردی که به نظر می‌رسد نشانه جلسه برنامه هستند، ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>نباشد. به ویژه، کوکی جلسه استاندارد تولید شده توسط وب</p></blockquote>
+<blockquote class="md-quote"><p>سرور یا پلت فرم برنامه ممکن است وجود داشته باشد اما واقعاً توسط آن استفاده نشود</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد.</p></blockquote>
+<blockquote class="md-quote"><p>3. مشاهده کنید که کدام موارد جدید پس از احراز هویت به مرورگر ارسال می شود.</p></blockquote>
+<blockquote class="md-quote"><p>اغلب، نشانه‌های جلسه جدید پس از احراز هویت کاربر ایجاد می‌شوند.</p></blockquote>
+<blockquote class="md-quote"><p>4. برای بررسی اینکه کدام آیتم ها واقعاً به عنوان نشانه استفاده می شوند، یک صفحه پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>که قطعاً وابسته به جلسه است (مانند «جزئیات من» مخصوص کاربر</p></blockquote>
+<blockquote class="md-quote"><p>صفحه). چندین درخواست برای آن ارسال کنید و به طور سیستماتیک هر مورد را حذف کنید</p></blockquote>
+<blockquote class="md-quote"><p>که شما مشکوک هستید که به عنوان یک نشانه استفاده می شود. اگر حذف یک مورد باعث شود</p></blockquote>
+<blockquote class="md-quote"><p>صفحه وابسته به جلسه بازگردانده نمی شود، این ممکن است تایید کند که</p></blockquote>
+<blockquote class="md-quote"><p>آیتم یک نشانه جلسه است. Burp Repeater یک ابزار مفید برای اجرا است</p></blockquote>
+<blockquote class="md-quote"><p>این تست ها</p></blockquote>
+<h2 id="sec-2">جایگزین های Sessions</h2>
+<p>هر برنامه وب از جلسات استفاده نمی کند، و برخی از برنامه های کاربردی حیاتی امنیتی حاوی مکانیسم های احراز هویت و عملکردهای پیچیده، از تکنیک های دیگری برای مدیریت وضعیت استفاده می کنند. احتمالاً با دو گزینه ممکن روبرو خواهید شد:</p>
+<ul><li><span class="li-text">احراز هویت HTTP - برنامه‌هایی که از فناوری‌های مختلف احراز هویت مبتنی بر HTTP (پایه، خلاصه، NTLM) استفاده می‌کنند، گاهی اوقات از نیاز به استفاده از جلسات اجتناب می‌کنند. با احراز هویت HTTP، مؤلفه کلاینت مستقیماً از طریق مرورگر، با استفاده از هدرهای HTTP، و نه از طریق کدهای خاص برنامه موجود در هر صفحه جداگانه، با مکانیسم احراز هویت در تعامل است. پس از اینکه کاربر اعتبار خود را در گفتگوی مرورگر وارد کرد، مرورگر عملاً این اعتبارنامه ها را مجدداً ارسال می کند (یا هر گونه دست دادن مورد نیاز را مجدداً انجام می دهد) با هر درخواست بعدی به همان سرور. این معادل برنامه‌ای است که از احراز هویت مبتنی بر فرم‌های HTML استفاده می‌کند و یک فرم ورود به سیستم را در هر صفحه برنامه قرار می‌دهد و از کاربران می‌خواهد تا با هر اقدامی که انجام می‌دهند، خود را دوباره احراز هویت کنند. از این رو، زمانی که احراز هویت مبتنی بر HTTP استفاده می شود، امکان پذیر است</span></li></ul>
+<p>برای یک برنامه کاربردی برای شناسایی مجدد کاربر در چندین درخواست بدون استفاده از جلسات. با این حال، احراز هویت HTTP به ندرت در برنامه‌های کاربردی مبتنی بر اینترنت با هر پیچیدگی مورد استفاده قرار می‌گیرد، و سایر مزایای همه‌کاره که مکانیسم‌های جلسه کامل ارائه می‌دهند به این معنی است که تقریباً همه برنامه‌های کاربردی وب در واقع از این مکانیسم‌ها استفاده می‌کنند.</p>
+<ul><li><span class="li-text">مکانیسم‌های حالت بدون جلسه - برخی از برنامه‌ها برای مدیریت وضعیت تعامل کاربر با برنامه، نشانه‌های جلسه صادر نمی‌کنند. در عوض، آنها تمام داده‌های مورد نیاز برای مدیریت آن حالت را از طریق کلاینت، معمولاً در یک کوکی یا یک فیلد فرم مخفی، منتقل می‌کنند. در واقع، این مکانیسم مانند ASP.NET ViewState از حالت بدون جلسه استفاده می کند. برای ایمن بودن این نوع مکانیزم، داده های ارسال شده از طریق کلاینت باید به درستی محافظت شوند. این معمولا شامل ساخت یک حباب باینری حاوی تمام اطلاعات وضعیت و رمزگذاری یا امضای آن با استفاده از یک الگوریتم شناخته شده است. باید زمینه کافی در داده‌ها گنجانده شود تا مهاجم از جمع‌آوری یک شی وضعیت در یک مکان در برنامه و ارسال آن به مکان دیگر برای ایجاد برخی رفتارهای نامطلوب جلوگیری کند. برنامه همچنین ممکن است شامل یک زمان انقضا در داده های شیء باشد تا معادل وقفه های زمانی جلسه را انجام دهد. فصل 5 مکانیسم های امن برای انتقال داده ها از طریق مشتری را با جزئیات بیشتری توضیح می دهد.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر از احراز هویت HTTP استفاده می شود، این امکان وجود دارد که هیچ جلسه ای مدیریت نشود.</p></blockquote>
+<blockquote class="md-quote"><p>مکانیزم ذهنی اجرا می شود. از روش هایی که قبلا توضیح داده شد استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>نقشی را که هر اقلام توکن مانند ایفا می کند را بررسی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه از مکانیزم حالت بدون جلسه استفاده کند، همه را ارسال می کند</p></blockquote>
+<blockquote class="md-quote"><p>داده های مورد نیاز برای حفظ حالت از طریق مشتری، ممکن است گاهی اوقات باشد</p></blockquote>
+<blockquote class="md-quote"><p>تشخیص با قطعیت دشوار است، اما موارد زیر شاخص های قوی هستند</p></blockquote>
+<blockquote class="md-quote"><p>که از این نوع مکانیسم استفاده می شود:</p></blockquote>
+<blockquote class="md-quote"><p>• داده های توکن مانند صادر شده برای مشتری نسبتا طولانی هستند (100 بایت یا بیشتر).</p></blockquote>
+<blockquote class="md-quote"><p>• برنامه در پاسخ به هر درخواست، یک آیتم رمز مانند جدید صادر می کند.</p></blockquote>
+<blockquote class="md-quote"><p>• داده های موجود در مورد به نظر رمزگذاری شده است (و بنابراین هیچ</p></blockquote>
+<blockquote class="md-quote"><p>ساختار قابل تشخیص) یا امضا شده (و بنابراین ساختار معناداری دارد</p></blockquote>
+<blockquote class="md-quote"><p>همراه با چند بایت داده باینری بی معنی).</p></blockquote>
+<blockquote class="md-quote"><p>• درخواست ممکن است تلاش برای ارسال همان مورد با موارد بیشتر را رد کند</p></blockquote>
+<blockquote class="md-quote"><p>بیش از یک درخواست</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر شواهد به شدت حاکی از عدم استفاده برنامه از session است</p></blockquote>
+<blockquote class="md-quote"><p>نشانه هایی برای مدیریت وضعیت، بعید است که هر یک از حملاتی که در آن توضیح داده شده است</p></blockquote>
+<blockquote class="md-quote"><p>این فصل به هر چیزی دست خواهد یافت. زمان شما احتمالا بهتر خواهد بود</p></blockquote>
+<blockquote class="md-quote"><p>صرف جستجوی سایر مسائل جدی مانند کنترل های دسترسی خراب یا</p></blockquote>
+<blockquote class="md-quote"><p>تزریق کد</p></blockquote>
+<h2 id="sec-3">نقاط ضعف در تولید توکن</h2>
+<p>مکانیسم‌های مدیریت جلسه اغلب در برابر حمله آسیب‌پذیر هستند، زیرا توکن‌ها به شیوه‌ای ناامن تولید می‌شوند که مهاجم را قادر می‌سازد تا مقادیر توکن‌هایی را که برای کاربران دیگر صادر شده است شناسایی کند.</p>
+<blockquote class="md-quote"><p>N O T E مکان های متعددی وجود دارد که در آن امنیت یک برنامه کاربردی وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>به غیر قابل پیش بینی بودن توکن هایی که تولید می کند بستگی دارد. در اینجا برخی از آنها وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>مثال ها:</p></blockquote>
+<blockquote class="md-quote"><p>• رمزهای بازیابی رمز عبور به آدرس ایمیل ثبت شده کاربر ارسال می شود</p></blockquote>
+<blockquote class="md-quote"><p>• توکن هایی که در فیلدهای فرم مخفی قرار می گیرند تا از جعل درخواست های متقابل سایت جلوگیری شود</p></blockquote>
+<blockquote class="md-quote"><p>حملات (به فصل 13 مراجعه کنید)</p></blockquote>
+<blockquote class="md-quote"><p>• توکن هایی که برای دسترسی یکباره به منابع محافظت شده استفاده می شوند</p></blockquote>
+<blockquote class="md-quote"><p>• نشانه‌های دائمی مورد استفاده در توابع "مرا به خاطر بسپار".</p></blockquote>
+<blockquote class="md-quote"><p>• توکن هایی که به مشتریان برنامه خریدی که استفاده نمی کند اجازه می دهد</p></blockquote>
+<blockquote class="md-quote"><p>احراز هویت برای بازیابی وضعیت فعلی یک سفارش موجود</p></blockquote>
+<blockquote class="md-quote"><p>ملاحظات این فصل مربوط به نقاط ضعف در تولید توکن است</p></blockquote>
+<blockquote class="md-quote"><p>برای همه این موارد اعمال می شود. در واقع، به این دلیل که بسیاری از برنامه های کاربردی امروزی به آن متکی هستند</p></blockquote>
+<blockquote class="md-quote"><p>مکانیسم های پلت فرم بالغ برای تولید نشانه های جلسه، اغلب در این است</p></blockquote>
+<blockquote class="md-quote"><p>سایر زمینه های عملکردی که از نقاط ضعف قابل بهره برداری در تولید توکن می باشد</p></blockquote>
+<blockquote class="md-quote"><p>یافت می شوند.</p></blockquote>
+<h2 id="sec-4">نشانه های معنی دار</h2>
+<p>برخی از نشانه‌های جلسه با استفاده از تغییر نام کاربری یا آدرس ایمیل کاربر یا سایر اطلاعات مرتبط با آن شخص ایجاد می‌شوند. این اطلاعات ممکن است به نحوی رمزگذاری یا مبهم باشد و ممکن است با داده های دیگر ترکیب شود.</p>
+<p>به عنوان مثال، نشانه زیر ممکن است در ابتدا یک رشته تصادفی طولانی به نظر برسد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">757365723d6461663b6170703d61646d696e3b646174653d30312f31322f3131</code></pre></div>
+<p>با این حال، با بررسی دقیق تر، می توانید ببینید که فقط شامل کاراکترهای هگزا دسیمال است. با حدس زدن اینکه رشته ممکن است در واقع یک رمزگذاری هگز رشته ای از کاراکترهای ASCII باشد، می توانید آن را از طریق یک رمزگشا اجرا کنید تا موارد زیر را آشکار کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">user=daf;app=admin;date=10/09/11</code></pre></div>
+<p>مهاجمان می توانند از معنای درون این نشانه جلسه برای حدس زدن جلسات فعلی سایر کاربران برنامه سوء استفاده کنند. با استفاده از فهرستی از نام‌های کاربری شمارش‌شده یا رایج، آن‌ها می‌توانند به سرعت تعداد زیادی توکن بالقوه معتبر تولید کنند و آن‌ها را برای تأیید معتبر بودن آن‌ها آزمایش کنند.</p>
+<p>توکن هایی که حاوی داده های معنی دار هستند اغلب ساختاری را نشان می دهند. به عبارت دیگر، آنها شامل چندین مؤلفه هستند که اغلب توسط یک جداکننده از هم جدا می شوند، که می توانند به طور جداگانه استخراج و تجزیه و تحلیل شوند تا به مهاجم اجازه دهد عملکرد و ابزار تولید آنها را درک کند. در اینجا برخی از مؤلفه‌هایی که ممکن است در توکن‌های ساخت‌یافته با آن‌ها مواجه شوند، آمده است:</p>
+<ul><li><span class="li-text">نام کاربری حساب</span></li><li><span class="li-text">شناسه عددی که برنامه از آن برای تمایز بین حساب ها استفاده می کند</span></li><li><span class="li-text">نام و نام خانوادگی کاربر</span></li><li><span class="li-text">آدرس ایمیل کاربر</span></li><li><span class="li-text">گروه یا نقش کاربر در برنامه</span></li><li><span class="li-text">مهر تاریخ/زمان</span></li><li><span class="li-text">یک عدد فزاینده یا قابل پیش بینی</span></li><li><span class="li-text">آدرس IP مشتری</span></li></ul>
+<p>هر جزء مختلف در یک توکن ساختاریافته، یا در واقع کل توکن، ممکن است به روش‌های مختلفی کدگذاری شود. این می تواند اقدامی عمدی برای مبهم کردن محتوای آنها باشد یا به سادگی می تواند از انتقال ایمن داده های باینری از طریق HTTP اطمینان حاصل کند. طرح‌های رمزگذاری که معمولاً با آن‌ها مواجه می‌شوند عبارتند از XOR، Base64، و نمایش هگزا دسیمال با استفاده از کاراکترهای ASCII (به فصل 3 مراجعه کنید). ممکن است لازم باشد رمزگشایی‌های مختلفی را روی هر جزء از یک توکن ساختاریافته آزمایش کنید تا آن را به شکل اصلی خود باز کنید.</p>
+<blockquote class="md-quote"><p>N O T E هنگامی که یک برنامه کاربردی درخواستی حاوی یک توکن ساخت یافته را رسیدگی می کند،</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است در واقع هر مؤلفه را با توکن یا تمام داده ها پردازش نکند</p></blockquote>
+<blockquote class="md-quote"><p>موجود در هر جزء در مثال قبلی، برنامه ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>Base64 رمزگشایی رمز و سپس پردازش فقط "user" و "date" com-</p></blockquote>
+<blockquote class="md-quote"><p>عناصر در مواردی که یک توکن حاوی لکه‌ای از داده‌های باینری است، بسیاری از این موارد</p></blockquote>
+<blockquote class="md-quote"><p>داده ها ممکن است در حال پر کردن باشند. فقط بخش کوچکی از آن ممکن است در واقع به آن مربوط باشد</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار سنجی که سرور روی توکن انجام می دهد. باریک کردن زیر</p></blockquote>
+<blockquote class="md-quote"><p>بخش‌هایی از یک توکن که واقعاً مورد نیاز است، اغلب می‌تواند به میزان قابل توجهی کاهش یابد</p></blockquote>
+<blockquote class="md-quote"><p>مقدار آنتروپی و پیچیدگی ظاهری که توکن حاوی آن است.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. یک توکن از برنامه دریافت کنید و آن را به صورت سیستماتیک اصلاح کنید</p></blockquote>
+<blockquote class="md-quote"><p>راه هایی برای تعیین اینکه آیا کل توکن معتبر است یا برخی از آنها</p></blockquote>
+<blockquote class="md-quote"><p>از اجزای فرعی آن نادیده گرفته می شود. سعی کنید مقدار یک توکن را تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>بایت در یک زمان (یا حتی یک بیت در یک زمان) و ارسال مجدد اصلاح شده</p></blockquote>
+<blockquote class="md-quote"><p>برای تعیین اینکه آیا هنوز پذیرفته شده است یا خیر، نشانه ای را به برنامه ارسال کنید. اگر شما</p></blockquote>
+<blockquote class="md-quote"><p>متوجه شوید که بخش های خاصی از توکن در واقع نیازی به همبستگی ندارند.</p></blockquote>
+<blockquote class="md-quote"><p>راست، شما می توانید این موارد را از هر گونه تحلیل بیشتر حذف کنید و به طور بالقوه کاهش دهید</p></blockquote>
+<blockquote class="md-quote"><p>مقدار کاری که باید انجام دهید می توانید از "char frobber" استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>پیلود را در Burp Intruder تایپ کنید تا مقدار توکن را در یک کاراکتر تغییر دهید</p></blockquote>
+<blockquote class="md-quote"><p>موقعیت در یک زمان، برای کمک به این کار.</p></blockquote>
+<blockquote class="md-quote"><p>2. به عنوان چندین کاربر مختلف در زمان های مختلف وارد شوید و توکن ها را ضبط کنید</p></blockquote>
+<blockquote class="md-quote"><p>از سرور دریافت شده است. اگر ثبت نام خود در دسترس است و می توانید انتخاب کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری خود، با یک سری نام کاربری مشابه که حاوی کوچک هستند وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>تغییرات بین آنها، مانند A، AA، AAA، AAAA، AAAB، AAAC، AABA،</p></blockquote>
+<blockquote class="md-quote"><p>و غیره اگر سایر داده های خاص کاربر در هنگام ورود ارسال شده یا در کاربر ذخیره شود</p></blockquote>
+<blockquote class="md-quote"><p>پروفایل ها (مانند آدرس ایمیل)، تمرین مشابهی را برای تغییر آن انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>داده های سیستماتیک، و ثبت نشانه های دریافت شده پس از ورود به سیستم.</p></blockquote>
+<blockquote class="md-quote"><p>3. نشانه ها را برای هر گونه همبستگی که به نظر می رسد مرتبط با آن است، تجزیه و تحلیل کنید</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری و سایر داده های قابل کنترل توسط کاربر.</p></blockquote>
+<blockquote class="md-quote"><p>4. توکن ها را برای هرگونه رمزگذاری یا مبهم سازی قابل تشخیص تجزیه و تحلیل کنید. جایی که</p></blockquote>
+<blockquote class="md-quote"><p>نام کاربری حاوی یک دنباله از همان کاراکتر است، به دنبال یک متناظر باشید-</p></blockquote>
+<blockquote class="md-quote"><p>دنباله کاراکترها در توکن، که ممکن است نشان دهنده استفاده از XOR باشد</p></blockquote>
+<blockquote class="md-quote"><p>مبهم سازی دنبال دنباله هایی در توکن بگردید که فقط شامل هگزادسیمال هستند</p></blockquote>
+<blockquote class="md-quote"><p>کاراکترهایی که ممکن است رمزگذاری هگز رشته ASCII یا موارد دیگر را نشان دهند</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات دنبال دنباله هایی باشید که به علامت تساوی ختم می شوند و/یا نتیجه آن</p></blockquote>
+<blockquote class="md-quote"><p>فقط سایر کاراکترهای معتبر Base64 را انتخاب کنید: a تا z، A تا Z، 0 تا 9، + و /.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر هر معنایی را بتوان از نمونه جلسه مهندسی معکوس کرد</p></blockquote>
+<blockquote class="md-quote"><p>در نظر بگیرید که آیا اطلاعات کافی برای تلاش دارید یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>حدس بزنید توکن هایی که اخیراً برای سایر کاربران برنامه صادر شده است. یک صفحه پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه‌ای که وابسته به جلسه است، مانند برنامه‌ای که an را برمی‌گرداند</p></blockquote>
+<blockquote class="md-quote"><p>در صورت دسترسی بدون جلسه معتبر، پیام خطا یا تغییر مسیر به جای دیگر.</p></blockquote>
+<blockquote class="md-quote"><p>سپس از ابزاری مانند Burp Intruder برای ایجاد تعداد زیادی درخواست استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>به این صفحه با استفاده از نشانه های حدس زده شده. نتایج را برای هر موردی رصد کنید</p></blockquote>
+<blockquote class="md-quote"><p>که صفحه به درستی بارگذاری شده است که نشان دهنده یک نشانه جلسه معتبر است.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/321/
+http://mdsec.net/auth/329/
+http://mdsec.net/auth/331/</code></pre></div>
+<h3 id="sec-4-1">توکن های قابل پیش بینی</h3>
+<p>برخی از نشانه‌های جلسه حاوی هیچ داده معنی‌داری نیستند که آنها را با یک کاربر خاص مرتبط کند. با این وجود، می‌توان آنها را حدس زد زیرا حاوی دنباله‌ها یا الگوهایی هستند که به مهاجم اجازه می‌دهد تا از نمونه‌ای از نشانه‌ها برای یافتن نشانه‌های معتبر دیگری که اخیراً توسط برنامه صادر شده است، استخراج کند. حتی اگر برون یابی شامل مقداری آزمون و خطا باشد (مثلاً یک حدس معتبر در هر 1000 تلاش)، این باز هم یک حمله خودکار را قادر می سازد تا تعداد زیادی توکن معتبر را در مدت زمان نسبتاً کوتاهی شناسایی کند.</p>
+<p>کشف آسیب‌پذیری‌های مربوط به تولید توکن قابل پیش‌بینی در پیاده‌سازی‌های تجاری مدیریت جلسه، مانند سرورهای وب یا پلت‌فرم‌های برنامه کاربردی وب، بسیار آسان‌تر از آن‌ها در برنامه‌های کاربردی سفارشی است. هنگامی که از راه دور مکانیزم مدیریت جلسه سفارشی را هدف قرار می دهید، نمونه توکن های صادر شده شما ممکن است توسط ظرفیت سرور، فعالیت سایر کاربران، پهنای باند، تأخیر شبکه و غیره محدود شود. با این حال، در یک محیط آزمایشگاهی، می‌توانید به سرعت میلیون‌ها توکن نمونه ایجاد کنید که همگی دقیقاً توالی‌بندی شده و دارای مهر زمانی هستند، و می‌توانید تداخل ایجاد شده توسط سایر کاربران را حذف کنید.</p>
+<p>در ساده ترین و وقیحانه ترین موارد آسیب پذیر، یک برنامه ممکن است از یک عدد ترتیبی ساده به عنوان نشانه جلسه استفاده کند. در این مورد، شما فقط باید یک نمونه از دو یا سه توکن را قبل از شروع حمله به دست آورید که به سرعت 100٪ از جلسات معتبر فعلی را ضبط می کند.</p>
+<p>شکل 7-1 نشان می‌دهد که Burp Intruder برای چرخه دو رقم آخر یک توکن جلسه متوالی برای یافتن مقادیری که جلسه هنوز فعال است و می‌تواند ربوده شود، استفاده می‌شود. در اینجا، طول پاسخ سرور یک شاخص قابل اعتماد است که یک جلسه معتبر پیدا شده است. ویژگی Extract grep نیز برای نشان دادن نام کاربری وارد شده برای هر جلسه استفاده شده است.</p>
+<p>در موارد دیگر، توکن‌های برنامه ممکن است حاوی توالی‌های دقیق‌تری باشند که کشف آن‌ها کمی تلاش می‌کند. انواع تغییرات بالقوه ای که ممکن است در اینجا با آنها روبرو شوید، باز هستند، اما تجربه نویسندگان در این زمینه نشان می دهد که نشانه های نشست قابل پیش بینی معمولاً از سه منبع مختلف ناشی می شوند:</p>
+<ul><li><span class="li-text">توالی های پنهان</span></li><li><span class="li-text">وابستگی به زمان</span></li><li><span class="li-text">تولید اعداد تصادفی ضعیف</span></li></ul>
+<p>ما به نوبه خود هر یک از این حوزه ها را بررسی خواهیم کرد.</p>
+<h3 id="sec-4-2">توالی های پنهان</h3>
+<p>معمولاً با نشانه‌های جلسه مواجه می‌شویم که در صورت تجزیه و تحلیل به شکل خام به راحتی قابل پیش‌بینی نیستند، اما حاوی توالی‌هایی هستند که زمانی که نشانه‌ها به درستی رمزگشایی یا بسته‌بندی شوند، خود را نشان می‌دهند.</p>
+<p class="fig-caption"><strong>شکل 7-1: حمله ای برای کشف جلسات معتبر که در آن نشانه نشست قابل پیش بینی است</strong></p>
+<p>سری مقادیر زیر را در نظر بگیرید که یکی از اجزای یک نشانه جلسه ساختاریافته را تشکیل می دهند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">lwjVJA
+Ls3Ajg
+xpKr+A
+XleXYg
+9hyCzA
+jeFuNg
+JaZZoA</code></pre></div>
+<p>هیچ الگوی فوری قابل تشخیص نیست. با این حال، یک بازرسی گذرا نشان می‌دهد که توکن‌ها ممکن است حاوی داده‌های کدگذاری شده با Base64 باشند. علاوه بر کاراکترهای حروف الفبا و عددی مختلط، یک کاراکتر + وجود دارد که در رشته کدگذاری شده با Base64 نیز معتبر است. اجرای توکن ها از طریق رسیور Base64 موارد زیر را نشان می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">--Õ$
+.ÍÀŽ
+Æ’«ø
+^W-b
+ö‚Ì
+?án6
+%¦Y</code></pre></div>
+<p>به نظر می‌رسد این رشته‌ها بی‌معنی هستند و همچنین حاوی کاراکترهای غیرچاپی هستند. این معمولاً نشان می دهد که شما به جای متن ASCII با داده های باینری سروکار دارید. ارائه داده های رمزگشایی شده به صورت اعداد هگزادسیمال به شما موارد زیر را می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">9708D524
+2ECDC08E
+C692ABF8
+5E579762
+F61C82CC
+8DE16E36
+25A659A0</code></pre></div>
+<p>هنوز هیچ الگوی قابل مشاهده ای وجود ندارد. اما اگر هر عدد را از عدد قبلی کم کنید به عدد زیر می رسید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">FF97C4EB6A
+97C4EB6A
+FF97C4EB6A
+97C4EB6A
+FF97C4EB6A
+FF97C4EB6A</code></pre></div>
+<p>که بلافاصله الگوی پنهان را آشکار می کند. الگوریتم مورد استفاده برای تولید توکن ها 0x97C4EB6A را به مقدار قبلی اضافه می کند، نتیجه را به یک عدد 32 بیتی کوتاه می کند و Base64 این داده های باینری را رمزگذاری می کند تا به آن اجازه دهد با استفاده از پروتکل مبتنی بر متن HTTP منتقل شود. با استفاده از این دانش، می‌توانید به راحتی یک اسکریپت بنویسید تا سری نشانه‌هایی را که سرور در مرحله بعدی تولید می‌کند، و سری‌هایی که قبل از نمونه ضبط شده تولید کرده است، بنویسید.</p>
+<h3 id="sec-4-3">وابستگی زمانی</h3>
+<p>برخی از وب سرورها و برنامه‌ها از الگوریتم‌هایی برای تولید نشانه‌های جلسه استفاده می‌کنند که از زمان تولید به عنوان ورودی برای ارزش توکن استفاده می‌کنند. اگر آنتروپی کافی در الگوریتم گنجانده نشده باشد، ممکن است بتوانید نشانه های کاربران دیگر را پیش بینی کنید. اگرچه هر توالی معینی از توکن ها به تنهایی ممکن است تصادفی به نظر برسد، همان توالی همراه با اطلاعات مربوط به زمان تولید هر نشانه ممکن است حاوی یک الگوی قابل تشخیص باشد. در یک برنامه شلوغ با تعداد جلسات زیادی که در هر ثانیه ایجاد می شود، یک حمله اسکریپت شده ممکن است در شناسایی تعداد زیادی از توکن های کاربران دیگر موفق شود.</p>
+<p>هنگام آزمایش برنامه وب یک خرده‌فروش آنلاین، نویسندگان با دنباله زیر از نشانه‌های جلسه مواجه شدند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">3124538-1172764258718
+3124539-1172764259062
+3124540-1172764259281
+3124541-1172764259734
+3124542-1172764260046
+3124543-1172764260156
+3124544-1172764260296
+3124545-1172764260421
+3124546-1172764260812
+3124547-1172764260890</code></pre></div>
+<p>هر نشانه به وضوح از دو جزء عددی مجزا تشکیل شده است. عدد اول از یک دنباله افزایشی ساده پیروی می کند و به راحتی قابل پیش بینی است. عدد دوم هر بار با مقدار متفاوتی افزایش می یابد. محاسبه تفاوت بین مقدار آن در هر توکن متوالی موارد زیر را نشان می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">344
+219
+453
+312
+110
+140
+125
+391
+78</code></pre></div>
+<p>به نظر نمی رسد دنباله دارای یک الگوی قابل پیش بینی قابل اعتماد باشد. با این حال، به وضوح می‌توان محدوده اعداد مربوطه را در یک حمله خودکار برای کشف مقادیر معتبر در دنباله اعمال کرد. با این حال، قبل از اقدام به این حمله، چند دقیقه صبر می کنیم و دنباله دیگری از نشانه ها را جمع آوری می کنیم:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">3124553-1172764800468
+3124554-1172764800609
+3124555-1172764801109
+3124556-1172764801406
+3124557-1172764801703
+3124558-1172764802125
+3124559-1172764802500
+3124560-1172764802656
+3124561-1172764803125
+3124562-1172764803562</code></pre></div>
+<p>با مقایسه این دنباله دوم توکن ها با اولین، دو نکته بلافاصله آشکار می شود:</p>
+<ul><li><span class="li-text">اولین دنباله عددی به پیشرفت تدریجی ادامه می دهد. با این حال، مقادیر flve از پایان سکانس اول نادیده گرفته شده است. این احتمالاً به این دلیل است که مقادیر گمشده برای سایر کاربرانی که در پنجره بین دو آزمایش وارد برنامه شده اند، صادر شده است.</span></li><li><span class="li-text">دنباله عددی دوم با فواصل مشابه قبلی به پیشرفت خود ادامه می دهد. با این حال، اولین مقداری که به دست می آوریم، 539578 عظیم بزرگتر از مقدار قبلی است.</span></li></ul>
+<p>این مشاهده دوم بلافاصله ما را از نقشی که زمان در تولید نشانه های جلسه ایفا می کند آگاه می کند. ظاهراً بین دو تمرین توکن گرفتن فقط ژتون فلو صادر شده است. با این حال، یک دوره تقریباً 10 دقیقه ای سپری شده است. محتمل ترین توضیح این است که عدد دوم وابسته به زمان است و احتمالاً شمارش ساده میلی ثانیه است.</p>
+<p>در واقع، تصور ما درست است. در مرحله بعدی آزمایش ما یک بررسی کد انجام می دهیم که الگوریتم تولید توکن زیر را نشان می دهد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">String sessId = Integer.toString(s_SessionIndex++) +
+“-” +
+System.currentTimeMillis();</code></pre></div>
+<p>با توجه به تجزیه و تحلیل ما از نحوه ایجاد توکن ها، ساخت یک حمله اسکریپت شده برای جمع آوری نشانه های جلسه ای که برنامه برای سایر کاربران صادر می کند، ساده است:</p>
+<ul><li><span class="li-text">ما به نظرسنجی از سرور ادامه می دهیم تا توکن های جلسه جدید را به صورت متوالی به دست آوریم.</span></li><li><span class="li-text">ما افزایش ها را در شماره اول نظارت می کنیم. وقتی این مقدار بیش از 1 افزایش یابد، می دانیم که یک توکن برای کاربر دیگری صادر شده است.</span></li><li><span class="li-text">هنگامی که یک توکن برای کاربر دیگری صادر شده است، ما مرزهای بالایی و پایینی شماره دومی را که برای آن شخص صادر شده است، می دانیم، زیرا نشانه هایی را داریم که بلافاصله قبل و بعد از او صادر شده اند. از آنجایی که ما به طور مکرر در حال دریافت نشانه های جلسه جدید هستیم، محدوده بین این محدوده ها معمولاً از چند صد مقدار تشکیل می شود.</span></li><li><span class="li-text">هر بار که یک توکن برای کاربر دیگری صادر می‌شود، ما یک حمله brute-force را برای تکرار هر عدد در محدوده راه‌اندازی می‌کنیم، و این را به عدد افزایشی گمشده‌ای که می‌دانیم برای کاربر دیگر صادر شده است اضافه می‌کنیم. ما سعی می کنیم با استفاده از هر توکنی که می سازیم، به یک صفحه محافظت شده دسترسی پیدا کنیم، تا زمانی که تلاش موفق شود و جلسه کاربر را به خطر بیندازیم.</span></li><li><span class="li-text">اجرای مداوم این حمله اسکریپت شده ما را قادر می سازد تا توکن نشست هر کاربر برنامه دیگر را ضبط کنیم. هنگامی که یک کاربر مدیر وارد سیستم می شود، ما به طور کامل کل برنامه را در معرض خطر قرار خواهیم داد.</span></li></ul>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/339/
+http://mdsec.net/auth/340/
+http://mdsec.net/auth/347/
+http://mdsec.net/auth/351/</code></pre></div>
+<blockquote class="md-quote"><p>تولید اعداد تصادفی ضعیف</p></blockquote>
+<p>موارد بسیار کمی که در داخل کامپیوتر اتفاق می افتد تصادفی است. بنابراین، زمانی که تصادفی بودن برای اهدافی مورد نیاز است، نرم افزار از تکنیک های مختلفی برای تولید اعداد به صورت شبه تصادفی استفاده می کند. برخی از الگوریتم‌های مورد استفاده توالی‌هایی تولید می‌کنند که به نظر می‌رسد تصادفی هستند و یک گسترش یکنواخت را در محدوده مقادیر ممکن نشان می‌دهند. با این وجود، هر کسی که نمونه کوچکی از مقادیر را به دست می‌آورد، می‌توان آن‌ها را به جلو یا عقب با دقت کامل برون یابی کرد.</p>
+<p>هنگامی که از یک مولد اعداد شبه تصادفی قابل پیش بینی برای تولید نشانه های جلسه استفاده می شود، توکن های به دست آمده در برابر توالی توسط مهاجم آسیب پذیر هستند.</p>
+<p>Jetty یک وب سرور محبوب است که با 100٪ جاوا نوشته شده است که مکانیزم مدیریت جلسه را برای استفاده توسط برنامه های در حال اجرا بر روی آن فراهم می کند. در سال 2006، کریس آنلی از NGSSoftware کشف کرد که این مکانیسم در برابر حمله پیش‌بینی توکن جلسه آسیب‌پذیر است. سرور از Java API java.util.Random برای تولید نشانه های جلسه استفاده کرد. این یک "مولد همخوانی خطی" را پیاده سازی می کند که عدد بعدی را در دنباله به شرح زیر تولید می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">synchronized protected int next(int bits) {
+seed = (seed * 0x5DEECE66DL + 0xBL) &amp; ((1L &lt;&lt; 48) - 1);
+return (int)(seed &gt;&gt;&gt; (48 - bits));
+}</code></pre></div>
+<p>این الگوریتم آخرین عدد تولید شده را می گیرد، آن را در یک ثابت ضرب می کند و ثابت دیگری را برای به دست آوردن عدد بعدی اضافه می کند. عدد به 48 بیت کوتاه می شود و الگوریتم نتیجه را تغییر می دهد تا تعداد بیت های درخواست شده توسط تماس گیرنده را برگرداند.</p>
+<p>با دانستن این الگوریتم و یک عدد واحد تولید شده توسط آن، می‌توانیم به راحتی دنباله اعدادی را که الگوریتم بعدی تولید می‌کند، استخراج کنیم. با کمی تئوری اعداد، می‌توانیم دنباله‌ای را که قبلاً ایجاد کرده بود، استخراج کنیم. این بدان معناست که مهاجمی که یک توکن جلسه از سرور دریافت می کند، می تواند توکن های تمام جلسات فعلی و آینده را بدست آورد.</p>
+<blockquote class="md-quote"><p>N O T E گاهی اوقات زمانی که توکن ها بر اساس خروجی یک شبه ایجاد می شوند</p></blockquote>
+<blockquote class="md-quote"><p>توسعه دهندگان تصمیم می گیرند تا هر توکن را با مولد اعداد نامطلوب بسازند</p></blockquote>
+<blockquote class="md-quote"><p>الحاق چندین خروجی متوالی از ژنراتور. ادراک شده</p></blockquote>
+<blockquote class="md-quote"><p>دلیل این امر این است که توکن طولانی‌تر و در نتیجه «قوی‌تر» ایجاد می‌کند.</p></blockquote>
+<blockquote class="md-quote"><p>با این حال، این تاکتیک معمولا یک اشتباه است. اگر یک مهاجم بتواند چندین مورد را بدست آورد</p></blockquote>
+<blockquote class="md-quote"><p>خروجی های متوالی از ژنراتور، ممکن است او را قادر به استنباط برخی کند</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی در مورد وضعیت داخلی آن در واقع، ممکن است برای مهاجم راحت تر باشد</p></blockquote>
+<blockquote class="md-quote"><p>توالی خروجی های مولد را به جلو یا عقب برون یابی کنید.</p></blockquote>
+<p>سایر چارچوب‌های کاربردی خارج از قفسه از منابع آنتروپی به‌طور شگفت‌آوری ساده یا قابل پیش‌بینی در تولید نشانه جلسه استفاده می‌کنند، که بیشتر آن قطعی است. به عنوان مثال، در فریم ورک‌های PHP 5.3.2 و قبل از آن، نشانه جلسه بر اساس آدرس IP مشتری، زمان زمان ایجاد توکن، میکروثانیه در ایجاد توکن و یک مولد همخوانی خطی تولید می‌شود. اگرچه چندین مقدار ناشناخته در اینجا وجود دارد، برخی از برنامه ها ممکن است اطلاعاتی را افشا کنند که امکان استنباط آنها را فراهم می کند. یک سایت شبکه اجتماعی ممکن است زمان ورود و آدرس IP کاربران سایت را فاش کند. علاوه بر این، seed مورد استفاده در این ژنراتور زمانی است که فرآیند PHP شروع شده است، که اگر مهاجم در حال نظارت بر سرور باشد، می توان تعیین کرد که در محدوده کمی از مقادیر قرار دارد.</p>
+<blockquote class="md-quote"><p>N O T E این یک حوزه تحقیقاتی در حال تکامل است. نقاط ضعف در جلسه PHP</p></blockquote>
+<blockquote class="md-quote"><p>تولید توکن در لیست پستی Full Disclosure در سال 2001 ذکر شد</p></blockquote>
+<blockquote class="md-quote"><p>اما نشان داده نشد که واقعا قابل بهره برداری هستند. نظریه 2001 بود</p></blockquote>
+<blockquote class="md-quote"><p>در نهایت توسط سامی کامکار با ابزار phpwn در سال 2010 عملی شد.</p></blockquote>
+<h3 id="sec-4-4">تست کیفیت تصادفی</h3>
+<p>در برخی موارد، می‌توانید الگوها را در یک سری نشانه‌ها فقط از طریق بازرسی بصری یا با مقدار کمی تحلیل دستی شناسایی کنید. با این حال، به طور کلی، باید از رویکرد دقیق‌تری برای آزمایش کیفیت تصادفی بودن در توکن‌های برنامه استفاده کنید.</p>
+<p>رویکرد استاندارد برای این کار، اصول آزمون فرضیه‌های آماری را به کار می‌گیرد و از آزمون‌های کاملاً مستند مختلفی استفاده می‌کند که به دنبال شواهدی مبنی بر غیرتصادفی بودن در نمونه‌ای از نشانه‌ها هستند. مراحل سطح بالا در این فرآیند به شرح زیر است:</p>
+<ol><li><span class="li-text">با این فرضیه شروع کنید که توکن ها به صورت تصادفی تولید می شوند.</span></li><li><span class="li-text">یک سری آزمایش را اعمال کنید، که هر کدام ویژگی های خاصی از نمونه را مشاهده می کنند که در صورت تولید توکن ها به طور تصادفی، احتمالاً ویژگی های خاصی دارند.</span></li><li><span class="li-text">برای هر آزمون، احتمال وقوع ویژگی های مشاهده شده را محاسبه کنید، با این فرض که فرضیه درست است.</span></li><li><span class="li-text">اگر این احتمال کمتر از یک سطح معین ("سطح اهمیت") باشد، این فرضیه را رد کنید و نتیجه بگیرید که نشانه ها به طور تصادفی تولید نشده اند.</span></li></ol>
+<p>خبر خوب این است که لازم نیست هیچ یک از این کارها را به صورت دستی انجام دهید! بهترین ابزاری که در حال حاضر برای تست تصادفی بودن توکن های اپلیکیشن وب موجود است Burp Sequencer است. این ابزار چندین تست استاندارد را به روشی منعطف اعمال می کند و نتایج واضحی را به شما می دهد که تفسیر آنها آسان است.</p>
+<p>برای استفاده از Burp Sequencer، باید پاسخی را از برنامه‌ای بیابید که نشانه‌ای را که می‌خواهید آزمایش کنید صادر می‌کند، مانند پاسخی به درخواست ورود به سیستم که یک کوکی جدید حاوی یک نشانه جلسه صادر می‌کند. گزینه «ارسال به ترتیب‌دهنده» را از منوی زمینه Burp انتخاب کنید و در پیکربندی Sequencer، مکان توکن را در پاسخ، همانطور که در شکل 7-2 نشان داده شده است، تنظیم کنید. همچنین می‌توانید گزینه‌های مختلفی را پیکربندی کنید که بر نحوه جمع‌آوری نشانه‌ها تأثیر می‌گذارند، و سپس روی دکمه شروع ضبط کلیک کنید تا ضبط نشانه‌ها آغاز شود. اگر قبلاً نمونه مناسبی از توکن‌ها را از راه‌های دیگر به‌دست آورده‌اید (مثلاً با ذخیره کردن نتایج حمله Burp Intruder)، می‌توانید از برگه بارگذاری دستی برای رد کردن توکن‌ها استفاده کنید و مستقیماً به تجزیه و تحلیل آماری بروید.</p>
+<p class="fig-caption"><strong>شکل 7-2: پیکربندی Burp Sequencer برای آزمایش تصادفی بودن یک نشانه جلسه</strong></p>
+<p>هنگامی که نمونه مناسبی از توکن ها را به دست آوردید، می توانید تجزیه و تحلیل آماری را روی نمونه انجام دهید. شما همچنین می توانید تجزیه و تحلیل های موقت را در حالی که نمونه هنوز در حال گرفتن است انجام دهید. به طور کلی، به دست آوردن نمونه بزرگتر، قابلیت اطمینان آنالیز را بهبود می بخشد. حداقل اندازه نمونه ای که Burp به آن نیاز دارد 100 توکن است، اما در حالت ایده آل باید نمونه ای بسیار بزرگتر از این بدست آورید. اگر تجزیه و تحلیل چند صد توکن به طور قطعی نشان دهد که توکن‌ها در تست‌های تصادفی شکست می‌خورند، ممکن است منطقی تصمیم بگیرید که گرفتن توکن‌های بیشتر غیرضروری است. در غیر این صورت، باید به گرفتن توکن ها ادامه دهید و تجزیه و تحلیل را به صورت دوره ای مجدد انجام دهید. اگر 5000 توکن بگیرید که نشان داده شده است تست های تصادفی را با موفقیت پشت سر می گذارند، ممکن است تصمیم بگیرید که این کافی است. با این حال، برای دستیابی به انطباق با آزمون های رسمی FIPS برای تصادفی، باید نمونه ای از 20000 توکن به دست آورید. این بزرگترین حجم نمونه ای است که Burp پشتیبانی می کند.</p>
+<p>Burp Sequencer تست های آماری را در سطح کاراکتر و سطح بیت انجام می دهد. نتایج تمام آزمایش‌ها جمع‌آوری می‌شوند تا یک تخمین کلی از تعداد بیت‌های آنتروپی مؤثر در توکن ارائه کنند. این نتیجه کلیدی برای در نظر گرفتن است. با این حال، همانطور که در شکل 7-3 نشان داده شده است، می‌توانید نتایج هر آزمون را نیز بررسی کنید تا دقیقاً بفهمید که چگونه و چرا بخش‌های مختلف رمز در هر آزمون موفق شدند یا شکست خوردند. روش مورد استفاده برای هر نوع آزمون در زیر نتایج آزمون توضیح داده شده است.</p>
+<p class="fig-caption"><strong>شکل 7-3: تجزیه و تحلیل نتایج Burp Sequencer برای درک ویژگی های توکن هایی که مورد آزمایش قرار گرفتند.</strong></p>
+<p>توجه داشته باشید که Burp تمام تست ها را به صورت جداگانه روی هر کاراکتر و بیت داده درون توکن انجام می دهد. در بسیاری از موارد، متوجه خواهید شد که بخش‌های بزرگی از توکن ساختار یافته تصادفی نیستند. این به خودی خود ممکن است هیچ نوع ضعفی را ایجاد نکند. آنچه مهم است این است که توکن دارای تعداد کافی بیت باشد که تست تصادفی بودن را پشت سر بگذارند. به عنوان مثال، اگر یک توکن بزرگ حاوی 1000 بیت اطلاعات باشد، و تنها 50 بیت از این بیت‌ها تست‌های تصادفی را پشت سر بگذارند، توکن به‌طور کلی از یک توکن 50 بیتی که تست‌ها را به طور کامل پشت سر می‌گذارد، قوی نیست.</p>
+<blockquote class="md-quote"><p>N O T E هنگام انجام آمار دو نکته مهم را در نظر داشته باشید</p></blockquote>
+<blockquote class="md-quote"><p>تست های کالری برای تصادفی بودن این اخطارها بر تفسیر صحیح تأثیر می گذارد</p></blockquote>
+<blockquote class="md-quote"><p>نتایج آزمایش و پیامدهای آن برای موقعیت امنیتی برنامه</p></blockquote>
+<blockquote class="md-quote"><p>ture اول، توکن هایی که به روشی کاملا قطعی تولید می شوند ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>تست های آماری تصادفی را قبول کنید. به عنوان مثال، یک همخوانی خطی</p></blockquote>
+<blockquote class="md-quote"><p>مولد اعداد شبه تصادفی یا الگوریتمی که هش را محاسبه می کند</p></blockquote>
+<blockquote class="md-quote"><p>از یک عدد متوالی، ممکن است خروجی تولید کند که تست ها را پشت سر بگذارد. با این حال یک</p></blockquote>
+<blockquote class="md-quote"><p>مهاجمی که الگوریتم و وضعیت داخلی ژنراتور را می داند می تواند</p></blockquote>
+<blockquote class="md-quote"><p>خروجی آن را با قابلیت اطمینان کامل در هر دو حالت رو به جلو و معکوس برون یابی کنید</p></blockquote>
+<blockquote class="md-quote"><p>جهت ها</p></blockquote>
+<blockquote class="md-quote"><p>دوم، نشانه هایی که در آزمون های آماری تصادفی شکست می خورند، ممکن است عمل نکنند.</p></blockquote>
+<blockquote class="md-quote"><p>متحد در هر موقعیت عملی قابل پیش بینی باشد. اگر یک بیت معین از یک نشانه با شکست مواجه شود</p></blockquote>
+<blockquote class="md-quote"><p>آزمایشات، این بدان معنی است که دنباله بیت های مشاهده شده در آن موقعیت</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی هایی را که بعید است در یک نشانه تصادفی واقعی رخ دهد، لکه دار می کند.</p></blockquote>
+<blockquote class="md-quote"><p>اما تلاش برای پیش‌بینی ارزش آن بیت در توکن بعدی، بر اساس</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی های مشاهده شده، ممکن است کمی قابل اعتمادتر از حدس و گمان های کور باشد.</p></blockquote>
+<blockquote class="md-quote"><p>ضرب این غیرقابل اعتماد بودن در تعداد زیادی بیتی که باید باشد</p></blockquote>
+<blockquote class="md-quote"><p>پیش بینی همزمان ممکن است به این معنی باشد که احتمال درست کردن</p></blockquote>
+<blockquote class="md-quote"><p>پیش بینی بسیار کم است</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. زمان و نحوه صدور توکن های جلسه را با قدم زدن تعیین کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه از اولین صفحه برنامه از طریق هر تابع ورود</p></blockquote>
+<blockquote class="md-quote"><p>یون ها دو رفتار مشترک است:</p></blockquote>
+<blockquote class="md-quote"><p>• هر زمان که درخواستی دریافت شود، برنامه یک جلسه جدید ایجاد می کند</p></blockquote>
+<blockquote class="md-quote"><p>توکن ارسال نمی کند.</p></blockquote>
+<blockquote class="md-quote"><p>• برنامه پس از ورود موفقیت آمیز یک جلسه جدید ایجاد می کند.</p></blockquote>
+<blockquote class="md-quote"><p>برای جمع آوری تعداد زیادی توکن به روشی خودکار، در حالت ایده آل شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>یک درخواست واحد (معمولاً یا GET / یا ارسال ورود به سیستم) که باعث می شود</p></blockquote>
+<blockquote class="md-quote"><p>یک توکن جدید صادر می شود.</p></blockquote>
+<blockquote class="md-quote"><p>2. در Burp Suite، درخواستی که یک جلسه جدید ایجاد می کند را به Burp ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>ترتیب‌دهنده، و مکان توکن را پیکربندی کنید. سپس یک تصویربرداری زنده را شروع کنید</p></blockquote>
+<blockquote class="md-quote"><p>برای جمع آوری نشانه های بسیاری که امکان پذیر است. اگر مدیریت جلسه سفارشی</p></blockquote>
+<blockquote class="md-quote"><p>مکانیزم در حال استفاده است، و شما فقط از راه دور به برنامه دسترسی دارید،</p></blockquote>
+<blockquote class="md-quote"><p>توکن ها را در سریع ترین زمان ممکن جمع آوری کنید تا از دست دادن توکن ها به حداقل برسد</p></blockquote>
+<blockquote class="md-quote"><p>برای سایر کاربران صادر می شود و تأثیر هر گونه وابستگی زمانی را کاهش می دهد.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر مکانیزم مدیریت جلسات تجاری در حال استفاده است و/یا شما</p></blockquote>
+<blockquote class="md-quote"><p>دسترسی محلی به برنامه، شما می توانید به طور نامحدود بزرگ به دست آورید</p></blockquote>
+<blockquote class="md-quote"><p>دنباله ای از نشانه های جلسه در شرایط کنترل شده.</p></blockquote>
+<blockquote class="md-quote"><p>4. در حالی که Burp Sequencer در حال گرفتن توکن است، مجموعه "Auto Analyse" را فعال کنید.</p></blockquote>
+<blockquote class="md-quote"><p>به طوری که Burp به طور خودکار تجزیه و تحلیل آماری دوره ای را انجام دهد.</p></blockquote>
+<blockquote class="md-quote"><p>فراخوانی حداقل 500 توکن جمع آوری کنید قبل از اینکه نتایج را با جزئیات بررسی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>اگر تعداد کافی بیت در توکن تست ها را پشت سر گذاشته باشند،</p></blockquote>
+<blockquote class="md-quote"><p>تا زمانی که امکان پذیر است به جمع آوری توکن ها ادامه دهید و تجزیه و تحلیل را بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>نتیجه به عنوان نشانه های بیشتر دستگیر شده است.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر توکن‌ها در تست‌های تصادفی شکست بخورند و به نظر می‌رسند که حاوی الگوهایی هستند</p></blockquote>
+<blockquote class="md-quote"><p>که می تواند برای پیش بینی نشانه های آینده مورد سوء استفاده قرار گیرد، تمرین را دوباره انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>از یک آدرس IP متفاوت و (در صورت لزوم) یک نام کاربری متفاوت. این</p></blockquote>
+<blockquote class="md-quote"><p>به شما کمک می کند تشخیص دهید که آیا همان الگو شناسایی شده است یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>نشانه های دریافت شده در اولین تمرین را می توان برای شناسایی برون یابی کرد</p></blockquote>
+<blockquote class="md-quote"><p>توکن های دریافت شده در دوم گاهی اوقات توالی توکن ها سرپوش-</p></blockquote>
+<blockquote class="md-quote"><p>توسط یک کاربر یک الگو را نشان می دهد. اما این اجازه نمی دهد که مستقیم</p></blockquote>
+<blockquote class="md-quote"><p>برون یابی به توکن های صادر شده برای سایر کاربران، زیرا</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعاتی مانند IP منبع به عنوان منبع آنتروپی استفاده می شود (مانند a</p></blockquote>
+<blockquote class="md-quote"><p>بذر به یک مولد اعداد تصادفی).</p></blockquote>
+<blockquote class="md-quote"><p>6. اگر معتقدید که بینش کافی نسبت به الگوی تولید توکن دارید</p></blockquote>
+<blockquote class="md-quote"><p>ریتم ایجاد یک حمله خودکار علیه جلسات دیگر کاربران است</p></blockquote>
+<blockquote class="md-quote"><p>به احتمال زیاد بهترین وسیله برای دستیابی به این هدف از طریق یک اسکریپت سفارشی شده است.</p></blockquote>
+<blockquote class="md-quote"><p>این می تواند توکن ها را با استفاده از الگوهای خاصی که مشاهده کرده اید ایجاد کند</p></blockquote>
+<blockquote class="md-quote"><p>و هر کدگذاری لازم را اعمال کنید. برای برخی از فناوری های عمومی به فصل 14 مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>نکاتی برای استفاده از اتوماسیون در این نوع مشکلات.</p></blockquote>
+<blockquote class="md-quote"><p>7. اگر کد منبع در دسترس است، کد مسئول تولید را از نزدیک بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>نشانه های جلسه برای درک مکانیسم مورد استفاده و تعیین</p></blockquote>
+<blockquote class="md-quote"><p>آیا در برابر پیش بینی آسیب پذیر است. اگر آنتروپی از داده هایی که</p></blockquote>
+<blockquote class="md-quote"><p>را می توان در یک برنامه کاربردی در یک محدوده بی رحمانه تعیین کرد،</p></blockquote>
+<blockquote class="md-quote"><p>تعداد عملی درخواست هایی را که برای بی رحمی مورد نیاز است در نظر بگیرید</p></blockquote>
+<blockquote class="md-quote"><p>توکن برنامه را مجبور کنید</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/361/</code></pre></div>
+<h2 id="sec-5">توکن های رمزگذاری شده</h2>
+<p>برخی از برنامه‌ها از نشانه‌هایی استفاده می‌کنند که حاوی اطلاعات معنی‌داری در مورد کاربر است و سعی می‌کنند با رمزگذاری توکن‌ها قبل از اینکه برای کاربران صادر شوند، از مشکلات آشکاری که به دنبال دارد جلوگیری کنند. از آنجایی که توکن‌ها با استفاده از یک کلید مخفی که برای کاربران ناشناخته است رمزگذاری می‌شوند، به نظر می‌رسد که این یک رویکرد قوی است، زیرا کاربران قادر به رمزگشایی توکن‌ها و دستکاری محتوای آنها نیستند.</p>
+<p>با این حال، در برخی موقعیت‌ها، بسته به الگوریتم رمزگذاری مورد استفاده و روشی که برنامه توکن‌ها را پردازش می‌کند، ممکن است کاربران بتوانند محتوای معنی‌دار توکن‌ها را بدون رمزگشایی واقعی دستکاری کنند. اگرچه ممکن است عجیب به نظر برسد، اما این حملات در واقع حملات قابل اجرا هستند که گاهی اوقات به راحتی قابل انجام هستند و بسیاری از برنامه های کاربردی در دنیای واقعی آسیب پذیر بودن آنها را ثابت کرده اند. انواع حملاتی که قابل اجرا هستند به الگوریتم رمزنگاری دقیقی که استفاده می شود بستگی دارد.</p>
+<h3 id="sec-5-1">رمزهای بانک مرکزی اروپا</h3>
+<p>برنامه‌هایی که از نشانه‌های رمزگذاری‌شده استفاده می‌کنند از یک الگوریتم رمزگذاری متقارن استفاده می‌کنند تا توکن‌های دریافت‌شده از کاربران برای بازیابی محتوای معنی‌دارشان رمزگشایی شوند. برخی از الگوریتم‌های رمزگذاری متقارن از رمز «کتاب کد الکترونیکی» (ECB) استفاده می‌کنند. این نوع رمز، متن ساده را به بلوک هایی با اندازه مساوی (مانند هر کدام 8 بایت) تقسیم می کند و هر بلوک را با استفاده از کلید مخفی رمزگذاری می کند. در طول رمزگشایی، هر بلوک از متن رمز شده با استفاده از همان کلید رمزگشایی می شود تا بلوک اصلی متن ساده بازیابی شود. یکی از ویژگی‌های این روش این است که الگوهای درون متن ساده می‌توانند منجر به الگوهایی در متن رمز شوند، زیرا بلوک‌های یکسان متن ساده در بلوک‌های متن رمزگذاری شده یکسان رمزگذاری می‌شوند. برای برخی از انواع داده ها، مانند تصاویر بیت مپ، این بدان معنی است که اطلاعات معنی دار از متن ساده را می توان در داخل متن رمزی تشخیص داد، همانطور که در شکل 7-4 نشان داده شده است.</p>
+<p class="fig-caption"><strong>شکل 7-4: الگوهای درون متن ساده که با استفاده از رمز ECB رمزگذاری شده اند ممکن است در متن رمزی حاصل قابل مشاهده باشند.</strong></p>
+<p>با وجود این نقص در ECB، این رمزها اغلب برای رمزگذاری اطلاعات در برنامه های کاربردی وب استفاده می شوند. حتی در شرایطی که مشکل الگوها در متن ساده ایجاد نمی‌شود، آسیب‌پذیری‌ها همچنان می‌توانند وجود داشته باشند. این به دلیل رفتار رمزنگاری برای رمزگذاری بلوک های متن ساده یکسان به بلوک های متن رمزی یکسان است.</p>
+<p>برنامه‌ای را در نظر بگیرید که توکن‌های آن شامل چندین مؤلفه معنی‌دار مختلف از جمله یک شناسه کاربر عددی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=2458992;app=iTradeEUR_1;uid=218;username=dafydd;time=634430423694715
+000;</code></pre></div>
+<p>هنگامی که این توکن رمزگذاری شده است، ظاهراً بی معنی است و احتمالاً تمام تست های آماری استاندارد را برای تصادفی بودن گذرانده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">68BAC980742B9EF80A27CBBBC0618E3876FF3D6C6E6A7B9CB8FCA486F9E11922776F0307
+329140AABD223F003A8309DDB6B970C47BA2E249A0670592D74BCD07D51A3E150EFC2E69
+885A5C8131E4210F</code></pre></div>
+<p>رمز ECB مورد استفاده بر روی بلوک های 8 بایتی داده عمل می کند و بلوک های متن ساده به بلوک های متن رمزی متناظر به صورت زیر نگاشت می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=2458 68BAC980742B9EF8
+992;app= 0A27CBBBC0618E38
+iTradeEU 76FF3D6C6E6A7B9C
+R_1;uid= B8FCA486F9E11922
+218;user 776F0307329140AA
+name=daf BD223F003A8309DD
+ydd;time B6B970C47BA2E249
+=6344304 A0670592D74BCD07
+23694715 D51A3E150EFC2E69
+000; 885A5C8131E4210F</code></pre></div>
+<p>اکنون، از آنجایی که هر بلوک از متن رمز شده همیشه در همان بلوک متن ساده رمزگشایی می‌شود، این امکان برای مهاجم وجود دارد که توالی بلوک‌های متن رمزی را طوری دستکاری کند که متن ساده مربوطه را به روش‌های معنی‌داری تغییر دهد. بسته به اینکه برنامه دقیقاً چگونه رمز رمزگشایی شده را پردازش می کند، این ممکن است مهاجم را قادر سازد به کاربر دیگری سوئیچ کند یا امتیازات را افزایش دهد.</p>
+<p>به عنوان مثال، اگر بلوک دوم به دنبال بلوک چهارم تکرار شود، دنباله بلوک ها به صورت زیر خواهد بود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=2458 68BAC980742B9EF8
+992;app= 0A27CBBBC0618E38
+iTradeEU 76FF3D6C6E6A7B9C
+R_1;uid= B8FCA486F9E11922
+992;app= 0A27CBBBC0618E38
+218;user 776F0307329140AA
+name=daf BD223F003A8309DD
+ydd;time B6B970C47BA2E249
+=6344304 A0670592D74BCD07
+23694715 D51A3E150EFC2E69
+000; 885A5C8131E4210F</code></pre></div>
+<p>توکن رمزگشایی شده اکنون حاوی یک مقدار uidvalue اصلاح شده و همچنین یک مقدار برنامه تکراری است. اینکه دقیقاً چه اتفاقی می افتد بستگی به نحوه پردازش توکن رمزگشایی شده توسط برنامه دارد. اغلب، برنامه‌هایی که از توکن‌ها به این روش استفاده می‌کنند، فقط بخش‌های خاصی از رمز رمزگشایی شده را بازرسی می‌کنند، مانند شناسه کاربر. اگر برنامه اینگونه رفتار کند، به جای 218 اصلی، درخواست را در زمینه کاربری که دارای uid 992 است، پردازش می کند.</p>
+<p>حمله ای که توضیح داده شد به صدور یک مقدار rnd مناسب بستگی دارد که با یک مقدار uid معتبر در هنگام دستکاری بلوک ها مطابقت دارد. یک حمله جایگزین و قابل اطمینان تر، ثبت نام کاربری حاوی مقدار عددی در افست مناسب، و کپی کردن این بلوک به منظور جایگزینی مقدار uid موجود است. فرض کنید نام کاربری daf1 را ثبت کرده اید، و توکن زیر برای شما صادر می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">9A5A47BF9B3B6603708F9DEAD67C7F4C76FF3D6C6E6A7B9CB8FCA486F9E11922A5BC430A
+73B38C14BD223F003A8309DDF29A5A6F0DC06C53905B5366F5F4684C0D2BBBB08BD834BB
+ADEBC07FFE87819D</code></pre></div>
+<p>بلوک های متن ساده و متن رمز شده برای این نشانه به شرح زیر است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=9224 9A5A47BF9B3B6603
+856;app= 708F9DEAD67C7F4C
+iTradeEU 76FF3D6C6E6A7B9C
+R_1;uid= B8FCA486F9E11922
+219;user A5BC430A73B38C14
+name=daf BD223F003A8309DD
+1;time=6 F29A5A6F0DC06C53
+34430503 905B5366F5F4684C
+61065250 0D2BBBB08BD834BB
+0; ADEBC07FFE87819D</code></pre></div>
+<p>اگر بلوک هفتم را پس از بلوک چهارم کپی کنید، توکن رمزگشایی شده شما حاوی مقدار uid 1 خواهد بود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=9224 9A5A47BF9B3B6603
+856;app= 708F9DEAD67C7F4C
+iTradeEU 76FF3D6C6E6A7B9C
+R_1;uid= B8FCA486F9E11922
+1;time=6 F29A5A6F0DC06C53
+219;user A5BC430A73B38C14
+name=daf BD223F003A8309DD
+1;time=6 F29A5A6F0DC06C53
+34430503 905B5366F5F4684C
+61065250 0D2BBBB08BD834BB
+0; ADEBC07FFE87819D</code></pre></div>
+<p>با ثبت دامنه مناسبی از نام‌های کاربری و انجام مجدد این حمله، می‌توانید به طور بالقوه در کل محدوده مقادیر معتبر uid بچرخید و به‌طوری که هر کاربر برنامه را بپوشید.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/363/</code></pre></div>
+<h3 id="sec-5-2">رمزهای CBC</h3>
+<p>کاستی در رمزهای ECB منجر به توسعه رمزهای زنجیره بلوک رمز (CBC) شد. همانطور که در شکل 7-5 نشان داده شده است، با یک رمز CBC، قبل از اینکه هر بلوک متن ساده رمزگذاری شود، در برابر بلوک قبلی متن رمز XOR می شود. این مانع از رمزگذاری بلوک‌های متن ساده به بلوک‌های متن رمزی یکسان می‌شود. در حین رمزگشایی، عملیات XOR به صورت معکوس اعمال می شود و هر بلوک رمزگشایی شده در برابر بلوک قبلی متن رمز شده XOR می شود تا متن اصلی اصلی بازیابی شود.</p>
+<p>متن ساده متن ساده</p>
+<p>بردار مقداردهی (IV)</p>
+<p>رمز بلوک کلید رمز بلوک کلید رمزگذاری رمز بلوک کلید رمزگذاری رمزگذاری رمزگذاری</p>
+<p>متن رمزی متن رمزی</p>
+<p class="fig-caption"><strong>شکل 7-5: در رمزگذاری CBC، هر بلوک متن ساده قبل از رمزگذاری، در برابر بلوک قبلی متن رمز XOR می شود.</strong></p>
+<p>از آنجایی که رمزهای CBC از برخی مشکلات مربوط به رمزهای ECB جلوگیری می کنند، الگوریتم های رمزگذاری متقارن استاندارد مانند DES و AES اغلب در حالت CBC استفاده می شوند. با این حال، روشی که معمولاً از توکن‌های رمزگذاری شده با CBC در برنامه‌های کاربردی وب استفاده می‌شود، به این معنی است که یک مهاجم ممکن است بتواند بخش‌هایی از توکن‌های رمزگشایی شده را بدون اطلاع از کلید مخفی دستکاری کند.</p>
+<p>تغییری را در برنامه قبلی در نظر بگیرید که توکن‌های آن شامل چندین مؤلفه معنادار مختلف، از جمله یک شناسه کاربر عددی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rnd=191432758301;app=eBankProdTC;uid=216;time=6343303;</code></pre></div>
+<p>مانند قبل، هنگامی که این اطلاعات رمزگذاری می شود، به یک توکن ظاهراً بی معنی منجر می شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">0FB1F1AFB4C874E695AAFC9AA4C2269D3E8E66BBA9B2829B173F255D447C51321586257C
+6E459A93635636F45D7B1A43163201477</code></pre></div>
+<p>از آنجایی که این نشانه با استفاده از رمز CBC رمزگذاری می شود، هنگامی که رمز رمزگشایی می شود، هر بلوک از متن رمز شده در برابر بلوک متن رمزگشایی شده XOR می شود تا متن ساده به دست آید. حال، اگر مهاجم بخش‌هایی از متن رمزی (توکنی که دریافت کرده است) را تغییر دهد، این باعث می‌شود که آن بلوک خاص به ناخواسته رمزگشایی شود. با این حال، همچنین باعث می‌شود که بلوک متن رمزگشایی شده در برابر یک مقدار متفاوت XOR شود و در نتیجه متن ساده تغییر یافته اما همچنان معنادار باشد. به عبارت دیگر، با دستکاری یک بلوک منفرد از توکن، مهاجم می تواند به طور سیستماتیک محتویات رمزگشایی شده بلوک را تغییر دهد. بسته به اینکه برنامه چگونه رمز رمزگشایی شده را پردازش می‌کند، این ممکن است مهاجم را قادر سازد تا به کاربر دیگری سوئیچ کند یا امتیازات را افزایش دهد.</p>
+<p>ببینیم چطور در مثال توضیح داده شده، مهاجم از طریق توکن رمزگذاری شده کار می کند، یک کاراکتر را در یک زمان به روش های دلخواه تغییر می دهد و هر توکن اصلاح شده را به برنامه ارسال می کند. این شامل تعداد زیادی درخواست است. موارد زیر مجموعه ای از مقادیری است که هنگام رمزگشایی هر کد اصلاح شده توسط برنامه به دست می آید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">????????32858301;app=eBankProdTC;uid=216;time=6343303;
+????????32758321;app=eBankProdTC;uid=216;time=6343303;
+rnd=1914????????;aqp=eBankProdTC;uid=216;time=6343303;
+rnd=1914????????;app=eAankProdTC;uid=216;time=6343303;
+rnd=191432758301????????nkPqodTC;uid=216;time=6343303;
+rnd=191432758301????????nkProdUC;uid=216;time=6343303;
+rnd=191432758301;app=eBa????????;uie=216;time=6343303;
+rnd=191432758301;app=eBa????????;uid=226;time=6343303;
+rnd=191432758301;app=eBankProdTC????????;timd=6343303;
+rnd=191432758301;app=eBankProdTC????????;time=6343503;</code></pre></div>
+<p>در هر مورد، بلوکی که مهاجم آن را تغییر داده است، همانطور که انتظار می‌رود، رمزگشایی می‌کند (که با ???????? نشان داده شده است). با این حال، بلوک زیر به متن معنی‌داری رمزگشایی می‌شود که کمی با توکن اصلی متفاوت است. همانطور که قبلاً توضیح داده شد، این تفاوت به این دلیل رخ می دهد که متن رمزگشایی شده XOR در برابر بلوک قبلی از متن رمز شده است که مهاجم آن را کمی تغییر داده است.</p>
+<p>اگرچه مهاجم مقادیر رمزگشایی شده را نمی بیند، اما برنامه سعی می کند آنها را پردازش کند و مهاجم نتایج را در پاسخ های برنامه می بیند. اینکه دقیقاً چه اتفاقی می‌افتد بستگی به نحوه مدیریت بخشی از رمز رمزگشایی شده توسط برنامه دارد که خراب شده است. اگر برنامه توکن های حاوی داده های نامعتبر را رد کند، حمله با شکست مواجه می شود. با این حال، اغلب برنامه‌هایی که از توکن‌ها به این روش استفاده می‌کنند، تنها بخش‌های خاصی از رمز رمزگشایی شده را بازرسی می‌کنند، مانند شناسه کاربر. اگر برنامه به این صورت عمل کند، هشتمین مثال نشان داده شده در لیست قبلی موفق می شود و برنامه درخواست را در زمینه کاربری که دارای uid 226 است به جای 216 اصلی پردازش می کند.</p>
+<p>شما می توانید به راحتی اپلیکیشن ها را برای این آسیب پذیری با استفاده از نوع payload “bit flipper” در Burp Intruder آزمایش کنید. ابتدا باید با استفاده از حساب کاربری خود وارد اپلیکیشن شوید. سپس صفحه ای از برنامه را پیدا می کنید که به جلسه ای که وارد شده است بستگی دارد و هویت کاربر وارد شده را در پاسخ نشان می دهد. به طور معمول، صفحه اصلی کاربر یا صفحه جزئیات حساب کاربری این هدف را انجام می دهد. شکل 7-6 نشان می دهد که Burp Intruder برای هدف قرار دادن صفحه اصلی کاربر تنظیم شده است، با نشانه رمزگذاری شده جلسه که به عنوان یک موقعیت بار مشخص شده است.</p>
+<p class="fig-caption"><strong>شکل 7-6: پیکربندی Burp Intruder برای تغییر رمز جلسه رمزگذاری شده</strong></p>
+<p>شکل 7-7 پیکربندی بار مورد نیاز را نشان می دهد. به Burp می‌گوید که بر روی مقدار اصلی توکن عمل کند، آن را به‌عنوان هگز کدگذاری شده با ASCII در نظر بگیرد و هر بیت را در هر موقعیت کاراکتر برگرداند. این رویکرد ایده آل است زیرا به تعداد نسبتاً کمی درخواست نیاز دارد (هشت درخواست در هر بایت داده در توکن) و تقریباً همیشه مشخص می کند که آیا برنامه آسیب پذیر است یا خیر. این به شما امکان می دهد از یک حمله متمرکزتر برای انجام بهره برداری واقعی استفاده کنید.</p>
+<p>هنگامی که حمله اجرا می شود، درخواست های اولیه تغییر محسوسی در پاسخ های برنامه ایجاد نمی کند و جلسه کاربر همچنان دست نخورده است. این به خودی خود جالب است، زیرا نشان می دهد که قسمت اول توکن برای شناسایی کاربر وارد شده استفاده نمی شود. بسیاری از درخواست‌های بعدی در حمله باعث هدایت مجدد به صفحه ورود می‌شوند، که نشان می‌دهد تغییر به نوعی توکن را باطل کرده است. بسیار مهم است، همچنین تعداد زیادی درخواست وجود دارد که به نظر می رسد پاسخ بخشی از یک جلسه معتبر است اما با هویت کاربر اصلی مرتبط نیست. این مربوط به بلوک توکن است که حاوی مقدار uid است. در برخی موارد، برنامه به سادگی "کاربر ناشناس" را نمایش می دهد، که نشان می دهد uid تغییر یافته با کاربر واقعی مطابقت ندارد، و بنابراین حمله شکست خورد. در موارد دیگر، نام کاربر ثبت‌شده دیگری از برنامه را نشان می‌دهد و به طور قطعی ثابت می‌کند که حمله موفق بوده است. شکل 7-8 نتایج حمله را نشان می دهد. در اینجا ما یک ستون grep را برای نمایش هویت کاربر وارد شده تعریف کرده‌ایم و فیلتری را برای پنهان کردن پاسخ‌هایی که هدایت مجدد به صفحه ورود هستند تنظیم کرده‌ایم.</p>
+<p class="fig-caption"><strong>شکل 7-7: پیکربندی Burp Intruder برای چرخاندن هر بیت در توکن رمزگذاری شده</strong></p>
+<p class="fig-caption"><strong>شکل 7-8: یک حمله موفقیت آمیز برگرداندن بیت علیه یک توکن رمزگذاری شده</strong></p>
+<p>پس از شناسایی آسیب‌پذیری، می‌توانید با یک حمله متمرکزتر از آن بهره‌برداری کنید. برای انجام این کار، از روی نتایج مشخص می‌کنید که دقیقاً کدام بلوک از توکن رمزگذاری شده در هنگام تغییر بافت کاربر دستکاری شده است. سپس شما حمله ای را ارائه می دهید که مقادیر بیشتری را در این بلوک آزمایش می کند. برای انجام این کار می توانید از نوع بارگذاری اعداد در Burp Intruder استفاده کنید.</p>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/365/</code></pre></div>
+<blockquote class="md-quote"><p>N O T E برخی از برنامه ها از تکنیک رمزگذاری داده های معنی دار استفاده می کنند</p></blockquote>
+<blockquote class="md-quote"><p>در پارامترهای درخواست به طور کلی در تلاش برای جلوگیری از دستکاری</p></blockquote>
+<blockquote class="md-quote"><p>داده ها، مانند قیمت اقلام خرید. در هر مکانی که می بینید</p></blockquote>
+<blockquote class="md-quote"><p>داده های رمزگذاری شده ظاهرا که نقش کلیدی در عملکرد برنامه ایفا می کند، شما</p></blockquote>
+<blockquote class="md-quote"><p>برای اینکه ببینید آیا می‌توانید آن را دستکاری کنید یا خیر، باید تکنیک bit-lipping را امتحان کنید</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات رمزگذاری شده به روشی معنادار برای تداخل با منطق برنامه.</p></blockquote>
+<p>در جستجوی بهره برداری از آسیب پذیری شرح داده شده در این بخش، البته هدف شما این است که خود را به عنوان کاربران برنامه های مختلف بپوشانید - به طور ایده آل یک کاربر اداری با امتیازات بالاتر. اگر محدود به دستکاری کورکورانه بخش‌هایی از یک توکن رمزگذاری شده هستید، این ممکن است به درجه‌ای از شانس نیاز داشته باشد. با این حال، در برخی موارد ممکن است برنامه به شما کمک بیشتری کند. هنگامی که یک برنامه از رمزگذاری متقارن برای محافظت از داده ها در برابر دستکاری کاربران استفاده می کند، معمولاً از همان الگوریتم رمزگذاری و کلید در سراسر برنامه استفاده می شود. در این شرایط، اگر هر یک از تابع های کاربردی، مقدار رمزگشایی شده یک رشته رمزگذاری شده دلخواه را به کاربر فاش کند، می توان از آن برای رمزگشایی کامل هر مورد از اطلاعات محافظت شده استفاده کرد.</p>
+<p>یک برنامه مشاهده شده توسط نویسندگان حاوی یک تابع آپلود/دانلود فایل بود. پس از آپلود یک فایل، لینک دانلود حاوی پارامتر نام فایل به کاربران داده شد. برای جلوگیری از حملات مختلف که مسیرهای فایل را دستکاری می کنند، برنامه نام فایل را در این پارامتر رمزگذاری کرد. با این حال، اگر کاربر فایلی را درخواست کند که حذف شده است، برنامه یک پیام خطایی نشان می دهد که نام رمزگشایی شده فایل درخواستی را نشان می دهد. این رفتار می تواند برای یافتن مقدار متن ساده هر رشته رمزگذاری شده ای که در برنامه استفاده می شود، از جمله مقادیر نشانه های جلسه، مورد استفاده قرار گیرد. نشانه‌های جلسه حاوی مقادیر معنی‌داری مختلف در قالبی ساختاریافته هستند که در برابر نوع حمله توصیف‌شده در این بخش آسیب‌پذیر است. از آنجایی که این مقادیر به جای شناسه‌های عددی شامل نام‌های کاربری متنی و نقش‌های برنامه می‌شد، انجام یک اکسپلویت موفقیت‌آمیز تنها با استفاده از چرخش بیت کور بسیار دشوار بود. با این حال، با استفاده از تابع رمزگشای نام فایل، امکان دستکاری سیستماتیک بیت های یک نشانه در حین مشاهده نتایج وجود داشت.</p>
+<p>این امکان ساخت توکنی را فراهم کرد که هنگام رمزگشایی، یک نقش کاربری معتبر و مدیریتی را مشخص می‌کرد و امکان کنترل کامل برنامه را فراهم می‌کرد.</p>
+<blockquote class="md-quote"><p>N O T E تکنیک های دیگر ممکن است به شما امکان رمزگشایی داده های رمزگذاری شده استفاده شده توسط</p></blockquote>
+<blockquote class="md-quote"><p>برنامه می‌توان از یک اوراکل رمزگذاری «آشکار» برای به دست آوردن آن سوء استفاده کرد</p></blockquote>
+<blockquote class="md-quote"><p>مقدار متن شفاف یک نشانه رمزگذاری شده اگرچه این می تواند قابل توجه باشد</p></blockquote>
+<blockquote class="md-quote"><p>آسیب‌پذیری هنگام رمزگشایی رمز عبور، رمزگشایی رمز جلسه انجام می‌دهد</p></blockquote>
+<blockquote class="md-quote"><p>ابزاری فوری برای به خطر انداختن جلسات دیگر کاربران ارائه نمی کند.</p></blockquote>
+<blockquote class="md-quote"><p>با این وجود، توکن رمزگشایی شده بینش مفیدی را در مورد متن واضح ارائه می دهد</p></blockquote>
+<blockquote class="md-quote"><p>ساختار، که در انجام یک حمله هدفمند بیت‌فیلپینگ مفید است. ببینید</p></blockquote>
+<blockquote class="md-quote"><p>فصل 11 برای جزئیات بیشتر در مورد حملات اوراکل رمزگذاری "آشکار".</p></blockquote>
+<blockquote class="md-quote"><p>حملات کانال جانبی علیه اوراکل های padding ممکن است برای سازش استفاده شود</p></blockquote>
+<blockquote class="md-quote"><p>توکن های رمزگذاری شده برای جزئیات بیشتر به فصل 18 مراجعه کنید.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>در بسیاری از مواقعی که از توکن های رمزگذاری شده استفاده می شود، امکان بهره برداری واقعی وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>به عوامل مختلفی از جمله انحراف نسبی مرزهای بلوک بستگی دارد</p></blockquote>
+<blockquote class="md-quote"><p>به داده هایی که برای حمله نیاز دارید و میزان تحمل برنامه در برابر تغییرات</p></blockquote>
+<blockquote class="md-quote"><p>که به ساختار متن ساده اطراف ایجاد می کنید. به طور کامل کار می کند</p></blockquote>
+<blockquote class="md-quote"><p>کور، ممکن است ایجاد یک حمله موثر دشوار به نظر برسد، اما در بسیاری از آنها</p></blockquote>
+<blockquote class="md-quote"><p>شرایطی که این در واقع امکان پذیر است.</p></blockquote>
+<blockquote class="md-quote"><p>1. مگر اینکه نشانه جلسه به خودی خود معنی دار یا متوالی باشد،</p></blockquote>
+<blockquote class="md-quote"><p>همیشه این امکان را در نظر بگیرید که ممکن است رمزگذاری شود. شما اغلب می توانید</p></blockquote>
+<blockquote class="md-quote"><p>شناسایی اینکه رمز مبتنی بر بلوک با ثبت چندین تفاوت استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>نام های کاربری متفاوت و اضافه کردن یک کاراکتر به طول هر بار. اگر شما</p></blockquote>
+<blockquote class="md-quote"><p>نقطه ای را پیدا کنید که در آن افزودن یک کاراکتر به نشانه جلسه شما منجر شود</p></blockquote>
+<blockquote class="md-quote"><p>با جهش 8 یا 16 بایتی، احتمالاً رمز بلوکی وجود دارد</p></blockquote>
+<blockquote class="md-quote"><p>استفاده می شود. شما می توانید با ادامه افزودن بایت به نام کاربری خود این موضوع را تأیید کنید.</p></blockquote>
+<blockquote class="md-quote"><p>و به دنبال همان پرش می گردیم که 8 یا 16 بایت بعد اتفاق می افتد.</p></blockquote>
+<blockquote class="md-quote"><p>2. شناسایی آسیب‌پذیری‌های دستکاری رمز ECB معمولاً دشوار است</p></blockquote>
+<blockquote class="md-quote"><p>و در یک زمینه کاملاً جعبه سیاه بهره برداری کنید. می توانید کورکورانه تکراری را امتحان کنید-</p></blockquote>
+<blockquote class="md-quote"><p>بلوک‌های متن رمزنگاری شده را درون توکن خود قرار داده و جابه‌جا کنید و بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>آیا در داخل کاربر خود وارد برنامه شده اید یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>زمینه، یا کاربر دیگری، یا اصلاً هیچ.</p></blockquote>
+<blockquote class="md-quote"><p>3. با اجرای Burp می توانید آسیب پذیری های دستکاری رمز CBC را آزمایش کنید</p></blockquote>
+<blockquote class="md-quote"><p>حمله مزاحم به کل توکن، با استفاده از بار "bit flipping".</p></blockquote>
+<blockquote class="md-quote"><p>منبع اگر حمله بیت فلیپینگ بخشی را در توکن شناسایی کند،</p></blockquote>
+<blockquote class="md-quote"><p>دستکاری که باعث می شود شما در یک جلسه معتبر باقی بمانید، اما به عنوان یک</p></blockquote>
+<blockquote class="md-quote"><p>کاربر متفاوت یا غیرموجود، فقط روی این مورد حمله متمرکزتری انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>بخش، طیف وسیع تری از مقادیر را در هر موقعیت امتحان می کند.</p></blockquote>
+<blockquote class="md-quote"><p>4. در طول هر دو حمله، پاسخ های برنامه را برای شناسایی آن زیر نظر بگیرید</p></blockquote>
+<blockquote class="md-quote"><p>کاربر پس از هر درخواست با جلسه شما مرتبط است و سعی کنید</p></blockquote>
+<blockquote class="md-quote"><p>از هر فرصتی برای افزایش امتیاز که ممکن است منجر شود، استفاده کنید.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر حملات شما ناموفق باشد، اما از مرحله 1 به نظر می رسد که متغیر-</p></blockquote>
+<blockquote class="md-quote"><p>ورودی طولی که شما کنترل می کنید در توکن گنجانده شده است</p></blockquote>
+<blockquote class="md-quote"><p>باید سعی کنید یک سری نشانه با اضافه کردن یک کاراکتر در یک زمان ایجاد کنید،</p></blockquote>
+<blockquote class="md-quote"><p>حداقل تا اندازه بلوک های مورد استفاده. برای هر نشانه به دست آمده، شما</p></blockquote>
+<blockquote class="md-quote"><p>باید مراحل 2 و 3 را دوباره انجام دهید. این شانس را افزایش می دهد</p></blockquote>
+<blockquote class="md-quote"><p>داده‌هایی که باید اصلاح کنید به‌طور مناسب با مرزهای بلوک همسو هستند</p></blockquote>
+<blockquote class="md-quote"><p>حمله شما برای موفقیت</p></blockquote>
+<h2 id="sec-6">نقاط ضعف در Session Token Handling</h2>
+<p>مهم نیست که یک برنامه کاربردی چقدر در حصول اطمینان از اینکه نشانه های جلسه تولید شده حاوی اطلاعات معنی داری نیستند و مستعد تجزیه و تحلیل یا پیش بینی نیستند، موثر باشد، اگر این نشانه ها پس از تولید با دقت مورد استفاده قرار نگیرند، مکانیسم جلسه آن برای حمله کاملاً باز خواهد بود. برای مثال، اگر نشانه‌ها از طریق برخی ابزارها برای مهاجم افشا شوند، مهاجم می‌تواند جلسات کاربر را حتی اگر پیش‌بینی توکن‌ها غیرممکن باشد، ربوده است.</p>
+<p>مدیریت ناایمن یک برنامه با توکن‌ها می‌تواند آن را از چند جهت در برابر حمله آسیب‌پذیر کند.</p>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>"توکن ما از افشای اطلاعات برای اشخاص ثالث ایمن است زیرا ما از SSL استفاده می کنیم."</p></blockquote>
+<blockquote class="md-quote"><p>استفاده صحیح از SSL مطمئناً به محافظت از نشانه‌های جلسه در برابر سرپوش بودن کمک می‌کند.</p></blockquote>
+<blockquote class="md-quote"><p>تور شده اما اشتباهات مختلف همچنان می تواند منجر به انتقال توکن ها شود</p></blockquote>
+<blockquote class="md-quote"><p>متن شفاف حتی زمانی که SSL در جای خود قرار دارد. و حملات مستقیم مختلف علیه پایان</p></blockquote>
+<blockquote class="md-quote"><p>کاربران می توانند برای به دست آوردن توکن های خود استفاده شوند.</p></blockquote>
+<blockquote class="md-quote"><p>افسانه رایج</p></blockquote>
+<blockquote class="md-quote"><p>«توکن ما توسط پلتفرم با استفاده از بلوغ و رمزنگاری تولید می‌شود</p></blockquote>
+<blockquote class="md-quote"><p>فن آوری های صوتی، بنابراین در برابر مصالحه آسیب پذیر نیست.</p></blockquote>
+<blockquote class="md-quote"><p>رفتار پیش‌فرض سرور برنامه اغلب ایجاد یک کوکی جلسه است</p></blockquote>
+<blockquote class="md-quote"><p>زمانی که کاربر برای اولین بار از سایت بازدید می کند و این را برای کاربر در دسترس نگه می دارد</p></blockquote>
+<blockquote class="md-quote"><p>کل تعامل با سایت همانطور که در بخش های بعدی توضیح داده شد، این</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است منجر به آسیب‌پذیری‌های امنیتی مختلف در نحوه مدیریت توکن شود.</p></blockquote>
+<h3 id="sec-6-1">افشای توکن ها در شبکه</h3>
+<p>این ناحیه از آسیب‌پذیری زمانی به وجود می‌آید که رمز جلسه به شکل رمزگذاری نشده در سراسر شبکه ارسال می‌شود، و یک استراق سمع با موقعیت مناسب را قادر می‌سازد تا توکن را به دست آورد و بنابراین به عنوان کاربر قانونی خود را نشان دهد. موقعیت های مناسب برای استراق سمع شامل شبکه محلی کاربر، در بخش فناوری اطلاعات کاربر، در داخل ISP کاربر، در ستون فقرات اینترنت، در داخل ISP برنامه، و در بخش فناوری اطلاعات سازمان میزبان برنامه است. در هر مورد، این شامل پرسنل مجاز سازمان مربوطه و هر مهاجم خارجی است که زیرساخت مربوطه را به خطر انداخته است.</p>
+<p>در ساده‌ترین حالت، جایی که یک برنامه کاربردی از یک اتصال HTTP رمزگذاری نشده برای ارتباطات استفاده می‌کند، مهاجم می‌تواند تمام داده‌های ارسال شده بین مشتری و سرور، از جمله اعتبار ورود، اطلاعات شخصی، جزئیات پرداخت و غیره را ضبط کند. در این شرایط، حمله به جلسه کاربر اغلب غیرضروری است زیرا مهاجم می‌تواند اطلاعات ممتاز را مشاهده کند و می‌تواند با استفاده از اعتبارنامه‌های ضبط شده برای انجام سایر اقدامات مخرب وارد شود. با این حال، هنوز هم ممکن است مواردی وجود داشته باشد که جلسه کاربر هدف اصلی باشد. به عنوان مثال، اگر اعتبارنامه‌های ضبط‌شده برای انجام ورود دوم کافی نباشد (مثلاً در یک برنامه بانکی، ممکن است شامل یک عدد نمایش‌داده شده در یک نشانه فیزیکی در حال تغییر یا ارقام خاصی از پین کاربر باشد)، مهاجم ممکن است نیاز به ربودن جلسه استراق سمع شده برای انجام اقدامات دلخواه داشته باشد. یا اگر ورود به سیستم به دقت بررسی شود، و کاربر از هر ورود موفقیت آمیز مطلع شود، ممکن است مهاجم بخواهد از انجام ورود به سیستم خود اجتناب کند تا تا حد امکان مخفیانه باشد.</p>
+<p>در موارد دیگر، ممکن است یک برنامه از HTTPS برای محافظت از ارتباطات کلیدی کلاینت-سرور استفاده کند، اما ممکن است همچنان در برابر رهگیری نشانه‌های جلسه در شبکه آسیب‌پذیر باشد. این ضعف ممکن است به روش‌های مختلفی رخ دهد، که بسیاری از آن‌ها می‌توانند به‌طور خاص وقتی از کوکی‌های HTTP به‌عنوان مکانیسم انتقال نشانه‌های جلسه استفاده می‌شوند، ایجاد شوند:</p>
+<ul><li><span class="li-text">برخی از برنامه‌ها استفاده از HTTPS را برای محافظت از اعتبار کاربر در حین ورود انتخاب می‌کنند، اما سپس برای باقیمانده جلسه کاربر به HTTP برمی‌گردند. بسیاری از برنامه های ایمیل وب به این شکل عمل می کنند. در این شرایط، یک استراق سمع نمی تواند اعتبار کاربر را رهگیری کند، اما همچنان ممکن است نشانه جلسه را بگیرد. ابزار Firesheep که به عنوان یک افزونه برای فایرفاکس منتشر شده است، این فرآیند را آسان می کند.</span></li><li><span class="li-text">برخی از برنامه‌ها از HTTP برای قسمت‌های از پیش احراز هویت شده سایت، مانند صفحه اول سایت استفاده می‌کنند، اما از صفحه ورود به سیستم به HTTPS تغییر می‌کنند. با این حال، در بسیاری از موارد، در اولین صفحه بازدید شده، یک نشانه جلسه برای کاربر صادر می‌شود، و زمانی که کاربر وارد می‌شود، این نشانه تغییر نمی‌کند. جلسه کاربر، که در اصل احراز هویت نشده است، پس از ورود به یک جلسه تأیید شده ارتقا می‌یابد. در این شرایط یک استراق سمع می‌تواند توکن کاربر را قبل از ورود رهگیری کند، منتظر بمانید تا ارتباطات کاربر به</span></li></ul>
+<p>HTTPS، که نشان می دهد کاربر در حال ورود به سیستم است و سپس سعی می کند با استفاده از آن نشانه به یک صفحه محافظت شده (مانند حساب من) دسترسی پیدا کند.</p>
+<ul><li><span class="li-text">حتی اگر برنامه پس از ورود موفقیت آمیز، رمز جدیدی صادر کند و از HTTPS از صفحه ورود به سیستم به بعد استفاده کند، رمز جلسه تأیید شده کاربر همچنان ممکن است فاش شود. این ممکن است در صورتی اتفاق بیفتد که کاربر یک صفحه احراز هویت قبلی (مانند راهنما یا درباره) را با دنبال کردن پیوندهای داخل منطقه تأیید شده، با استفاده از دکمه برگشت یا با تایپ مستقیم URL، مجدداً مشاهده کند.</span></li><li><span class="li-text">در یک تغییر در مورد قبلی، برنامه ممکن است زمانی که کاربر روی پیوند ورود کلیک می‌کند، سعی کند به HTTPS تغییر وضعیت دهد. با این حال، اگر کاربر URL را مطابق با آن تغییر دهد، ممکن است ورود از طریق HTTP را بپذیرد. در این شرایط، مهاجمی که موقعیت مناسبی دارد می‌تواند صفحات بازگردانده شده در قسمت‌های از پیش احراز هویت شده سایت را تغییر دهد تا پیوند ورود به یک صفحه HTTP اشاره کند. حتی اگر برنامه پس از ورود موفقیت آمیز، توکن جلسه جدیدی صادر کند، اگر با موفقیت اتصال کاربر به HTTP را کاهش داده باشد، مهاجم ممکن است همچنان این نشانه را رهگیری کند.</span></li><li><span class="li-text">برخی از برنامه ها از HTTP برای تمام محتوای ثابت داخل برنامه مانند تصاویر، اسکریپت ها، شیوه نامه ها و قالب های صفحه استفاده می کنند. این رفتار اغلب با یک هشدار در مرورگر کاربر نشان داده می شود، همانطور که در شکل 7-9 نشان داده شده است. وقتی مرورگر این هشدار را نشان می‌دهد، قبلاً مورد مربوطه را از طریق HTTP بازیابی کرده است، بنابراین نشانه جلسه قبلاً ارسال شده است. هدف از هشدار مرورگر این است که به کاربر اجازه دهد از پردازش داده‌های پاسخی که از طریق HTTP دریافت کرده‌اند و ممکن است آلوده شوند، خودداری کند. همانطور که قبلا توضیح داده شد، زمانی که مرورگر کاربر به منبعی از طریق HTTP دسترسی پیدا می‌کند، مهاجم می‌تواند توکن جلسه کاربر را رهگیری کند و از این نشانه برای دسترسی به مناطق محافظت‌شده و غیراستاتیک سایت از طریق HTTPS استفاده کند.</span></li></ul>
+<p class="fig-caption"><strong>شکل 7-9: مرورگرها هنگامی که صفحه ای که از طریق HTTPS قابل دسترسی است حاوی مواردی است که از طریق HTTP به آنها دسترسی پیدا می کند، هشداری را ارائه می دهند.</strong></p>
+<ul><li><span class="li-text">حتی اگر یک برنامه از HTTPS برای هر صفحه، از جمله مناطق احراز هویت نشده سایت و محتوای ثابت استفاده کند، ممکن است شرایطی وجود داشته باشد که در آن توکن های کاربران از طریق HTTP منتقل شوند. اگر یک مهاجم بتواند به نحوی کاربر را وادار کند تا از طریق HTTP (یا به HTTP) درخواستی ارائه دهد</span></li></ul>
+<p>سرویس در همان سرور اگر یکی در حال اجرا باشد یا به http://server:443/ در غیر این صورت)، رمز او ممکن است ارسال شود. ابزارهایی که مهاجم ممکن است این کار را انجام دهد شامل ارسال یک URL به کاربر در یک ایمیل یا پیام فوری، قرار دادن لینک های بارگذاری خودکار در وب سایتی که مهاجم کنترل می کند، یا استفاده از تبلیغات بنری قابل کلیک است. (برای جزئیات بیشتر در مورد تکنیک هایی از این نوع برای انجام حملات علیه سایر کاربران به فصل های 12 و 13 مراجعه کنید.)</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. از اولین دسترسی به روش عادی برنامه را طی کنید (</p></blockquote>
+<blockquote class="md-quote"><p>URL "شروع")، از طریق فرآیند ورود به سیستم، و سپس از طریق تمام برنامه های کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد کاتیون هر URL بازدید شده را ثبت کنید و هر یک را یادداشت کنید</p></blockquote>
+<blockquote class="md-quote"><p>نمونه ای که در آن یک نشانه جلسه جدید دریافت می شود. توجه ویژه ای داشته باشید-</p></blockquote>
+<blockquote class="md-quote"><p>توابع ورود به سیستم و انتقال بین HTTP و HTTPS com-</p></blockquote>
+<blockquote class="md-quote"><p>ارتباطات این را می توان به صورت دستی با استفاده از یک sniffer شبکه به دست آورد</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان Wireshark یا تا حدی خودکار با استفاده از توابع ورود به سیستم</p></blockquote>
+<blockquote class="md-quote"><p>پروکسی رهگیری، همانطور که در شکل 7-10 نشان داده شده است.</p></blockquote>
+<p class="fig-caption"><strong>شکل 7-10: قدم زدن در یک برنامه کاربردی برای شناسایی مکان‌هایی که نشانه‌های جلسه جدید دریافت می‌شوند.</strong></p>
+<blockquote class="md-quote"><p>2. اگر از کوکی های HTTP به عنوان مکانیزم انتقال برای جلسه استفاده می شود</p></blockquote>
+<blockquote class="md-quote"><p>توکن‌ها، بررسی کنید که آیا پرچم امن تنظیم شده است یا خیر، و از همیشه آنها جلوگیری می‌کند</p></blockquote>
+<blockquote class="md-quote"><p>از طریق اتصالات رمزگذاری نشده منتقل می شود.</p></blockquote>
+<blockquote class="md-quote"><p>3. تعیین کنید که آیا در استفاده معمولی از برنامه، نشانه های جلسه</p></blockquote>
+<blockquote class="md-quote"><p>همیشه از طریق یک اتصال رمزگذاری نشده منتقل می شوند. اگر چنین است، آنها باید باشند</p></blockquote>
+<blockquote class="md-quote"><p>به عنوان آسیب پذیر در برابر رهگیری در نظر گرفته می شود.</p></blockquote>
+<blockquote class="md-quote"><p>4. جایی که صفحه شروع از HTTP استفاده می کند و برنامه به HTTPS تغییر می کند</p></blockquote>
+<blockquote class="md-quote"><p>برای ورود و مناطق تأیید شده سایت، بررسی کنید که آیا جدید است یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>توکن پس از ورود به سیستم صادر می شود یا اینکه آیا یک توکن در طول ورود ارسال می شود</p></blockquote>
+<blockquote class="md-quote"><p>مرحله HTTP هنوز برای ردیابی جلسه تأیید شده کاربر استفاده می شود.</p></blockquote>
+<blockquote class="md-quote"><p>همچنین بررسی کنید که آیا برنامه در صورت ورود به سیستم، ورود از طریق HTTP را می پذیرد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>URL بر این اساس اصلاح می شود.</p></blockquote>
+<blockquote class="md-quote"><p>5. حتی اگر برنامه برای هر صفحه از HTTPS استفاده می کند، بررسی کنید که آیا</p></blockquote>
+<blockquote class="md-quote"><p>سرور همچنین در پورت 80 گوش می دهد و هر سرویس یا محتوایی را اجرا می کند. اگر چنین است،</p></blockquote>
+<blockquote class="md-quote"><p>مستقیماً از داخل یک جلسه تأیید شده از هر URL HTTP بازدید کنید و</p></blockquote>
+<blockquote class="md-quote"><p>بررسی کنید که آیا نشانه جلسه منتقل شده است یا خیر.</p></blockquote>
+<blockquote class="md-quote"><p>6. در مواردی که یک توکن برای یک جلسه احراز هویت شده به آن منتقل می شود</p></blockquote>
+<blockquote class="md-quote"><p>سرور از طریق HTTP، بررسی کنید که آیا آن نشانه همچنان معتبر است یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>بلافاصله توسط سرور خاتمه می یابد.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/369/
+http://mdsec.net/auth/372/
+http://mdsec.net/auth/374/</code></pre></div>
+<h2 id="sec-7">افشای توکن ها در لاگ ها</h2>
+<p>جدای از انتقال متن واضح نشانه‌های جلسه در ارتباطات شبکه، رایج‌ترین جایی که توکن‌ها به سادگی در معرض دید غیرمجاز قرار می‌گیرند، گزارش‌های سیستم از انواع مختلف است. اگرچه این اتفاق نادرتر است، اما عواقب این نوع افشا معمولا جدی تر است. این گزارش‌ها ممکن است توسط طیف بسیار گسترده‌تری از مهاجمان بالقوه مشاهده شوند، نه فقط توسط شخصی که موقعیت مناسبی برای شنود شبکه دارد.</p>
+<p>بسیاری از برنامه‌ها عملکردی را برای مدیران و سایر پرسنل پشتیبانی برای نظارت و کنترل جنبه‌های وضعیت زمان اجرا برنامه، از جمله جلسات کاربر، فراهم می‌کنند. به عنوان مثال، یک کارمند میز راهنمایی که به کاربری که مشکل دارد کمک می کند، ممکن است نام کاربری او را بپرسد، محل جلسه فعلی او را از طریق یک لیست یا عملکرد جستجو پیدا کند و جزئیات مربوط به جلسه را مشاهده کند. یا ممکن است یک مدیر گزارشی از جلسات اخیر در جریان بررسی یک نقض امنیتی را بررسی کند. اغلب، این نوع عملکرد نظارت و کنترل، نشانه جلسه واقعی مرتبط با هر جلسه را فاش می کند. و اغلب، عملکرد ضعیف محافظت می شود و به کاربران غیرمجاز اجازه می دهد به لیست نشانه های جلسه فعلی دسترسی داشته باشند و در نتیجه جلسات همه کاربران برنامه را ربوده کنند.</p>
+<p>دلیل اصلی دیگر ظاهر شدن نشانه‌های جلسه در گزارش‌های سیستم، جایی است که یک برنامه از رشته جستجوی URL به عنوان مکانیزمی برای انتقال نشانه‌ها استفاده می‌کند، برخلاف استفاده از کوکی‌های HTTP یا بدنه درخواست‌های POST. به عنوان مثال، Google inurl:jsessionid هزاران برنامه کاربردی را شناسایی می کند که توکن جلسه پلت فرم جاوا (به نام jsessionid) را در URL ارسال می کنند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://www.webjunction.org/do/Navigation;jsessionid=
+F27ED2A6AAE4C6DA409A3044E79B8B48?category=327</code></pre></div>
+<p>هنگامی که برنامه‌ها نشانه‌های جلسه خود را به این روش ارسال می‌کنند، این احتمال وجود دارد که نشانه‌های جلسه آن‌ها در گزارش‌های مختلف سیستم ظاهر شوند که اشخاص غیرمجاز ممکن است به آنها دسترسی داشته باشند:</p>
+<ul><li><span class="li-text">گزارش های مرورگر کاربران</span></li><li><span class="li-text">گزارش های وب سرور</span></li><li><span class="li-text">گزارش‌های سرورهای پروکسی شرکت یا ISP</span></li><li><span class="li-text">گزارش هر پروکسی معکوس استفاده شده در محیط میزبانی برنامه</span></li><li><span class="li-text">گزارش ارجاع هر سروری که کاربران برنامه از طریق پیوندهای خارج از سایت بازدید می کنند، همانطور که در شکل 7-11 نشان داده شده است، ثبت می شود.</span></li></ul>
+<p>برخی از این آسیب‌پذیری‌ها حتی در صورت استفاده از HTTPS در سراسر برنامه به وجود می‌آیند.</p>
+<p class="fig-caption"><strong>شکل 7-11: هنگامی که نشانه‌های جلسه در URLها ظاهر می‌شوند، زمانی که کاربران یک پیوند خارج از سایت را دنبال می‌کنند یا مرورگر آنها یک منبع خارج از سایت را بارگذاری می‌کند، در هدر Referer منتقل می‌شوند.</strong></p>
+<p>مورد نهایی که توضیح داده شد، یک مهاجم با ابزار بسیار موثری برای گرفتن نشانه های جلسه در برخی برنامه ها ارائه می دهد. برای مثال، اگر یک برنامه ایمیل وب، نشانه‌های جلسه را در URL ارسال کند، مهاجم می‌تواند ایمیل‌هایی را برای کاربران برنامه ارسال کند که حاوی پیوندی به وب سروری است که او کنترل می‌کند. اگر هر کاربری به پیوند دسترسی پیدا کند (به دلیل اینکه روی آن کلیک می کند، یا به دلیل اینکه مرورگر او تصاویر موجود در ایمیل با فرمت HTML را بارگیری می کند)، مهاجم، رمز جلسه کاربر را در زمان واقعی دریافت می کند. مهاجم می تواند یک اسکریپت ساده را روی سرور خود اجرا کند تا جلسه هر توکن دریافتی را ربوده و برخی اقدامات مخرب مانند ارسال ایمیل هرزنامه، برداشت اطلاعات شخصی یا تغییر رمز عبور انجام دهد.</p>
+<blockquote class="md-quote"><p>N O T E نسخه های فعلی اینترنت اکسپلورر شامل سرصفحه ارجاع نیستند</p></blockquote>
+<blockquote class="md-quote"><p>هنگامی که پیوندهای خارج از سایت موجود در صفحه ای را دنبال می کنید که به آن دسترسی داشته اید</p></blockquote>
+<blockquote class="md-quote"><p>HTTPS. در این شرایط، فایرفاکس شامل هدر Referer می شود به شرطی که</p></blockquote>
+<blockquote class="md-quote"><p>پیوند خارج از سایت نیز از طریق HTTPS قابل دسترسی است، حتی اگر متعلق به یک متفاوت باشد.</p></blockquote>
+<blockquote class="md-quote"><p>دامنه ent از این رو، داده های حساس قرار داده شده در URL ها در برابر نشت آسیب پذیر هستند</p></blockquote>
+<blockquote class="md-quote"><p>حتی در جاهایی که از SSL استفاده می‌شود، ارجاع‌کننده گزارش می‌کند.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. تمام عملکردهای برنامه را شناسایی کنید و هر گزارش را پیدا کنید</p></blockquote>
+<blockquote class="md-quote"><p>توابع ging یا مانیتورینگ که در آن نشانه‌های جلسه قابل مشاهده است. تأیید کنید</p></blockquote>
+<blockquote class="md-quote"><p>چه کسی می تواند به این عملکرد دسترسی داشته باشد - برای مثال، مدیران، هر کدام</p></blockquote>
+<blockquote class="md-quote"><p>کاربر تایید شده یا هر کاربر ناشناس. برای تکنیک ها به فصل 4 مراجعه کنید</p></blockquote>
+<blockquote class="md-quote"><p>برای کشف محتوای پنهانی که مستقیماً با محتوای اصلی مرتبط نیست</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد.</p></blockquote>
+<blockquote class="md-quote"><p>2. نمونه هایی را در برنامه شناسایی کنید که نشانه های جلسه در آن قرار دارند</p></blockquote>
+<blockquote class="md-quote"><p>در URL منتقل می شود. ممکن است نشانه ها به طور کلی ارسال شوند-</p></blockquote>
+<blockquote class="md-quote"><p>به شیوه ای امن تر داده شد اما توسعه دهندگان از URL در آن استفاده کرده اند</p></blockquote>
+<blockquote class="md-quote"><p>موارد خاص برای حل مشکلات خاص. مثلا این</p></blockquote>
+<blockquote class="md-quote"><p>رفتار اغلب در جایی مشاهده می شود که یک برنامه وب با یک واسط می شود</p></blockquote>
+<blockquote class="md-quote"><p>سیستم خارجی</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر نشانه های جلسه در URL ها منتقل می شوند، سعی کنید هر برنامه کاربردی را پیدا کنید.</p></blockquote>
+<blockquote class="md-quote"><p>عملکرد کاتیونی که به شما امکان می دهد پیوندهای دلخواه خارج از سایت را به آن تزریق کنید</p></blockquote>
+<blockquote class="md-quote"><p>صفحات مشاهده شده توسط سایر کاربران به عنوان مثال می توان به اجرای عملکرد</p></blockquote>
+<blockquote class="md-quote"><p>یک تابلوی پیام، بازخورد سایت، پرسش و پاسخ، و غیره. اگر</p></blockquote>
+<blockquote class="md-quote"><p>بنابراین، پیوندها را به وب سروری که کنترل می کنید ارسال کنید و منتظر بمانید تا ببینید آیا وجود دارد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>نشانه‌های جلسه کاربران در گزارش‌های Referer شما دریافت می‌شوند.</p></blockquote>
+<blockquote class="md-quote"><p>4. اگر هر یک از نشانه های جلسه ضبط شد، سعی کنید جلسات کاربر را ربوده کنید</p></blockquote>
+<blockquote class="md-quote"><p>از برنامه به طور معمول استفاده کنید اما یک توکن ضبط شده را جایگزین کنید</p></blockquote>
+<blockquote class="md-quote"><p>خود. شما می توانید این کار را با رهگیری پاسخ بعدی از سرور انجام دهید</p></blockquote>
+<blockquote class="md-quote"><p>و یک هدر Set-Cookie از خودتان با کوکی ضبط شده اضافه کنید</p></blockquote>
+<blockquote class="md-quote"><p>ارزش در Burp، می‌توانید یک پیکربندی در سطح Suite را اعمال کنید که تنظیم می‌شود</p></blockquote>
+<blockquote class="md-quote"><p>یک کوکی خاص در تمام درخواست‌ها به برنامه مورد نظر برای آسان کردن امکان پذیر است</p></blockquote>
+<blockquote class="md-quote"><p>جابجایی بین زمینه های مختلف جلسه در طول آزمایش.</p></blockquote>
+<blockquote class="md-quote"><p>6. اگر تعداد زیادی توکن ضبط شده باشد، و Session hijacking به شما اجازه دهد</p></blockquote>
+<blockquote class="md-quote"><p>برای دسترسی به داده های حساس مانند اطلاعات شخصی، اطلاعات پرداخت،</p></blockquote>
+<blockquote class="md-quote"><p>یا گذرواژه‌های کاربر، می‌توانید از تکنیک‌های خودکار شرح داده‌شده در استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>فصل 14 برای جمع آوری تمام داده های مورد نظر متعلق به سایر کاربران برنامه.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/379/</code></pre></div>
+<h2 id="sec-8">نگاشت آسیب پذیر توکن ها به جلسات</h2>
+<p>آسیب‌پذیری‌های رایج مختلفی در مکانیسم‌های مدیریت جلسه به دلیل ضعف‌هایی در نحوه ترسیم برنامه ایجاد و پردازش نشانه‌های جلسه به جلسات خود کاربران ایجاد می‌شود.</p>
+<p>ساده ترین نقطه ضعف این است که اجازه دهید چندین توکن معتبر به طور همزمان به یک حساب کاربری اختصاص داده شوند. تقریباً در هر برنامه ای، هیچ دلیل قانونی وجود ندارد که چرا هر کاربر باید بیش از یک جلسه در یک زمان فعال داشته باشد. البته، نسبتاً معمول است که کاربر یک جلسه فعال را رها کند و جلسه جدیدی را شروع کند - برای مثال، به این دلیل که یک پنجره مرورگر را می‌بندد یا به رایانه دیگری می‌رود. اما اگر به نظر می‌رسد کاربر از دو جلسه مختلف به طور همزمان استفاده می‌کند، این معمولاً نشان می‌دهد که یک خطر امنیتی رخ داده است: یا کاربر اعتبار خود را به طرف دیگری فاش کرده است یا مهاجم اعتبار خود را از طریق روش‌های دیگر به دست آورده است. در هر دو مورد، اجازه دادن به جلسات همزمان نامطلوب است، زیرا به کاربران اجازه می‌دهد تا در شیوه‌های نامطلوب بدون مزاحمت پافشاری کنند و به مهاجم اجازه می‌دهد تا از اعتبارنامه‌های ضبط شده بدون خطر شناسایی استفاده کند.</p>
+<p>یک ضعف مرتبط اما مشخص این است که برنامه‌ها از نشانه‌های «استاتیک» استفاده می‌کنند. اینها شبیه نشانه‌های جلسه هستند و ممکن است در ابتدا شبیه آنها به نظر برسند، اما در واقع چنین چیزی نیستند. در این برنامه ها به هر کاربر یک توکن اختصاص داده می شود و هر بار که کاربر وارد می شود همین توکن مجدداً برای کاربر صادر می شود. برنامه همیشه بدون توجه به اینکه کاربر اخیراً وارد شده و برایش صادر شده باشد، توکن را معتبر می پذیرد. برنامه هایی مانند این واقعاً شامل یک سوء تفاهم در مورد مفهوم کلی جلسه و مزایایی است که برای مدیریت و کنترل دسترسی به برنامه ارائه می دهد. گاهی اوقات، برنامه‌ها به‌عنوان وسیله‌ای برای پیاده‌سازی عملکرد نامناسب «مرا به خاطر بسپار» به این شکل عمل می‌کنند، و رمز ثابت بر این اساس در یک کوکی پایدار ذخیره می‌شود (به فصل 6 مراجعه کنید). گاهی اوقات خود توکن ها در برابر حملات پیش بینی آسیب پذیر هستند و این آسیب پذیری را بسیار جدی تر می کند. به جای به خطر انداختن جلسات کاربرانی که در حال حاضر وارد سیستم شده‌اند، یک حمله موفق، حساب‌های تمام کاربران ثبت‌شده را برای همیشه به خطر می‌اندازد.</p>
+<p>انواع دیگری از رفتارهای برنامه کاربردی عجیب نیز گهگاه مشاهده می شود که یک نقص اساسی را در رابطه بین نشانه ها و جلسات نشان می دهد. یک مثال جایی است که یک نشانه معنادار بر اساس نام کاربری و یک جزء تصادفی ساخته می شود. به عنوان مثال، توکن را در نظر بگیرید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">dXNlcj1kYWY7cjE9MTMwOTQxODEyMTM0NTkwMTI=</code></pre></div>
+<p>که Base64 رمزگشایی می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">user=daf;r1=13094181213459012</code></pre></div>
+<p>پس از تجزیه و تحلیل گسترده مولفه r1، ممکن است نتیجه بگیریم که این را نمی توان بر اساس نمونه ای از مقادیر پیش بینی کرد. با این حال، اگر منطق پردازش جلسه برنامه نادرست باشد، ممکن است یک مهاجم به سادگی نیاز داشته باشد که هر مقدار معتبری را به عنوان r1 و هر مقدار معتبری را به عنوان کاربر ارسال کند تا به یک جلسه تحت زمینه امنیتی کاربر مشخص شده دسترسی پیدا کند. این اساساً یک آسیب‌پذیری کنترل دسترسی است، زیرا تصمیم‌گیری در مورد دسترسی بر اساس داده‌های ارائه‌شده توسط کاربر خارج از جلسه گرفته می‌شود (به فصل 8 مراجعه کنید). این به این دلیل است که برنامه به طور مؤثر از نشانه های جلسه استفاده می کند تا نشان دهد که درخواست کننده نوعی جلسه معتبر با برنامه ایجاد کرده است. با این حال، زمینه کاربری که در آن جلسه پردازش می‌شود، ویژگی جدایی ناپذیر خود جلسه نیست، بلکه به ازای هر درخواست از طریق روش‌های دیگری تعیین می‌شود. در این مورد، این وسیله می تواند مستقیماً توسط درخواست کننده کنترل شود.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. با استفاده از یک حساب کاربری، دو بار وارد برنامه شوید</p></blockquote>
+<blockquote class="md-quote"><p>فرآیندهای مختلف مرورگر یا از رایانه های مختلف. تعیین کنید</p></blockquote>
+<blockquote class="md-quote"><p>آیا هر دو جلسه به طور همزمان فعال باقی می مانند. اگر چنین است، برنامه</p></blockquote>
+<blockquote class="md-quote"><p>از جلسات همزمان پشتیبانی می کند و مهاجمی را که به خطر افتاده است را قادر می سازد</p></blockquote>
+<blockquote class="md-quote"><p>اعتبار کاربری دیگر برای استفاده از آنها بدون خطر شناسایی.</p></blockquote>
+<blockquote class="md-quote"><p>2. با استفاده از یک حساب کاربری، چندین بار وارد سیستم شوید و از سیستم خارج شوید</p></blockquote>
+<blockquote class="md-quote"><p>از فرآیندهای مختلف مرورگر یا از رایانه های مختلف. تعیین کنید</p></blockquote>
+<blockquote class="md-quote"><p>آیا هر بار یک نشانه جلسه جدید صادر می شود یا همان</p></blockquote>
+<blockquote class="md-quote"><p>توکن هر بار که وارد می‌شوید صادر می‌شود. اگر مورد دوم رخ داد، برنامه کاربردی است</p></blockquote>
+<blockquote class="md-quote"><p>واقعاً از جلسات مناسب استفاده نمی شود.</p></blockquote>
+<blockquote class="md-quote"><p>3. اگر به نظر می رسد نشانه ها حاوی هر ساختار و معنی هستند، سعی کنید</p></blockquote>
+<blockquote class="md-quote"><p>مولفه هایی را که ممکن است کاربر را از آنهایی که به نظر می رسد شناسایی کنند، رتبه بندی کنید</p></blockquote>
+<blockquote class="md-quote"><p>غیرقابل درک باشد سعی کنید اجزای مربوط به کاربر توکن را اصلاح کنید</p></blockquote>
+<blockquote class="md-quote"><p>که آنها به سایر کاربران شناخته شده برنامه مراجعه می کنند و بررسی می کنند که آیا</p></blockquote>
+<blockquote class="md-quote"><p>توکن به دست آمده توسط برنامه پذیرفته می شود و شما را قادر می سازد</p></blockquote>
+<blockquote class="md-quote"><p>خود را به عنوان آن کاربر معرفی کنید.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/382/
+http://mdsec.net/auth/385/</code></pre></div>
+<h2 id="sec-9">ختم جلسه آسیب پذیر</h2>
+<p>پایان صحیح جلسات به دو دلیل مهم است. اول، کوتاه نگه داشتن طول عمر یک جلسه تا حد لازم، پنجره فرصتی را کاهش می دهد که در آن مهاجم ممکن است یک نشانه جلسه معتبر را ضبط، حدس بزند یا سوء استفاده کند.</p>
+<p>دوم، ابزاری را در اختیار کاربران قرار می دهد که یک جلسه موجود را در زمانی که دیگر به آن نیاز ندارند، باطل کنند. این به آنها امکان می دهد این پنجره را بیشتر کاهش دهند و مسئولیت ایمن سازی جلسه خود را در یک محیط محاسباتی مشترک بر عهده بگیرند. ضعف اصلی در عملکردهای خاتمه جلسه شامل عدم تحقق این دو هدف کلیدی است.</p>
+<p>برخی از برنامه ها انقضای جلسه موثر را اعمال نمی کنند. پس از ایجاد، یک جلسه ممکن است برای چندین روز پس از دریافت آخرین درخواست معتبر باقی بماند، قبل از اینکه سرور در نهایت جلسه را منقضی کند. اگر توکن‌ها در برابر نوعی نقص توالی‌بندی آسیب‌پذیر باشند که بهره‌برداری از آن بسیار دشوار است (برای مثال، 100000 حدس برای هر توکن معتبر شناسایی‌شده)، مهاجم ممکن است همچنان بتواند توکن‌های هر کاربری را که در گذشته اخیر به برنامه دسترسی داشته است، بگیرد.</p>
+<p>برخی از برنامه ها عملکرد خروج موثر را ارائه نمی دهند:</p>
+<ul><li><span class="li-text">در برخی موارد، یک تابع خروج به سادگی اجرا نمی شود. کاربران هیچ وسیله ای ندارند که باعث شود برنامه جلسه آنها را باطل کند.</span></li><li><span class="li-text">در برخی موارد، عملکرد خروج واقعاً باعث نمی شود که سرور جلسه را باطل کند. سرور توکن را از مرورگر کاربر حذف می کند (به عنوان مثال، با صدور یک دستورالعمل Set-Cookie برای خالی کردن توکن). با این حال، اگر کاربر همچنان به ارسال توکن ادامه دهد، سرور همچنان آن را می پذیرد.</span></li><li><span class="li-text">در بدترین حالت، زمانی که کاربر Logout را کلیک می کند، این واقعیت به سرور منتقل نمی شود، بنابراین سرور هیچ اقدامی انجام نمی دهد. در عوض، یک اسکریپت سمت سرویس گیرنده اجرا می شود که کوکی کاربر را خالی می کند، به این معنی که درخواست های بعدی کاربر را به صفحه ورود باز می گرداند. مهاجمی که به این کوکی دسترسی پیدا می کند می تواند از جلسه به گونه ای استفاده کند که گویی کاربر هرگز از سیستم خارج نشده است.</span></li></ul>
+<p>برخی از برنامه‌هایی که از احراز هویت استفاده نمی‌کنند همچنان دارای عملکردی هستند که کاربران را قادر می‌سازد تا داده‌های حساس را در جلسه خود ایجاد کنند (مثلاً یک برنامه خرید). با این حال معمولاً آنها هیچ معادلی از عملکرد خروج برای کاربران ارائه نمی دهند تا جلسه خود را خاتمه دهند.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. در دام بررسی اقداماتی که برنامه کاربردی انجام می دهد، نیفتید.</p></blockquote>
+<blockquote class="md-quote"><p>در توکن سمت سرویس گیرنده (مانند بی اعتباری کوکی از طریق یک رمز جدید</p></blockquote>
+<blockquote class="md-quote"><p>دستورالعمل Set-Cookie، اسکریپت سمت سرویس گیرنده، یا یک ویژگی زمان انقضا).</p></blockquote>
+<blockquote class="md-quote"><p>از نظر پایان جلسه، هیچ چیز زیادی به اتفاقی که می افتد بستگی ندارد</p></blockquote>
+<blockquote class="md-quote"><p>به توکن در مرورگر مشتری. در عوض، بررسی کنید که آیا جلسه</p></blockquote>
+<blockquote class="md-quote"><p>انقضا در سمت سرور اجرا می شود:</p></blockquote>
+<blockquote class="md-quote"><p>الف برای دریافت رمز جلسه معتبر وارد برنامه شوید.</p></blockquote>
+<blockquote class="md-quote"><p>ب بدون استفاده از این نشانه برای مدتی صبر کنید و سپس درخواست ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>برای یک صفحه محافظت شده (مانند "جزئیات من") با استفاده از رمز.</p></blockquote>
+<blockquote class="md-quote"><p>ج اگر صفحه به صورت عادی نمایش داده شود، نشانه همچنان فعال است.</p></blockquote>
+<blockquote class="md-quote"><p>د از آزمون و خطا برای تعیین مدت زمان انقضای هر جلسه استفاده کنید-</p></blockquote>
+<blockquote class="md-quote"><p>out است، یا اینکه آیا یک توکن هنوز هم چند روز پس از آخرین درخواست قابل استفاده است</p></blockquote>
+<blockquote class="md-quote"><p>با استفاده از آن Burp Intruder را می توان برای افزایش زمان بین</p></blockquote>
+<blockquote class="md-quote"><p>بین درخواست های متوالی برای خودکارسازی این کار فاصله دارد.</p></blockquote>
+<blockquote class="md-quote"><p>2. تعیین کنید که آیا یک تابع خروج وجود دارد و به طور برجسته ساخته شده است</p></blockquote>
+<blockquote class="md-quote"><p>در دسترس کاربران قرار گیرد. در غیر این صورت، کاربران آسیب پذیرتر هستند، زیرا آنها هیچ دارند</p></blockquote>
+<blockquote class="md-quote"><p>راهی که باعث شود برنامه جلسه خود را باطل کند.</p></blockquote>
+<blockquote class="md-quote"><p>3. در جایی که یک تابع خروج ارائه می شود، کارایی آن را آزمایش کنید. پس از خروج از سیستم،</p></blockquote>
+<blockquote class="md-quote"><p>سعی کنید از رمز قدیمی استفاده مجدد کنید و مشخص کنید که آیا هنوز معتبر است یا خیر. اگر چنین است،</p></blockquote>
+<blockquote class="md-quote"><p>کاربران حتی پس از آن نیز در برابر برخی حملات ربودن جلسه آسیب پذیر هستند</p></blockquote>
+<blockquote class="md-quote"><p>"از سیستم خارج شده اند." می‌توانید از Burp Suite برای آزمایش این مورد استفاده کنید، با انتخاب آخرین</p></blockquote>
+<blockquote class="md-quote"><p>درخواست وابسته به جلسه از تاریخچه پروکسی و ارسال آن به Burp</p></blockquote>
+<blockquote class="md-quote"><p>پس از اینکه از برنامه خارج شدید، تکرار کنید تا دوباره منتشر شود.</p></blockquote>
+<blockquote class="md-quote"><p>آن را امتحان کنید!</p></blockquote>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://mdsec.net/auth/423/
+http://mdsec.net/auth/439/
+http://mdsec.net/auth/447/
+http://mdsec.net/auth/452/
+http://mdsec.net/auth/457/</code></pre></div>
+<h2 id="sec-10">قرار گرفتن مشتری در معرض ربودن توکن</h2>
+<p>یک مهاجم می تواند سایر کاربران برنامه را در تلاش برای گرفتن یا سوء استفاده از نشانه جلسه قربانی به روش های مختلف هدف قرار دهد:</p>
+<ul><li><span class="li-text">یک بار مشخص برای حملات اسکریپت نویسی متقابل، پرس و جو از کوکی های کاربر برای به دست آوردن نشانه جلسه او است، که سپس می تواند به یک سرور دلخواه که توسط مهاجم کنترل می شود، منتقل شود. همه جابجایی های مختلف این حمله به تفصیل در فصل 12 توضیح داده شده است.</span></li><li><span class="li-text">حملات مختلف دیگری علیه کاربران می توانند برای ربودن جلسه کاربر به روش های مختلف مورد استفاده قرار گیرند. با آسیب‌پذیری‌های رفع جلسه، مهاجم یک توکن جلسه شناخته‌شده را به کاربر می‌دهد، منتظر می‌ماند تا وارد سیستم شود و سپس جلسه او را ربوده است. با حملات جعل درخواست متقابل سایت، یک مهاجم از وب سایتی که کنترل می کند، یک درخواست دستکاری شده به برنامه ای ارائه می کند و از این واقعیت سوء استفاده می کند که مرورگر کاربر به طور خودکار کوکی فعلی او را با این درخواست ارسال می کند. این حملات همچنین در فصل 12 توضیح داده شده است.</span></li></ul>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>1. هر گونه آسیب پذیری اسکریپت بین سایتی را در برنامه شناسایی کنید، و</p></blockquote>
+<blockquote class="md-quote"><p>تعیین کنید که آیا می توان از آنها برای گرفتن نشانه های جلسه سوء استفاده کرد یا خیر</p></blockquote>
+<blockquote class="md-quote"><p>سایر کاربران (به فصل 12 مراجعه کنید).</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه توکن های جلسه را برای کاربران احراز هویت نشده صادر می کند، a را دریافت کنید</p></blockquote>
+<blockquote class="md-quote"><p>رمز و انجام یک ورود. اگر برنامه توکن تازه ای صادر نکند</p></blockquote>
+<blockquote class="md-quote"><p>پس از ورود موفقیت آمیز، در برابر تثبیت جلسه آسیب پذیر است.</p></blockquote>
+<blockquote class="md-quote"><p>3. حتی اگر برنامه توکن های جلسه را به احراز هویت نشده صادر نکند</p></blockquote>
+<blockquote class="md-quote"><p>کاربران، با ورود به سیستم، یک نشانه دریافت کنید و سپس به صفحه ورود بازگردید. اگر</p></blockquote>
+<blockquote class="md-quote"><p>برنامه مایل است این صفحه را بازگرداند حتی اگر شما قبلاً هستید</p></blockquote>
+<blockquote class="md-quote"><p>احراز هویت شده، با استفاده از همان، یک ورود به سیستم دیگر را به عنوان کاربر دیگری ارسال کنید</p></blockquote>
+<blockquote class="md-quote"><p>نشانه اگر برنامه پس از دوم توکن تازه صادر نکند</p></blockquote>
+<blockquote class="md-quote"><p>وارد شوید، در برابر تثبیت جلسه آسیب پذیر است.</p></blockquote>
+<blockquote class="md-quote"><p>4. فرمت نشانه های جلسه مورد استفاده توسط برنامه را شناسایی کنید. خود را اصلاح کنید</p></blockquote>
+<blockquote class="md-quote"><p>توکن به یک مقدار اختراعی که به طور معتبر شکل گرفته است، و سعی کنید وارد شوید.</p></blockquote>
+<blockquote class="md-quote"><p>اگر برنامه به شما اجازه می دهد با استفاده از یک جلسه تأیید شده ایجاد کنید</p></blockquote>
+<blockquote class="md-quote"><p>توکن اختراع شده، در برابر تثبیت جلسه آسیب پذیر است.</p></blockquote>
+<blockquote class="md-quote"><p>5. اگر برنامه از ورود پشتیبانی نمی کند، اما کاربر حساس را پردازش می کند</p></blockquote>
+<blockquote class="md-quote"><p>اطلاعات (مانند جزئیات شخصی و پرداخت)، و این امکان را می دهد</p></blockquote>
+<blockquote class="md-quote"><p>نمایش داده شده پس از ارسال (مانند صفحه "تأیید سفارش من")، حمل کنید</p></blockquote>
+<blockquote class="md-quote"><p>از سه تست قبلی در رابطه با صفحاتی که حساس هستند</p></blockquote>
+<blockquote class="md-quote"><p>داده ها اگر یک نشانه در طول استفاده ناشناس از برنامه تنظیم شود بعداً می تواند</p></blockquote>
+<blockquote class="md-quote"><p>برای بازیابی اطلاعات حساس کاربر استفاده شود، برنامه آسیب پذیر است</p></blockquote>
+<blockquote class="md-quote"><p>قادر به تثبیت جلسه</p></blockquote>
+<blockquote class="md-quote"><p>6. اگر برنامه از کوکی های HTTP برای انتقال نشانه های جلسه استفاده کند، ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>در برابر جعل درخواست بین سایتی (XSRF) آسیب پذیر است. ابتدا وارد شوید</p></blockquote>
+<blockquote class="md-quote"><p>کاربرد. سپس تأیید کنید که درخواستی به برنامه ارسال شده است اما منشأ</p></blockquote>
+<blockquote class="md-quote"><p>نامگذاری از صفحه ای از یک برنامه متفاوت منجر به ارسال درخواست می شود</p></blockquote>
+<blockquote class="md-quote"><p>توکن کاربر (این ارسال باید از پنجره ای انجام شود</p></blockquote>
+<blockquote class="md-quote"><p>همان فرآیند مرورگر که برای ورود به برنامه مورد نظر استفاده شد.)</p></blockquote>
+<blockquote class="md-quote"><p>سعی کنید هر توابع کاربردی حساسی را که پارامترهای آن‌هاست شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>یک مهاجم می تواند از قبل تعیین کند و از آن برای انجام غیرقانونی سوء استفاده کند.</p></blockquote>
+<blockquote class="md-quote"><p>اقدامات مجاز در زمینه امنیتی یک کاربر هدف. فصل را ببینید</p></blockquote>
+<blockquote class="md-quote"><p>13 برای جزئیات بیشتر در مورد نحوه اجرای حملات XSRF.</p></blockquote>
+<h2 id="sec-11">محدوده کوکی لیبرال</h2>
+<p>خلاصه ساده معمول نحوه کار کوکی ها این است که سرور با استفاده از هدر پاسخ HTTP Set-cookie یک کوکی صادر می کند و مرورگر سپس این کوکی را در درخواست های بعدی با استفاده از هدر کوکی به همان سرور ارسال می کند. در واقع، مسائل بسیار ظریف تر از این هستند.</p>
+<p>مکانیسم کوکی به سرور اجازه می‌دهد هم دامنه و هم مسیر URL را که هر کوکی دوباره به آن ارسال می‌شود، مشخص کند. برای انجام این کار، از ویژگی های دامنه و مسیر استفاده می کند که ممکن است در دستورالعمل Set-cookie گنجانده شود.</p>
+<blockquote class="md-quote"><p>محدودیت های دامنه کوکی</p></blockquote>
+<p>هنگامی که برنامه مستقر در foo.wahh-app.com یک کوکی تنظیم می کند، مرورگر به طور پیش فرض کوکی را در تمام درخواست های بعدی به foo.wahh-app.com و همچنین به هر زیر دامنه، مانند admin.foo.wahh-app.com، دوباره ارسال می کند. این کوکی را به هیچ دامنه دیگری ارسال نمی کند، از جمله دامنه اصلی wahh-app.com و سایر زیر دامنه های اصلی، مانند bar.wahh-app.com.</p>
+<p>یک سرور می تواند این رفتار پیش فرض را با گنجاندن یک ویژگی دامنه در دستورالعمل Set-cookie لغو کند. به عنوان مثال، فرض کنید که برنامه در foo .wahh-app.com هدر HTTP زیر را برمی گرداند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessionId=19284710; domain=wahh-app.com;</code></pre></div>
+<p>سپس مرورگر دوباره این کوکی را به همه زیر دامنه‌های wahh-app.com ارسال می‌کند،</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">including bar.wahh-app.com.</code></pre></div>
+<blockquote class="md-quote"><p>N O T E سرور نمی تواند هر دامنه ای را با استفاده از این ویژگی مشخص کند. اول،</p></blockquote>
+<blockquote class="md-quote"><p>دامنه مشخص شده باید یا همان دامنه ای باشد که برنامه اجرا می شود-</p></blockquote>
+<blockquote class="md-quote"><p>ning در یا دامنه ای که والد آن است (چه بلافاصله یا در برخی موارد حذف شود).</p></blockquote>
+<blockquote class="md-quote"><p>دوم، دامنه مشخص شده نمی تواند یک دامنه سطح بالا مانند .com یا</p></blockquote>
+<blockquote class="md-quote"><p>.co.uk، زیرا این کار یک سرور مخرب را قادر می سازد تا آشپزی دلخواه را تنظیم کند.</p></blockquote>
+<blockquote class="md-quote"><p>در هر دامنه دیگری است. اگر سرور یکی از این قوانین را نقض کند، مرورگر</p></blockquote>
+<blockquote class="md-quote"><p>به سادگی دستور Set-cookie را نادیده می گیرد.</p></blockquote>
+<p>اگر برنامه‌ای دامنه یک کوکی را به صورت غیرمنطقی آزادانه تنظیم کند، ممکن است برنامه را در معرض آسیب‌پذیری‌های امنیتی مختلف قرار دهد.</p>
+<p>به عنوان مثال، یک برنامه وبلاگ نویسی را در نظر بگیرید که به کاربران اجازه می دهد ثبت نام کنند، وارد شوند، پست های وبلاگ بنویسند و وبلاگ های دیگران را بخوانند. برنامه اصلی در دامنه wahh-blogs.com قرار دارد. هنگامی که کاربران به برنامه وارد می شوند، یک نشانه جلسه در یک کوکی دریافت می کنند که محدوده آن در این دامنه است. هر کاربر می‌تواند وبلاگ‌هایی ایجاد کند که از طریق یک زیر دامنه جدید که با نام کاربری او پیشوند آن قابل دسترسی است، ایجاد کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">herman.wahh-blogs.com
+solero.wahh-blogs.com</code></pre></div>
+<p>از آنجایی که کوکی‌ها به‌طور خودکار به هر زیر دامنه‌ای در محدوده‌شان ارسال می‌شوند، وقتی کاربری که وارد شده است، وبلاگ‌های کاربران دیگر را مرور می‌کند، رمز جلسه او همراه با درخواست‌هایش ارسال می‌شود. اگر نویسندگان وبلاگ مجاز باشند جاوا اسکریپت دلخواه را در وبلاگ خود قرار دهند (همانطور که معمولاً در برنامه های بلاگ دنیای واقعی اتفاق می افتد)، یک وبلاگ نویس مخرب می تواند نشانه های جلسه سایر کاربران را به همان روشی که در یک حمله اسکریپت بین سایتی ذخیره شده انجام می شود، بدزدد (به فصل 12 مراجعه کنید).</p>
+<p>مشکل به این دلیل به وجود می آید که وبلاگ های نوشته شده توسط کاربر به عنوان زیر دامنه های برنامه اصلی ایجاد می شوند که احراز هویت و مدیریت جلسه را مدیریت می کند. هیچ امکانی در کوکی‌های HTTP برای برنامه وجود ندارد که از ارسال مجدد کوکی‌های صادر شده توسط دامنه اصلی به زیر دامنه‌های آن جلوگیری کند.</p>
+<p>راه حل این است که از یک نام دامنه متفاوت برای برنامه اصلی استفاده کنید (به عنوان مثال، www.wahh-blogs.com) و دامنه کوکی های رمز جلسه آن را به این نام کاملاً واجد شرایط اختصاص دهید. هنگامی که یک کاربر وارد شده وبلاگ های سایر کاربران را مرور می کند، کوکی جلسه ارسال نمی شود.</p>
+<p>نسخه متفاوتی از این آسیب‌پذیری زمانی به وجود می‌آید که یک برنامه به صراحت دامنه دامنه کوکی‌های خود را روی یک دامنه والد تنظیم می‌کند. برای مثال، فرض کنید که یک برنامه کاربردی امنیتی در دامنه sensitiveapp .wahh-organization.com قرار دارد. وقتی کوکی‌ها را تنظیم می‌کند، صراحتاً دامنه دامنه آنها را آزاد می‌کند، به شرح زیر:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessionId=12df098ad809a5219; domain=wahh-organization.com</code></pre></div>
+<p>نتیجه این امر این است که کوکی‌های نشانه جلسه برنامه حساس زمانی که کاربر از هر زیردامنه مورد استفاده توسط wahh-organization.com بازدید می‌کند، از جمله:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">www.wahh-organization.com
+testapp.wahh-organization.com</code></pre></div>
+<p>اگرچه این برنامه های کاربردی دیگر ممکن است همگی متعلق به همان سازمان برنامه حساس باشند، به چند دلیل نامطلوب است که کوکی های برنامه حساس به برنامه های کاربردی دیگر ارسال شوند:</p>
+<ul><li><span class="li-text">پرسنل مسئول برنامه های کاربردی دیگر ممکن است سطح اعتماد متفاوتی نسبت به افراد مسئول برنامه حساس داشته باشند.</span></li><li><span class="li-text">سایر برنامه‌ها ممکن است دارای عملکردی باشند که اشخاص ثالث را قادر می‌سازد تا مانند مثال وبلاگ نویسی قبلی، مقدار کوکی‌های ارسال شده به برنامه را بدست آورند.</span></li><li><span class="li-text">سایر برنامه‌ها ممکن است تحت استانداردهای امنیتی یا آزمایش مشابه برنامه حساس قرار نگرفته باشند (زیرا اهمیت کمتری دارند، داده‌های حساس را مدیریت نمی‌کنند یا فقط برای اهداف آزمایشی ایجاد شده‌اند). بسیاری از انواع آسیب‌پذیری‌هایی که ممکن است در آن برنامه‌ها وجود داشته باشد (به عنوان مثال، آسیب‌پذیری‌های اسکریپت بین سایتی) ممکن است به وضعیت امنیتی آن برنامه‌ها بی‌ربط باشند. اما آنها می توانند یک مهاجم خارجی را قادر سازند تا از یک برنامه ناامن برای گرفتن نشانه های جلسه ایجاد شده توسط برنامه حساس استفاده کند.</span></li></ul>
+<blockquote class="md-quote"><p>N O T E تفکیک کوکی های مبتنی بر دامنه به همان اندازه سختگیرانه نیست</p></blockquote>
+<blockquote class="md-quote"><p>سیاست مبدا به طور کلی (به فصل 3 مراجعه کنید). علاوه بر مسائلی که قبلا وجود داشت</p></blockquote>
+<blockquote class="md-quote"><p>شرح داده شده در مدیریت نام میزبان، مرورگرها هر دو پروتکل را نادیده می گیرند</p></blockquote>
+<blockquote class="md-quote"><p>و شماره پورت هنگام تعیین محدوده کوکی. اگر برنامه ای یک را به اشتراک بگذارد</p></blockquote>
+<blockquote class="md-quote"><p>نام میزبان با یک برنامه نامعتبر و متکی بر تفاوت در پروتکل است</p></blockquote>
+<blockquote class="md-quote"><p>یا شماره پورت برای جداسازی خود، مدیریت راحت تر کوکی ها ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>این تفکیک را تضعیف کند. هر کوکی صادر شده توسط برنامه خواهد بود</p></blockquote>
+<blockquote class="md-quote"><p>توسط برنامه نامعتبر که نام میزبان خود را به اشتراک می گذارد قابل دسترسی است.</p></blockquote>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>تمام کوکی های صادر شده توسط برنامه را بررسی کنید و دامنه را بررسی کنید</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی های مورد استفاده برای کنترل دامنه کوکی ها.</p></blockquote>
+<blockquote class="md-quote"><p>1. اگر برنامه ای به صراحت دامنه کوکی های خود را برای والدین آزاد کند</p></blockquote>
+<blockquote class="md-quote"><p>دامنه، ممکن است خود را در برابر حملات از طریق وب دیگر آسیب پذیر کند</p></blockquote>
+<blockquote class="md-quote"><p>برنامه های کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>2. اگر برنامه ای دامنه دامنه کوکی های خود را بر روی نام دامنه خود تنظیم کند</p></blockquote>
+<blockquote class="md-quote"><p>(یا یک ویژگی دامنه را مشخص نمی کند)، همچنان ممکن است در معرض کاربرد</p></blockquote>
+<blockquote class="md-quote"><p>کاتیون ها یا عملکرد قابل دسترسی از طریق زیر دامنه ها.</p></blockquote>
+<blockquote class="md-quote"><p>همه نام‌های دامنه احتمالی را که کوکی‌های صادر شده را دریافت می‌کنند، شناسایی کنید</p></blockquote>
+<blockquote class="md-quote"><p>توسط اپلیکیشن تعیین اینکه آیا هر برنامه وب دیگری یا کاربردی</p></blockquote>
+<blockquote class="md-quote"><p>ity از طریق این نام های دامنه قابل دسترسی است که ممکن است بتوانید از آنها استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>کوکی های صادر شده برای کاربران برنامه هدف را بدست آورید.</p></blockquote>
+<blockquote class="md-quote"><p>محدودیت های مسیر کوکی</p></blockquote>
+<p>وقتی برنامه‌ای که در /apps/secure/foo-app/index.jsp قرار دارد یک کوکی تنظیم می‌کند، مرورگر به‌طور پیش‌فرض کوکی را در تمام درخواست‌های بعدی به مسیر /apps/secure/foo-app/ و همچنین به هر زیر شاخه‌ای ارسال می‌کند. کوکی را به دایرکتوری والد یا هر مسیر دایرکتوری دیگری که روی سرور وجود دارد ارسال نمی کند.</p>
+<p>همانند محدودیت‌های مبتنی بر دامنه در محدوده کوکی، سرور می‌تواند این رفتار پیش‌فرض را با گنجاندن یک ویژگی مسیر در دستورالعمل Set-cookie لغو کند. به عنوان مثال، اگر برنامه هدر HTTP زیر را برگرداند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessionId=187ab023e09c00a881a; path=/apps/;</code></pre></div>
+<p>مرورگر این کوکی را دوباره به همه زیر شاخه های مسیر /apps/ ارسال می کند.</p>
+<p>برخلاف دامنه دامنه کوکی‌ها، این محدودیت مبتنی بر مسیر بسیار سخت‌گیرانه‌تر از آن چیزی است که توسط خط‌مشی مبدا یکسان اعمال می‌شود. به این ترتیب، اگر به عنوان مکانیزم امنیتی برای دفاع در برابر برنامه‌های نامعتبر میزبانی شده در همان دامنه استفاده شود، تقریباً کاملاً بی‌اثر است. کد سمت کلاینت که در یک مسیر اجرا می‌شود، می‌تواند یک پنجره یا iframe را باز کند که مسیر دیگری را در همان دامنه هدف قرار می‌دهد و می‌تواند بدون هیچ محدودیتی از آن پنجره بخواند و بنویسد. از این رو، به دست آوردن یک کوکی که در یک مسیر متفاوت در دامنه یکسان قرار دارد، نسبتاً ساده است. برای جزئیات بیشتر به مقاله زیر توسط آمیت کلاین مراجعه کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">http://lists.webappsec.org/pipermail/websecurity_lists.webappsec.org/
+2006-March/000843.html</code></pre></div>
+<h2 id="sec-12">ایمن سازی مدیریت جلسه</h2>
+<p>اقدامات دفاعی که برنامه های کاربردی وب باید برای جلوگیری از حملات به مکانیسم های مدیریت جلسه خود انجام دهند، با دو دسته آسیب پذیری گسترده ای مطابقت دارد که بر این مکانیسم ها تأثیر می گذارد. برای انجام مدیریت جلسه به شیوه ای ایمن، یک برنامه کاربردی باید توکن های خود را به روشی قوی تولید کند و باید از این توکن ها در طول چرخه عمرشان از ایجاد تا دفع محافظت کند.</p>
+<h2 id="sec-13">توکن های قوی تولید کنید</h2>
+<p>توکن‌هایی که برای شناسایی مجدد کاربر در بین درخواست‌های متوالی استفاده می‌شوند باید به‌گونه‌ای تولید شوند که برای مهاجمی که نمونه بزرگی از نشانه‌ها را به روش معمول برای پیش‌بینی یا برون‌یابی توکن‌های صادر شده برای کاربران دیگر، به‌دست می‌آورد، هیچ زمینه‌ای برای مهاجمی فراهم نکند.</p>
+<p>موثرترین مکانیسم های تولید توکن آنهایی هستند که:</p>
+<ul><li><span class="li-text">از مجموعه بسیار بزرگی از مقادیر ممکن استفاده کنید</span></li><li><span class="li-text">حاوی منبع قوی شبه تصادفی بودن، تضمین پخش یکنواخت و غیرقابل پیش بینی توکن ها در محدوده مقادیر ممکن</span></li></ul>
+<p>در اصل، هر آیتم با طول و پیچیدگی دلخواه را می توان با استفاده از نیروی بی رحم با توجه به زمان و منابع کافی حدس زد. هدف از طراحی مکانیزمی برای تولید توکن های قوی این است که بسیار بعید است که یک مهاجم مصمم با مقادیر زیادی پهنای باند و منابع پردازشی در حدس زدن یک توکن معتبر در طول عمر اعتبار آن موفق باشد.</p>
+<p>توکن ها نباید از چیزی بیشتر از یک شناسه استفاده شده توسط سرور برای مکان یابی شی جلسه مربوطه برای پردازش درخواست کاربر تشکیل شوند. توکن نباید هیچ معنا یا ساختاری داشته باشد، چه آشکارا یا در لایه‌های رمزگذاری یا مبهم قرار گرفته باشد. تمام داده های مربوط به مالک و وضعیت جلسه باید در سرور در شی جلسه ای که نشانه جلسه با آن مطابقت دارد، ذخیره شود.</p>
+<p>هنگام انتخاب منبع تصادفی مراقب باشید. توسعه دهندگان باید بدانند که منابع مختلف در دسترس آنها احتمالاً از نظر قدرت تفاوت قابل توجهی دارند. برخی، مانند java.util.Random، برای بسیاری از اهداف که منبع تغییر ورودی مورد نیاز است، کاملاً مفید هستند. اما آنها را می توان در هر دو جهت رو به جلو و معکوس با اطمینان کامل بر اساس یک آیتم خروجی برون یابی کرد. توسعه‌دهندگان باید ویژگی‌های ریاضی الگوریتم‌های واقعی مورد استفاده در منابع مختلف تصادفی در دسترس را بررسی کنند و باید مستندات مربوطه را درباره کاربردهای توصیه‌شده از APIهای مختلف مطالعه کنند. به طور کلی، اگر یک الگوریتم به صراحت به عنوان ایمن رمزنگاری توصیف نشده باشد، باید آن را قابل پیش بینی فرض کرد.</p>
+<blockquote class="md-quote"><p>N O T E برخی منابع تصادفی با قدرت بالا مدتی طول می کشد تا برگردند</p></blockquote>
+<blockquote class="md-quote"><p>مقدار بعدی در دنباله خروجی آنها به دلیل مراحلی است که آنها به آن بر می دارند</p></blockquote>
+<blockquote class="md-quote"><p>به دست آوردن آنتروپی کافی (مانند رویدادهای سیستم). بنابراین، آنها ممکن است</p></blockquote>
+<blockquote class="md-quote"><p>مقادیر را به اندازه کافی سریع برای تولید توکن برای برخی از حجم بالا ارائه نمی کند</p></blockquote>
+<blockquote class="md-quote"><p>برنامه های کاربردی</p></blockquote>
+<p>علاوه بر انتخاب قوی ترین منبع تصادفی که امکان پذیر است، یک روش خوب این است که به عنوان منبع آنتروپی برخی اطلاعات در مورد درخواست فردی که توکن برای آن تولید می شود، معرفی کنید. این اطلاعات ممکن است منحصر به آن درخواست نباشد، اما می تواند در کاهش هر گونه ضعف در مولد اعداد شبه تصادفی هسته ای که استفاده می شود موثر باشد. در اینجا چند نمونه از اطلاعاتی که ممکن است گنجانده شود آورده شده است:</p>
+<ul><li><span class="li-text">آدرس IP منبع و شماره پورتی که درخواست از آن دریافت شده است</span></li><li><span class="li-text">سربرگ User-Agent در درخواست</span></li><li><span class="li-text">زمان درخواست بر حسب میلی ثانیه</span></li></ul>
+<p>یک فرمول بسیار مؤثر برای ترکیب این آنتروپی، ساختن رشته‌ای است که یک عدد شبه تصادفی، انواع داده‌های خاص درخواستی فهرست شده، و یک رشته مخفی را که فقط برای سرور شناخته شده است و در هر راه‌اندازی مجدد تولید می‌شود، به هم متصل می‌کند. سپس یک هش مناسب از این رشته (برای مثال با استفاده از SHA-256 در زمان نوشتن این مقاله) برای تولید یک رشته با طول ثابت قابل مدیریت که می‌تواند به عنوان نشانه استفاده شود، گرفته می‌شود. (قرار دادن متغیرترین آیتم ها در ابتدای ورودی هش، اثر "بهمن" را در الگوریتم هش به حداکثر می رساند.)</p>
+<blockquote class="md-quote"><p>T I P انتخاب یک الگوریتم برای تولید نشانه های جلسه، مفید است</p></blockquote>
+<blockquote class="md-quote"><p>"آزمایش فکری" این است که تصور کنید منشأ شبه تصادفی شماست</p></blockquote>
+<blockquote class="md-quote"><p>خراب است و همیشه همان مقدار را برمی گرداند. در این احتمال، یک</p></blockquote>
+<blockquote class="md-quote"><p>مهاجمی که نمونه بزرگی از توکن ها را از برنامه به دست می آورد قادر است</p></blockquote>
+<blockquote class="md-quote"><p>توکن های صادر شده برای کاربران دیگر را تعمیم دهیم؟ با استفاده از فرمول شرح داده شده در اینجا، در</p></blockquote>
+<blockquote class="md-quote"><p>به طور کلی این احتمال بسیار کم است، حتی با دانش کامل از الگوریتم مورد استفاده.</p></blockquote>
+<blockquote class="md-quote"><p>IP منبع، شماره پورت، هدر User-Agent و زمان درخواست با هم</p></blockquote>
+<blockquote class="md-quote"><p>مقدار زیادی آنتروپی ایجاد می کند. و حتی با آگاهی کامل از این موارد،</p></blockquote>
+<blockquote class="md-quote"><p>مهاجم بدون اطلاع قادر به تولید توکن مربوطه نخواهد بود</p></blockquote>
+<blockquote class="md-quote"><p>رشته مخفی استفاده شده توسط سرور</p></blockquote>
+<h2 id="sec-14">از توکن ها در طول چرخه زندگی آنها محافظت کنید</h2>
+<p>اکنون که یک توکن قوی ایجاد کرده‌اید که ارزش آن قابل پیش‌بینی نیست، این توکن باید در طول چرخه عمر خود از ایجاد تا دور ریختن محافظت شود، تا اطمینان حاصل شود که برای کسی غیر از کاربری که برای او صادر شده است فاش نشود:</p>
+<ul><li><span class="li-text">رمز فقط باید از طریق HTTPS منتقل شود. هر توکنی که در متن شفاف منتقل می‌شود، باید آلوده تلقی شود - یعنی تضمینی از هویت کاربر ارائه نمی‌کند. اگر از کوکی‌های HTTP برای انتقال توکن‌ها استفاده می‌شود، این کوکی‌ها باید به‌عنوان ایمن علامت‌گذاری شوند تا از انتقال مرورگر کاربر از طریق HTTP جلوگیری شود. در صورت امکان، HTTPS باید برای هر صفحه برنامه، از جمله محتوای ثابت مانند صفحات راهنما، تصاویر و غیره استفاده شود. اگر این مورد مطلوب نیست و یک سرویس HTTP هنوز اجرا می شود، برنامه باید هر درخواستی را برای محتوای حساس (از جمله صفحه ورود به سیستم) به سرویس HTTPS هدایت کند. منابع ایستا مانند صفحات راهنما معمولاً حساس نیستند و ممکن است بدون هیچ جلسه احراز هویتی قابل دسترسی باشند. بنابراین، استفاده از کوکی‌های ایمن را می‌توان با استفاده از دستورالعمل‌های محدوده کوکی پشتیبان‌گیری کرد تا از ارسال توکن‌ها در درخواست‌های این منابع جلوگیری شود.</span></li><li><span class="li-text">نشانه‌های جلسه هرگز نباید در URL منتقل شوند، زیرا این یک وسیله ساده برای حملات تثبیت جلسه ارائه می‌کند و منجر به نمایش نشانه‌ها در مکانیسم‌های گزارش‌گیری متعدد می‌شود. در برخی موارد، توسعه‌دهندگان از این تکنیک برای اجرای جلسات در مرورگرهایی که کوکی‌ها غیرفعال هستند، استفاده می‌کنند. با این حال، یک وسیله بهتر برای دستیابی به این هدف، استفاده از درخواست‌های POST برای همه ناوبری و ذخیره توکن‌ها در یک فیلد پنهان از یک فرم HTML است.</span></li><li><span class="li-text">عملکرد خروج باید پیاده سازی شود. این باید تمام منابع جلسه موجود در سرور را از بین ببرد و نشانه جلسه را باطل کند.</span></li><li><span class="li-text">انقضای جلسه باید پس از یک دوره مناسب عدم فعالیت (مانند 10 دقیقه) اجرا شود. این باید به همان رفتاری منجر شود که گویی کاربر صراحتاً از سیستم خارج شده است.</span></li><li><span class="li-text">از ورود همزمان باید جلوگیری شود. هر بار که یک کاربر وارد سیستم می شود، یک نشانه جلسه متفاوت باید صادر شود و هر جلسه موجود متعلق به کاربر باید طوری حذف شود که گویی او از آن خارج شده است. هنگامی که این اتفاق می افتد، رمز قدیمی ممکن است برای یک دوره زمانی ذخیره شود. هر درخواست بعدی که با استفاده از توکن دریافت می‌شود، باید یک هشدار امنیتی به کاربر بازگرداند که بیان می‌کند جلسه خاتمه یافته است زیرا او از مکان دیگری وارد شده است.</span></li><li><span class="li-text">اگر برنامه دارای هر گونه عملکرد اداری یا تشخیصی است که امکان مشاهده نشانه‌های جلسه را فراهم می‌کند، باید از این عملکرد در برابر دسترسی غیرمجاز محافظت شود. در بیشتر موارد، نیازی به این قابلیت برای نمایش نشانه جلسه واقعی نیست. بلکه باید حاوی جزئیات کافی در مورد صاحب جلسه برای هر جلسه باشد</span></li></ul>
+<p>کارهای پشتیبانی و تشخیصی بدون فاش کردن رمز جلسه که توسط کاربر برای شناسایی جلسه ارسال شده است انجام شود.</p>
+<ul><li><span class="li-text">دامنه و محدوده مسیر کوکی‌های جلسه برنامه باید تا حد امکان محدود شده باشد. کوکی‌هایی با دامنه بیش از حد آزاد اغلب توسط پلتفرم‌های برنامه کاربردی وب یا سرورهای وب با پیکربندی ضعیف تولید می‌شوند، نه توسط خود توسعه‌دهندگان برنامه. هیچ برنامه وب یا عملکرد غیرقابل اعتماد دیگری نباید از طریق نام دامنه یا مسیرهای URL که در محدوده کوکی های برنامه گنجانده شده است قابل دسترسی باشد. توجه ویژه ای باید به زیر دامنه های موجود در نام دامنه ای که برای دسترسی به برنامه استفاده می شود، شود. در برخی موارد، برای اطمینان از اینکه این آسیب‌پذیری ایجاد نمی‌شود، ممکن است لازم باشد که دامنه و طرح نام‌گذاری مسیر که توسط برنامه‌های مختلف مورد استفاده در سازمان استفاده می‌شود، اصلاح شود.</span></li></ul>
+<p>اقدامات خاصی باید برای دفاع از مکانیسم مدیریت جلسه در برابر انواع حملاتی که کاربران برنامه ممکن است خود را هدف آنها بیابند، اتخاذ شود:</p>
+<ul><li><span class="li-text">پایگاه کد برنامه باید به شدت مورد بازرسی قرار گیرد تا هر گونه آسیب‌پذیری اسکریپت بین سایتی شناسایی و حذف شود (به فصل 12 مراجعه کنید). بیشتر این آسیب پذیری ها می توانند برای حمله به مکانیسم های مدیریت جلسه مورد سوء استفاده قرار گیرند. به طور خاص، حملات XSS ذخیره شده (یا مرتبه دوم) معمولاً می توانند برای شکست هر دفاع قابل تصور در برابر سوء استفاده از جلسه و ربودن مورد سوء استفاده قرار گیرند.</span></li><li><span class="li-text">توکن های دلخواه ارسال شده توسط کاربرانی که سرور آنها را نمی شناسد، نباید پذیرفته شوند. توکن باید بلافاصله در مرورگر لغو شود و کاربر باید به صفحه شروع برنامه بازگردانده شود.</span></li><li><span class="li-text">جعل درخواست بین سایتی و سایر حملات جلسه می تواند با نیاز به تایید دو مرحله ای و/یا احراز هویت مجدد قبل از انجام اقدامات مهم مانند انتقال وجوه دشوارتر شود.</span></li><li><span class="li-text">با عدم تکیه صرف به کوکی های HTTP برای انتقال توکن های جلسه می توان از حملات جعل درخواست های متقابل سایت دفاع کرد. استفاده از مکانیسم کوکی آسیب‌پذیری را معرفی می‌کند زیرا کوکی‌ها به‌طور خودکار توسط مرورگر ارسال می‌شوند، بدون توجه به اینکه چه چیزی باعث انجام درخواست شده است. اگر نشانه‌ها همیشه در یک فیلد مخفی یک فرم HTML منتقل شوند، مهاجم نمی‌تواند فرمی ایجاد کند که ارسال آن باعث یک اقدام غیرمجاز شود، مگر اینکه از قبل ارزش توکن را بداند. در این حالت او به سادگی می تواند یک حمله ربودن آسان انجام دهد. توکن‌های هر صفحه نیز می‌توانند به جلوگیری از این حملات کمک کنند (به بخش زیر مراجعه کنید).</span></li><li><span class="li-text">همیشه باید یک جلسه جدید پس از احراز هویت موفقیت آمیز ایجاد شود تا اثرات حملات تثبیت جلسه را کاهش دهد. در جایی که یک برنامه از احراز هویت استفاده نمی کند اما اجازه ارسال داده های حساس را می دهد، مقابله با تهدید ناشی از حملات تثبیت دشوارتر است. یک رویکرد ممکن</span></li></ul>
+<p>این است که دنباله صفحاتی را که داده های حساس در آنها ارسال می شود تا حد امکان کوتاه نگه دارید. سپس می توانید یک جلسه جدید در صفحه اول این دنباله ایجاد کنید (در صورت لزوم، هر گونه اطلاعات مورد نیاز مانند محتویات سبد خرید را از جلسه موجود کپی کنید). یا می‌توانید از نشانه‌های هر صفحه (که در بخش زیر توضیح داده شده است) استفاده کنید تا از دسترسی مهاجمی که توکن استفاده شده در صفحه اول را می‌شناسد، به صفحات بعدی جلوگیری کنید. به جز مواردی که به شدت ضروری است، داده های شخصی نباید به کاربر نمایش داده شود. حتی در مواردی که این مورد نیاز است (مانند صفحه «تأیید سفارش» که نشانی‌ها را نشان می‌دهد)، موارد حساس مانند شماره کارت اعتباری و رمز عبور هرگز نباید به کاربر نمایش داده شوند و همیشه باید در منبع پاسخ برنامه پنهان شوند.</p>
+<h3 id="sec-14-1">توکن های هر صفحه</h3>
+<p>با استفاده از نشانه‌های هر صفحه علاوه بر نشانه‌های جلسه، می‌توان به کنترل دقیق‌تری بر جلسات دست یافت و بسیاری از انواع حملات جلسه را دشوارتر یا غیرممکن کرد. در اینجا، هر بار که کاربر یک صفحه برنامه را درخواست می‌کند (مثلاً برخلاف تصویر) یک نشانه صفحه جدید ایجاد می‌شود و در یک کوکی یا یک فیلد پنهان از یک فرم HTML به مشتری ارسال می‌شود. هر بار که کاربر درخواستی ارائه می‌کند، نشانه صفحه در برابر آخرین مقدار صادر شده، علاوه بر اعتبار سنجی عادی نشانه جلسه اصلی، اعتبارسنجی می‌شود. در صورت عدم مسابقه، کل جلسه خاتمه می یابد. همانطور که در شکل 7-12 نشان داده شده است، بسیاری از حیاتی ترین برنامه های کاربردی وب از نظر امنیتی در اینترنت، مانند بانک های آنلاین، از نشانه های هر صفحه استفاده می کنند تا محافظت بیشتری برای مکانیسم مدیریت جلسه خود ایجاد کنند.</p>
+<p class="fig-caption"><strong>شکل 7-12: توکن های هر صفحه مورد استفاده در یک برنامه بانکی</strong></p>
+<p>استفاده از نشانه‌های هر صفحه محدودیت‌هایی را برای ناوبری اعمال می‌کند (به عنوان مثال، در استفاده از دکمه‌های عقب و جلو و مرور چند پنجره‌ای).</p>
+<p>با این حال، به طور موثر از حملات تثبیت جلسه جلوگیری می کند و تضمین می کند که استفاده همزمان از یک جلسه ربوده شده توسط یک کاربر قانونی و یک مهاجم پس از اینکه هر دو یک درخواست واحد ارائه کردند، به سرعت مسدود می شود. توکن‌های هر صفحه همچنین می‌توانند برای ردیابی مکان و حرکت کاربر از طریق برنامه استفاده شوند. آنها همچنین می توانند برای شناسایی تلاش ها برای دسترسی به توابع خارج از یک توالی تعریف شده استفاده شوند و به محافظت در برابر نقص های کنترل دسترسی خاص کمک کنند (به فصل 8 مراجعه کنید).</p>
+<h2 id="sec-15">ورود، نظارت، و هشدار</h2>
+<p>عملکرد مدیریت جلسه برنامه باید دقیقاً با مکانیسم های آن برای ثبت، نظارت و هشدار یکپارچه شود تا سوابق مناسبی از فعالیت های غیرعادی ارائه کند و مدیران را قادر سازد تا در صورت لزوم اقدامات دفاعی انجام دهند:</p>
+<ul><li><span class="li-text">برنامه باید درخواست هایی را که حاوی نشانه های نامعتبر هستند نظارت کند.</span></li></ul>
+<p>به جز در قابل پیش بینی ترین موارد، یک حمله موفقیت آمیز که تلاش می کند تا توکن های صادر شده برای سایر کاربران را حدس بزند، معمولاً شامل صدور تعداد زیادی درخواست حاوی نشانه های نامعتبر است که علامت قابل توجهی در گزارش های برنامه بر جای می گذارد.</p>
+<ul><li><span class="li-text">مسدود کردن حملات Brute-force علیه نشانه‌های جلسه دشوار است، زیرا هیچ حساب کاربری یا جلسه خاصی را نمی‌توان برای توقف حمله غیرفعال کرد. یکی از اقدامات ممکن مسدود کردن آدرس های IP منبع برای مدت زمانی است که تعدادی درخواست حاوی نشانه های نامعتبر دریافت شده است. با این حال، زمانی که درخواست‌های یک کاربر از چندین آدرس IP (مانند کاربران AOL) یا زمانی که درخواست‌های چند کاربر از یک آدرس IP سرچشمه می‌گیرند (مانند کاربرانی که پشت پراکسی یا فایروال انجام ترجمه آدرس شبکه را انجام می‌دهند) ممکن است بی‌اثر باشد.</span></li><li><span class="li-text">حتی اگر نتوان از حملات brute-force علیه جلسات به طور موثر در زمان واقعی جلوگیری کرد، نگه داشتن گزارش های دقیق و هشدار دادن به مدیران آنها را قادر می سازد تا حمله را بررسی کرده و اقدامات مناسب را تا جایی که می توانند انجام دهند.</span></li><li><span class="li-text">در صورت امکان، کاربران باید در مورد رویدادهای غیرعادی مربوط به جلسه خود، مانند ورود همزمان یا ربودن آشکار (که با استفاده از توکن‌های هر صفحه شناسایی می‌شوند) آگاه شوند. حتی اگر یک مصالحه قبلاً رخ داده باشد، این به کاربر امکان می‌دهد بررسی کند که آیا اقدامات غیرمجاز مانند انتقال وجه صورت گرفته است یا خیر.</span></li></ul>
+<p>خاتمه جلسه واکنشی</p>
+<p>مکانیسم مدیریت جلسه می تواند به عنوان یک دفاع بسیار موثر در برابر بسیاری از انواع دیگر حملات علیه برنامه مورد استفاده قرار گیرد. برخی از برنامه های کاربردی مهم امنیتی مانند بانکداری آنلاین در خاتمه دادن به جلسه کاربر هر بار که درخواستی غیرعادی ارسال می کند بسیار تهاجمی هستند.</p>
+<p>به عنوان مثال، هر درخواستی که حاوی یک فیلد فرم پنهان HTML اصلاح شده یا پارامتر رشته جستجوی URL است، هر درخواستی که حاوی رشته های مرتبط با تزریق SQL یا حملات اسکریپت بین سایتی باشد، و هر ورودی کاربر که معمولاً توسط بررسی های سمت سرویس گیرنده مانند محدودیت های طول مسدود می شد، می باشد.</p>
+<p>البته، هر گونه آسیب پذیری واقعی که ممکن است با استفاده از چنین درخواست هایی مورد سوء استفاده قرار گیرد، باید در منبع مورد بررسی قرار گیرد. اما مجبور کردن کاربران به احراز هویت مجدد هر بار که درخواستی نامعتبر ارسال می‌کنند، می‌تواند روند بررسی برنامه برای آسیب‌پذیری‌ها را تا حد زیادی کند کند، حتی در مواردی که از تکنیک‌های خودکار استفاده می‌شود. اگر آسیب‌پذیری‌های باقی‌مانده هنوز وجود داشته باشند، احتمال اینکه توسط هر کسی در این زمینه کشف شود بسیار کمتر است.</p>
+<p>در مواردی که این نوع دفاع اجرا می شود، همچنین توصیه می شود که به راحتی برای اهداف آزمایشی خاموش شود. اگر تست نفوذ قانونی برنامه به همان روشی که یک مهاجم واقعی کند شود، اثربخشی آن به طور چشمگیری کاهش می یابد. همچنین، به احتمال زیاد وجود مکانیزم منجر به باقی ماندن آسیب‌پذیری‌های بیشتری در کد تولید می‌شود تا زمانی که مکانیزم وجود نداشته باشد.</p>
+<blockquote class="md-quote"><p>مراحل هک</p></blockquote>
+<blockquote class="md-quote"><p>اگر برنامه ای که به آن حمله می کنید از این نوع اقدامات دفاعی استفاده می کند، شما</p></blockquote>
+<blockquote class="md-quote"><p>ممکن است متوجه شود که کاوش در برنامه برای انواع بسیاری از آسیب پذیری های رایج</p></blockquote>
+<blockquote class="md-quote"><p>کراوات بسیار وقت گیر است. پس از هر بار نیاز به ورود به سیستم بی‌حس کننده است</p></blockquote>
+<blockquote class="md-quote"><p>تست شکست خورده و به نقطه برنامه مورد نظر خود بروید</p></blockquote>
+<blockquote class="md-quote"><p>به سرعت باعث تسلیم شدن شما می شود.</p></blockquote>
+<blockquote class="md-quote"><p>در این شرایط، اغلب می توانید از اتوماسیون برای مقابله با مشکل استفاده کنید.</p></blockquote>
+<blockquote class="md-quote"><p>هنگام استفاده از Burp Intruder برای انجام یک حمله، می توانید از Obtain استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی کوکی برای انجام یک ورود جدید قبل از ارسال هر مورد آزمایشی، و</p></blockquote>
+<blockquote class="md-quote"><p>از نشانه جلسه جدید استفاده کنید (به شرطی که ورود یک مرحله ای باشد). چه زمانی</p></blockquote>
+<blockquote class="md-quote"><p>با مرور و بررسی برنامه به صورت دستی، می توانید از قابلیت توسعه استفاده کنید</p></blockquote>
+<blockquote class="md-quote"><p>ویژگی های Burp Proxy از طریق رابط IBurpExtender. شما می توانید ایجاد کنید</p></blockquote>
+<blockquote class="md-quote"><p>برنامه افزودنی که تشخیص می دهد چه زمانی برنامه خروج اجباری انجام داده است،</p></blockquote>
+<blockquote class="md-quote"><p>به طور خودکار دوباره به برنامه وارد می شود و جلسه جدید را برمی گرداند</p></blockquote>
+<blockquote class="md-quote"><p>و صفحه را به مرورگر، به صورت اختیاری با یک پیغام پاپ آپ برای گفتن به شما</p></blockquote>
+<blockquote class="md-quote"><p>رخ داده است. اگرچه این به هیچ وجه مشکل را برطرف نمی کند، اما به طور خاص</p></blockquote>
+<blockquote class="md-quote"><p>در مواردی می تواند آن را به میزان قابل توجهی کاهش دهد.</p></blockquote>
+<h2 id="sec-16">خلاصه</h2>
+<p>مکانیسم مدیریت جلسه منبع غنی از آسیب پذیری های احتمالی را برای شما فراهم می کند تا هنگام فرموله کردن حمله خود علیه یک برنامه، آن را هدف قرار دهید. به دلیل نقش اساسی آن در فعال کردن برنامه برای شناسایی یک کاربر در چندین درخواست، یک عملکرد مدیریت جلسه شکسته معمولاً کلیدهای پادشاهی را ارائه می دهد. پرش به جلسات دیگر کاربران خوب است. ربودن جلسه مدیر حتی بهتر است. معمولاً این به شما امکان می دهد کل برنامه را در معرض خطر قرار دهید.</p>
+<p>می توانید انتظار داشته باشید که با طیف گسترده ای از نقص ها در عملکرد مدیریت جلسه در دنیای واقعی روبرو شوید. هنگامی که مکانیسم‌های سفارشی به کار می‌روند، ضعف‌ها و راه‌های حمله ممکن است بی‌پایان به نظر برسد. مهم ترین درسی که از این موضوع می توان گرفت این است که صبور و مصمم باشید. تعداد کمی از مکانیسم‌های مدیریت جلسه که در اولین بازرسی قوی به نظر می‌رسند، در صورت تحلیل دقیق، ناکارآمد هستند. رمزگشایی روشی که یک برنامه کاربردی برای تولید دنباله توکن های به ظاهر تصادفی خود استفاده می کند، ممکن است به زمان و نبوغ نیاز داشته باشد. اما با توجه به پاداش، این معمولاً یک سرمایه گذاری است که ارزش آن را دارد.</p>
+<h2 id="sec-17">سوالات</h2>
+<p>پاسخ ها را می توان در http://mdsec.net/wahh یافت.</p>
+<ol><li><span class="li-text">شما وارد برنامه ای می شوید و سرور کوکی زیر را تنظیم می کند:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessid=amltMjM6MTI0MToxMTk0ODcwODYz;</code></pre></div>
+<p>یک ساعت بعد، دوباره وارد سیستم می شوید و موارد زیر را دریافت می کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessid=amltMjM6MTI0MToxMTk0ODc1MTMy;</code></pre></div>
+<p>چه چیزی می توانید در مورد این کوکی ها استنباط کنید؟</p>
+<ol start="2"><li><span class="li-text">یک برنامه کاربردی از نشانه های جلسه الفبایی عددی شش کاراکتری و گذرواژه های الفبای عددی flve کاراکتری استفاده می کند. هر دو به طور تصادفی بر اساس یک الگوریتم غیر قابل پیش بینی تولید می شوند. کدام یک از اینها احتمالاً هدف ارزشمندتری برای یک حمله حدس‌زنی با نیروی بی رحم است؟ تمام عوامل مختلفی را که ممکن است با تصمیم شما مرتبط باشد فهرست کنید.</span></li><li><span class="li-text">شما با URL زیر وارد برنامه ای می شوید:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">https://foo.wahh-app.com/login/home.php</code></pre></div>
+<p>و سرور کوکی زیر را تنظیم می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sessionId=1498172056438227; domain=foo.wahh-
+app.com; path=/login; HttpOnly;</code></pre></div>
+<p>سپس از طیفی از URL های دیگر دیدن می کنید. مرورگر شما کوکی sessionId را برای کدام یک از موارد زیر ارسال می کند؟ (همه موارد اعمال شده را انتخاب کنید.)</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(a) https://foo.wahh-app.com/login/myaccount.php
+(b) https://bar.wahh-app.com/login
+(c) https://staging.foo.wahh-app.com/login/home.php
+(d) http://foo.wahh-app.com/login/myaccount.php
+(e) http://foo.wahh-app.com/logintest/login.php
+(f) https://foo.wahh-app.com/logout
+(g) https://wahh-app.com/login/
+(h) https://xfoo.wahh-app.com/login/myaccount.php</code></pre></div>
+<ol start="4"><li><span class="li-text">برنامه مورد نظر شما علاوه بر نشانه جلسه اولیه، از نشانه های هر صفحه استفاده می کند. اگر یک نشانه در هر صفحه خارج از ترتیب دریافت شود، کل جلسه باطل می شود. فرض کنید نقصی را کشف کرده اید که به شما امکان می دهد توکن های صادر شده برای سایر کاربرانی که در حال حاضر به برنامه دسترسی دارند را پیش بینی یا ضبط کنید. آیا می توانید جلسات آنها را ربوده کنید؟ 5. شما وارد برنامه ای می شوید و سرور کوکی زیر را تنظیم می کند:</span></li></ol>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Set-cookie: sess=ab11298f7eg14;</code></pre></div>
+<p>وقتی روی دکمه خروج کلیک می کنید، این باعث می شود اسکریپت سمت کلاینت زیر اجرا شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">document.cookie=”sess=”;
+document.location=”/”;</code></pre></div>
+<p>از این رفتار چه نتیجه ای می گیرید؟</p>
+
+        </div>
+
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+      <div class="credit-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
+        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="06.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۰۶ · حمله به احراز هویت</b><small lang="en" dir="ltr">Chapter 6 · Attacking Authentication</small></a><a class="pager-link pager-next" href="08.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۰۸ · حمله به کنترل‌های دسترسی</b><small lang="en" dir="ltr">Chapter 8 · Attacking Access Controls</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="dna-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="26" height="20.5" rx="4.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h26" stroke="currentColor" stroke-width="2.1"/><circle cx="7.2" cy="7.6" r="1" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor"/><circle cx="17" cy="18.2" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="M11.8 18.2h10.4M17 12.9c2.6 2.8 2.6 7.8 0 10.6M17 12.9c-2.6 2.8-2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.35"/><path d="m21.2 21.8 3.6 3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="brand-text"><b>راهنمای هکر برنامه‌های وب</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه ۵ بخش</a>
+        <a href="../labs.html">۵ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>
