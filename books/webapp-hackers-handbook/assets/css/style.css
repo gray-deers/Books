@@ -1429,8 +1429,8 @@ body { background-image:
 .wahh-scene .cover3d { position: relative; z-index: 2; width: min(270px, 52%); transform: translate(-34px, -38px) rotateY(-10deg); }
 .wahh-scene .cover3d img { border-radius: 8px 14px 14px 8px; }
 .wahh-scene .float-tag { font-size: .68rem; }
-.wahh-scene .tag-1 { inset-inline-start: -12px; top: 28%; }
-.wahh-scene .tag-2 { inset-inline-end: 2%; bottom: 20%; }
+.wahh-scene .tag-1 { /*inset-inline-start: -12px; top: 28%;*/}
+.wahh-scene .tag-2 { /*inset-inline-end: 2%; bottom: 20%; */}
 
 /* Browser-window brand mark & small icons */
 .wahh-mark { width: 28px; height: 28px; }
