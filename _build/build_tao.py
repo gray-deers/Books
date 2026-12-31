@@ -11,7 +11,7 @@ fully offline RTL reading site under books/art-of-exploit/translation/:
     0x100.html … 0x800.html    chapters 0x100 through 0x800
     references.html            references, tools and publisher's colophon
 
-The translation credits the author's name on every page and is an unofficial,
+The translation credits the author's name on every page and is a
 machine-assisted Persian edition.
 """
 import html
