@@ -238,7 +238,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
           <span class="brand-mark">{pma_mark("dna-mark")}</span>
           <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
         </a>
-        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software</span> نوشتهٔ <span lang="en" dir="ltr">Michael Sikorski &amp; Andrew Honig</span>. صفحهٔ ۵ فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده و کپی، ترجمه و استفاده از آن با ذکر نام نویسنده مجاز است. این ترجمه غیررسمی، با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده، ادعای اجازهٔ صریح ترجمه ندارد و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین‌اند و هیچ بدافزار واقعی اجرا نمی‌شود.</p>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software</span> نوشتهٔ <span lang="en" dir="ltr">Michael Sikorski &amp; Andrew Honig</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین‌اند و هیچ بدافزار واقعی اجرا نمی‌شود.</p>
       </div>
       <div class="foot-col">
         <h3>مسیرهای کتاب</h3>
@@ -250,7 +250,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
       </div>
       <div class="foot-col">
         <h3>یادآوری</h3>
-        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Michael Sikorski</span> و <span lang="en" dir="ltr">Andrew Honig</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ غیررسمی فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. هرگز بدافزار واقعی را بیرون از محیط آزمایشگاهی ایزوله و مجاز اجرا نکن؛ آزمایشگاه‌های این سایت کاملاً ساختگی و آفلاین‌اند.</p>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Michael Sikorski</span> و <span lang="en" dir="ltr">Andrew Honig</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. هرگز بدافزار واقعی را بیرون از محیط آزمایشگاهی ایزوله و مجاز اجرا نکن؛ آزمایشگاه‌های این سایت کاملاً ساختگی و آفلاین‌اند.</p>
         <a class="foot-lib" href="{lib}">{icon("book", "ico")} کتابخانهٔ gray-deer</a>
       </div>
     </div>
@@ -306,15 +306,11 @@ def render_home():
             f'</section>'
         )
 
-    term_lines = [
-        '<span class="c">C:\\&gt;</span> strings -n 8 sample.exe | findstr /i http',
-        '<span class="g">http://update-check.example/gate.php</span>',
-        '<span class="c">C:\\&gt;</span> python xor.py --key 0x12 dump.bin',
-        '<span class="r">MZ</span> <span class="d">90 00 03 00 00 00 04 00 ...</span>',
-        '<span class="c">[!]</span> .rsrc entropy = <span class="r">7.92</span> → packed?',
-        '<span class="c">[+]</span> CreateRemoteThread · VirtualAllocEx · WriteProcessMemory<span class="cursor"></span>',
-    ]
-    term_html = "".join(f'<div class="line">{ln}</div>' for ln in term_lines)
+    # decorative entropy spectrum bars for the hero scene
+    _bars = [34, 58, 42, 76, 51, 88, 63, 47, 95, 70, 39, 82, 56, 68, 44, 60]
+    spectrum_html = "".join(
+        f'<i style="--h:{h}%;--d:{i * 0.19:.2f}s"></i>' for i, h in enumerate(_bars)
+    )
 
     body = f"""
     <!-- HERO -->
@@ -326,11 +322,11 @@ def render_home():
           <p class="hero-en" lang="en" dir="ltr">{e(BOOK['title_en'])}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">{e(BOOK['subtitle_en'])}</p>
           <p class="hero-lead">ترجمهٔ فارسی کتاب کلاسیک مایکل سیکورسکی و اندرو هونیگ دربارهٔ کالبدشکافی نرم‌افزار مخرب؛ از تحلیل ایستا و پویا و کار با IDA Pro، OllyDbg و WinDbg تا رفتارشناسی، کدگذاری داده‌ها، شکستن ضدتحلیل‌ها، بسته‌گشایی، شل‌کد، C++ و بدافزار ۶۴ بیتی. در کنار ترجمهٔ کامل، شش آزمایشگاه تعاملی آفلاین، نمونه‌های واقعی و واژه‌نامهٔ فارسی در دسترس است.</p>
-          <p class="hero-author">نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ غیررسمی برای مطالعهٔ آموزشی + آزمایشگاه‌های آفلاین</span></p>
+          <p class="hero-author">نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ فارسی برای مطالعهٔ آموزشی + آزمایشگاه‌های آفلاین</span></p>
           <div class="hero-cta">
             <a class="btn btn-crimson" href="translation/ch00.html">شروع ترجمه از فصل صفر {icon("arrow", "ico")}</a>
             <a class="btn btn-ink js-continue" href="translation/ch00.html" hidden>ادامهٔ مطالعه</a>
-            <a class="btn btn-ghost" href="translation/index.html">{icon("book", "ico")} یادداشت منبع و فهرست ترجمه</a>
+            <a class="btn btn-ghost" href="translation/index.html">{icon("book", "ico")} دربارهٔ ترجمه و فهرست کامل</a>
             <a class="btn btn-ghost" href="labs.html">{icon("flask", "ico")} آزمایشگاه‌های تعاملی</a>
           </div>
           <dl class="hero-stats">
@@ -342,23 +338,17 @@ def render_home():
         </div>
 
         <div class="hero-art" aria-label="جلد کتاب تحلیل عملی بدافزار">
-          <div class="art-orbit orbit-a" aria-hidden="true"></div>
-          <div class="art-orbit orbit-b" aria-hidden="true"></div>
           <div class="pma-scene">
-            <div class="pma-ring" aria-hidden="true"></div>
-            <div class="pma-ring-2" aria-hidden="true"></div>
-            <span class="pma-strip" aria-hidden="true">PMALAB // STATIC + DYNAMIC // SAMPLE 01</span>
+            <div class="pma-plate" aria-hidden="true"></div>
+            <div class="pma-beam" aria-hidden="true"></div>
+            <span class="pma-shard sh-1" aria-hidden="true"></span>
+            <span class="pma-shard sh-2" aria-hidden="true"></span>
+            <div class="pma-spectrum" aria-hidden="true">{spectrum_html}</div>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب Practical Malware Analysis نوشتهٔ Michael Sikorski و Andrew Honig" width="968" height="1280">
                 <span class="cover-edge" aria-hidden="true"></span>
               </div>
-              <span class="float-tag tag-1">۶ بخش · ۲۱ فصل</span>
-              <span class="float-tag tag-2">ترجمهٔ کامل فارسی</span>
-            </div>
-            <div class="pma-term" aria-hidden="true">
-              <div class="pma-term-bar"><i></i><i></i><i></i><span>analyst@pmalab: ~/samples</span></div>
-              <div class="pma-term-body">{term_html}</div>
             </div>
           </div>
         </div>
@@ -379,9 +369,9 @@ def render_home():
         <p class="progress-hint" data-progress-hint>هنوز واحدی را علامت نزده‌ای؛ از فصل صفر شروع کن و هر بخش را که تمام کردی علامت بزن.</p>
       </div>
       <aside class="safety-card reveal" style="--d:80ms">
-        <span class="mini-kicker">SOURCE NOTE / یادداشت منبع</span>
-        <h2>ترجمهٔ غیررسمی با ذکر نام نویسندگان</h2>
-        <p>صفحهٔ ۵ فایل PDF منبع (یادداشت روی جلد) می‌گوید کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده و کپی، ترجمه و استفاده از آن با ذکر نام نویسنده مجاز است. این ترجمه با ذکر نام <b lang="en" dir="ltr">Michael Sikorski</b> و <b lang="en" dir="ltr">Andrew Honig</b> و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ترجمه غیررسمی و با کمک ابزارهای ماشینی انجام شده، ویرایش کامل انسانی نشده و ادعای اجازهٔ صریح ترجمه وجود ندارد. حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و بدون هیچ بدافزار واقعی‌اند.</p>
+        <span class="mini-kicker">TRANSLATION NOTE / یادداشت ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>این ترجمه با ذکر نام <b lang="en" dir="ltr">Michael Sikorski</b> و <b lang="en" dir="ltr">Andrew Honig</b> و برای مطالعهٔ آموزشی تهیه شده است؛ با کمک ابزارهای ماشینی انجام شده، ویرایش کامل انسانی نشده و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و بدون هیچ بدافزار واقعی‌اند.</p>
       </aside>
     </section>
 
@@ -451,7 +441,7 @@ def render_home():
     """
     desc = ("ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software "
             "نوشتهٔ Michael Sikorski و Andrew Honig؛ ۶ بخش، ۲۱ فصل، پیوست‌ها، نمایه، ۶ آزمایشگاه تعاملی و منابع فارسی. "
-            "ترجمهٔ غیررسمی با ذکر نام نویسندگان و بر پایهٔ یادداشت استفادهٔ عمومی صفحهٔ ۵ PDF منبع.")
+            "ترجمهٔ فارسی با ذکر نام نویسندگان.")
     return shell("", "", desc, body, active="home", body_class="page-home")
 
 
@@ -478,7 +468,7 @@ def sidebar_index(root, current=None):
         '<aside class="chapter-side translation-side"><details class="side-details" open>'
         f'<summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">{fa(TOTAL_UNITS)} واحد</span></summary>'
         '<p class="side-label">شروع</p><nav class="side-nav">'
-        f'<a href="{root}index.html"{idx_cls}><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a>'
+        f'<a href="{root}index.html"{idx_cls}><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a>'
         '</nav>'
         f'{"".join(blocks)}'
         '<p class="side-label">مسیرهای دیگر</p><nav class="side-nav">'
@@ -511,13 +501,12 @@ def part_banner(p):
 
 def credit_box():
     return f"""
-    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
       <div class="credit-mark">{pma_mark("dna-mark")}</div>
       <div>
-        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
-        <h2>ترجمهٔ غیررسمی با ذکر نام نویسندگان</h2>
-        <p>نویسندگان کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> هستند. صفحهٔ ۵ فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است. کپی، ترجمه و استفاده از این محتوا در هر وب‌سایت یا بستر دیگری مجاز است، به شرط آنکه نام نویسنده ذکر شود. شما می‌توانید آن را در هر جا کپی یا ترجمه کنید تا زمانی که نام نویسنده را ذکر کنید. این هدیه‌ای برای همهٔ علاقه‌مندان به امنیت سایبری است.» این ترجمه غیررسمی، با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
-        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge. Copying, translating, and using this content on any website or platform is permitted, provided that the author's name is credited.”</p>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> هستند. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
       </div>
     </aside>"""
 
@@ -529,7 +518,7 @@ def pager_html(root, uid):
         pl, pe = unit_label(pu)
         prev = (unit_href(pu, root), pl, pe)
     else:
-        prev = (f"{root}index.html", "یادداشت منبع و فهرست", "Front matter & contents")
+        prev = (f"{root}index.html", "دربارهٔ ترجمه و فهرست", "Front matter & contents")
     if idx < len(UNIT_ORDER) - 1:
         nu = UNIT_ORDER[idx + 1]
         nl, ne = unit_label(nu)
@@ -617,8 +606,8 @@ def render_translation_index():
           <h1>تحلیل عملی <span class="grad">بدافزار</span></h1>
           <p class="hero-en" lang="en" dir="ltr">{e(BOOK['title_en'])}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">{e(BOOK['subtitle_en'])} · {e(BOOK['author_en'])}</p>
-          <p class="page-hero-lead">ترجمهٔ فارسی کتاب <b>تحلیل عملی بدافزار</b>، از تعریف‌ها و انواع بدافزار و ساخت آزمایشگاه ایزوله تا تحلیل ایستا و پویا، دیس‌اسمبلی x86، IDA Pro، OllyDbg و WinDbg، رفتارشناسی، کدگذاری داده‌ها، امضاهای شبکه‌ای، ضد دیس‌اسمبلی، ضد اشکال‌زدایی، ضد ماشین مجازی، بسته‌گشایی، شل‌کد، C++ و بدافزار ۶۴ بیتی؛ به همراه پیوست‌های ابزارها، پاسخ آزمایشگاه‌ها و نمایهٔ موضوعی. این ترجمه غیررسمی، با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود.</p>
-          <p class="hero-author">نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ غیررسمی برای مطالعهٔ آموزشی</span></p>
+          <p class="page-hero-lead">ترجمهٔ فارسی کتاب <b>تحلیل عملی بدافزار</b>، از تعریف‌ها و انواع بدافزار و ساخت آزمایشگاه ایزوله تا تحلیل ایستا و پویا، دیس‌اسمبلی x86، IDA Pro، OllyDbg و WinDbg، رفتارشناسی، کدگذاری داده‌ها، امضاهای شبکه‌ای، ضد دیس‌اسمبلی، ضد اشکال‌زدایی، ضد ماشین مجازی، بسته‌گشایی، شل‌کد، C++ و بدافزار ۶۴ بیتی؛ به همراه پیوست‌های ابزارها، پاسخ آزمایشگاه‌ها و نمایهٔ موضوعی. این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی تهیه شده است.</p>
+          <p class="hero-author">نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ فارسی برای مطالعهٔ آموزشی</span></p>
           <div class="hero-cta">
             <a class="btn btn-crimson" href="ch00.html">شروع از فصل صفر {icon("arrow", "ico")}</a>
             <a class="btn btn-ghost" href="#toc">{icon("book", "ico")} فهرست کامل مطالب</a>
@@ -626,15 +615,12 @@ def render_translation_index():
           </div>
         </div>
         <div class="trans-hero-art pma-cover" aria-label="جلد کتاب">
-          <div class="art-orbit orbit-a" aria-hidden="true"></div>
-          <div class="art-orbit orbit-b" aria-hidden="true"></div>
+          <div class="pma-plate pma-plate--sm" aria-hidden="true"></div>
           <div class="cover3d" data-tilt>
             <div class="cover3d-inner">
               <img src="../assets/img/cover.jpg" alt="جلد کتاب Practical Malware Analysis نوشتهٔ Michael Sikorski و Andrew Honig" width="968" height="1280">
               <span class="cover-edge" aria-hidden="true"></span>
             </div>
-            <span class="float-tag tag-1">ترجمهٔ کامل فارسی</span>
-            <span class="float-tag tag-2">۶ بخش · ۲۱ فصل</span>
           </div>
         </div>
       </div>
@@ -643,24 +629,11 @@ def render_translation_index():
     <div class="container translation-index-layout">
       {sidebar_index("", current="toc")}
       <div class="translation-index-main">
-        <section class="permission-card reveal" id="source-note" aria-labelledby="source-note-title">
-          <div class="permission-head">
-            <span class="permission-seal">{icon("check", "ico")}</span>
-            <div>
-              <span class="mini-kicker">SOURCE NOTE / یادداشت منبع و استفادهٔ عمومی</span>
-              <h2 id="source-note-title">آنچه صفحهٔ ۵ کتاب منبع می‌گوید</h2>
-            </div>
-          </div>
-          <blockquote lang="en" dir="ltr">“This book has been published for public use, completely free of charge. Copying, translating, and using this content on any website or platform is permitted, provided that the author's name is credited. You are free to copy or translate it anywhere as long as you include the author's name. This is a gift for all cybersecurity enthusiasts.”<cite>— Overlaid notice, PDF page 5</cite></blockquote>
-          <p class="permission-fa"><b>ترجمه:</b> «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است. کپی، ترجمه و استفاده از این محتوا در هر وب‌سایت یا بستر دیگری مجاز است، به شرط آنکه نام نویسنده ذکر شود. شما می‌توانید آن را در هر جا کپی یا ترجمه کنید تا زمانی که نام نویسنده را ذکر کنید. این هدیه‌ای برای همهٔ علاقه‌مندان به امنیت سایبری است.»</p>
-          <p class="permission-note">این ترجمهٔ فارسی با ذکر نام نویسندگان، <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b>، و بر پایهٔ همین یادداشت منبع، فقط برای مطالعه و آموزش عرضه می‌شود. اینجا ادعا نمی‌کنیم که اجازهٔ صریحی برای ترجمه گرفته شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر (<span lang="en" dir="ltr">{e(BOOK['publisher'])}</span>) است. ترجمه غیررسمی است، با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری انجام شده و ویرایش کامل انسانی نشده است. پوشش ترجمه شامل پیش‌گفتار و مقدمه، فصل ۰ تا ۲۱، پیوست‌های A تا C (از جمله پاسخ کامل آزمایشگاه‌ها) و نمایهٔ موضوعی است.</p>
-        </section>
-
         <article class="chapter translation-front translation-body" aria-label="دربارهٔ این ترجمه">
           <h2 id="about-translation">دربارهٔ این ترجمه</h2>
           <p>این بخش متن فارسی کتاب <b>Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software</b> نوشتهٔ <b>Michael Sikorski</b> و <b>Andrew Honig</b> را در ۲۷ واحد مطالعاتی عرضه می‌کند: پیش‌گفتار و مقدمه، فصل ۰ (مبانی تحلیل بدافزار)، فصل‌های ۱ تا ۲۱، پیوست A (توابع مهم ویندوز)، پیوست B (ابزارهای تحلیل بدافزار)، پیوست C (پاسخ آزمایشگاه‌ها) و نمایهٔ موضوعی.</p>
           <p>واحدها در شش بخش اصلی کتاب گروه‌بندی شده‌اند: تحلیل پایه، تحلیل ایستای پیشرفته، تحلیل پویای پیشرفته، کارکرد بدافزار، مقابله با مهندسی معکوس و موضوعات ویژه؛ به همراه پیش‌درآمد و پیوست‌ها. شکل‌های کتاب (۱۴۶ تصویر استخراج‌شده از PDF منبع) در جای خود آمده‌اند و در انتهای هر صفحهٔ مطالعه، اصطلاح‌های فنی همان بخش با معادل انگلیسی و توضیح کوتاه فارسی آورده شده است.</p>
-          <p>ترجمه با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری انجام شده است؛ بنابراین ممکن است در برخی جمله‌ها لحن ماشینی یا خطای نگارشی دیده شود. نام ابزارها، دستورها، نام APIها و نمونه‌کدها تا حد امکان به شکل اصلی نگه داشته شده‌اند. این ترجمه یک اثر رسمی یا مورد تأیید نویسندگان یا ناشر نیست و هدف آن صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن.</p>
+          <p>ترجمه با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری انجام شده است؛ بنابراین ممکن است در برخی جمله‌ها لحن ماشینی یا خطای نگارشی دیده شود. نام ابزارها، دستورها، نام APIها و نمونه‌کدها تا حد امکان به شکل اصلی نگه داشته شده‌اند. هدف این ترجمه صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن.</p>
         </article>
       </div>
     </div>
@@ -668,7 +641,7 @@ def render_translation_index():
     <div class="container">{toc_section()}</div>
     """
     desc = ("ترجمهٔ فارسی کتاب Practical Malware Analysis نوشتهٔ Michael Sikorski و Andrew Honig: "
-            "یادداشت منبع، پیش‌گفتار، فصل ۰ تا ۲۱ در شش بخش، پیوست‌های A تا C، نمایهٔ موضوعی و فهرست کامل مطالب.")
+            "پیش‌گفتار، فصل ۰ تا ۲۱ در شش بخش، پیوست‌های A تا C، نمایهٔ موضوعی و فهرست کامل مطالب.")
     return shell("../", "ترجمهٔ کامل کتاب", desc, body, active="translation",
                  body_class="page-translation page-translation-index")
 
@@ -842,7 +815,7 @@ def render_unit(uid):
           <h1>{e(h1)}</h1>
           <p class="chapter-tagline">{e(tagline)}</p>
           <div class="chapter-actions">{actions}</div>
-          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ غیررسمی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
         </header>
 
         {banner}
@@ -1078,7 +1051,7 @@ def render_resources():
       <div class="container">
         <div class="eyebrow"><span class="pulse"></span> RESOURCES / منابع و واژه‌نامه</div>
         <h1>منابع و <span class="grad">واژه‌نامه</span> کتاب</h1>
-        <p class="page-hero-lead">اینجا اطلس ۲۷ واحد کتاب، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاح کلیدی، چک‌لیست کوتاه تحلیل بدافزار، جعبه‌ابزار فصل‌ها و یادداشت منبع و ترجمه را یک‌جا داری. این بخش مکمل ترجمه است و به‌صورت مستقل و فارسی نوشته شده است.</p>
+        <p class="page-hero-lead">اینجا اطلس ۲۷ واحد کتاب، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاح کلیدی، چک‌لیست کوتاه تحلیل بدافزار، جعبه‌ابزار فصل‌ها و یادداشت روش ترجمه را یک‌جا داری. این بخش مکمل ترجمه است و به‌صورت مستقل و فارسی نوشته شده است.</p>
         <div class="hero-cta">
           <a class="btn btn-crimson" href="translation/index.html">{icon("book", "ico")} ترجمهٔ کامل کتاب</a>
           <a class="btn btn-ghost" href="#glossary">واژه‌نامه</a>
@@ -1189,17 +1162,17 @@ def render_resources():
       </section>
 
       <section class="copyright-card reveal" aria-labelledby="copy-title">
-        <div class="mini-kicker">SOURCE &amp; TRANSLATION NOTE / یادداشت منبع و ترجمه</div>
-        <h2 id="copy-title">یادداشت منبع، حق نشر و روش ساخت</h2>
-        <p><b>کتاب منبع:</b> <span lang="en" dir="ltr">Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software</span> نوشتهٔ <span lang="en" dir="ltr">Michael Sikorski</span> و <span lang="en" dir="ltr">Andrew Honig</span>، انتشارات <span lang="en" dir="ltr">No Starch Press</span> (۲۰۱۲). صفحهٔ ۵ فایل PDF منبع (یادداشت روی جلد) می‌گوید: «This book has been published for public use, completely free of charge. Copying, translating, and using this content on any website or platform is permitted, provided that the author's name is credited. You are free to copy or translate it anywhere as long as you include the author's name. This is a gift for all cybersecurity enthusiasts.» («این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است. کپی، ترجمه و استفاده از این محتوا در هر وب‌سایت یا بستر دیگری مجاز است، به شرط آنکه نام نویسنده ذکر شود...»).</p>
-        <p><b>وضعیت ترجمه:</b> این ترجمهٔ فارسی غیررسمی است، با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری تهیه شده و ویرایش کامل انسانی نشده است؛ ادعای رسمی‌بودن یا اجازهٔ صریح ترجمه از نویسندگان یا ناشر را ندارد. حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است. پوشش ترجمه شامل پیش‌گفتار و مقدمه، فصل ۰ تا ۲۱، پیوست‌های A تا C (از جمله پاسخ آزمایشگاه‌ها) و نمایهٔ موضوعی است.</p>
+        <div class="mini-kicker">SOURCE &amp; TRANSLATION NOTE / یادداشت منابع و ترجمه</div>
+        <h2 id="copy-title">یادداشت منابع، حق نشر و روش ساخت</h2>
+        <p><b>کتاب منبع:</b> <span lang="en" dir="ltr">Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software</span> نوشتهٔ <span lang="en" dir="ltr">Michael Sikorski</span> و <span lang="en" dir="ltr">Andrew Honig</span>، انتشارات <span lang="en" dir="ltr">No Starch Press</span> (۲۰۱۲) است.</p>
+        <p><b>وضعیت ترجمه:</b> این ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری تهیه شده و ویرایش کامل انسانی نشده است. حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است. پوشش ترجمه شامل پیش‌گفتار و مقدمه، فصل ۰ تا ۲۱، پیوست‌های A تا C (از جمله پاسخ آزمایشگاه‌ها) و نمایهٔ موضوعی است.</p>
         <p><b>ساختار سایت:</b> صفحهٔ خانه، فهرست ترجمه، ۲۷ صفحهٔ مطالعه (پیش‌گفتار، فصل ۰ تا ۲۱، سه پیوست و نمایهٔ موضوعی)، شش آزمایشگاه تعاملی آفلاین، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاحی و همین صفحهٔ منابع، همگی با HTML، CSS و جاوااسکریپت خالص و بدون هیچ CDN یا درخواست شبکه‌ای ساخته شده‌اند. جلد کتاب از فایل تصویری ارائه‌شده توسط کاربر نمایش داده می‌شود و صرفاً برای شناسایی کتاب در کتابخانه است. ۱۴۶ شکل از PDF منبع استخراج و در جای خود قرار داده شده‌اند. قلم‌ها (Oswald، Libre Baskerville، JetBrains Mono و Vazirmatn) به‌صورت محلی در سایت ذخیره شده‌اند.</p>
         <p>آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند؛ هیچ کد یا بدافزار واقعی در آن‌ها اجرا نمی‌شود و هیچ درخواست شبکه‌ای وجود ندارد. پیشرفت مطالعه در حافظهٔ محلی مرورگر خودت ذخیره می‌شود و هیچ داده‌ای جایی ارسال نمی‌شود.</p>
         <p class="copyright-note">یادآوری اخلاقی: دانش این کتاب فقط برای تحلیل دفاعی، پاسخ به حادثه، پژوهش و یادگیری در محیط‌های ایزوله و مجاز است. اجرا یا تکثیر بدافزار واقعی بیرون از آزمایشگاه مجاز می‌تواند غیرقانونی و خطرناک باشد؛ هرگونه استفادهٔ غیرمجاز علیه سامانه‌هایی که مالک آن‌ها نیستی یا مجوز کتبی نداری، غیرقانونی و غیراخلاقی است.</p>
       </section>
     </div>
     """
-    desc = ("منابع، اطلس ۲۷ واحد، واژه‌نامهٔ فارسی، چک‌لیست تحلیل بدافزار، جعبه‌ابزار و یادداشت منبع و ترجمهٔ کتاب "
+    desc = ("منابع، اطلس ۲۷ واحد، واژه‌نامهٔ فارسی، چک‌لیست تحلیل بدافزار، جعبه‌ابزار و یادداشت روش ترجمهٔ کتاب "
             "Practical Malware Analysis نوشتهٔ Michael Sikorski و Andrew Honig.")
     return shell("", "منابع و واژه‌نامه", desc, body, active="resources", body_class="page-resources")
 

@@ -6,13 +6,13 @@
 Reads Markdown translations from _src/translation/*.md and writes a static,
 fully offline RTL reading site under books/art-of-exploit/translation/:
 
-    index.html                 translation landing page, source note, TOC
-    front.html                 title page, copyright, permission note, preface
+    index.html                 translation landing page, about page, TOC
+    front.html                 title page, copyright, preface (book content)
     0x100.html … 0x800.html    chapters 0x100 through 0x800
     references.html            references, tools and publisher's colophon
 
-The translation is published under the author's public permission notice
-(PDF page 3), with the author's name credited on every page.
+The translation credits the author's name on every page and is an unofficial,
+machine-assisted Persian edition.
 """
 import html
 import shutil
@@ -35,17 +35,9 @@ BOOK = {
     "author_en": "Jon Erickson",
 }
 
-PERMISSION_EN = (
-    "This book has been published for public use, completely free of charge. "
-    "Copying, translating, and using this content on any website or platform is "
-    "permitted, provided that the author's name is credited. You are free to copy "
-    "or translate it anywhere as long as you include the author's name. This is a "
-    "gift for all cybersecurity enthusiasts."
-)
-
 UNITS = [
     {"u": "front", "n": 0, "fa": "شناسنامه، حق نشر و پیشگفتار", "en": "Front Matter & Preface",
-     "tagline": "اطلاعات نشر، یادداشت اجازهٔ ترجمه، سپاسگزاری و پیشگفتار کتاب."},
+     "tagline": "اطلاعات نشر، سپاسگزاری و پیشگفتار کتاب."},
     {"u": "0x100", "n": 1, "fa": "مقدمه", "en": "Introduction",
      "tagline": "بازی‌های هکری، چرا هک کردن کار می‌کند و چگونه یاد بگیریم."},
     {"u": "0x200", "n": 2, "fa": "برنامه‌نویسی", "en": "Programming",
@@ -226,7 +218,7 @@ def shell(title, desc, body, active="translation", body_class=""):
           <span class="brand-mark">{book_mark("dna-mark")}</span>
           <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
         </a>
-        <p>ترجمهٔ فارسی کتاب <span lang="en" dir="ltr">Hacking: The Art of Exploitation, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Jon Erickson</span>. صفحهٔ ۳ فایل PDF منبع، کپی و ترجمهٔ این محتوا را با ذکر نام نویسنده مجاز اعلام کرده است؛ این ترجمه با ذکر نام نویسنده و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+        <p>ترجمهٔ فارسی کتاب <span lang="en" dir="ltr">Hacking: The Art of Exploitation, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Jon Erickson</span>. این ترجمه با ذکر نام نویسنده و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
       </div>
       <div class="foot-col">
         <h3>مسیرهای کتاب</h3>
@@ -239,7 +231,7 @@ def shell(title, desc, body, active="translation", body_class=""):
       </div>
       <div class="foot-col">
         <h3>یادآوری</h3>
-        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Jon Erickson</span> است. آنچه در این بخش می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است و بازبینی انسانیِ کامل خط‌به‌خط نشده؛ این اثر رسمی یا مورد تأیید نویسنده یا ناشر نیست. کدها و خروجی ترمینال به شکل اصلی نگه داشته شده‌اند.</p>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Jon Erickson</span> است. آنچه در این بخش می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است و بازبینی انسانیِ کامل خط‌به‌خط نشده. کدها و خروجی ترمینال به شکل اصلی نگه داشته شده‌اند.</p>
         <a class="foot-lib" href="../index.html">{icon("book", "ico")} راهنمای مطالعهٔ فارسی</a>
       </div>
     </div>
@@ -283,7 +275,7 @@ def sidebar_index(current=None):
         '<aside class="chapter-side translation-side"><details class="side-details" open>'
         '<summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۰ واحد</span></summary>'
         '<p class="side-label">فهرست</p><nav class="side-nav">'
-        f'<a href="index.html"{idx_cls}><span class="side-no">☰</span><span>یادداشت منبع و فهرست</span></a>'
+        f'<a href="index.html"{idx_cls}><span class="side-no">☰</span><span>دربارهٔ ترجمه و فهرست</span></a>'
         '</nav>'
         f'{"".join(blocks)}'
         '<p class="side-label">مسیرهای دیگر</p><nav class="side-nav">'
@@ -296,13 +288,12 @@ def sidebar_index(current=None):
 
 def credit_box():
     return f"""
-    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
       <div class="credit-mark">{book_mark("dna-mark")}</div>
       <div>
-        <span class="mini-kicker">CREDIT &amp; PERMISSION / اعتبار و یادداشت منبع</span>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
         <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
-        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> است. صفحهٔ ۳ فایل PDF منبع، کپی و ترجمهٔ این محتوا را در هر وب‌سایت یا بستر دیگر «به شرط ذکر نام نویسنده» مجاز اعلام کرده است. این ترجمه بر پایهٔ همان اجازه و با ذکر نام نویسنده عرضه می‌شود؛ ترجمه‌ای رسمی و مورد تأیید نویسنده یا ناشر نیست و حق نشر اثر اصلی از آنِ نویسنده و ناشر است.</p>
-        <p class="credit-en" lang="en" dir="ltr">“{e(PERMISSION_EN)}”</p>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> است. این ترجمهٔ فارسی با ذکر نام نویسنده و برای مطالعهٔ آموزشی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است.</p>
       </div>
     </aside>"""
 
@@ -314,7 +305,7 @@ def pager_html(uid):
         pl, pe = unit_label(pu)
         prev = (f"{pu}.html", pl, pe)
     else:
-        prev = ("index.html", "یادداشت منبع و فهرست", "Translation index")
+        prev = ("index.html", "دربارهٔ ترجمه و فهرست", "Translation index")
     if idx < len(UNIT_ORDER) - 1:
         nu = UNIT_ORDER[idx + 1]
         nl, ne = unit_label(nu)
@@ -369,7 +360,7 @@ def toc_section():
             <span class="toc-part-no">شروع</span>
             <div><p class="toc-part-en" lang="en" dir="ltr">Front matter &amp; preface</p>
             <h3 id="toc-part-front">شناسنامه و پیشگفتار</h3>
-            <p class="toc-part-desc">اطلاعات نشر، یادداشت اجازهٔ ترجمه، سپاسگزاری و پیشگفتار نویسنده.</p></div>
+            <p class="toc-part-desc">اطلاعات نشر، سپاسگزاری و پیشگفتار نویسنده.</p></div>
           </header>
           <ol class="toc-list">{toc_item("front")}</ol>
         </section>
@@ -404,7 +395,7 @@ def render_translation_index():
           <h1>هنر <span class="grad">اکسپلویت</span></h1>
           <p class="hero-en" lang="en" dir="ltr">{e(BOOK['title_en'])} — {e(BOOK['edition_en'])}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">By {e(BOOK['author_en'])}</p>
-          <p class="page-hero-lead">ترجمهٔ کامل فارسی کتاب <b>هنر اکسپلویت</b> نوشتهٔ <b lang="en" dir="ltr">Jon Erickson</b>؛ از مبانی برنامه‌نویسی و حافظه و اسمبلی تا سرریز بافر، شبکه، شل‌کد، اقدامات متقابل و رمزنگاری. این ترجمه با ذکر نام نویسنده و بر پایهٔ اجازهٔ عمومی مندرج در صفحهٔ ۳ فایل PDF منبع عرضه می‌شود و ترجمه‌ای رسمی یا مورد تأیید ناشر نیست.</p>
+          <p class="page-hero-lead">ترجمهٔ کامل فارسی کتاب <b>هنر اکسپلویت</b> نوشتهٔ <b lang="en" dir="ltr">Jon Erickson</b>؛ از مبانی برنامه‌نویسی و حافظه و اسمبلی تا سرریز بافر، شبکه، شل‌کد، اقدامات متقابل و رمزنگاری. این ترجمه با ذکر نام نویسنده تهیه شده است.</p>
           <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ فارسی برای مطالعهٔ آموزشی</span></p>
           <div class="hero-cta">
             <a class="btn btn-crimson" href="front.html">شروع از شناسنامه و پیشگفتار {icon("arrow", "ico")}</a>
@@ -430,24 +421,11 @@ def render_translation_index():
     <div class="container translation-index-layout">
       {sidebar_index(current="index")}
       <div class="translation-index-main">
-        <section class="permission-card reveal" id="source-note" aria-labelledby="source-note-title">
-          <div class="permission-head">
-            <span class="permission-seal">{icon("check", "ico")}</span>
-            <div>
-              <span class="mini-kicker">SOURCE NOTE / یادداشت منبع و اجازهٔ ترجمه</span>
-              <h2 id="source-note-title">آنچه صفحهٔ ۳ کتاب منبع می‌گوید</h2>
-            </div>
-          </div>
-          <blockquote lang="en" dir="ltr">“{e(PERMISSION_EN)}”<cite>— Page 3 of the source PDF</cite></blockquote>
-          <p class="permission-fa"><b>برگردان:</b> «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است. کپی‌کردن، ترجمه‌کردن و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر مجاز است، به شرط آن‌که نام نویسنده ذکر شود. شما آزادید آن را در هر جا کپی یا ترجمه کنید، تا زمانی که نام نویسنده را بیاورید. این هدیه‌ای است برای همهٔ علاقه‌مندان امنیت سایبری.»</p>
-          <p class="permission-note">این ترجمهٔ فارسی با ذکر نام نویسنده، <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b>، و بر پایهٔ همین اجازهٔ مندرج در فایل PDF منبع عرضه می‌شود. این پروژه ترجمهٔ رسمی نیست، از سوی نویسنده یا ناشر تأیید نشده و هیچ‌گونه وابستگی یا تأییدیه‌ای ندارد. حق نشر اثر اصلی و مطالب آن از آنِ نویسنده و ناشر است. ترجمه با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری انجام شده و بازبینی انسانیِ کامل خط‌به‌خط نشده است.</p>
-        </section>
-
         <article class="chapter translation-front translation-body" aria-label="دربارهٔ این ترجمه">
           <h2 id="about-translation">دربارهٔ این ترجمه</h2>
           <p>این بخش متن فارسی کامل کتاب <b>Hacking: The Art of Exploitation, 2nd Edition</b> نوشتهٔ <b>Jon Erickson</b> را در ۱۰ واحد عرضه می‌کند: شناسنامه، حق نشر و پیشگفتار؛ هشت فصل اصلی از <span dir="ltr">0x100</span> تا <span dir="ltr">0x800</span>؛ و منابع و یادداشت ناشر. کدها، خروجی ترمینال، نام فایل‌ها و فرمان‌ها به شکل اصلی نگه داشته شده‌اند تا مثال‌های کتاب قابل اجرا و دنبال‌کردن بمانند.</p>
           <p>ترجمه با کمک ابزارهای ترجمهٔ ماشینی انجام شده است؛ بنابراین ممکن است در برخی جمله‌ها لحن ماشینی یا خطای نگارشی دیده شود. عنوان‌های تخصصی، نام ابزارها و نمونه‌کدها تا حد امکان به شکل اصلی حفظ شده‌اند. برای دقت بیشتر در مفاهیم فنی، کنار متن هر فصل می‌توانی به راهنمای مطالعهٔ فارسی، آزمایشگاه جامع و واژه‌نامه مراجعه کنی.</p>
-          <p>این ترجمه یک اثر رسمی یا مورد تأیید نویسنده یا ناشر نیست و هدف آن صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن. <a href="front.html">شناسنامه و یادداشت کامل منبع</a> را نیز ببین.</p>
+          <p>هدف این ترجمه صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن. <a href="front.html">شناسنامه و پیشگفتار کتاب</a> را نیز ببین.</p>
         </article>
       </div>
     </div>
@@ -455,7 +433,7 @@ def render_translation_index():
     <div class="container">{toc_section()}</div>
     """
     desc = ("ترجمهٔ کامل فارسی کتاب Hacking: The Art of Exploitation, 2nd Edition نوشتهٔ Jon Erickson: "
-            "یادداشت منبع، شناسنامه و پیشگفتار، هشت فصل 0x100 تا 0x800 و منابع.")
+            "شناسنامه و پیشگفتار، هشت فصل 0x100 تا 0x800 و منابع.")
     return shell("ترجمهٔ کامل کتاب", desc, body, active="translation",
                  body_class="page-translation page-translation-index")
 
@@ -478,7 +456,7 @@ def render_unit(uid):
         h1 = u["fa"]
         tagline = u["tagline"]
         title_tag = "شناسنامه، حق نشر و پیشگفتار"
-        desc = ("شناسنامه، اطلاعات نشر، یادداشت اجازهٔ ترجمه، سپاسگزاری و پیشگفتار کتاب "
+        desc = ("شناسنامه، اطلاعات نشر، سپاسگزاری و پیشگفتار کتاب "
                 "Hacking: The Art of Exploitation, 2nd Edition نوشتهٔ Jon Erickson.")
     elif uid == "references":
         crumbs = ('<nav class="crumbs" aria-label="مسیر صفحه">'
@@ -525,7 +503,7 @@ def render_unit(uid):
           <h1>{e(h1)}</h1>
           <p class="chapter-tagline">{e(tagline)}</p>
           <div class="chapter-actions">{actions}</div>
-          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html#source-note">یادداشت منبع</a> · <a href="front.html">اطلاعات نشر</a></p>
+          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="front.html">اطلاعات نشر</a></p>
         </header>
 
         <details class="toc-box reveal translation-toc-box"{' open' if len(heads) <= 10 else ''}>

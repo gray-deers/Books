@@ -392,7 +392,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
           <span class="brand-mark">{globe_svg("dna-mark")}</span>
           <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
         </a>
-        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع می‌گوید این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است؛ این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Web Application Hacker’s Handbook, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard &amp; Marcus Pinto</span>. این ترجمه با ذکر نام نویسندگان و برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها صرفاً شبیه‌سازی مرورگری و آفلاین‌اند.</p>
       </div>
       <div class="foot-col">
         <h3>مسیرهای کتاب</h3>
@@ -404,7 +404,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
       </div>
       <div class="foot-col">
         <h3>یادآوری</h3>
-        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی است، نه اثری رسمی یا مورد تأیید نویسندگان یا ناشر. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
+        <p class="foot-note">نویسندگان کتاب <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> هستند. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند؛ تمرین واقعی فقط با مجوز و در محیط مجاز.</p>
         <a class="foot-lib" href="{lib}">{icon("book", "ico")} کتابخانهٔ gray-deer</a>
       </div>
     </div>
@@ -485,7 +485,7 @@ def render_home():
           <div class="hero-cta">
             <a class="btn btn-crimson" href="translation/00.html">شروع ترجمه از مقدمه {icon("arrow", "ico")}</a>
             <a class="btn btn-ink js-continue" href="translation/00.html" hidden>ادامهٔ مطالعه</a>
-            <a class="btn btn-ghost" href="translation/index.html">{icon("book", "ico")} یادداشت منبع و فهرست ترجمه</a>
+            <a class="btn btn-ghost" href="translation/index.html">{icon("book", "ico")} دربارهٔ ترجمه و فهرست کامل</a>
             <a class="btn btn-ghost" href="labs.html">{icon("flask", "ico")} آزمایشگاه‌های تعاملی</a>
           </div>
           <dl class="hero-stats">
@@ -497,26 +497,19 @@ def render_home():
         </div>
 
         <div class="hero-art" aria-label="جلد کتاب راهنمای هکر برنامه‌های وب">
-          <div class="art-orbit orbit-a" aria-hidden="true"></div>
-          <div class="art-orbit orbit-b" aria-hidden="true"></div>
           <div class="wahh-scene">
-            <div class="wahh-globe" aria-hidden="true"></div>
-            <span class="wahh-ticket" lang="en" dir="ltr" aria-hidden="true">GET /admin HTTP/1.1</span>
+            <div class="wahh-field" aria-hidden="true"></div>
+            <div class="wahh-wire" aria-hidden="true">
+              <i class="w-head"></i><i class="w-side"></i>
+              <i class="w-l1"></i><i class="w-l2"></i><i class="w-l3"></i>
+            </div>
+            <div class="wahh-glass" aria-hidden="true"></div>
+            <span class="wahh-corner wc-tl" aria-hidden="true"></span>
+            <span class="wahh-corner wc-br" aria-hidden="true"></span>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب The Web Application Hacker’s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto" width="795" height="1000">
                 <span class="cover-edge" aria-hidden="true"></span>
-              </div>
-              <span class="float-tag tag-1">۵ بخش · ۲۱ فصل</span>
-              <span class="float-tag tag-2">ترجمهٔ کامل فارسی</span>
-            </div>
-            <div class="wahh-window" aria-hidden="true">
-              <div class="wahh-window-bar"><i></i><i></i><i></i><span class="wahh-window-url">https://target.example/account?id=1004</span></div>
-              <div class="wahh-window-body">
-                <div><span class="k">GET</span> /account?id=<span class="b">1004</span> <span class="k">HTTP/1.1</span></div>
-                <div><span class="k">Cookie:</span> <span class="s">SESSION=…</span></div>
-                <div><span class="k">HTTP/1.1</span> <span class="b">200 OK</span></div>
-                <div><span class="s">{"{ \"owner\": \"someone-else\", \"debug\": true }"}</span></div>
               </div>
             </div>
           </div>
@@ -538,9 +531,9 @@ def render_home():
         <p class="progress-hint" data-progress-hint>هنوز واحدی را علامت نزده‌ای؛ با مقدمه شروع کن و هر بخش را که تمام کردی علامت بزن.</p>
       </div>
       <aside class="safety-card reveal" style="--d:80ms">
-        <span class="mini-kicker">SOURCE NOTE / یادداشت منبع</span>
+        <span class="mini-kicker">TRANSLATION NOTE / یادداشت ترجمه</span>
         <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
-        <p>صفحهٔ دوم فایل PDF منبع می‌گوید: «This book has been published for public use, completely free of charge.» این ترجمه با ذکر نام <b lang="en" dir="ltr">Dafydd Stuttard</b> و <b lang="en" dir="ltr">Marcus Pinto</b> و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+        <p>این ترجمه با ذکر نام <b lang="en" dir="ltr">Dafydd Stuttard</b> و <b lang="en" dir="ltr">Marcus Pinto</b> و فقط برای مطالعهٔ آموزشی عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسندگان و ناشر است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
       </aside>
     </section>
 
@@ -611,7 +604,7 @@ def render_home():
     """
     desc = ("ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب The Web Application Hacker's Handbook, 2nd Edition نوشتهٔ "
             "Dafydd Stuttard و Marcus Pinto؛ ۵ بخش، ۲۱ فصل، ۵ آزمایشگاه تعاملی و منابع فارسی. "
-            "ترجمه با ذکر نام نویسندگان و بر پایهٔ یادداشت استفادهٔ عمومی صفحهٔ دوم PDF منبع عرضه می‌شود.")
+            "ترجمه با ذکر نام نویسندگان عرضه می‌شود.")
     return shell("", "", desc, body, active="home", body_class="page-home")
 
 
@@ -639,7 +632,7 @@ def sidebar_index(root, current=None):
         '<aside class="chapter-side translation-side"><details class="side-details" open>'
         '<summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۲۲ واحد</span></summary>'
         '<p class="side-label">شروع</p><nav class="side-nav">'
-        f'<a href="{root}index.html"{idx_cls}><span class="side-no">§</span><span>یادداشت منبع و فهرست</span></a>'
+        f'<a href="{root}index.html"{idx_cls}><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a>'
         f'<a href="{root}00.html"{intro_cls}><span class="side-no">۰۰</span><span>مقدمه</span></a>'
         '</nav>'
         f'{"".join(blocks)}'
@@ -665,13 +658,12 @@ def part_banner(p):
 
 def credit_box():
     return f"""
-    <aside class="credit-box reveal" aria-label="اعتبار و یادداشت منبع">
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
       <div class="credit-mark">{globe_svg("dna-mark")}</div>
       <div>
-        <span class="mini-kicker">CREDIT &amp; SOURCE NOTE / اعتبار و یادداشت منبع</span>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
         <h2>ترجمهٔ فارسی با ذکر نام نویسندگان</h2>
-        <p>نویسندگان کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> هستند. صفحهٔ دوم فایل PDF منبع می‌گوید: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.» این ترجمه با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ ادعای اجازهٔ صریح ترجمه وجود ندارد و حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
-        <p class="credit-en" lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”</p>
+        <p>نویسندگان کتاب <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> هستند. این ترجمهٔ فارسی با ذکر نام نویسندگان و فقط برای مطالعهٔ آموزشی عرضه می‌شود؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است.</p>
       </div>
     </aside>"""
 
@@ -683,7 +675,7 @@ def pager_html(root, uid):
         pl, pe = unit_label(pu)
         prev = (f"{root}{pu}.html", pl, pe)
     else:
-        prev = (f"{root}index.html", "یادداشت منبع و فهرست", "Front matter & contents")
+        prev = (f"{root}index.html", "دربارهٔ ترجمه و فهرست", "Front matter & contents")
     if idx < len(UNIT_ORDER) - 1:
         nu = UNIT_ORDER[idx + 1]
         nl, ne = unit_label(nu)
@@ -770,15 +762,12 @@ def render_translation_index():
           </div>
         </div>
         <div class="trans-hero-art wahh-cover" aria-label="جلد کتاب">
-          <div class="art-orbit orbit-a" aria-hidden="true"></div>
-          <div class="art-orbit orbit-b" aria-hidden="true"></div>
+          <div class="wahh-field wahh-field--sm" aria-hidden="true"></div>
           <div class="cover3d" data-tilt>
             <div class="cover3d-inner">
               <img src="../assets/img/cover.jpg" alt="جلد کتاب The Web Application Hacker’s Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto" width="795" height="1000">
               <span class="cover-edge" aria-hidden="true"></span>
             </div>
-            <span class="float-tag tag-1">ترجمهٔ کامل فارسی</span>
-            <span class="float-tag tag-2">۵ بخش · ۲۱ فصل</span>
           </div>
         </div>
       </div>
@@ -787,24 +776,11 @@ def render_translation_index():
     <div class="container translation-index-layout">
       {sidebar_index("", current="index")}
       <div class="translation-index-main">
-        <section class="permission-card reveal" id="source-note" aria-labelledby="source-note-title">
-          <div class="permission-head">
-            <span class="permission-seal">{icon("check", "ico")}</span>
-            <div>
-              <span class="mini-kicker">SOURCE NOTE / یادداشت منبع و استفادهٔ عمومی</span>
-              <h2 id="source-note-title">آنچه صفحهٔ دوم کتاب منبع می‌گوید</h2>
-            </div>
-          </div>
-          <blockquote lang="en" dir="ltr">“This book has been published for public use, completely free of charge.”<cite>— Page 2 of the source PDF</cite></blockquote>
-          <p class="permission-fa"><b>ترجمه:</b> «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.»</p>
-          <p class="permission-note">این ترجمهٔ فارسی با ذکر نام نویسندگان، <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b>، و بر پایهٔ همین یادداشت منبع، فقط برای مطالعه و آموزش عرضه می‌شود. اینجا ادعا نمی‌کنیم که اجازهٔ صریحی برای ترجمه گرفته شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است. فایل PDF منبع ۸۹۶ صفحه دارد؛ نمایهٔ پایان کتاب در این ترجمه آورده نشده و متن از مقدمه تا پایان فصل ۲۱ را پوشش می‌دهد.</p>
-        </section>
-
         <article class="chapter translation-front translation-body" aria-label="دربارهٔ این ترجمه">
           <h2 id="about-translation">دربارهٔ این ترجمه</h2>
           <p>این بخش متن فارسی مقدمه و ۲۱ فصل کتاب <b>The Web Application Hacker’s Handbook, 2nd Edition</b> نوشتهٔ <b>Dafydd Stuttard</b> و <b>Marcus Pinto</b> را در ۲۲ واحد مطالعاتی عرضه می‌کند: مقدمه و فصل‌های ۱ تا ۲۱. برای مطالعهٔ راحت‌تر، واحدها در پنج بخش موضوعی گروه‌بندی شده‌اند: مبانی و نقشه‌برداری، سازوکارهای برنامه، داده و منطق، کاربران و خودکارسازی، و تکنیک‌های پیشرفته و روش‌شناسی.</p>
           <p>ترجمه با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری انجام شده است؛ بنابراین ممکن است در برخی جمله‌ها لحن ماشینی یا خطای نگارشی دیده شود. عنوان‌های تخصصی، نام ابزارها و نمونه‌کدها تا حد امکان به شکل اصلی نگه داشته شده‌اند. برای دقت بیشتر در مفاهیم فنی، کنار متن هر فصل می‌توانی به آزمایشگاه‌ها و واژه‌نامهٔ فارسی مراجعه کنی.</p>
-          <p>این ترجمه یک اثر رسمی یا مورد تأیید نویسندگان یا ناشر نیست و هدف آن صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن.</p>
+          <p>هدف این ترجمه صرفاً کمک به مطالعهٔ فارسی‌زبانان است. اگر به متن اصلی دسترسی داری، برای ارجاع دقیق به کتاب چاپی یا PDF اصلی مراجعه کن.</p>
         </article>
       </div>
     </div>
@@ -812,7 +788,7 @@ def render_translation_index():
     <div class="container">{toc_section()}</div>
     """
     desc = ("ترجمهٔ کامل فارسی کتاب The Web Application Hacker's Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto: "
-            "یادداشت منبع، مقدمه، ۲۱ فصل در پنج بخش و فهرست کامل مطالب.")
+            "مقدمه، ۲۱ فصل در پنج بخش و فهرست کامل مطالب.")
     return shell("../", "ترجمهٔ کامل کتاب", desc, body, active="translation",
                  body_class="page-translation page-translation-index")
 
@@ -888,7 +864,7 @@ def render_unit(uid):
           <h1>{e(h1)}</h1>
           <p class="chapter-tagline">{e(tagline)}</p>
           <div class="chapter-actions">{actions}</div>
-          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html#source-note">یادداشت منبع</a></p>
+          <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسندگان · نویسندگان کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
         </header>
 
         {banner}
@@ -1089,7 +1065,7 @@ def render_resources():
       <div class="container">
         <div class="eyebrow"><span class="pulse"></span> RESOURCES / منابع و واژه‌نامه</div>
         <h1>منابع و <span class="grad">واژه‌نامه</span> کتاب</h1>
-        <p class="page-hero-lead">اینجا اطلس ۲۲ واحد کتاب، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاح کلیدی، چک‌لیست کوتاه روش‌شناسی و یادداشت منبع و ترجمه را یک‌جا داری. این بخش مکمل ترجمه است و به‌صورت مستقل و فارسی نوشته شده است.</p>
+        <p class="page-hero-lead">اینجا اطلس ۲۲ واحد کتاب، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاح کلیدی، چک‌لیست کوتاه روش‌شناسی و یادداشت روش ترجمه را یک‌جا داری. این بخش مکمل ترجمه است و به‌صورت مستقل و فارسی نوشته شده است.</p>
         <div class="hero-cta">
           <a class="btn btn-crimson" href="translation/index.html">{icon("book", "ico")} ترجمهٔ کامل کتاب</a>
           <a class="btn btn-ghost" href="#glossary">واژه‌نامه</a>
@@ -1143,17 +1119,17 @@ def render_resources():
       </section>
 
       <section class="copyright-card reveal" aria-labelledby="copy-title">
-        <div class="mini-kicker">SOURCE &amp; TRANSLATION NOTE / یادداشت منبع و ترجمه</div>
-        <h2 id="copy-title">یادداشت منبع، حق نشر و روش ساخت</h2>
-        <p><b>کتاب منبع:</b> <span lang="en" dir="ltr">The Web Application Hacker’s Handbook: Finding and Exploiting Security Flaws, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span>. صفحهٔ دوم فایل PDF منبع نوشته است: «This book has been published for public use, completely free of charge.» («این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.»)</p>
-        <p><b>وضعیت ترجمه:</b> این ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری تهیه شده و ادعای رسمی‌بودن، HUMAN proofread کامل یا اجازهٔ صریح ترجمه از نویسندگان یا ناشر را ندارد. حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است. متن از مقدمه تا پایان فصل ۲۱ را پوشش می‌دهد؛ نمایهٔ پایان کتاب (Index) در این ترجمه آورده نشده است.</p>
+        <div class="mini-kicker">SOURCE &amp; TRANSLATION NOTE / یادداشت منابع و ترجمه</div>
+        <h2 id="copy-title">یادداشت منابع، حق نشر و روش ساخت</h2>
+        <p><b>کتاب منبع:</b> <span lang="en" dir="ltr">The Web Application Hacker’s Handbook: Finding and Exploiting Security Flaws, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Dafydd Stuttard</span> و <span lang="en" dir="ltr">Marcus Pinto</span> است.</p>
+        <p><b>وضعیت ترجمه:</b> این ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی و ویرایش ساختاری تهیه شده و بازخوانی کامل انسانی نشده است. حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسندگان و ناشر است. متن از مقدمه تا پایان فصل ۲۱ را پوشش می‌دهد؛ نمایهٔ پایان کتاب (Index) در این ترجمه آورده نشده است.</p>
         <p><b>ساختار سایت:</b> صفحهٔ خانه، فهرست ترجمه، ۲۲ صفحهٔ مطالعه (مقدمه و ۲۱ فصل)، پنج آزمایشگاه تعاملی مرورگری، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاحی و همین صفحهٔ منابع، همگی با HTML، CSS و جاوااسکریپت خالص و بدون هیچ CDN یا درخواست شبکه‌ای ساخته شده‌اند. جلد کتاب از فایل تصویری ارائه‌شده توسط کاربر (با ابعاد ۷۹۵×۱۰۰۰ پیکسل) نمایش داده می‌شود و صرفاً برای شناسایی کتاب در کتابخانه است.</p>
         <p>آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و ساختگی‌اند؛ هیچ کد واقعی، هدف واقعی یا درخواست شبکه‌ای در آن‌ها وجود ندارد. پیشرفت مطالعه در حافظهٔ محلی مرورگر خودت ذخیره می‌شود و هیچ داده‌ای جایی ارسال نمی‌شود.</p>
         <p class="copyright-note">یادآوری اخلاقی: دانش این کتاب فقط برای آزمون امنیتی مجاز، دفاع، پژوهش و یادگیری در محیط‌های تحت کنترل است. هرگونه استفادهٔ غیرمجاز علیه سامانه‌هایی که مالک آن‌ها نیستی یا مجوز کتبی نداری، غیرقانونی و غیراخلاقی است.</p>
       </section>
     </div>
     """
-    desc = ("منابع، اطلس ۲۲ واحد، واژه‌نامهٔ فارسی، چک‌لیست روش‌شناسی و یادداشت منبع و ترجمهٔ کتاب "
+    desc = ("منابع، اطلس ۲۲ واحد، واژه‌نامهٔ فارسی، چک‌لیست روش‌شناسی و یادداشت روش ترجمهٔ کتاب "
             "The Web Application Hacker's Handbook, 2nd Edition نوشتهٔ Dafydd Stuttard و Marcus Pinto.")
     return shell("", "منابع و واژه‌نامه", desc, body, active="resources", body_class="page-resources")
 

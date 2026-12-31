@@ -214,7 +214,7 @@ def shell(title: str, desc: str, body: str, root: str, active: str, body_class: 
           <span class="brand-text"><b>{SITE_NAME}</b><small>OFFENSIVE MINDSET / SAFE LAB</small></span>
         </a>
         <p>یک پروژهٔ آموزشی مستقل دربارهٔ امنیت تهاجمی: حافظه، شبکه، شل‌کد، دفاع و رمزنگاری. همهٔ آزمایش‌ها شبیه‌سازی مرورگری‌اند و هیچ اتصالی به هدف واقعی برقرار نمی‌کنند.</p>
-        <p class="footer-copy">صفحات راهنمای مطالعه محتوایی اصیل و مستقل‌اند که با الهام از ساختار موضوعی کتاب <em>Hacking: The Art of Exploitation, 2nd Edition</em> نوشته شده‌اند. ترجمهٔ کامل فارسی کتاب، با ذکر نام نویسنده و بر پایهٔ اجازهٔ عمومی مندرج در فایل PDF منبع، به‌صورت بخشی جداگانه در <a href="{root}translation/index.html">ترجمهٔ کتاب</a> در دسترس است؛ این ترجمه رسمی یا مورد تأیید ناشر نیست.</p>
+        <p class="footer-copy">صفحات راهنمای مطالعه محتوایی اصیل و مستقل‌اند که با الهام از ساختار موضوعی کتاب <em>Hacking: The Art of Exploitation, 2nd Edition</em> نوشته شده‌اند. ترجمهٔ کامل فارسی کتاب، با ذکر نام نویسنده، به‌صورت بخشی جداگانه در <a href="{root}translation/index.html">ترجمهٔ کتاب</a> در دسترس است.</p>
       </div>
       <div class="footer-col">
         <h4>فصل‌ها</h4>
@@ -224,7 +224,7 @@ def shell(title: str, desc: str, body: str, root: str, active: str, body_class: 
         <h4>دسترسی سریع</h4>
         <div class="footer-links">
           <a href="{root}translation/index.html">ترجمهٔ کامل کتاب</a>
-          <a href="{root}translation/front.html">شناسنامه و یادداشت منبع</a>
+          <a href="{root}translation/front.html">شناسنامه و پیشگفتار</a>
           <a href="{root}lab.html">آزمایشگاه مجازی</a>
           <a href="{root}resources.html">منابع و واژه‌نامه</a>
           <a href="{root}resources.html#copyright">یادداشت حق نشر</a>

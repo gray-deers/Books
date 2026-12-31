@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمایشگاه‌های تعاملی — مهندسی تیم سرخ</title>
+  <meta name="description" content="هشت آزمایشگاه تعاملی و آفلاین برای درک مفاهیم مهندسی تیم سرخ: فرم فیشینگ، Brute-Force و Spraying، رمزنگاری و پیام C2، Terraform و امنیت شبکه، Bind و Reverse، تونل معکوس VPN، Salt State و تغییردهندهٔ C2.">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="آزمایشگاه‌های تعاملی — مهندسی تیم سرخ">
+  <meta property="og:description" content="هشت آزمایشگاه تعاملی و آفلاین برای درک مفاهیم مهندسی تیم سرخ: فرم فیشینگ، Brute-Force و Spraying، رمزنگاری و پیام C2، Terraform و امنیت شبکه، Bind و Reverse، تونل معکوس VPN، Salt State و تغییردهندهٔ C2.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-labs">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="index.html">خانهٔ کتاب</a><a href="translation/index.html">متن کتاب</a><a href="index.html#roadmap">فصل‌ها</a><a href="labs.html" class="active" aria-current="page">آزمایشگاه‌ها</a><a href="resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="pulse"></span> LABS / ۸ آزمایشگاه تعاملی</div>
+        <h1>آزمایشگاه‌های <span class="grad">مهندسی تیم سرخ</span></h1>
+        <p class="page-hero-lead">این هشت آزمایشگاه مفاهیم کلیدی فصل‌های ۱، ۲، ۳، ۴، ۵، ۶، ۷ و ۱۰ را به‌صورت دیداری و تعاملی تمرین می‌دهند: بازرسی فرم فیشینگ، شبیه‌سازی Brute-Force و Password Spraying، رمزنگاری فایل و پیام C2، برنامه‌ریزی IaC با Terraform، اتصال Bind و Reverse، تونل معکوس VPN، همگرایی Salt State و مسیریاب تغییردهندهٔ C2. همه‌چیز کاملاً در مرورگر و آفلاین اجرا می‌شود؛ هیچ کد مخربی اجرا نمی‌شود، هیچ زیرساختی ساخته نمی‌شود و هیچ درخواست شبکه‌ای فرستاده نمی‌شود. برای یادگیری بهتر، ابتدا فصل مرتبط را بخوان، پیش‌بینی خودت را بنویس و بعد آزمایش کن.</p>
+        <nav class="lab-nav" aria-label="فهرست آزمایشگاه‌ها"><a class="lab-chip" href="#lab-phish"><span>۰۱</span>کارگاه فرم ورود و ثبت اعتبار</a><a class="lab-chip" href="#lab-auth"><span>۰۲</span>شبیه‌ساز اسپری رمز و قفل حساب</a><a class="lab-chip" href="#lab-crypto"><span>۰۳</span>کارگاه رمزنگاری فایل و پیام C2</a><a class="lab-chip" href="#lab-iac"><span>۰۴</span>برنامه‌ریز IaC و گروه امنیتی AWS</a><a class="lab-chip" href="#lab-c2flow"><span>۰۵</span>شبیه‌ساز اتصال Bind و Reverse C2</a><a class="lab-chip" href="#lab-vpn"><span>۰۶</span>طراح تونل معکوس VPN و پیوت</a><a class="lab-chip" href="#lab-salt"><span>۰۷</span>همگرایی حالت Salt Project</a><a class="lab-chip" href="#lab-redirector"><span>۰۸</span>مسیریاب تغییردهندهٔ C2 و فیلتر کاربر</a></nav>
+      </div>
+    </section>
+    <div class="container labs-stack">
+      
+        <section class="lab-panel reveal" id="lab-phish" data-lab-panel="phish">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۱</span>
+              <h2>کارگاه فرم ورود و ثبت اعتبار</h2>
+              <p>یک فرم ورود ساختگی را از نظر متد، آدرس مقصد و نام فیلدها بررسی کن؛ سپس ببین مرورگر چه درخواستی می‌سازد و کدام فیلدها به سرور می‌رسند.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch01.html">فصل ۰۱ · بهره‌برداری از برنامه‌های وب</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-phish"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-phish">
+          <h4>کارگاه فرم ورود و ثبت اعتبار — همه‌چیز ساختگی</h4>
+          <p class="widget-hint">متد را از GET به POST تغییر بده و نام فیلدها را عوض کن تا ببینی بدنهٔ درخواست چطور تغییر می‌کند؛ سپس گزینهٔ «ارسال به سرور」 را خاموش کن تا ببینی صفحه بدون ارسال داده چه می‌شود.</p>
+          <div class="lab-row">
+            <label>متد فرم
+              <select data-ph-method>
+                <option value="GET">GET</option>
+                <option value="POST" selected>POST</option>
+              </select>
+            </label>
+            <label>آدرس مقصد ارسال
+              <input type="text" data-ph-action value="/login.php" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+            <label>نام فیلد نام کاربری
+              <input type="text" data-ph-user value="username" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+            <label>نام فیلد گذرواژه
+              <input type="text" data-ph-pass value="password" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="lab-row">
+            <label class="switch"><input type="checkbox" data-ph-send checked><span class="switch-ui" aria-hidden="true"></span><span>ارسال درخواست به سرور</span></label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-ph-run>ساخت و ثبت درخواست</button>
+          </div>
+          <div class="lab-out fa" data-ph-out aria-live="polite">مقادیر را تغییر بده و «ساخت و ثبت درخواست» را بزن.</div>
+          <div class="lab-out" data-ph-http aria-live="polite"></div>
+          <p class="lab-msg">یک صفحهٔ فیشینگ ساده فقط HTML است؛ اما همین چند خط نشان می‌دهد که مرورگر چگونه دادهٔ فرم را کدگذاری و به آدرس مقصد می‌فرستد. در صفحه‌های واقعی، مقصد ارسال فرم و دامنهٔ آن مهم‌ترین چیزی است که کاربر باید بررسی کند. این آزمایشگاه هیچ درخواست شبکه‌ای نمی‌فرستد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>ساختار HTML یک فرم، تفاوت GET و POST، نقش نام فیلدها و اینکه چرا یک صفحهٔ فیشینگ ساده می‌تواند داده‌های ورودی را به هر مقصدی بفرستد. همه‌چیز ساختگی است و هیچ داده‌ای ارسال نمی‌شود.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-auth" data-lab-panel="auth">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۲</span>
+              <h2>شبیه‌ساز اسپری رمز و قفل حساب</h2>
+              <p>روی یک سرویس ورود ساختگی، حملهٔ Brute-Force یا Password Spraying را اجرا کن و اثر آستانهٔ قفل حساب، تأخیر و محدودیت نرخ را ببین.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch02.html">فصل ۰۲ · حملات احراز هویت</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-auth"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-auth">
+          <h4>شبیه‌ساز Brute-Force و Password Spraying</h4>
+          <p class="widget-hint">ابتدا حالت Brute-Force را روی یک حساب با ۵ تلاش اجرا کن؛ سپس Password Spraying را روی ۶ حساب با رمز مشترک امتحان کن. حالت «قفل حساب» را روشن کن و تفاوت تعداد تلاش‌های موفق را ببین.</p>
+          <div class="lab-row">
+            <label>حالت حمله
+              <select data-au-mode>
+                <option value="brute">Brute-Force — تمرکز روی یک حساب</option>
+                <option value="spray" selected>Password Spraying — یک رمز روی چند حساب</option>
+              </select>
+            </label>
+            <label>تعداد حساب‌ها
+              <input type="number" data-au-accounts value="6" min="1" max="12" dir="ltr">
+            </label>
+            <label>آستانهٔ قفل حساب
+              <select data-au-lock>
+                <option value="5" selected>۵ تلاش ناموفق</option>
+                <option value="3">۳ تلاش ناموفق</option>
+                <option value="0">بدون قفل حساب</option>
+              </select>
+            </label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-au-run>اجرای شبیه‌سازی</button>
+          </div>
+          <div class="lab-out fa" data-au-out aria-live="polite">حالت و تعداد حساب‌ها را انتخاب کن و «اجرای شبیه‌سازی» را بزن؛ هیچ ورودی واقعی آزمایش نمی‌شود.</div>
+          <div class="lab-stat-row" data-au-stats></div>
+          <div class="trace-list" data-au-list></div>
+          <p class="lab-msg">Brute-Force روی یک حساب چند رمز را امتحان می‌کند و سریع به آستانهٔ قفل می‌خورد؛ Password Spraying یک رمز رایج را روی چند حساب امتحان می‌کند تا از قفل حساب فرار کند. داده‌های این شبیه‌ساز ساختگی‌اند.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>تفاوت حدس زدن متمرکز روی یک حساب با امتحان کردن یک رمز رایج روی چند حساب؛ اینکه چرا قفل حساب و محدودیت نرخ، هم حمله را گران می‌کنند و هم می‌توانند به نشانهٔ هشدار تبدیل شوند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-crypto" data-lab-panel="crypto">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۳</span>
+              <h2>کارگاه رمزنگاری فایل و پیام C2</h2>
+              <p>یک فایل متنی ساختگی را با کلید و Nonce انتخاب‌شده رمز کن، خروجی Base64 را ببین و دوباره رمزگشایی کن؛ سپس پیام Beacon یک C2 ساختگی را رمزگشایی کن.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch03.html">فصل ۰۳ · توسعه و توزیع بدافزار سفارشی</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-crypto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-crypto">
+          <h4>کارگاه رمزنگاری فایل و پیام C2 — شبیه‌سازی آموزشی</h4>
+          <p class="widget-hint">کلید را عوض کن و ببین خروجی Base64 کاملاً فرق می‌کند؛ سپس Nonce را تغییر بده. در بخش پیام C2، گزینهٔ «کلید اشتباه» را امتحان کن و خطای رمزگشایی را ببین.</p>
+          <div class="lab-row">
+            <label>کلید
+              <input type="text" data-cr-key value="rte-demo-key" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+            <label>Nonce
+              <input type="text" data-cr-nonce value="nonce-1404" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="lab-row">
+            <label>متن فایل ساختگی
+              <textarea data-cr-input rows="2" dir="ltr" spellcheck="false">quarterly-report: synthetic data only</textarea>
+            </label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-cr-enc>رمزگذاری</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-cr-dec>رمزگشایی</button>
+          </div>
+          <div class="lab-out" data-cr-out aria-live="polite">خروجی Base64 اینجا نمایش داده می‌شود.</div>
+          <div class="lab-out fa" data-cr-msg aria-live="polite"></div>
+          <div class="lab-row">
+            <label>پیام Beacon ساختگی (Base64)
+              <input type="text" data-cr-beacon value="eyJjbWQiOiJ3aG9hbWkiLCJpZCI6InJ0ZS1kZW1vIn0=" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+            <button type="button" class="btn btn-sm btn-ghost" data-cr-bdec>رمزگشایی Beacon</button>
+          </div>
+          <div class="lab-out" data-cr-bout aria-live="polite">برای دیدن دستور داخل پیام Beacon، «رمزگشایی Beacon» را بزن.</div>
+          <p class="lab-msg">این ابزار یک شبیه‌سازی آموزشی با جریان کلیدی ساده است، نه پیاده‌سازی واقعی AES-GCM. هدف آن نشان‌دادن نقش کلید و Nonce و تفاوت رمزنگاری با Base64 است: Base64 فقط نمایش است و رمزنگاری محسوب نمی‌شود.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>اینکه رمزنگاری متقارن (مثل AES-GCM) محرمانگی و یکپارچگی می‌دهد، کلید و Nonce چرا مهم‌اند، و چطور C2های ساده دستورها را با Base64 یا XOR جابه‌جا می‌کنند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-iac" data-lab-panel="iac">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۴</span>
+              <h2>برنامه‌ریز IaC و گروه امنیتی AWS</h2>
+              <p>یک پیکربندی Terraform ساختگی برای سرورهای C2 را ویرایش کن: پورت‌ها، CIDRها و منبع را تغییر بده و ببین برنامهٔ اجرایی چه منابعی می‌سازد و کدام پورت‌ها در معرض اینترنت‌اند.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch04.html">فصل ۰۴ · خودکارسازی استقرار زیرساخت امنیت تهاجمی</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-iac"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-iac">
+          <h4>برنامه‌ریز Terraform و گروه امنیتی AWS — پیکربندی ساختگی</h4>
+          <p class="widget-hint">پورت 22 را روی ‎0.0.0.0/0‎ باز بگذار تا هشدار ببینی؛ سپس CIDR را به ‎10.10.0.0/16‎ محدود کن. «برنامهٔ Terraform» را بزن تا خلاصهٔ منابع و ریسک‌ها را ببینی.</p>
+          <div class="lab-row">
+            <label>منابع این پروژه
+              <select data-iac-resource>
+                <option value="ec2" selected>EC2 + Security Group</option>
+                <option value="lambda">Lambda + API Gateway</option>
+                <option value="both">هر دو</option>
+              </select>
+            </label>
+            <label>محدودهٔ ورودی مجاز (CIDR)
+              <select data-iac-cidr>
+                <option value="0.0.0.0/0" selected>0.0.0.0/0 — همهٔ اینترنت</option>
+                <option value="10.10.0.0/16">10.10.0.0/16 — شبکهٔ داخلی</option>
+                <option value="203.0.113.10/32">203.0.113.10/32 — یک IP مشخص</option>
+              </select>
+            </label>
+          </div>
+          <div class="lab-checks" data-iac-ports>
+            <label><input type="checkbox" data-iac-port value="22" checked> 22 — SSH</label>
+            <label><input type="checkbox" data-iac-port value="80"> 80 — HTTP</label>
+            <label><input type="checkbox" data-iac-port value="443" checked> 443 — HTTPS / C2</label>
+            <label><input type="checkbox" data-iac-port value="3389"> 3389 — RDP</label>
+            <label><input type="checkbox" data-iac-port value="1194"> 1194 — OpenVPN</label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-iac-run>اجرای terraform plan</button>
+          </div>
+          <div class="lab-out fa" data-iac-out aria-live="polite">پورت‌ها و CIDR را انتخاب کن و «اجرای terraform plan» را بزن.</div>
+          <div class="trace-list" data-iac-list></div>
+          <p class="lab-msg">در کد واقعی، Terraform ابتدا وضعیت فعلی و پیکربندی را مقایسه می‌کند و سپس برنامهٔ ساخت، تغییر یا حذف منابع را نشان می‌دهد. بازگذاشتن 22، 3389 یا 5900 روی 0.0.0.0/0 در ارزیابی‌های واقعی یکی از شایع‌ترین خطاهای پیکربندی است.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>تفاوت Security Group و Network ACL، خطر بازگذاشتن ‎0.0.0.0/0‎ روی پورت‌های مدیریتی، و اینکه IaC چگونه تغییرات را قابل بازبینی و تکرارپذیر می‌کند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-c2flow" data-lab-panel="c2flow">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۵</span>
+              <h2>شبیه‌ساز اتصال Bind و Reverse C2</h2>
+              <p>یک Bind Shell و یک Reverse Shell را در برابر فایروال ساختگی امتحان کن؛ قاعده‌های ورودی و خروجی را تغییر بده و ببین کدام اتصال برقرار می‌شود.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch05.html">فصل ۰۵ · کاربست مبانی شبکه در پیاده‌سازی C2</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-c2flow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-c2flow">
+          <h4>شبیه‌ساز اتصال Bind و Reverse C2</h4>
+          <p class="widget-hint">حالت Bind را با فایروال ورودی بسته اجرا کن تا شکست را ببینی؛ سپس Reverse را با خروجی باز امتحان کن. خروجی 443 را باز بگذار تا اتصال شبیه HTTPS شود.</p>
+          <div class="lab-row">
+            <label>نوع اتصال
+              <select data-c2-mode>
+                <option value="bind">Bind Shell — هدف گوش می‌دهد</option>
+                <option value="reverse" selected>Reverse Shell — هدف تماس می‌گیرد</option>
+              </select>
+            </label>
+            <label class="switch"><input type="checkbox" data-c2-inbound><span class="switch-ui" aria-hidden="true"></span><span>فایروال ورودی هدف بسته است</span></label>
+            <label class="switch"><input type="checkbox" data-c2-outbound checked><span class="switch-ui" aria-hidden="true"></span><span>خروجی 443 به اینترنت باز است</span></label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-c2-run>آزمایش اتصال</button>
+          </div>
+          <div class="lab-out fa" data-c2-out aria-live="polite">حالت را انتخاب کن و «آزمایش اتصال» را بزن.</div>
+          <div class="trace-list" data-c2-steps></div>
+          <p class="lab-msg">در Bind، مهاجم باید به پورتی که روی هدف باز شده وصل شود؛ NAT و فایروال ورودی معمولاً این مسیر را می‌بندند. در Reverse، هدف به سمت سرور C2 اتصال خروجی برقرار می‌کند، بنابراین فایروال ورودی مانع نیست و فقط سیاست خروجی مهم است.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>تفاوت Bind و Reverse در جهت برقراری اتصال، نقش NAT و فایروال خروجی، و اینکه چرا تیم‌های سرخ معمولاً از اتصال معکوس استفاده می‌کنند.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-vpn" data-lab-panel="vpn">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۶</span>
+              <h2>طراح تونل معکوس VPN و پیوت</h2>
+              <p>سه سرور و یک جعبهٔ رهاسازی (Dropbox) را بچین؛ انتخاب کن کدام سرور به VPN وصل شود و مسیر پیوت تا شبکهٔ داخلی را ببین.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch06.html">فصل ۰۶ · تونل‌زنی معکوس VPN</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-vpn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-vpn">
+          <h4>طراح تونل معکوس VPN و پیوت</h4>
+          <p class="widget-hint">ابتدا Dropbox را به سرور ۱ وصل کن و ببین مسیر به شبکهٔ داخلی باز نمی‌شود؛ سپس اتصال را به سرور VPN تغییر بده و «آزمایش مسیر» را بزن.</p>
+          <div class="lab-row">
+            <label>محل دستگاه Dropbox
+              <select data-vpn-drop>
+                <option value="internal" selected>شبکهٔ داخلی مشتری</option>
+                <option value="dmz">DMZ</option>
+                <option value="external">اینترنت بیرونی</option>
+              </select>
+            </label>
+            <label>سرور VPN
+              <select data-vpn-server>
+                <option value="vpn" selected>vpn-gateway (EC2)</option>
+                <option value="c2">c2-server (EC2)</option>
+                <option value="none">بدون سرور VPN</option>
+              </select>
+            </label>
+            <label class="switch"><input type="checkbox" data-vpn-egress checked><span class="switch-ui" aria-hidden="true"></span><span>خروجی 1194 باز است</span></label>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-sm btn-crimson" data-vpn-run>آزمایش مسیر</button>
+          </div>
+          <div class="lab-out fa" data-vpn-out aria-live="polite">ترکیب‌ها را انتخاب کن و «آزمایش مسیر» را بزن.</div>
+          <div class="trace-list" data-vpn-steps></div>
+          <p class="lab-msg">تونل معکوس VPN یعنی کلاینت داخل شبکه به سرور بیرونی وصل می‌شود. سپس اپراتور از طریق آدرس تونل به شبکهٔ داخلی می‌رسد. دستگاه باید داخل شبکه یا DMZ باشد و خروجی لازم برای پورت VPN (معمولاً UDP 1194) باز باشد.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>منطق تونل معکوس VPN: Dropbox داخل شبکه از خودش به سرور VPN بیرونی وصل می‌شود؛ سپس اپراتور از طریق آدرس VPN به شبکهٔ داخلی مسیر پیدا می‌کند. نقش PiVPN و OpenVPN را می‌بینی.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-salt" data-lab-panel="salt">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۷</span>
+              <h2>همگرایی حالت Salt Project</h2>
+              <p>چند Minion ساختگی را با یک Salt State مدیریت کن: بستهٔ نصب‌شده، سرویس و فایل پیکربندی را تعریف کن و ببین حالت مطلوب چگونه روی میزبان‌ها اعمال می‌شود.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch07.html">فصل ۰۷ · مدیریت زیرساخت برای عملیات امنیت تهاجمی</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-salt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-salt">
+          <h4>همگرایی حالت Salt Project</h4>
+          <p class="widget-hint">حالت «فقط یک Minion» را انتخاب کن، سپس «اعمال حالت» را دو بار بزن؛ بار دوم باید تغییری اعمال نشود. گزینهٔ «انحراف پیکربندی» را روشن کن تا ببینی State چطور آن را اصلاح می‌کند.</p>
+          <div class="lab-row">
+            <label>Salt State
+              <select data-salt-state>
+                <option value="pkg">install_pkg — نصب بستهٔ agent</option>
+                <option value="service">service_up — روشن‌بودن سرویس</option>
+                <option value="config">config_file — فایل پیکربندی</option>
+              </select>
+            </label>
+            <div class="lab-field">Minionهای هدف
+              <span class="lab-checks" data-salt-minions>
+                <label><input type="checkbox" data-salt-minion value="web1" checked> web1</label>
+                <label><input type="checkbox" data-salt-minion value="db1" checked> db1</label>
+                <label><input type="checkbox" data-salt-minion value="dropbox" checked> dropbox</label>
+              </span>
+            </div>
+          </div>
+          <div class="lab-row">
+            <label class="switch"><input type="checkbox" data-salt-drift><span class="switch-ui" aria-hidden="true"></span><span>شبیه‌سازی انحراف پیکربندی</span></label>
+            <button type="button" class="btn btn-sm btn-crimson" data-salt-run>اعمال حالت</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-salt-reset>بازنشانی</button>
+          </div>
+          <div class="lab-out" data-salt-yaml>pkg.installed:
+  - name: rte-agent
+
+rte-agent.service:
+  service.running:
+    - enable: True</div>
+          <div class="lab-out fa" data-salt-out aria-live="polite">یک State و Minionها را انتخاب کن، سپس «اعمال حالت» را بزن.</div>
+          <div class="trace-list" data-salt-list></div>
+          <p class="lab-msg">یک Salt State وضعیت مطلوب را توصیف می‌کند. اگر سیستم قبلاً در آن وضعیت باشد، اجرای دوباره باید تغییری ایجاد نکند (idempotent). گزینهٔ «انحراف پیکربندی» نشان می‌دهد State چگونه می‌تواند وضعیت drifted را به حالت مطلوب برگرداند.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>تفاوت مدیریت دستوری (Imperative) و حالت مطلوب (Declarative/Desired State)؛ اینکه یک Salt State چگونه idempotent است و بار دیگر اجرا شود تغییری ایجاد نمی‌کند، و چرا دسترسی به Master/Minion حساس است.</p></footer>
+        </section>
+        <section class="lab-panel reveal" id="lab-redirector" data-lab-panel="redirector">
+          <header class="lab-panel-head">
+            <div class="lab-panel-title">
+              <span class="lab-index">آزمایشگاه ۰۸</span>
+              <h2>مسیریاب تغییردهندهٔ C2 و فیلتر کاربر</h2>
+              <p>درخواست‌های ساختگی کاربران و Beaconها را از یک تغییردهندهٔ Serverless عبور بده: User-Agent، مسیر و توکن را عوض کن و ببین هر درخواست به صفحهٔ طعمه، C2 یا مسدود هدایت می‌شود.</p>
+            </div>
+            <div class="lab-panel-side">
+              <a class="chip-link" href="translation/ch10.html">فصل ۱۰ · حملهٔ فیشینگ با تغییردهنده‌های C2</a>
+              <button type="button" class="btn btn-sm btn-ink js-lab-done" data-lab-done="lab-redirector"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> این آزمایشگاه را انجام دادم</button>
+            </div>
+          </header>
+          <div class="lab-widget">
+        <div class="widget" data-widget="lab-redirector">
+          <h4>مسیریاب تغییردهندهٔ C2 و فیلتر کاربر</h4>
+          <p class="widget-hint">User-Agent را از مرورگر معمولی به ابزار خط فرمان تغییر بده؛ سپس مسیر ‎/api/beacon‎ را با توکن درست امتحان کن. گزینهٔ «فقط مسیر /login» را روشن کن و نتیجه را ببین.</p>
+          <div class="lab-row">
+            <label>مسیر درخواست
+              <select data-rd-path>
+                <option value="/login" selected>/login</option>
+                <option value="/api/beacon">/api/beacon</option>
+                <option value="/admin">/admin</option>
+              </select>
+            </label>
+            <label>User-Agent
+              <select data-rd-ua>
+                <option value="browser" selected>مرورگر معمولی Chrome</option>
+                <option value="beacon">Implant Beacon (Go-http-client)</option>
+                <option value="curl">ابزار خط فرمان curl</option>
+              </select>
+            </label>
+            <label>توکن
+              <input type="text" data-rd-token value="rte-demo-token" dir="ltr" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="lab-row">
+            <label class="switch"><input type="checkbox" data-rd-rule><span class="switch-ui" aria-hidden="true"></span><span>فقط مسیر /login مجاز است (بقیه مسدود)</span></label>
+            <button type="button" class="btn btn-sm btn-crimson" data-rd-run>ارسال درخواست ساختگی</button>
+          </div>
+          <div class="lab-out fa" data-rd-out aria-live="polite">مسیر، User-Agent و توکن را انتخاب کن و «ارسال درخواست» را بزن.</div>
+          <div class="trace-list" data-rd-steps></div>
+          <p class="lab-msg">تغییردهندهٔ C2 یک لایهٔ میانی است: درخواست‌های Beacon را به سرور اصلی می‌فرستد، بازدیدکنندگان نامناسب (مثل مرورگر یا ابزار تحلیل) را به صفحهٔ طعمه هدایت می‌کند و بقیه را مسدود می‌کند. به همین دلیل آدرس عمومی همیشه مقصد نهایی نیست.</p>
+        </div></div>
+          <footer class="lab-panel-foot"><span class="mini-kicker">چه چیزی یاد می‌گیریم؟</span><p>نقش C2 Redirector در پنهان‌کردن سرور اصلی، فیلتر کردن بازدیدکنندگان نامناسب و هدایت آن‌ها به صفحهٔ بی‌خطر؛ و اینکه چرا مهاجم باید بین ترافیک واقعی قربانی و تحلیلگر فرق بگذارد.</p></footer>
+        </section>
+      <aside class="safety-card reveal" style="margin-top:6px">
+        <span class="mini-kicker">SAFE BY DESIGN / امن به‌صورت طراحی</span>
+        <h2>شبیه‌سازی آموزشی، بدون هیچ زیرساخت واقعی</h2>
+        <p>همهٔ پورت‌ها، آدرس‌ها، حساب‌ها، پیام‌ها و پاسخ‌های این آزمایشگاه‌ها ساختگی و فقط برای درک مفهوم‌اند. تکنیک‌های این کتاب باید فقط در ارزیابی‌های مجاز، با قواعد درگیری مشخص و مجوز کتبی مالک سیستم به کار روند. هرگز سرور، کمپین فیشینگ، تونل یا Implant واقعی را علیه سامانه‌هایی که مالک آن‌ها نیستی یا مجوز نداری اجرا نکن.</p>
+      </aside>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="index.html">خانهٔ کتاب</a>
+        <a href="translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

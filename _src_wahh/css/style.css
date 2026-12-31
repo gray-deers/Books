@@ -1403,34 +1403,86 @@ body { background-image:
 .btn-ink { color: #f7f3fb; }
 .eyebrow-more { color: var(--muted); }
 
-/* WAHH hero scene */
+/* WAHH hero scene — page anatomy: field · wireframe · glass · marks */
 .wahh-scene { position: relative; display: grid; place-items: center; min-height: 570px; perspective: 1300px; }
-.wahh-globe { position: absolute; width: 390px; height: 390px; border-radius: 50%; border: 1px solid rgba(88,214,232,.32); background:
-  radial-gradient(circle at 35% 30%, rgba(124,230,245,.22), transparent 36%),
-  repeating-linear-gradient(0deg, transparent 0 27px, rgba(88,214,232,.15) 27px 28px),
-  repeating-linear-gradient(90deg, transparent 0 37px, rgba(88,214,232,.13) 37px 38px);
-  box-shadow: 0 0 80px rgba(88,214,232,.18), inset 0 0 70px rgba(88,214,232,.08);
-  transform: translate(95px, -30px) rotate(-12deg);
-  opacity: .85;
+
+/* dotted canvas plane */
+.wahh-field {
+  position: absolute; z-index: 0; width: 440px; height: 336px; border-radius: 42px;
+  border: 1px solid rgba(88, 214, 232, .26);
+  background-color: transparent;
+  background-image: radial-gradient(rgba(88, 214, 232, .45) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  box-shadow: 0 0 90px rgba(88, 214, 232, .15), inset 0 0 70px rgba(88, 214, 232, .07);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 32%, rgba(0, 0, 0, .4) 64%, transparent 84%);
+  mask-image: radial-gradient(ellipse at center, #000 32%, rgba(0, 0, 0, .4) 64%, transparent 84%);
+  transform: translate(56px, -46px) rotate(-8deg);
+  animation: wahhField 9s linear infinite;
 }
-.wahh-globe::after { content: ""; position: absolute; inset: 26px; border-radius: 50%; border: 1px dashed rgba(210,178,255,.26); }
-[data-theme="light"] .wahh-globe { opacity: .55; }
-.wahh-window { position: absolute; inset-inline-start: 6%; bottom: 22px; width: min(430px, 86%); border-radius: 18px; border: 1px solid rgba(88,214,232,.32); background: linear-gradient(160deg, rgba(32,20,40,.96), rgba(15,8,22,.96)); box-shadow: 0 28px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); transform: rotateY(14deg) rotateX(4deg) translateZ(35px); overflow: hidden; }
-[data-theme="light"] .wahh-window { background: linear-gradient(160deg, #fff, #f3eef8); box-shadow: 0 28px 70px rgba(48,24,66,.16); }
-.wahh-window-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(88,214,232,.2); background: rgba(88,214,232,.06); direction: ltr; }
-.wahh-window-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(247,243,251,.32); }
-.wahh-window-bar i:first-child { background: var(--crimson); }
-.wahh-window-url { margin-inline-start: 8px; font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .03em; }
-.wahh-window-body { padding: 14px 16px 16px; direction: ltr; font-family: var(--mono); font-size: .66rem; line-height: 1.8; color: #b9dbe2; }
-[data-theme="light"] .wahh-window-body { color: #245664; }
-.wahh-window-body .k { color: #d2b2ff; } .wahh-window-body .s { color: #7fe0b0; } .wahh-window-body .b { color: var(--crimson); }
-.wahh-ticket { position: absolute; inset-inline-end: 0; top: 28px; padding: 10px 16px; border-radius: 14px 4px 14px 4px; border: 1px dashed rgba(88,214,232,.5); background: rgba(19,11,24,.86); color: var(--crimson); font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; transform: rotate(6deg); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
-[data-theme="light"] .wahh-ticket { background: #fff; box-shadow: 0 14px 34px rgba(48,24,66,.12); }
-.wahh-scene .cover3d { position: relative; z-index: 2; width: min(270px, 52%); transform: translate(-34px, -38px) rotateY(-10deg); }
+.wahh-field::after {
+  content: ""; position: absolute; inset: 28px; border-radius: 30px;
+  border: 1px dashed rgba(210, 178, 255, .32);
+}
+@keyframes wahhField { to { background-position: 24px 24px; } }
+.wahh-field--sm { width: 330px; height: 262px; transform: translate(0, -6px) rotate(-6deg); opacity: .8; }
+
+/* wireframe page skeleton */
+.wahh-wire {
+  position: absolute; z-index: 1; width: 316px; height: 244px; border-radius: 22px;
+  border: 1px dashed rgba(210, 178, 255, .42);
+  background: linear-gradient(158deg, rgba(124, 230, 245, .10), rgba(167, 124, 240, .07));
+  box-shadow: 0 22px 54px rgba(4, 2, 8, .34);
+  transform: translate(-126px, 74px) rotate(-6deg);
+  animation: wahhWire 12s ease-in-out infinite;
+}
+@keyframes wahhWire { 0%, 100% { translate: 0 0; } 50% { translate: -9px -15px; } }
+.wahh-wire i { position: absolute; display: block; border-radius: 7px; background: rgba(210, 178, 255, .3); }
+.wahh-wire .w-head { left: 18px; right: 18px; top: 18px; height: 30px; border-radius: 9px; background: rgba(88, 214, 232, .42); }
+.wahh-wire .w-side { left: 18px; top: 62px; bottom: 18px; width: 74px; }
+.wahh-wire .w-l1 { left: 108px; right: 18px; top: 66px; height: 15px; }
+.wahh-wire .w-l2 { left: 108px; right: 76px; top: 94px; height: 15px; }
+.wahh-wire .w-l3 { left: 108px; right: 40px; top: 122px; height: 15px; }
+
+/* floating glass sheet */
+.wahh-glass {
+  position: absolute; z-index: 1; width: 232px; height: 162px; border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: linear-gradient(152deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .04) 52%, rgba(88, 214, 232, .12));
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .3);
+  overflow: hidden;
+  transform: translate(112px, 96px) rotate(8deg);
+  animation: wahhGlass 14s ease-in-out infinite;
+}
+@keyframes wahhGlass { 0%, 100% { translate: 0 0; } 50% { translate: 12px -16px; } }
+.wahh-glass::after {
+  content: ""; position: absolute; top: -70%; bottom: -70%; left: 0; width: 44%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-190%) skewX(-16deg);
+  animation: wahhSheen 7s ease-in-out infinite;
+}
+@keyframes wahhSheen { 0%, 58% { transform: translateX(-190%) skewX(-16deg); } 88%, 100% { transform: translateX(340%) skewX(-16deg); } }
+
+/* crop-mark brackets around the cover */
+.wahh-corner {
+  position: absolute; z-index: 4; width: 44px; height: 44px;
+  border: 2px solid rgba(88, 214, 232, .7);
+  animation: wahhCorner 4.6s ease-in-out infinite;
+}
+@keyframes wahhCorner { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+.wc-tl { top: 7%; inset-inline-start: 5%; border-inline-end: 0; border-bottom: 0; border-radius: 16px 0 0 0; }
+.wc-br { bottom: 7%; inset-inline-end: 5%; border-inline-start: 0; border-top: 0; border-radius: 0 0 16px 0; animation-delay: 2.3s; }
+
+[data-theme="light"] .wahh-field { border-color: rgba(30, 130, 150, .34); background-image: radial-gradient(rgba(24, 120, 140, .5) 1.2px, transparent 1.6px); box-shadow: 0 0 70px rgba(40, 150, 175, .18); }
+[data-theme="light"] .wahh-field::after { border-color: rgba(110, 80, 180, .3); }
+[data-theme="light"] .wahh-wire { border-color: rgba(100, 74, 170, .38); background: linear-gradient(158deg, rgba(40, 160, 185, .14), rgba(140, 108, 225, .12)); box-shadow: 0 22px 54px rgba(48, 24, 66, .16); }
+[data-theme="light"] .wahh-wire i { background: rgba(100, 74, 170, .3); }
+[data-theme="light"] .wahh-wire .w-head { background: rgba(20, 140, 165, .42); }
+[data-theme="light"] .wahh-glass { background: linear-gradient(152deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .5) 52%, rgba(70, 195, 220, .28)); border-color: rgba(255, 255, 255, .95); box-shadow: 0 26px 64px rgba(48, 24, 66, .18), inset 0 1px 0 rgba(255, 255, 255, .95); }
+[data-theme="light"] .wahh-corner { border-color: rgba(16, 120, 145, .65); }
+
+.wahh-scene .cover3d { position: relative; z-index: 2; width: min(272px, 52%); transform: translate(-6px, -26px) rotateY(-9deg); }
 .wahh-scene .cover3d img { border-radius: 8px 14px 14px 8px; }
-.wahh-scene .float-tag { font-size: .68rem; }
-.wahh-scene .tag-1 { inset-inline-start: -12px; top: 28%; }
-.wahh-scene .tag-2 { inset-inline-end: 2%; bottom: 20%; }
 
 /* Browser-window brand mark & small icons */
 .wahh-mark { width: 28px; height: 28px; }
@@ -1476,17 +1528,20 @@ body { background-image:
 .toc-item a:hover .toc-title, .ch-card:hover .ch-body h3 { color: var(--crimson); }
 
 @media (max-width: 920px) {
-  .wahh-globe { width: 300px; height: 300px; transform: translate(50px, -20px) rotate(-12deg); }
-  .wahh-window { width: 82%; inset-inline-start: 2%; }
-  .wahh-scene .cover3d { width: 46%; transform: translate(-10px, -30px) rotateY(-8deg); }
+  .wahh-field { width: 360px; height: 282px; transform: translate(34px, -34px) rotate(-7deg); }
+  .wahh-wire { width: 258px; height: 200px; transform: translate(-92px, 66px) rotate(-5deg); }
+  .wahh-glass { width: 190px; height: 134px; transform: translate(84px, 84px) rotate(8deg); }
+  .wahh-corner { width: 36px; height: 36px; }
+  .wahh-scene .cover3d { width: 46%; transform: translate(-4px, -24px) rotateY(-8deg); }
 }
 @media (max-width: 680px) {
   .wahh-scene { min-height: 470px; }
-  .wahh-globe { width: 230px; height: 230px; opacity: .6; transform: translate(40px, -10px) rotate(-10deg); }
-  .wahh-window { display: none; }
-  .wahh-scene .cover3d { width: min(230px, 66%); transform: translate(0, 0); }
-  .wahh-ticket { top: 6px; font-size: .58rem; }
+  .wahh-field { width: 274px; height: 228px; transform: translate(14px, -20px) rotate(-6deg); }
+  .wahh-wire { width: 208px; height: 162px; transform: translate(-56px, 76px) rotate(-4deg); opacity: .85; }
+  .wahh-glass { display: none; }
+  .wahh-corner { width: 30px; height: 30px; }
+  .wahh-scene .cover3d { width: min(230px, 66%); transform: translate(0, -8px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wahh-globe, .wahh-window, .wahh-scene .cover3d { transform: none !important; }
+  .wahh-field, .wahh-wire, .wahh-glass, .wahh-scene .cover3d { transform: none !important; }
 }

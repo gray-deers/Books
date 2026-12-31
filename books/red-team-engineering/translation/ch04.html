@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۴ · خودکارسازی استقرار زیرساخت امنیت تهاجمی — مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۴ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: خودکارسازی استقرار زیرساخت امنیت تهاجمی (Automating Offensive Security Infrastructure Deployment).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۴ · خودکارسازی استقرار زیرساخت امنیت تهاجمی — مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۴ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: خودکارسازی استقرار زیرساخت امنیت تهاجمی (Automating Offensive Security Infrastructure Deployment).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۵ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a></nav><p class="side-label">پیش‌درآمد · پیش‌درآمد</p><nav class="side-nav"><a href="front.html"><span class="side-no">§</span><span>پیش‌گفتار و مقدمه</span></a><a href="ch00.html"><span class="side-no">۰۰</span><span>ابزارهای حرفهٔ تهاجمی</span></a></nav><p class="side-label">بخش ۰۱ · توسعهٔ امنیت تهاجمی</p><nav class="side-nav"><a href="ch01.html"><span class="side-no">۰۱</span><span>بهره‌برداری از برنامه‌های وب</span></a><a href="ch02.html"><span class="side-no">۰۲</span><span>حملات احراز هویت</span></a><a href="ch03.html"><span class="side-no">۰۳</span><span>توسعه و توزیع بدافزار سفارشی</span></a></nav><p class="side-label">بخش ۰۲ · مهندسی امنیت تهاجمی</p><nav class="side-nav"><a href="ch04.html" class="current" aria-current="page"><span class="side-no">۰۴</span><span>خودکارسازی استقرار زیرساخت امنیت تهاجمی</span></a><a href="ch05.html"><span class="side-no">۰۵</span><span>کاربست مبانی شبکه در پیاده‌سازی C2</span></a><a href="ch06.html"><span class="side-no">۰۶</span><span>تونل‌زنی معکوس VPN</span></a><a href="ch07.html"><span class="side-no">۰۷</span><span>مدیریت زیرساخت برای عملیات امنیت تهاجمی</span></a></nav><p class="side-label">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</p><nav class="side-nav"><a href="ch08.html"><span class="side-no">۰۸</span><span>بهره‌برداری با Metasploit</span></a><a href="ch09.html"><span class="side-no">۰۹</span><span>استقرار جعبهٔ رهاسازی (Dropbox)</span></a><a href="ch10.html"><span class="side-no">۱۰</span><span>حملهٔ فیشینگ با تغییردهنده‌های C2</span></a><a href="ch11.html"><span class="side-no">۱۱</span><span>پیکربندی C2 چندکاربره</span></a></nav><p class="side-label">منابع · منابع و نمایه</p><nav class="side-nav"><a href="resources.html"><span class="side-no">م</span><span>منابع</span></a><a href="subject-index.html"><span class="side-no">ن</span><span>نمایهٔ موضوعی</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۸ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="ch04" data-chapter-title="خودکارسازی استقرار زیرساخت امنیت تهاجمی">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-2">بخش ۰۲ · مهندسی امنیت تهاجمی</a><span>/</span><span>فصل ۰۴</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۴ از ۱۱</span><span class="pill">بخش ۲ · مهندسی امنیت تهاجمی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 4 · Automating Offensive Security Infrastructure Deployment</p>
+          <h1>خودکارسازی استقرار زیرساخت امنیت تهاجمی</h1>
+          <p class="chapter-tagline">AWS، حساب سرویس، Terraform برای سرور و شبکه، Serverless Framework و APIهای Flask</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="ch04"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><a class="btn btn-ghost" href="../labs.html#lab-iac"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه مرتبط</a><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۴۳ دقیقه · ۷٬۳۱۸ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
+        </header>
+
+        
+    <section class="part-banner reveal" aria-label="آغاز بخش ۰۲ · مهندسی امنیت تهاجمی">
+      <div class="part-banner-no"><span>PART</span><b>۰۲</b></div>
+      <div class="part-banner-body">
+        <p class="part-banner-en" lang="en" dir="ltr">Part 2 · Offensive Security Engineering</p>
+        <h2>بخش ۰۲ · مهندسی امنیت تهاجمی</h2>
+        <p class="part-banner-desc">زیرساخت به‌عنوان کد با Terraform و Serverless، مبانی شبکه و جریان‌های C2، تونل‌زنی معکوس VPN و مدیریت زیرساخت با Salt Project.</p>
+      </div>
+    </section>
+        
+        <details class="toc-box reveal translation-toc-box" open>
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">ابزار و فن آوری برای اتوماسیون</a></li><li><a href="#sec-2">ایجاد یک حساب سرویس AWS</a></li><li><a href="#sec-3">استقرار Terraform</a></li><li><a href="#sec-4">برنامه بدون سرور Boilerplate</a></li><li><a href="#sec-5">وابستگی های استقرار پایتون بدون سرور</a></li><li><a href="#sec-6">استقرار چارچوب بدون سرور</a></li><li><a href="#sec-7">خلاصه</a></li></ol>
+        </details>
+        <div class="translation-body"><p>این بخش بعدی از کتاب از توسعه نرم افزار فاصله می گیرد و تمرکز شما را بر روی جنبه مهندسی زیرساخت امنیت تهاجمی قرار می دهد. از این گذشته، برای اجرای تمام این ابزارهای جدید که با آنها کار می کنید، به نوعی کامپیوتر یا سرور نیاز دارید. شما با استفاده از Terraform در زمینه محیط ابری خدمات وب آمازون، زیرساخت های خودکار را حل خواهید کرد. هنگامی که از این دانش برای پیکربندی برخی از سرورهای اساسی استفاده کردید، سپس این دانش را برای ابزارهای خاص گسترش داده و اعمال خواهید کرد.</p>
+<p>یکی از مفاهیم کلیدی که برای تحقق همه اینها بررسی خواهید کرد، مربوط به نحوه نگاه افراد متخلف به ارتباطات شبکه ای است. شما به اصول اولیه شبکه باز خواهید گشت، سپس بلافاصله آن را به تنظیمات شبکه مفید در زمینه زیرساخت مورد استفاده در عملیات امنیتی تهاجمی ترجمه کنید. این دیدگاه به شما کمک می کند تا بفهمید چگونه سرورهای C2 را به بهترین شکل پیکربندی و استقرار دهید.</p>
+<p>از آنجا، شما همین اصول را برای پیکربندی زیرساخت های پیچیده تر که معمولاً در تعاملات امنیتی تهاجمی استفاده می شود، اعمال خواهید کرد. شما به ساخت یک تونل شبکه خصوصی مجازی معکوس ادامه خواهید داد تا متوجه شوید که چگونه مهاجمان ممکن است از این برای به دست آوردن تداوم داخلی بیشتر در زمینه تنظیمات شبکه خاص استفاده کنند. در پایان، شما تمام این مفاهیم را با هم ترکیب کرده و از Salt Project به عنوان یک ابزار مثال برای پیاده‌سازی پیکربندی‌های شبکه خاص استفاده می‌کنید، بلکه مفهوم حالت دلخواه را در ارتباط با زیرساخت‌های خودکار تنظیم می‌کنید.</p>
+<p>اکنون که می‌توانید OST‌های خود را بسازید، به مکانی نیاز دارید تا تمام آن پوسته‌ها را روی درگیری‌های خود بگیرید. این فصل بخش مهندسی امنیت تهاجمی کتاب را با راهنمایی شما از طریق پیکربندی زیرساختی که برای انجام عملیات امنیتی تهاجمی خود به آن نیاز دارید آغاز می کند. در این فرآیند، با زیرساخت به‌عنوان کد (IaC) آشنا می‌شوید، رویکردی برای مدیریت و تهیه زیرساخت به‌صورت برنامه‌نویسی به جای دستی. به طور خاص، شما از خدمات وب آمازون برای راه اندازی یک محیط و سپس از Terraform و چارچوب بدون سرور برای خودکارسازی اجزای زیرساخت ساختمان برای آن محیط استفاده خواهید کرد.</p>
+<p>همانطور که توسعه OST توسعه نرم افزار متمرکز بر ابزارهای تهاجمی است، مهندسی امنیت تهاجمی نیز مهندسی زیرساخت است که بر نیازهای یک تیم امنیتی تهاجمی متمرکز شده است. اگر سابقه مدیریت سیستم یا DevOps دارید، از قبل می دانید که چگونه بسیاری از تنظیمات P'Il را انجام دهید. تفاوت در ابزارها و تکنیک های خاصی است که برای یک مورد استفاده امنیتی توهین آمیز استفاده می کنید.</p>
+<h2 id="sec-1">ابزار و فن آوری برای اتوماسیون</h2>
+<p>راه های زیادی برای پیکربندی زیرساخت برای عملیات امنیتی تهاجمی وجود دارد. تا زمانی که شما قادر به ایستادن یک سیستم و پیکربندی قوانین شبکه هستید، می توانید از هر فناوری که دوست دارید استفاده کنید. همانطور که گفته شد، زیرساخت امنیتی تهاجمی از اتوماسیون بسیار سود می برد، بنابراین در اینجا زیرساخت خود را با استفاده از خدمات وب آمازون (AWS)، همراه با Terraform (https://github.com/hashicorp/terraform) و چارچوب بدون سرور (https://github.com/serverless/serverless) پیکربندی خواهید کرد.</p>
+<p>این کیت‌های ابزار نه تنها از مزیت اتوماسیون، بلکه از امنیت عملیاتی و نگهداری حالت مطلوب نیز بهره می‌برند (موضوعی [به زودی توضیح داده خواهد شد). اگر درگیر یک تعامل امنیتی تهاجمی هستید و آدرس IP سرور C2 شما مسدود شده است، می توانید به سادگی یک سرور C2 جدید را بچرخانید یا حتی آدرس IP را بچرخانید (تغییر دهید). تا زمانی که ایمپلنت خود را به گونه‌ای پیکربندی کرده‌اید که روی میزبان جدید قرار بگیرد، می‌توانید فعالیت خود را از سر بگیرید و تا زمانی که عملیات خود را کامل نکنید، مدافعان را مجبور به بازی موش و گربه کنید. البته، با این فرض که ایمپلنت شما را از بین نبرند، اما این ریسکی است که باید بپذیرید، و داشتن انعطاف پذیری در بخش زیرساخت مطمئناً مزیت ماندگاری به شما می دهد.</p>
+<p>درست مانند کد توسعه OST، کد زیرساخت یک پروژه منبع باز است. من مقدار مناسبی از کد را در اینجا ارائه خواهم کرد، اما همه آنها از طریق پروژه مهندسی امنیت تهاجمی GitHub در https://github.com/3ndG4me/Offensive-Security-Engineering. قابل دسترسی است.</p>
+<p>علاوه بر Terraform و Server Framework، شما همچنین باید برای یک حساب AWS ثبت نام کرده و پیکربندی کنید. تمام ابزارها و خدماتی که استفاده می کنید در زمان نوشتن رایگان هستند. AWS از شما می خواهد که اطلاعات پرداخت خود را ارسال کنید، اما می توانید از منابع سطح رایگان برای مثال های این کتاب استفاده کنید.</p>
+<p>به خاطر داشته باشید که لازم نیست از همه این فناوری ها و ابزارها برای تکمیل تمرینات این فصل استفاده کنید. این ابزارها به عنوان پشتوانه ای عالی برای زیرساخت های عملی دنیای واقعی عمل می کنند و مهارت های جدید و عملی را به شما می دهند، اما ضروری نیستند. شما می توانید تمام وظایف را انجام دهید</p>
+<p>در صورت تمایل، ما با استفاده از دستگاه های VirtualBox ارائه شده از طریق Vagrant پوشش خواهیم داد. و اگر یک ارائه‌دهنده ابری متفاوت را ترجیح می‌دهید، می‌توانید از آن به جای AWS استفاده کنید، اگرچه برای تبدیل کد زیرساخت برای پاسخگویی به نیازهای پلتفرم انتخابی‌تان به تنهایی انجام می‌دهید.</p>
+<ul><li><span class="li-text">من با دستورالعمل های اولیه برای پیکربندی هر یک از جنبه ها شروع می کنم</span></li></ul>
+<p>محیط شما، با AWS شروع کنید.</p>
+<p>AWS برای زیرساخت حمله</p>
+<p>قبل از استفاده از هر یک از این چارچوب ها، باید یک ارائه دهنده را پیکربندی کنید. همانطور که اشاره کردم، برای دنبال کردن مثال های این فصل، باید برای یک حساب AWS ثبت نام کنید. در این مورد استفاده از AWS بهترین گزینه است زیرا از لامبدا پشتیبانی می کند که بعداً استفاده خواهد شد. Google Cloud Platform یا Microsoft Azure نیز ویژگی مشابهی دارند که اگر بخواهید بیشتر آن‌ها را کاوش کنید، به همان اندازه قابل استفاده است. هنگام انتخاب ارائه‌دهنده ابر، مطمئن شوید که ارائه‌دهنده از فناوری‌های مورد نیاز برای اهداف زیرساختی شما پشتیبانی می‌کند.</p>
+<p>پس از ثبت نام، وارد کنسول مدیریت AWS شوید و روی پیوند EC2 کلیک کنید تا میزبان سرور مبتنی بر ابر را پیکربندی کنید. (به سادگی EC2 را جستجو کنید اگر بلافاصله در صفحه اصلی قابل مشاهده نیست.) EC2 که مخفف Elastic Compute Cloud است، یک سرویس اصلی AWS است که ظرفیت محاسبات مجازی مقیاس پذیر و قابل تغییر اندازه را در فضای ابری فراهم می کند. با راه‌اندازی حساب خود، می‌خواهید EC2 را فعال کنید تا میزبان سرور مبتنی بر ابر را پیکربندی کنید.</p>
+<p>سپس یک جفت کلید SSH ایجاد می کنید که برای ورود به سرور EC2 استفاده می شود. اینها مدارک مورد نیاز برای دسترسی مستقیم به سرور به صورت دستی و همچنین اجازه دسترسی Terraform به سرور هستند. از داشبورد EC2 در سمت چپ صفحه، به شبکه و امنیت » جفت‌های کلید بروید. باید صفحه نمایش داده شده در شکل 4-1 را ببینید. این جایی است که شما جفت کلید Secure Shell (SSH) خود را (شامل یک کلید عمومی، که در نمونه EC2 ذخیره می‌شود و یک کلید خصوصی) برای استفاده با Terraform ایجاد می‌کنید.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-257_1.png" alt="شکل 4-1: صفحه جفت کلید" loading="lazy" decoding="async"><figcaption>شکل 4-1: صفحه جفت کلید</figcaption></figure>
+<p>توجه داشته باشید که در کدام منطقه هستید. هر منطقه EC2 منحصر به فرد است. در مثال های کتاب از us-east-2 استفاده شده است. اگر در منطقه دیگری هستید، حتماً آن را در کد بعدی تغییر دهید.</p>
+<p>روی ایجاد جفت کلید کلیک کنید، و از شما خواسته می شود که جفت کلید را نام ببرید و نوع آن را انتخاب کنید (شکل 4-2 را ببینید).</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-258_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<figure class="md-figure"><img src="../assets/img/figures/rte-259_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<p>Yuurs pi y-Ce-ney WU Lalo Lue CUUL UL Lue LU اطمینان حاصل می کند که همه نمونه ها بدون تغییر کار می کنند. اگر نام آن را چیزی منحصربفرد می‌گذارید، فقط حتماً مرجع key_name را در کد خود به‌روزرسانی کنید. در غیر این صورت، نمی‌توانید به سرور خود دسترسی پیدا کنید، یا بدتر از آن، به دلیل خرابی اسکریپت‌های اتوماسیون در فصل‌های بعدی، کد اصلا اجرا نمی‌شود.</p>
+<p>سپس، در قسمت File Format،.pem را انتخاب کنید. روی Create Key Pair کلیک کنید و AWS به طور خودکار فایل.pem را برای شما دانلود می کند. بهترین روش این است که آن را در فهرست.ssh خود قرار دهید، اما فقط مطمئن شوید که آن را در جایی ذخیره کنید که بتوانید به آن دسترسی داشته باشید. در مورد زیرساخت های حیاتی دنیای واقعی، حتی پشتیبان گیری از آن را در یک مدیر رمز عبور در نظر بگیرید. چرخاندن (تعویض) کلیدهای SSH امکان پذیر است، اما این یک فرآیند خسته کننده است. همان توصیه ای که در مورد ماشین شما در اینجا صدق می کند: کلیدهای خود را گم نکنید.</p>
+<p>همچنین مطمئن شوید که فایل.pem را با استفاده از chmod 600 your_key_filename به درستی مجوز دهید. این تضمین می کند که فقط شما می توانید روی کلید خود بخوانید و بنویسید. اگر این مجوز را به درستی تنظیم نکرده‌اید، وقتی می‌خواهید بعداً از آن استفاده کنید، با خطا مواجه می‌شوید. هر زمان که سروری را که می‌خواهید بعداً در آن SSH کنید، می‌چرخانید، کلیدی را که می‌خواهید از طریق پرچم -i استفاده کنید، مشخص می‌کنید:</p>
+<ul><li><span class="li-text">اکنون باید یک کاربر برای Terraform و Serverless خود ایجاد کنید</span></li></ul>
+<p>ابزارهای اتوماسیون چارچوب برای احراز هویت با AWS.</p>
+<h2 id="sec-2">ایجاد یک حساب سرویس AWS</h2>
+<p>«برای ایجاد حساب‌های کاربری غیر از حساب AWS اصلی خود، از کنسول مدیریت AWS، «Identity and Access Management» (IAM) » کاربران مدیریت دسترسی را انتخاب کنید. شما در حال ایجاد یک حساب کاربری جدید برای استفاده به عنوان یک حساب سرویس برای اتوماسیون IaC خواهید بود. از آنجایی که شما این اعتبار را در محیط‌ها و سرویس‌های دیگر به اشتراک می‌گذارید، این حساب دارای مجوزهایی است که فقط مربوط به ایجاد و تخریب زیرساخت است. این تضمین می کند که در مورد اعتبار</p>
+<p>با سرقت، محیط AWS شما قابل بازیابی است، زیرا هیچ دسترسی به امتیازات حساب کاربری ریشه یا سطح مدیریتی به دست نمی‌آید.</p>
+<p>ایجاد کاربر را انتخاب کنید. نام کاربری terraform را بگذارید و کادر Provide User Access to AWS Management Console را بدون علامت بگذارید (شکل 4-3 را ببینید). این باعث ایجاد کاربری می شود که به کنسول مدیریت AWS دسترسی ندارد اما می تواند از کیت توسعه نرم افزار (SDK) و رابط برنامه نویسی برنامه AWS (API) برای برقراری ارتباط با منابع AWS استفاده کند - دقیقاً همان چیزی است که برای یک حساب سرویس که با برنامه های خط فرمان کار می کند نیاز دارید.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-260_1.png" alt="شکل 4-3: افزودن کاربر terraform" loading="lazy" decoding="async"><figcaption>شکل 4-3: افزودن کاربر terraform</figcaption></figure>
+<p>در مرحله بعد، خط مشی های مجوز را پیوست می کنید. من می خواهم در اینجا مکث کنم تا یک کلمه در مورد امتیازات IAM بگویم. فقط به این دلیل که شما یک هکر یا تیم قرمز هستید به این معنی نیست که از توصیه هایی که به مشتریان خود در مورد امتیازات و امنیت حساب می دهید معاف هستید. در واقع، اگر احراز هویت چند عاملی را در حساب اصلی خود تنظیم نکرده اید، در حال حاضر عقب افتاده اید. به عنوان یک مهاجم، باید زیرساخت خود را ایمن کنید</p>
+<p>با همان اصولی که برای یک مدیر سیستم اعمال می‌شود که حساب‌های کاربری را با خط‌مشی‌های رمز عبور و مجوزهای مناسب برای ایمن کردن شبکه خود پیکربندی می‌کند. شما ممکن است یک حرفه ای امنیتی تهاجمی باشید، اما اگر مسئول زیرساخت های تیم خود هستید، یک مدیر سیستم نیز هستید، بنابراین همان قوانین اعمال می شود. یعنی، همیشه از اصل حداقل امتیاز پیروی کنید: دسترسی کاربر را فقط به آنچه برای انجام کار خود نیاز دارد محدود کنید.</p>
+<p>برای Terraform، تنها مجوزی که به طور خاص به آن نیاز دارید، خط مشی AmazonEC2FullAaccess است (شکل 4-4 را ببینید).</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-262_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<figure class="md-figure"><img src="../assets/img/figures/rte-263_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<p>مجوزهای رونوشت:</p>
+<ul><li><span class="li-text">AWSLambdaFullaccess به سرور اجازه می دهد تا خدماتی را برای AWS ایجاد کند</span></li></ul>
+<p>Lambda، ابزاری که در «A Serverless Framework Primer» در صفحه 172 بیشتر درباره آن صحبت خواهم کرد.</p>
+<ul><li><span class="li-text">AmazonS3Fullaccess دسترسی بدون سرور به IAM برای ایجاد می دهد</span></li></ul>
+<p>مجوزهای سرویس ذخیره سازی ساده (S3) مبتنی بر ابر آمازون.</p>
+<ul><li><span class="li-text">AmazonSSMFullaccess به IAM دسترسی بدون سرور برای ایجاد می دهد</span></li></ul>
+<p>مجوزهای AWS Systems Manager (SSM) برای استقرار هماهنگ.</p>
+<ul><li><span class="li-text">AmazonAPIGatewayAdministrator مسیرهایی را برای توابع لامبدا کنترل می کند</span></li></ul>
+<p>از URL ها از طریق سرویس مدیریت API آمازون، API Gateway استفاده کنید.</p>
+<ul><li><span class="li-text">AWSCloudFormationFullaccess (دسترسی بدون سرور برای اجرای</span></li></ul>
+<p>کد CloudFormation که تولید می کند. (CloudFormation یک سرویس اتوماسیون بومی AWS است.)</p>
+<ul><li><span class="li-text">برای اهداف خود، ما خط‌مشی‌ها را در یک کاربر ترکیب می‌کنیم</span></li></ul>
+<p>حساب کاربری، و در بیشتر موارد در امنیت تهاجمی، این مجوزها کافی است. با این حال، می‌توانید حساب‌های جداگانه‌ای برای کاربر terraform و کاربر بدون سرور، تنها با خط‌مشی‌هایی که هر سرویس نیاز دارد، ایجاد کنید. به این ترتیب، اگر یک حساب سرویس به خطر بیفتد، آسیب به جای پخش شدن در اجزای مختلف زیرساخت AWS مهار می شود.</p>
+<p>برای افزودن خط‌مشی‌هایی که توصیه کرده‌ام، مستقیماً پیوست سیاست‌های موجود را انتخاب کنید (شکل 4-5 را ببینید). می‌توانید از نوار جستجو برای فیلتر کردن خط‌مشی‌های AWS موجود برای موردی که می‌خواهید اضافه کنید استفاده کنید. وقتی کارتان تمام شد، روی Next کلیک کنید.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-264_1.png" alt="شکل 4-5: مجوزهای AWS برای حساب سرویس Terraform" loading="lazy" decoding="async"><figcaption>شکل 4-5: مجوزهای AWS برای حساب سرویس Terraform</figcaption></figure>
+<p>این صفحه به شما امکان می دهد قبل از ایجاد کاربر تنظیمات خود را بررسی و تأیید کنید و برچسب ها را اضافه کنید. می‌توانید برچسب‌ها را خالی بگذارید و اگر همه چیز مطابق انتظار بود، روی ایجاد کاربر کلیک کنید. اگر نیاز به تغییر دارید، روی Previous کلیک کنید.</p>
+<p>در نهایت، شما باید یک صفحه موفقیت را ببینید و می توانید حساب را برای استفاده از کلید دسترسی پیکربندی کنید.</p>
+<p>AWS ممکن است صفحه ای ظاهر شود که جایگزین هایی برای استفاده از کلید دسترسی ارائه می دهد. اینها توصیه های خوبی هستند، اما در حال حاضر، روی ایجاد کلید دسترسی کلیک کنید و تأیید کنید که می خواهید ادامه دهید.</p>
+<p>شناسه کلید و کلید دسترسی مخفی اساساً نام کاربری و رمز عبور حساب‌های سرویس شما هستند، بنابراین با آنها رفتار کنید. آنها را به اشتراک نگذارید یا آنها را از دست ندهید. اکنون این مقادیر را کپی کرده و در یک مدیریت رمز عبور ذخیره کنید. شما نمی توانید آنها را بازیابی کنید. اگر شما آنها را از دست بدهید، شما</p>
+<p>باید حساب قدیمی را از بین ببرید، یک حساب جدید بسازید، و اعتبارنامه های قدیمی را در هر کجا که لازم باشد بچرخانید.</p>
+<p>هنگامی که شناسه کلید دسترسی و کلید دسترسی مخفی خود را ایمن کردید، باید برنامه AWS Command Line Interface (CLI) (https://aws.amazon.com/cli/) را دانلود کنید. برنامه Vhis به شما امکان می دهد مستقیماً از خط فرمان به API آمازون دسترسی داشته باشید تا بتوانید به سرعت ساختار اعتبار AWS خود را برای Terraform و Serverless تنظیم کنید. دستور زیر را اجرا کنید، شناسه کلید دسترسی و کلید دسترسی مخفی را در صورت درخواست وارد کنید (هیچ‌کدام را هم برای نام منطقه پیش‌فرض و هم برای فرمت خروجی نگه دارید):</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+AWS Access Key ID [None]:
+AWS Secret Access Key [None]:
+Default region Name [None]:
+Default output format [None]:
+$
+[default]
+aws_access_key_id =
+aws_secret_access_key =</code></pre></div>
+<p>این دستور یک دایرکتوری مخفی به نام.aws در پوشه اصلی کاربر فعلی شما ایجاد می کند. این فهرست شامل فایلی به نام config است که در آن می‌توانید پروفایل‌هایی با منطقه، فرمت خروجی و سایر تنظیمات ایجاد کنید و فایلی به نام credentials حاوی اطلاعات کاربری AWS شما است. به خاطر داشته باشید که فایل اعتبارنامه دقیقاً ایمن نیست، زیرا حاوی شناسه کلید دسترسی و راز در متن ساده است، اما شما را از استفاده از گزینه کمتر امن برای تایپ آنها در خروجی خط فرمان خود باز می دارد.</p>
+<p>بخش [پیش‌فرض] ایجاد شده توسط AWS CLI، حساب پیش‌فرضی است که برای هر اجرا انتخاب می‌کند، مگر اینکه چیز دیگری را مشخص کنید. شما می توانید با هر چیزی که می خواهید با این حساب تماس بگیرید. لازم نیست [defautt] باشد. اکثر ابزارها این را به عنوان حساب پیش فرض شما می شناسند و اگر نمایه دیگری را مشخص نکنید از آن استفاده می کنند. برای تعیین نمایه دیگری برای استفاده Terraform، متغیر محیطی AWS_PROFILE را به نام نمایه ای که می خواهید استفاده کنید تنظیم کنید یا مقدار نمایه را در کد منبع ارائه دهنده Terraform خود تنظیم کنید. برای</p>
+<p>در چارچوب بدون سرور، از پرچم --aws-profite استفاده کنید و نام نمایه ای را که می خواهید استفاده کنید ارسال کنید.</p>
+<p>دفعه بعد که یک سیستم را در طول یک تست امنیتی تهاجمی به خطر انداختید، به دنبال این فهرست.aws در پوشه اصلی سیستم مورد نظر خود بگردید. ممکن است از نوع دسترسی که در صورت وجود آن اعتبارنامه ها می توانید به دست آورید، شگفت زده شوید.</p>
+<p>پرایمر Terraform</p>
+<p>Terraform یک ابزار نرم افزاری JaC است که ستون فقرات توسعه زیرساخت سرور شما خواهد بود. مفهوم IaC بسیار ساده است. به جای کلیک کردن دستی روی دکمه‌های رابط نصب سرور، از نحو Terraform برای توصیف پیکربندی خود استفاده می‌کنید. هر تنظیمی که معمولاً به صورت دستی تغییر می دهید اکنون یک خط توصیفی از کد است که پیکربندی را برای شما انجام می دهد. Terraform این کد را به فراخوانی های API برای یک ارائه دهنده سرور معین ترجمه می کند. در مورد شما، این AWS است، اگرچه Terraform از هر ارائه‌دهنده اصلی زیرساخت ابری پشتیبانی می‌کند.</p>
+<p>Terraform همچنین وضعیت یا روشی را که زیرساخت‌های خود را برای نگاه تعریف کرده‌اید پیگیری می‌کند. پیکربندی‌های شما دارای یک خط پایه مورد انتظار هستند - وضعیت مطلوب - که می‌توانید به Terraform اعتماد کنید و برای حفظ آن به آن تکیه کنید. اگر این حالت هرگز منحرف شود، Terraform نه تنها می تواند انحراف را تأیید کند بلکه می تواند آن را اصلاح کند. Terraform به طور پیش فرض این کار را به صورت دستی انجام می دهد، اگرچه این فرآیند می تواند خودکار باشد. با این حال، این هدف اصلی ابزار نیست و هنگامی که حالت دلخواه خود را پیکربندی کردید، معمولاً نباید تغییر کند مگر اینکه عمداً آن را تغییر دهید یا حادثه ای رخ دهد.</p>
+<p>نمونه سازی سرور Terraform</p>
+<p>بیایید به نحوه عملکرد Terraform نگاه کنیم (برای دیدن کد کامل به لیست 4-1 بروید). این مثال از برخی از کدهای سرور شبکه خصوصی مجازی (VPN)، base-vpn/vpn.tf، ارائه شده در مخزن همراه کتاب GitHub استفاده می‌کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl"># Configure the AWS provider.
+provider "aws" {
+  region = "us-east-2"
+}
+
+data "aws_ami" "ubuntu" {
+  most_recent = "true"</code></pre></div>
+<p>صاحبان = ["aws-marketpLace" ]</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">  filter {
+
+    values = ["ubuntu/images/hvm-ssd/ubuntu-bionic-18.04-amd64-server-*"]
+  }
+
+  filter {
+
+    values = ["hvm"]
+  }
+}</code></pre></div>
+<p>فصل 5 به جزئیات در مورد VPN ها می پردازد، اما در حال حاضر، تنها چیزی که باید بدانید این است که VPN از نظر عملکردی سرویسی است که می تواند برای مسیریابی ترافیک شبکه در هاست های مختلف استفاده شود. در این فصل، تمرکز شما بر روی خود کد Terraform است. خط اول ارائه دهنده را به صورت ans تعریف می کند. پارامتر منطقه مکان سرور شما را مشخص می کند. در AWS، برخی از گروه‌های منابع را می‌توان تنها توسط مناطق خاصی استفاده کرد. یک نمونه EC2 اساساً در هر منطقه قابل دسترسی است، بنابراین می توانید هر منطقه معتبری را در اینجا مشخص کنید. برای فهرستی از مناطق معتبر، راهنمای کاربر آمازون (https://docs.aws.amazon.com/AmazonR DS/test/User Guide/Concepts. Region sAndAvailability Zones.html) را ببینید. در این مثال، منطقه us-east-2 است، به این معنی که سرور شما در یک مزرعه سرور در ساحل شرقی ایالات متحده واقع شده است. مشخص کردن منطقه می تواند به شما در انجام عملیات خود در سراسر جهان و حتی دور زدن محدودیت های جغرافیایی کمک کند. در مورد مهندسی زیرساخت، پشتیبان‌گیری از راه دور خارج از سایت را می‌توان در صورت تمایل در محلی کاملاً مجزا قرار داد.</p>
+<p>در بلوک بعدی کد، کلمه کلیدی داده یک منبع داده خاص را پیکربندی می کند. منبع داده در Terraform برای ارائه‌دهنده متنی است (همانطور که منابع و هر چیز دیگری که به داده‌های یک ارائه‌دهنده متکی است). در این مورد، منبع داده خود را اوبونتو نام گذاری می کنید. شما می توانید آن را هر چیزی نام ببرید</p>
+<p>شما می خواهید، اما بهترین روش همیشه استفاده از نام های مختصر و در عین حال توصیفی است. این منبع داده تصویر ماشین آمازون اوبونتو (AMD) را توصیف می کند که تصویر ماشین مجازی پایه (VM) برای سرور شما است. این مانند یک فایل ISO از پیش تنظیم شده برای سیستم عامل است. از آنجایی که منبع داده از قبل به عنوان یک تصویر پیکربندی شده است، می توانید از اکثر مراحل نصب صرف نظر کنید و در عوض تصویر را شبیه سازی کنید و خودتان آن را پیکربندی کنید. در مقایسه با نصب دستی، 20 تا 30 دقیقه به شما صرفه جویی می کند.</p>
+<p>تنظیم اولین ویژگی، most_recent، روی true به سرویس می‌گوید که همیشه آخرین نسخه از هر تصویری را که می‌کشید می‌خواهید. ویژگی دوم، مالکان، مشخص می کند که شما سعی می کنید تصاویر را در بازار AWS مکان یابی کنید. می‌توانید بازار AWS را مرور کنید و در هر تصویری که می‌خواهید مشترک شوید یا حتی خودتان بسازید.</p>
+<p>همچنین می توانید یک پارامتر مالک خاص تری نسبت به awsmarketplace ارائه دهید تا فقط AMI های متعلق به یک حساب خاص را برگردانید. اگر می‌خواهید مشخص کنید که AMI اوبونتو که درخواست می‌کنید باید توسط Canonical (سازنده اوبونتو) ساخته شود، برای مثال، مقدار Marketplace را با شناسه آن که در فهرست AMI قرار دارد جایگزین کنید. یا اگر می‌خواهید یک AMI را که ایجاد کرده‌اید بکشید، می‌توانید ID خود را در اینجا مشخص کنید.</p>
+<p>در مرحله بعد، فیلترهایی را برای اعمال در جستارهای Marketplace خود تعریف می کنید. فیلتر نام تصویر یک رشته مسیر نسبتاً پرمخاطب است که به سرویس می گوید که یک AMI 64 بیتی اوبونتو 18.04 سازگار با HVM می خواهید. HVM مخفف ماشین مجازی سخت افزاری است و bvn مقداری است که برای فیلتر نوع مجازی سازی تعیین می کنید.</p>
+<p>این پیکربندی همان چیزی است که شما در اکثر مواقع برای یک نمونه ساده EC2 استفاده خواهید کرد. اگر به چیز متفاوتی نیاز دارید، از قبل باید تصوری تقریبی از اینکه آن فیلتر چیست داشته باشید.</p>
+<p>لیست های کنترل دسترسی به شبکه Terraform</p>
+<p>مجموعه بعدی دستورالعمل ها به قوانین امنیت شبکه مربوط می شود. در زیرساخت های سنتی، این لیست ها به عنوان لیست های کنترل دسترسی شبکه (ACL) شناخته می شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl"># Put your IP here to whitelist it for SSH.
+
+variable "access_addr" {
+
+  default = "0.0.0.0/0"
+}
+
+resource "aws_security_group" "vpn_group" {
+
+  description = "Allow ports for VPN and SSH access"
+
+  # Open the default OpenVPN port.
+  ingress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # SSH for remote access, and you might want to lock down to your IP prior to
+rollout.
+  ingress {
+  cidr_blocks = [var.access_addr]
+}
+
+egress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}</code></pre></div>
+<p>شما با تعریف متغیری به نام access_addr شروع می‌کنید که دقیقاً مانند یک متغیر در هر زبان برنامه‌نویسی کار می‌کند. می توانید دوباره از آن استفاده کنید</p>
+<p>در سراسر اسکریپت خود برای جلوگیری از ایجاد چندین مقدار به صورت ایستا. متغیر access_addr یک آدرس IP منبع یا محدوده ای از آدرس ها است که می توانید از آن برای محدود کردن دسترسی به سرور خود استفاده کنید. اگر می‌خواهید سیستم شما فقط برای میزبان‌های شبکه‌ای که به طور کامل کنترل می‌کنید قابل دسترسی باشد، می‌توانید آدرس IP عمومی آن میزبان‌ها را مشخص کنید. نماد مسیریابی بین دامنه‌ای بدون کلاس 0.9.9.0/0 (CIDR) به این معنی است که سرور برای هر آدرس IP کاملاً باز است، اما می‌توانید بعداً در صورت نیاز متغیر را ویرایش کنید.</p>
+<p>تعریف بعدی برای پیکربندی گروه منبع aws_security_group است. شما نام این گروه را vpn_group می گذارید زیرا این کد نمونه الگویی برای چرخاندن VPN با استفاده از Terraform است و در فصل های بعدی بیشتر از آن استفاده خواهید کرد. این گروه امنیتی ACL شبکه شما است.</p>
+<p>در ادامه دو قانون ورود را تعریف می کنید. اولین قانون که روی پورت 1194 روی پروتکل User Datagram (UDP) تنظیم شده است، برای پورت پیش‌فرض OpenVPN است که می‌خواهید در آینده از طریق یک سرویس OpenVPN در معرض دید قرار دهید. قانون دوم که روی پورت 22 از طریق TCP تنظیم شده است، برای SSH است، به این ترتیب پس از تکمیل اتوماسیون به سرور خود دسترسی خواهید داشت و آن را مدیریت خواهید کرد. این یک مورد خوب برای متغیر access_addr است، زیرا می توانید دسترسی SSH را فقط به آدرس های IP شناخته شده محدود کنید تا سیستم خود را بیشتر ایمن کنید.</p>
+<p>یک قانون خروج به سرور شما اجازه می دهد تا اتصالات خروجی را با میزبان های دیگر در یک شبکه مشخص برقرار کند یا اجازه دسترسی به اینترنت را بدهد. در این حالت، شما می خواهید سرور شما بتواند به هر جایی که نیاز دارد دسترسی پیدا کند، بنابراین آن را روی 9.0.0.0/0 تنظیم کنید. با این حال، اگر می خواهید امنیت زیرساخت خود را به طور کلی سخت تر کنید، تنظیم قوانین خروج یک راه عالی و ساده برای انجام این کار است. می‌توانید هر تعداد که می‌خواهید قوانین خروج ایجاد کنید تا ترافیک فقط به وب‌سایت‌ها، میزبان‌ها و پورت‌های خاصی مجاز باشد. حتی می توانید ترافیک اینترنت خروجی را به طور کامل مسدود کنید.</p>
+<p>ایجاد نمونه Terraform EC2</p>
+<p>در نهایت، می‌توانید نمونه EC2 خود را ایجاد کنید (اول باید سایر منابع و منابع داده را تعریف کنید زیرا نمونه EC2 شما به مقادیری که برمی‌گردانند بستگی دارد):</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">  tags = {
+    Name = "Primary vpn"
+  }
+}
+
+output "IP" {
+  value = aws_instance.primary_vpn.public_ip
+}</code></pre></div>
+<p>این منبع، یک aws_instance به نام primary_vpn، شناسه AMI را که از منبع داده خود دریافت می‌کنید، دریافت می‌کند. اگر می‌دانید دقیقاً چیست، می‌توانید مستقیماً یک شناسه را در اینجا کپی کنید، اما انجام این کار ممکن است بسته به جایی که AMI شما وجود دارد، شما را در یک منطقه یا پیکربندی خاص قفل کند. این رویکرد آن را کمی پویاتر نگه می دارد.</p>
+<p>instance_type پیکربندی سخت افزاری است. آمازون تنظیمات زیادی را ارائه می دهد. اگر روی سطح رایگان کار می‌کنید، t2.micro را که یک نمونه ساده تک هسته‌ای با 1 گیگابایت رم در زمان نوشتن است، بچسبانید. این ممکن است زیاد به نظر نرسد، اما برای اهداف ما بسیار زیاد است و بسیار سریعتر از آنچه فکر می کنید اجرا می شود، زیرا سخت افزار AWS برای مجازی سازی هدفمند ساخته شده است. در یک سناریوی دنیای واقعی (مخصوصاً برای زیرساخت های C2 که در آن پوسته های زیادی را می گیرید)، ممکن است بخواهید سرور خود را به یک نمونه متوسط ​​یا بزرگتر ارتقا دهید. AWS گزینه های سخت افزاری زیادی دارد که از اصطلاحات خاص سرویس استفاده می کنند، بنابراین برای تصمیم گیری آگاهانه (https://aws.amazon.com/ec2/instance-types/) حتما اسناد آن را بررسی کنید.</p>
+<p>پس از مشخص کردن اطلاعات سخت افزاری خود، گروه امنیتی را که قبلا ایجاد کرده اید، که ACL شبکه را تعریف می کند، و سپس کلید SSH را که قبلاً در کنسول مدیریت AWS ایجاد کرده اید، ارائه می دهید. شما با تعریف یک عبارت خروجی که آدرس IP سرور شما را چاپ می کند، به پایان می رسانید تا بتوانید در آن SSH کنید.</p>
+<p>لیست 4-1 کد کامل سرور Terraform VPN را نشان می دهد.</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl"># Configure the AWS provider.
+provider "aws" {
+  region = "us-east-2"
+}
+
+data "aws_ami" "ubuntu" {
+  most_recent = "true"</code></pre></div>
+<p>صاحبان = ["aws-marketplace" |</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl">  filter {
+
+    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+  }
+
+  filter {
+
+    values = ["hvm"]
+  }
+}
+
+# Put your IP here to whitelist it for SSH.
+
+variable "access_addr" {
+
+  default = "0.0.0.0/0"
+}
+
+resource "aws_security_group" "vpn_group" {
+
+  description = "Allow ports for VPN and SSH access"
+
+# Open the default OpenVPN port.
+  ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+  # SSH for remote access, and you might want to lock down to your IP prior to
+rollout.
+  ingress {
+  cidr_blocks = [var.access_addr]
+}
+
+egress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_instance" "primary_vpn" {
+  tags = {
+    Name = "Primary vpn"
+  }
+}
+
+output "IP" {
+  value = aws_instance.primary_vpn.public_ip
+}</code></pre></div>
+<p><strong>لیست 4-1: کد کامل سرور Terraform VPN</strong></p>
+<h2 id="sec-3">استقرار Terraform</h2>
+<p>بیایید ببینیم همه اینها در عمل چگونه به نظر می رسد. (بدیهی است که هنوز نمی توانید این دستورات را با موفقیت اجرا کنید؛ هدف در حال حاضر آشنایی با Terraform است.) برای شروع یک پروژه Terraform جدید، دستور زیر را اجرا کنید:</p>
+<ul><li><span class="li-text">دستور terraform init Terraform را برای استفاده با</span></li></ul>
+<p>ارائه دهنده مشخص شده (در این مورد، AWS). پس از راه‌اندازی اولیه، Terraform اعتبار مورد نیاز برای احراز هویت به API ارائه‌دهنده و وارد کردن کتابخانه‌های مورد نیاز برای ترجمه مراجع به منابع و منابع داده خاص AWS را می‌شناسد. خروجی باید مشابه شکل زیر باشد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Initializing the backend...
+
+Initializing provider plugins...
+    Checking for available provider plugins...
+    Downloading plugin for provider "aws" (hashipcorp/aws) 2.61.0...
+
+The following providers do not have any version constraints in configuration,
+so the latest version was installed.
+
+To prevent automatic upgrades to new major versions that may contain breaking
+changes, it is recommended to add version = "..." constraints to the
+corresponding provider blocks in configuration, with the constraint strings
+suggested below.
+
+* provider.aws: version = "~&gt; 2.61"
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.</code></pre></div>
+<p>از آنجایی که Terraform IaC شما را به عنوان یک پیکربندی واقعی می‌داند، می‌تواند به شما ایده دهد که قبل از اجرای اسکریپت چه انتظاری دارید. به عبارت دیگر، درک Terraform از وضعیت مطلوب به آن اجازه می‌دهد تا IaC شما را آزمایش کند و تغییراتی را پیشنهاد کند که سپس می‌توانید اعمال یا بررسی بیشتر را انتخاب کنید. با اجرای چک زیر، می توانید قبل از اجرای خود کد، خطاها را پیدا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+Refreshing Terraform state in-memory prior to plan...
+The refreshed state will be used to calculate this plan, but will not be
+persisted to local or remote state storage.
+
+data.aws_ami.ubuntu: Refreshing state...
+============================================================</code></pre></div>
+<p>پس از اجرای طرح ترافورم، پلان اجرای ترافورم به شما نمایش داده می شود. برخی از تغییرات ثابت، مانند کلید SSH در حال استفاده، نوع نمونه و قوانین شبکه، به وضوح برای شما نمایش داده می‌شوند تا تأیید کنید. سایر داده‌ها، مانند شناسه‌های تولید شده به‌صورت پویا، آدرس‌های IP، و دیگر منابع و منابع داده استنباط‌شده، با علامت مثبت (+) با مکان‌نمای (معروف پس از اعمال) برای مقادیرشان، به عنوان موفقیت‌آمیز علامت‌گذاری می‌شوند، همانطور که در این قطعه نمونه خروجی نشان داده شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">...
++ prefix_list_ids = []
+
++ security_groups = []</code></pre></div>
+<p>خود نادرست to_port = 22</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Plan: 2 to add, 0 to change, 0 to destroy.
+
+--------------------------------------------------
+
+Note: You didn't specify an "-out" parameter to save this plan, so Terraform
+can't guarantee that exactly these actions will be performed if
+"terraform apply" is subsequently run.</code></pre></div>
+<p>در صورت بروز خطا، Terraform شماره خط و نام منبعی را که باعث آن شده است را به شما می دهد. Terraform هر چیزی را که بخواهد به عنوان بخشی از تغییر حذف کند با علامت منفی (-) علامت گذاری می کند.</p>
+<p>در این مرحله، کد مطابق با طرح Terraform خوب به نظر می رسد، بنابراین دستور زیر را اجرا کنید تا Terraform آن را اجرا کند و سرور را بلند کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+data.aws_ami.ubuntu: Refreshing state...</code></pre></div>
+<p>پس از اجرای terraform application، باید همان خروجی ترافورم پلان قبلی را ببینید تا بتوانید برای آخرین بار پیکربندی خود را دوباره بررسی کنید. Terraform سپس از شما می خواهد که تغییرات را قبل از شروع اجرا تأیید کنید. اگر همه چیز خوب به نظر می رسد، بله را وارد کنید، و اتوماسیون شروع می شود. پس از تکمیل اسکریپت، Terraform خلاصه ای از تمام تغییرات و همچنین خروجی آدرس IP که شما مشخص کرده اید را چاپ می کند.</p>
+<p>از بین بردن این زیرساخت پس از اتمام کار به همین سادگی است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+data.aws_ami.ubuntu: Refreshing state...
+aws_security_group.vpn_group: Refreshing state...
+[id=sg-06bcc68a713b88760]
+aws_instance.primary_vpn: Refreshing state... [id=i-051e00673c0d14d4]</code></pre></div>
+<p>دستور تخریب terraform برعکس terraform application است. خلاصه ای از همه چیزهایی که باید بر اساس وضعیت حذف شوند چاپ می کند و سپس از شما برای تأیید درخواست می کند. زمانی که بله را تایپ کردید و آن را کامل کرد</p>
+<p>حذف، Terraform خلاصه دیگری را چاپ می کند تا تأیید کند که سرور و منابع شما در واقع از بین رفته اند.</p>
+<p>ممکن است تعجب کنید که Terraform چگونه وضعیت فعلی را می داند. پس از یک عملیات کاربردی موفقیت آمیز، Terraform به طور خودکار وضعیت را در یک فایل مخفی به نام tervaform.tfstate ذخیره می کند که در دایرکتوری که اسکریپت Terraform خود را مقداردهی اولیه کرده اید، زندگی می کند (این می تواند هر دایرکتوری باشد که شما انتخاب می کنید، بنابراین به جایی که terraform init را اجرا می کنید توجه کنید). اگر این فایل را قبل از تخریب زیرساخت خود از دست دهید یا حذف کنید، Terraform دیگر نمی‌داند چگونه دستور تخریب یا اعمال را برای شما اجرا کند و تا زمانی که آنها را به صورت دستی از کنسول حذف نکنید، با برخورد نام‌گذاری منابع مواجه خواهید شد. به همین دلیل است که پیگیری فایل tfstate. بسیار مهم است. در یک محیط تولید، بسیاری از مهندسان زیرساخت ترجیح می دهند آن را در خط لوله ساخت خود برای زیرساخت خود ذخیره کنند تا همیشه روی یک سرور راه دور در حال ردیابی، کنترل نسخه و میزبانی باشد.</p>
+<p>اگر رویکرد کمتر دستی را ترجیح می‌دهید، Terraform همچنین HCP 'Terraform (https://developer.hashicorp.com/terraform/cloud-docs) را ارائه می‌کند، که قبلا به نام Terraform Cloud شناخته می‌شد، که دارای مدیریت دولتی داخلی است.</p>
+<p>پرایمر چارچوب بدون سرور</p>
+<p>AWS Lambda یک سرویس محاسباتی بدون سرور است که زمان اجرا را برای زبان‌های برنامه‌نویسی مانند Python و Node.js میزبانی می‌کند، یا حتی می‌توانید زمان اجرا خود را برای زبان‌های غیررسمی پشتیبانی کنید. این بدان معناست که به جای نیاز به راه اندازی یک سرور کامل برای میزبانی نقاط پایانی API ساده برای یک برنامه وب، می توانید از AWS Lambda برای میزبانی نقاط پایانی خود برای شما استفاده کنید. AWS Lambda همچنین برای اتوماسیون و ارتباطات متقابل در خود AWS مفید است. شما می توانید کارهای زیادی با آن انجام دهید که مخصوص برنامه نیست.</p>
+<p>چارچوب بدون سرور اولین فریم ورکی است که برای ساخت برنامه‌های کاربردی با سرویس‌هایی مانند AWS Lambda توسعه یافته است و درست مانند Terraform، به شما امکان می‌دهد پیکربندی زیرساخت خود را خودکار کنید - در این مورد، برای پشتیبانی از یک برنامه بدون سرور. بنابراین، به جای ایستادن</p>
+<p>برای مثال، یک سرور آپاچی کامل با زمان اجرا پایتون ایجاد کنید، برای مثال، فقط از AWS Lambda استفاده می‌کنید، از پیکربندی کل سرور و تنظیم وابستگی صرفنظر می‌کنید تا یک برنامه وب ساده را در چند ثانیه اجرا کنید. در غیر این صورت، باید فرآیند خسته‌کننده‌ای را طی کنید که نیازمند درک جزئیات مسیریابی با AWS، ذخیره کد در سطل‌های S3 و پیکربندی عملکردهای لامبدا به صورت دستی است.</p>
+<p>برخلاف Terraform، چارچوب بدون سرور واقعاً برای IaC به تنهایی ساخته نشده است. اگرچه می‌تواند بسیاری از اتوماسیون زیرساخت‌ها را انجام دهد و انجام می‌دهد، اما برای توسعه برنامه‌های کاربردی در سرویس‌هایی مانند AWS Lambda ساخته شده است. سرور بدون سرور از چندین ارائه دهنده ابر پشتیبانی می کند، بنابراین می توانید همان کد خودکار IaC و برنامه کاربردی را در Serverless بنویسید و آن را در هر ارائه دهنده ابر پشتیبانی شده مستقر کنید تا کد خود را به همان روش اجرا کند.</p>
+<p>AWS یک سرویس IaC به نام CloudFormation ارائه می‌کند، اما اگر از آن استفاده می‌کنید، محدود به استفاده از پلتفرم AWS خواهید بود که ممکن است برای موارد استفاده شما بهترین نباشد. چارچوب بدون سرور با ایجاد کد بومی پلتفرم برای هر ارائه دهنده ابری که انتخاب می کنید، به شما انعطاف بیشتری می دهد. البته، از آنجایی که در این مثال‌ها از AWS استفاده می‌کنید، سرور بدون سرور کد CloudFormation را تولید می‌کند.</p>
+<ul><li><span class="li-text">از آنجایی که از AWS برای اجرای همه این کدها استفاده می کنید، باید پیکربندی کنید</span></li></ul>
+<p>یک حساب در پیکربندی احراز هویت Framework بدون سرور شما. من به زودی شما را از طریق این تنظیمات راهنمایی خواهم کرد، اما ابتدا با چارچوب بدون سرور همانطور که با Terraform انجام دادید آشنا خواهید شد.</p>
+<h2 id="sec-4">برنامه بدون سرور Boilerplate</h2>
+<p>هنگامی که سرور بدون سرور را نصب کردید، یک پروژه پایه دیگ بخار Python Flask API به شرح زیر ایجاد کنید:</p>
+<p>چارچوب بدون سرور قالب هایی را برای کار با ارائه دهندگان مختلف ابری ارائه می دهد. همانطور که در شکل 4-6 نشان داده شده است، الگوی AWS/Python/Flask API را انتخاب کنید.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-279_1.png" alt="شکل 4-6: انتخاب قالب AWS/Python/Flask API" loading="lazy" decoding="async"><figcaption>شکل 4-6: انتخاب قالب AWS/Python/Flask API</figcaption></figure>
+<p>Serverless از شما یک نام پروژه می خواهد که به نام پوشه ای تبدیل می شود که Serverless برای ذخیره کد از پیش پیکربندی شده ایجاد می کند. بعداً از این الگو برای ساختن یک Redirector C2 استفاده خواهید کرد، بنابراین آن را به عنوان نام وارد کنید:</p>
+<p>نام پروژه شما: redirector</p>
+<ul><li><span class="li-text">در مرحله بعد، از شما پرسیده می شود که آیا می خواهید یک را ایجاد کنید یا انتخاب کنید</span></li></ul>
+<p>برنامه موجود ایجاد یک برنامه جدید را انتخاب کنید. هنگامی که از شما خواسته شد نام برنامه جدید را نامگذاری کنید، موارد زیر را وارد کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Name Your New App:</code></pre></div>
+<p>نام برنامه به عنوان فضای نامی عمل می کند که می تواند چندین سرویس را شامل شود. برای مثال، می‌توانید ریدایرکتورهای مختلف C2 را به‌عنوان پروژه‌های مجزا اجرا کنید، که هر کدام تحت برنامه فلاسک-ریدایرکتور قرار دارند و مدیریت می‌شوند. این می‌تواند برای کوچک‌سازی عملیات مفید باشد، اما در حال حاضر شما از یک سرویس استفاده می‌کنید، زیرا هدف فوری صرفاً راه‌اندازی و اجرای یک نقطه پایانی بدون سرور است.</p>
+<p>هنگامی که پروژه خود را ایجاد کردید، باید پیام نشان داده شده در شکل 4-7 را مشاهده کنید.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-280_1.png" alt="شکل 4-7: مراحل بعدی پروژه Flask API" loading="lazy" decoding="async"><figcaption>شکل 4-7: مراحل بعدی پروژه Flask API</figcaption></figure>
+<p>دایرکتوری پروژه شما، Redirector، به طور خودکار با تمام فایل هایی که برای شروع نیاز دارید پر می شود. آنها را به صورت زیر مشاهده کنید:</p>
+<h2 id="sec-5">وابستگی های استقرار پایتون بدون سرور</h2>
+<p>با وجود هدف مفیدشان، دستورالعمل‌های مراحل بعدی نشان‌داده‌شده در شکل 4-7 به اندازه کافی جامع نیستند تا بتوانید راه‌اندازی Flask API را برای استقرار به پایان برسانید. برای شروع، باید یک محیط مجازی پایتون ایجاد کنید تا وابستگی هایی برای برنامه شما داشته باشد تا بتوانید از نصب کتابخانه های ضروری در سراسر سیستم اجتناب کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+$
+$</code></pre></div>
+<p>سپس باید دو وابستگی زیر را نصب کنید:</p>
+<p>(redirector-env)$ sls افزونه نصب -n بدون سرور-wsgi (redirector-env)$ pip3.12 install -r requirements.txt</p>
+<ul><li><span class="li-text">پلاگین serverless-wsgi دروازه سرور وب را مدیریت می کند</span></li></ul>
+<p>رابط (WSGI) که به سرویس برنامه Flask کمک می کند، و نصب کننده pip در حال راه اندازی کتابخانه های Flask و ur1tib3 از طریق فایل requirements.txt است.</p>
+<p>اکنون فایل‌های پروژه از پیش تولید شده را مرور می‌کنیم، با فایل serverless.yml، که حاوی پیکربندی IaC شما برای برنامه بدون سرور است، شروع می‌کنیم:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text"># "org" ensures this service is used with the correct Serverless Framework Access
+Key.
+org:
+# "app" enables Serverless Framework Dashboard features and sharing them with
+other Services.
+app: flask-redirector
+# "service" is the name of this project. This will also be added to your AWS
+resource names.
+service: redirector
+
+custom:
+  wsgi:
+    app: app.app
+
+provider:
+  name: aws
+  runtime: python3.12
+
+functions:
+  api:
+    handler: wsgi_handler.handler
+    events:
+      - http:
+          path: /
+          method: ANY
+      - http:
+          path: /{proxy+}
+          method: ANY
+
+plugins:
+  - serverless-wsgi
+  - serverless-python-requirements</code></pre></div>
+<p>تنها تنظیمی که برای شما متفاوت است، مقدار سازمان است، که با ارزش سازمانی که هنگام راه‌اندازی حساب بدون سرور خود ایجاد کرده‌اید، مطابقت دارد. هنگام ورود به سیستم، بدون سرور به طور خودکار این فیلد را پر می کند.</p>
+<p>مقدار ارائه دهنده نسبتاً ساده است، زیرا شما از AWS و زمان اجرا پایتون استفاده می کنید. این به Framework بدون سرور می‌گوید که کد CloudFormation مناسب را برای تنظیم توابع Lambda با این زمان اجرا در AWS اجرا کند. اگر به دلایلی نیاز به استفاده از زمان اجرای پایتون قدیمی یا جدیدتر داشتید، این مقدار را بر این اساس تغییر دهید. تا زمانی که AWS از نسخه‌ای که می‌خواهید استفاده کنید پشتیبانی می‌کند، می‌توانید بر اساس وابستگی‌های توسعه خود، در صورت نیاز ارتقا یا تنزل دهید.</p>
+<p>بخش توابع این پیکربندی، کنترل کننده و نقاط پایانی را برای رویدادهایی که پاسخی از API ایجاد می کنند، توصیف می کند. فیلد handler یک مرجع مستقیم به کتابخانه WSGI است که از آن برای ارائه Flask استفاده می کنید. فیلد رویدادها به شما امکان می‌دهد نوع درخواست‌هایی را که می‌توان با یک مسیر خاص دریافت کرد، سفارشی کنید. به طور پیش فرض، پیکربندی به هر روش HTTP در هر مسیر اجازه می دهد. در فصل‌های بعدی، این دقیقاً همان چیزی است که می‌خواهید پیاده‌سازی کنید، یک redirector C2، اما اگر می‌خواهید API خود را محدود کنید، اینجاست که این کار را انجام می‌دهید.</p>
+<p>کد API Flask بدون سرور</p>
+<p>چارچوب بدون سرور این کد بسیار مفید پایتون را برای شروع کار شما فراهم می کند تا بتوانید فوراً همه اینها را در زمان واقعی مشاهده کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span></div><pre><code class="language-python">from flask import Flask, jsonify, make_response
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello_from_root():
+    return jsonify(message='Hello from root!')
+
+@app.route("/hello")
+def hello():
+    return jsonify(message='Hello from path!')
+
+@app.errorhandler(404)
+def resource_not_found(e):
+    return make_response(jsonify(error='Not found!'), 404)</code></pre></div>
+<p>کد قالب سه مسیر مجزا را پیاده سازی می کند که محتوای ثابت را برمی گرداند. اولین مورد مسیر root، / است که تابعی را پیاده سازی می کند که رشته Hello را از ریشه برمی گرداند. مسیر hello تابعی را پیاده سازی می کند که رشته Hello from path! را برمی گرداند. در نهایت، این برنامه دارای یک مسیر کنترل کننده خطا داخلی است تا در صورت درخواست مشتری یک مسیر ناموجود، به 404 پاسخ رسیدگی کند. این تابع کنترل کننده پاسخ استاندارد 404 Not Found را برمی گرداند.</p>
+<p>فایل‌های باقی‌مانده در ساختار پروژه شامل فایل‌های مربوط به وابستگی‌ها و فایل README.ma است.</p>
+<p>با اجرای پروژه شما و نصب وابستگی های شما، برنامه برای استقرار آماده است.</p>
+<h2 id="sec-6">استقرار چارچوب بدون سرور</h2>
+<p>برای استقرار برنامه، موارد زیر را اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+Deploying "redirector" to stage "dev" (us-east-1)
+
+Using Python specified in "runtime": python3.12
+
+Packaging Python WSGI handler...
+Creating AWS CloudFormation stack...</code></pre></div>
+<p>اگر sls deploy را با پرچم --verbose اجرا کنید، می توانید ببینید که چگونه فریم ورک بدون سرور کد شما را به CloudFormation ترجمه می کند و سپس زیرساخت شما را برای اجرای کد برنامه شما پیکربندی می کند. در پایان، همانطور که در خروجی نمونه زیر نشان داده شده است، باید نقاط پایانی RESTful API را ببینید که برای ارائه پاسخ‌ها از Flask API شما مستقر شده‌اند:</p>
+<p>CREATE_IN_PROGRESS - AWS::ApiGateway::منابع - ApiGatewayResourceProxyVar CREATE_COMPLETE - AWS::ApiGateway::منبع ApiGatewayResourceProxyVar ApiLogGroup CREATE_COMPLETE - AWS:⟦ -RE⟧CREATE_COMPLETE: AWS::IAM::Role IamRoleLambdaExecution:Lambda: ApiLambdaFunction CREATE_IN_PROGRESS - AWS::Lambda: ApiLambdaFunction CREATE_IN_PROGRESS - AWS::Lambda: ApiLambdaFunctionPCREATE_IN_PROGRESS ApiLambdaPermissionApiGateway:مجوز CREATE_IN_PROGRESS - AWS::Lambda: ApiLambdaPermissionApiGateway:Permisston CREATE_IN_PROGRESS - AWS:: Lambda:: مجوز ApiLambdaPermissionApiGateway CREATE_COMPLETE - CREATE_COMPLETE - AWS AWS::Lambda::تابع ApiLambdaFunction CREATE_IN_PROGRESS - AWS::Lambda::نسخه ApiLambdaVersionSmws83ifneASGO... CREATE_IN_PROGRESS -:روش ApiGatewayMethodAny CREESS_IN_PROGRESS -14 CREATE_IN_PROGRESS -:روش ApiGatewayMethodProxyVarAny CREATE_IN_PROGRESS -:روش ApiGatewayMethodAny ApiLambdaVersionSmws83ifneA.. CREATE_IN_PROGRESS - AWS::Lambda::نسخه</p>
+<p>ApiLambdaVersionSmws83ifneA.. CREATE_COMPLETE ~- AWS::Lambda::نسخه CREATE_COMPLETE - AWS::ApiGateway::روش ApiGatewayMethodProxyVarAny CREATE_COMPLETE - AWS::ApiGateway::روش ApiGatewayMethodAny</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">CREATE_IN_PROGRESS - AWS::ApiGateway::Deployment -
+ApiGatewayDeployment1734817379952
+CREATE_IN_PROGRESS - AWS::ApiGateway::Deployment -
+ApiGatewayDeployment1734817379952
+
+ApiGatewayDeployment1734817379952</code></pre></div>
+<p>CREATE_COMPLETE - AWS::CloudFormation:: پشته - redirector-dev</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Removing old service artifacts from S3
+Service deployed to stack redirector-dev (51s)
+
+endpoints:
+  ANY - https://exshbt4pjd.execute-api.us-east-1.amazonaws.com/dev/
+  ANY - https://exshbt4pjd.execute-api.us-east-1.amazonaws.com/dev/{proxy+}
+
+functions:
+  api: redirector-dev-api (8.3 MB)
+
+Stack Outputs:
+  ApiLambdaFunctionQualifiedArn: arn:aws:lambda:us-east-
+1:774007291926:function:redirector
+  -dev-api:2
+  ServiceEndpoint: https://exshbt4pjd.execute-api.us-east-1.amazonaws.com/dev
+  ServerlessDeploymentBucketName: serverless-framework-deployments-us-east-1-
+8ff649cc-clec</code></pre></div>
+<p>وقتی از curl برای ارسال درخواست GET به آنها استفاده می کنید، باید خروجی زیر را ببینید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+{"message":"Hello from root! "}
+$
+{"message":"Hello from path! "}</code></pre></div>
+<p>برای حذف برنامه خود از حالت استقرار آن، دستور sts renove را اجرا کنید. با این کار تمام پیکربندی های پشتیبانی کننده برنامه شما از بین می رود و عملکردهای برنامه حذف می شود. از آنجا، می توانید تغییراتی ایجاد کنید و هر طور که صلاح می دانید، مجدداً مستقر کنید.</p>
+<h2 id="sec-7">خلاصه</h2>
+<p>Terraform و Serverless Framework دو ابزار اصلی DevOpsrelated هستند که برای اتوماسیون زیرساخت خود در فصل‌های آینده استفاده خواهید کرد. شما می توانید در مستندات آن (https://www.serverless.com/framework/docs) در مورد چارچوب بدون سرور اطلاعات بیشتری کسب کنید، اما این مقدمه باید به شما کمک کند تا متوجه شوید که هنگام شروع به سفارشی سازی و اجرای این ابزارها چه اتفاقی می افتد.</p>
+<p>از آنجایی که اکنون می‌توانید سرورها و سرویس‌ها را از طریق اتوماسیون در فضای ابری مستقر کنید، احتمالاً می‌خواهید نرم‌افزاری را روی آن‌ها برای پشتیبانی از عملیات اجرا کنید. متداول ترین چیزی که یک مهاجم هنگام استقرار زیرساخت به آن نیاز دارد سرور C2 است. در فصل بعد، در مورد جریان های ارتباطی شبکه ای که سرورهای C2 استفاده می کنند، یاد خواهید گرفت، بنابراین می توانید برای پیکربندی یکی از ابزارهایی مانند Terraform و چارچوب بدون سرور آماده شوید.</p>
+</div>
+
+        
+        <aside class="realworld reveal" aria-label="نمونهٔ واقعی">
+          <span class="rw-kicker"><i></i> REAL-WORLD EXAMPLE / نمونهٔ واقعی</span>
+          <h3>زیرساخت تیم سرخ با Terraform و AWS</h3>
+          <p>تیم‌های سرخ حرفه‌ای سرورهای C2، تغییردهنده و VPN خود را با Terraform می‌سازند تا هر بار در چند دقیقه زیرساختی تکرارپذیر و قابل حذف داشته باشند. در همین حال، بازگذاشتن پورت‌های ۲۲، ۳۳۸۹ یا ۵۹۰۰ روی ‎0.0.0.0/0‎ در Security Groupها یکی از شایع‌ترین خطاهای پیکربندی ابری است که ارزیابی‌های امنیتی مکرراً آن را پیدا می‌کنند.</p>
+          <p class="rw-takeaway"><b>درس کلیدی:</b> IaC هم سرعت می‌دهد و هم خطاها را تکرارپذیر می‌کند؛ بازبینی کد Terraform مثل بازبینی کد برنامه لازم است.</p>
+          <div class="tag-row" aria-label="برچسب‌ها"><span>Terraform</span><span>AWS</span><span>Security Group</span><span>IaC</span></div>
+        </aside>
+        
+        <section class="page-gloss reveal" aria-labelledby="page-gloss-title">
+          <div class="page-gloss-head">
+            <div>
+              <span class="mini-kicker">GLOSSARY / واژه‌نامهٔ همین صفحه</span>
+              <h2 id="page-gloss-title">اصطلاح‌های فنی این بخش</h2>
+            </div>
+            <a href="../resources.html#glossary">واژه‌نامهٔ کامل ۶۱ اصطلاحی ←</a>
+          </div>
+          <dl class="page-gloss-grid"><div class="page-gloss-item"><dt>زیرساخت به‌عنوان کد <code lang="en" dir="ltr">Infrastructure as Code (IaC)</code></dt><dd>تعریف و مدیریت زیرساخت در فایل‌های متنی قابل بازبینی و تکرارپذیر، به‌جای پیکربندی دستی؛ Terraform و Serverless Framework نمونه‌های آن‌اند.</dd></div><div class="page-gloss-item"><dt>Terraform <code lang="en" dir="ltr">Terraform</code></dt><dd>ابزار IaC از HashiCorp که با زبان HCL منابع ابری مثل سرور EC2، شبکه و قواعد فایروال را می‌سازد و وضعیت آن‌ها را در State نگه می‌دارد.</dd></div><div class="page-gloss-item"><dt>زبان پیکربندی HCL <code lang="en" dir="ltr">HashiCorp Configuration Language (HCL)</code></dt><dd>زبان اعلانی Terraform برای توصیف بلوک‌هایی مثل resource، variable و provider؛ خوانا و مبتنی بر بلوک است.</dd></div><div class="page-gloss-item"><dt>سرور ابری EC2 <code lang="en" dir="ltr">Amazon EC2</code></dt><dd>سرویس رایانش ابری آمازون برای اجرای ماشین‌های مجازی؛ در این کتاب سرورهای C2، VPN و تغییردهنده روی EC2 راه‌اندازی می‌شوند.</dd></div><div class="page-gloss-item"><dt>گروه امنیتی <code lang="en" dir="ltr">Security Group</code></dt><dd>فایروال سطح نمونه در AWS که ترافیک ورودی و خروجی را بر اساس پروتکل، پورت و CIDR مجاز یا مسدود می‌کند؛ بازگذاشتن ‎0.0.0.0/0‎ روی پورت‌های حساس پرخطر است.</dd></div><div class="page-gloss-item"><dt>لیست کنترل دسترسی شبکه <code lang="en" dir="ltr">Network ACL (NACL)</code></dt><dd>فایروال سطح Subnet در AWS با قواعد مجاز و رد؛ در Terraform با resourceهایی مثل aws_network_acl تعریف می‌شود.</dd></div><div class="page-gloss-item"><dt>بدون‌سرور <code lang="en" dir="ltr">Serverless</code></dt><dd>مدل اجرای کد بدون مدیریت مستقیم سرور؛ کد در سرویس‌های مدیریت‌شده مثل AWS Lambda اجرا می‌شود و بر اساس رویداد فراخوانی می‌شود.</dd></div><div class="page-gloss-item"><dt>AWS Lambda <code lang="en" dir="ltr">AWS Lambda</code></dt><dd>سرویس اجرای تابع بدون‌سرور آمازون؛ در فصل ۱۰ برای ساخت تغییردهندهٔ C2 استفاده می‌شود که درخواست‌ها را پردازش و هدایت می‌کند.</dd></div></dl>
+          <p class="page-gloss-note">توضیح‌ها خلاصه و آموزشی‌اند؛ معادل انگلیسی برای جست‌وجو و ارجاع به متن اصلی آمده است.</p>
+        </section>
+        <aside class="lab-callout reveal"><div class="lab-callout-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></div><div><span class="mini-kicker">LAB / آزمایشگاه تعاملی</span><h2>برنامه‌ریز IaC و گروه امنیتی AWS</h2><p>یک پیکربندی Terraform ساختگی برای سرورهای C2 را ویرایش کن: پورت‌ها، CIDRها و منبع را تغییر بده و ببین برنامهٔ اجرایی چه منابعی می‌سازد و کدام پورت‌ها در معرض اینترنت‌اند.</p><a class="btn btn-crimson btn-sm" href="../labs.html#lab-iac">رفتن به آزمایشگاه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></aside>
+        
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
+      <div class="credit-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">Casey Erdmann</b> است. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسنده و ناشر است.</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="ch03.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۳ · توسعه و توزیع بدافزار سفارشی</b><small lang="en" dir="ltr">Chapter 3 · Custom Malware Development and Distribution</small></a><a class="pager-link pager-next" href="ch05.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۵ · کاربست مبانی شبکه در پیاده‌سازی C2</b><small lang="en" dir="ltr">Chapter 5 · Applying Network Fundamentals to C2 Implementation</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="../labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

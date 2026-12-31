@@ -404,7 +404,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
           <span class="brand-mark">{dna_svg("dna-mark")}</span>
           <span class="brand-text"><b>{e(BOOK['title_fa'])}</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
         </a>
-        <p>ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>. ترجمه به پاس اجازهٔ صریح نویسنده برای کپی و ترجمه با ذکر نام او منتشر می‌شود. راهنما، نمودارها و آزمایشگاه‌ها اصیل، آفلاین و صرفاً آموزشی‌اند.</p>
+        <p>ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>. ترجمهٔ فارسی با ذکر نام نویسنده منتشر می‌شود. راهنما، نمودارها و آزمایشگاه‌ها اصیل، آفلاین و صرفاً آموزشی‌اند.</p>
       </div>
       <div class="foot-col">
         <h3>مسیرهای کتاب</h3>
@@ -416,12 +416,12 @@ def shell(root, title, desc, body, active="home", body_class=""):
       </div>
       <div class="foot-col">
         <h3>یادآوری</h3>
-        <p class="foot-note">ترجمهٔ کامل فارسی با ذکر نام نویسندهٔ کتاب، <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>، و بر پایهٔ اجازهٔ صریح او در صفحهٔ دوم کتاب منتشر می‌شود؛ حق نشر اثر اصلی از آنِ نویسنده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+        <p class="foot-note">ترجمهٔ کامل فارسی با ذکر نام نویسندهٔ کتاب، <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span>، منتشر می‌شود؛ حق نشر اثر اصلی از آنِ نویسنده است. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
         <a class="foot-lib" href="{lib}">{icon("book", "ico")} کتابخانهٔ gray-deer</a>
       </div>
     </div>
     <div class="container foot-bottom">
-      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی با اجازهٔ نویسنده · یادگیری مسئولانه</span>
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی با ذکر نام نویسنده · یادگیری مسئولانه</span>
       <span class="foot-signal"><i></i> OFFLINE · SAFE SIMULATIONS ONLY</span>
     </div>
   </footer>
@@ -494,7 +494,7 @@ def render_home():
           <h1>هنر توسعهٔ <span class="grad">اکسپلویت</span></h1>
           <p class="hero-en" lang="en" dir="ltr">{e(BOOK['title_en'])} — {e(BOOK['edition_en'])}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">{e(BOOK['subtitle_en'])}</p>
-          <p class="hero-lead">ترجمهٔ کامل فارسی کتاب، از خرابی حافظه تا فرار از جعبهٔ شنی، مرورگر و هسته — به پاس اجازهٔ صریح نویسنده برای کپی و ترجمه با ذکر نام او. در کنار ترجمه، راهنمای مطالعهٔ اصیل، نمودارهای مفهومی، آزمون‌های کوتاه و هفت آزمایشگاه تعاملی مرورگری نیز در دسترس است تا هر فصل را عمیق‌تر تمرین کنی.</p>
+          <p class="hero-lead">ترجمهٔ کامل فارسی کتاب، از خرابی حافظه تا فرار از جعبهٔ شنی، مرورگر و هسته — با ذکر نام نویسنده. در کنار ترجمه، راهنمای مطالعهٔ اصیل، نمودارهای مفهومی، آزمون‌های کوتاه و هفت آزمایشگاه تعاملی مرورگری نیز در دسترس است تا هر فصل را عمیق‌تر تمرین کنی.</p>
           <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> <span>·</span> <span>ترجمهٔ کامل فارسی با ذکر نام نویسنده + راهنمای مطالعه</span></p>
           <div class="hero-cta">
             <a class="btn btn-crimson" href="translation/01.html">شروع ترجمه از فصل ۰۱ {icon("arrow", "ico")}</a>
@@ -540,9 +540,9 @@ def render_home():
         <p class="progress-hint" data-progress-hint>هنوز فصلی را علامت نزده‌ای؛ از فصل ۰۱ شروع کن و هر فصل را که تمام کردی علامت بزن.</p>
       </div>
       <aside class="safety-card reveal" style="--d:80ms">
-        <span class="mini-kicker">TRANSLATION &amp; PERMISSION / یادآوری</span>
-        <h2>ترجمهٔ کامل، با اجازهٔ نویسنده</h2>
-        <p>متن کامل کتاب به فارسی ترجمه شده و با ذکر نام <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> منتشر می‌شود؛ نویسنده در صفحهٔ دوم کتاب کپی، ترجمه و استفاده از محتوا را «به شرط ذکر نام نویسنده» مجاز اعلام کرده است. راهنمای مطالعه، نمودارها و آزمایشگاه‌های تعاملی اصیل و مکمل ترجمه‌اند. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
+        <span class="mini-kicker">TRANSLATION &amp; STUDY GUIDE / یادآوری</span>
+        <h2>ترجمهٔ کامل و راهنمای مطالعه</h2>
+        <p>متن کامل کتاب به فارسی ترجمه شده و با ذکر نام <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> منتشر می‌شود. راهنمای مطالعه، نمودارها و آزمایشگاه‌های تعاملی اصیل و مکمل ترجمه‌اند. آزمایشگاه‌ها شبیه‌سازی سمت مرورگر و بدون هیچ هدف واقعی‌اند.</p>
       </aside>
     </section>
 
@@ -610,7 +610,7 @@ def render_home():
     </section>
     <script type="application/json" id="translatedUnits">{json.dumps(sorted(avail))}</script>
     """
-    return shell("", "", "ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama (با اجازهٔ صریح نویسنده و ذکر نام او)؛ ۷ بخش، ۳۴ فصل، ۵ پیوست، ۷ آزمایشگاه تعاملی و منابع فارسی.", body, active="home", body_class="page-home")
+    return shell("", "", "ترجمهٔ کامل فارسی و راهنمای مطالعهٔ کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama (با ذکر نام نویسنده)؛ ۷ بخش، ۳۴ فصل، ۵ پیوست، ۷ آزمایشگاه تعاملی و منابع فارسی.", body, active="home", body_class="page-home")
 
 
 # --------------------------------------------------------------------------
@@ -1100,7 +1100,7 @@ def render_resources():
       <section class="copyright-card reveal" aria-labelledby="copy-title">
         <div class="mini-kicker">COPYRIGHT &amp; METHOD / حق نشر و روش ساخت</div>
         <h2 id="copy-title">یادداشت حق نشر، ترجمه و روش ساخت</h2>
-        <p><b>این وب‌سایت شامل ترجمهٔ کامل فارسی کتاب</b> <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition — A Practical Guide to Building Exploits for Modern Systems</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span> است. نویسنده در صفحهٔ دوم کتاب به‌صراحت اعلام کرده است: «کپی کردن، ترجمه کردن و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر مجاز است، به شرط آن‌که نام نویسنده ذکر شود… این هدیه‌ای است برای همهٔ علاقه‌مندان امنیت سایبری.» ترجمه بر پایهٔ همین اجازه و با ذکر نام نویسنده در همهٔ صفحات منتشر می‌شود؛ حق نشر کتاب اصلی، جلد و مطالب آن متعلق به نویسنده است.</p>
+        <p><b>این وب‌سایت شامل ترجمهٔ کامل فارسی کتاب</b> <span lang="en" dir="ltr">The Art of Exploit Development, 2nd Edition — A Practical Guide to Building Exploits for Modern Systems</span> نوشتهٔ <span lang="en" dir="ltr">Ayukotsu Tenryoku Kazama</span> است. ترجمه با ذکر نام نویسنده در همهٔ صفحات عرضه می‌شود؛ حق نشر کتاب اصلی، جلد و مطالب آن متعلق به نویسنده است.</p>
         <p>در کنار ترجمه، <b>راهنمای مطالعهٔ فارسی و اصیل</b>، نمودارهای مفهومی، آزمون‌های کوتاه، واژه‌نامه و هفت آزمایشگاه تعاملی نیز از صفر و به‌صورت مستقل نوشته شده‌اند تا مرور و تمرین مفاهیم هر فصل را آسان‌تر کنند. ساختار محتوایی از هفت بخش، ۳۴ فصل و پنج پیوست کتاب پیروی می‌کند.</p>
         <p>این سایت به‌صورت کامل آفلاین کار می‌کند: بدون CDN، بدون فونت آنلاین و بدون درخواست شبکه‌ای. تمام تعامل‌ها (جست‌وجو، آزمون، پیشرفت مطالعه و هفت آزمایشگاه) با جاوااسکریپت خالص در مرورگر اجرا می‌شوند و پیشرفت مطالعه فقط در حافظهٔ محلی مرورگر خودت ذخیره می‌شود. جلد کتاب از فایل تصویری ارائه‌شده توسط کاربر نمایش داده می‌شود و صرفاً برای شناسایی کتاب در کتابخانه است.</p>
         <p class="copyright-note">یادداشت منبع: در فایل PDF کتاب، چند صفحه (از جمله صفحهٔ ۷۶ چاپی و پایان برخی فصل‌ها) ناقص یا خالی است؛ در صفحهٔ هر فصل ترجمه، در صورت وجود نقص در منبع، یادداشت مربوط درج شده و ترجمه تمام متن موجود در PDF را پوشش می‌دهد.</p>

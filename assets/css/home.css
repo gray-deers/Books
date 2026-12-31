@@ -1164,3 +1164,69 @@ html.js .tilt.reveal.in { transform: perspective(1200px) rotateX(var(--rx)) rota
   .tilt { transform: none !important; }
   .bg-canvas { display: none; }
 }
+
+/* Fifth book: Red Team Engineering — brick red · cream · gold · muted teal */
+.book-card--rte {
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 34px;
+  background:
+    radial-gradient(80% 130% at 100% 0%, rgba(221, 182, 101, .16), transparent 58%),
+    radial-gradient(70% 110% at 0% 100%, rgba(194, 58, 43, .18), transparent 62%),
+    linear-gradient(160deg, rgba(42, 24, 18, .96), rgba(17, 11, 9, .97));
+}
+.book-card--rte::after {
+  background: linear-gradient(90deg, transparent, #6c1510, #c23a2b, #ddb665, #2d6c66, transparent);
+  opacity: .9;
+}
+.book-card--rte:hover {
+  border-color: rgba(221, 182, 101, .5);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 1px rgba(221, 182, 101, .14), 0 24px 70px rgba(194, 58, 43, .17);
+}
+.book-card--rte .book-cover {
+  background: #1b100c;
+  border-color: rgba(221, 182, 101, .45);
+  box-shadow:
+    14px 22px 44px rgba(0, 0, 0, .58),
+    -6px 0 0 #24130e,
+    -8px 0 0 rgba(194, 58, 43, .55);
+}
+.book-card--rte:hover .book-cover {
+  box-shadow:
+    18px 28px 54px rgba(0, 0, 0, .64),
+    -6px 0 0 #24130e,
+    -8px 0 0 rgba(221, 182, 101, .62);
+}
+.book-cover--rte { aspect-ratio: 681 / 910; }
+.book-card--rte .book-kicker { color: #ddb665; }
+.book-card--rte .book-title { font-family: "Oswald", "Arial Narrow", "Vazirmatn", sans-serif; letter-spacing: .01em; }
+.book-card--rte .book-title span { color: #ddb665; font-family: "Oswald", "Arial Narrow", "Vazirmatn", sans-serif; letter-spacing: .02em; }
+.book-card--rte .book-author b { color: #e8c574; }
+.book-card--rte .book-author .author-role { color: #e6d3b3; }
+.book-card--rte .book-desc { color: #e6d5c0; }
+.book-card--rte .book-features li {
+  border-color: rgba(221, 182, 101, .2);
+  background: rgba(255, 244, 224, .035);
+}
+.book-card--rte .book-features b { color: #ddb665; }
+.book-card--rte .book-tags span {
+  border-color: rgba(221, 182, 101, .28);
+  background: rgba(54, 27, 20, .72);
+  color: #eeddbc;
+}
+.book-card--rte .book-cta {
+  background: linear-gradient(135deg, #ddb665, #c23a2b 68%, #6c1510);
+  color: #1b100c;
+  box-shadow: 0 14px 34px rgba(194, 58, 43, .32);
+}
+.book-card--rte:hover .book-cta { box-shadow: 0 18px 44px rgba(221, 182, 101, .36); }
+.terminal-body .t-brick { color: #e86a54; }
+.book-card--rte .book-title span {
+  display: block;
+  margin-top: 4px;
+  white-space: normal;
+  font-size: .48em;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .book-card--rte { grid-template-columns: 1fr; gap: 24px; }
+}

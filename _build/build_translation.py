@@ -6,7 +6,7 @@
 Reads Markdown translations from _src_dev/translation/*.md and writes static
 RTL pages under books/art-of-exploit-dev/translation/:
 
-    index.html                 front matter, permission notice, full TOC
+    index.html                 front matter, about the translation, full TOC
     01.html … 34.html          chapters (when the translation is complete)
     appendix-a.html … e.html   appendices (when complete)
 
@@ -124,7 +124,7 @@ def sidebar_index(root, current=None):
     return (f'<aside class="chapter-side translation-side"><details class="side-details" open>'
             f'<summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۳۴ فصل · ۵ پیوست</span></summary>'
             f'<p class="side-label">پیشگفتار و فهرست</p><nav class="side-nav">'
-            f'<a href="{root}index.html"{" class=\"current\" aria-current=\"page\"" if current == "index" else ""}><span class="side-no">§</span><span>مقدمه و مجوز ترجمه</span></a>'
+            f'<a href="{root}index.html"{" class=\"current\" aria-current=\"page\"" if current == "index" else ""}><span class="side-no">§</span><span>پیش‌گفتار و فهرست ترجمه</span></a>'
             f'<a href="{root}index.html#toc"><span class="side-no">☰</span><span>فهرست مطالب کتاب</span></a></nav>'
             f'{"".join(blocks)}'
             f'<p class="side-label">ضمائم</p><nav class="side-nav">{"".join(app_links)}</nav>'
@@ -148,13 +148,12 @@ def part_banner(p):
 
 def credit_box():
     return f"""
-    <aside class="credit-box reveal" aria-label="اعتبار و مجوز ترجمه">
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
       <div class="credit-mark">{B.dna_svg("dna-mark")}</div>
       <div>
-        <span class="mini-kicker">CREDIT &amp; PERMISSION / اعتبار و مجوز</span>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
         <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
-        <p>نویسندهٔ کتاب، <b lang="en" dir="ltr">{M.AUTHOR}</b>، در صفحهٔ دوم کتاب به‌صراحت کپی، ترجمه و استفاده از محتوا در هر وب‌سایت را «به شرط ذکر نام نویسنده» مجاز اعلام کرده و آن را «هدیه‌ای برای همهٔ علاقه‌مندان امنیت سایبری» خوانده است. این ترجمه بر پایهٔ همان اجازه منتشر می‌شود و حق نشر اثر اصلی از آنِ نویسنده است.</p>
-        <p class="credit-en" lang="en" dir="ltr">“{B.e(M.PERMISSION_EN)}”</p>
+        <p>نویسندهٔ کتاب، <b lang="en" dir="ltr">{M.AUTHOR}</b>، است. این ترجمهٔ فارسی با ذکر نام نویسنده عرضه می‌شود و حق نشر اثر اصلی از آنِ نویسنده است.</p>
       </div>
     </aside>"""
 
@@ -177,7 +176,7 @@ def pager_html(root, unit, avail):
         pl, pe = unit_label(pu)
         prev = (f"{root}{pu}.html", pl, pe)
     else:
-        prev = (f"{root}index.html", "پیشگفتار، مجوز و فهرست", "Front matter & contents")
+        prev = (f"{root}index.html", "پیشگفتار و فهرست", "Front matter & contents")
     if nexts:
         nu = nexts[0]
         nl, ne = unit_label(nu)
@@ -263,7 +262,7 @@ def render_unit(unit, avail):
           <div class="chapter-actions">{actions}
             <span class="read-time">{B.icon("clock", "ico")} حدود {B.fa(mins)} دقیقه · {B.fa(f'{words:,}'.replace(',', '٬'))} کلمه</span>
           </div>
-          <p class="translation-credit-line">{B.icon("book", "ico")} ترجمهٔ فارسی با اجازهٔ صریح نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">{M.AUTHOR}</b> · <a href="index.html#permission">مجوز ترجمه</a></p>
+          <p class="translation-credit-line">{B.icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">{M.AUTHOR}</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
         </header>
 
         {banner}
@@ -363,7 +362,7 @@ def toc_section(avail):
 def render_front(avail):
     raw = read_md("front")
     body_html, heads, _title = md2html.md_to_html(raw)
-    # remove the first H2 pair (permission text repeated from the hero card)
+    # front matter is part of the translated book content and is kept intact
     meta_html = "".join(
         f'<p class="trans-meta-item"><span class="mini-kicker">{B.e(k)}</span><b>{B.e(v)}</b></p>'
         for k, v in [("AUTHOR / نویسنده", M.AUTHOR),
@@ -378,7 +377,7 @@ def render_front(avail):
           <h1>هنر توسعهٔ <span class="grad">اکسپلویت</span></h1>
           <p class="hero-en" lang="en" dir="ltr">{B.e(M.BOOK_EN)} — {B.e(M.EDITION_EN)}</p>
           <p class="hero-sub-en" lang="en" dir="ltr">{B.e(M.SUBTITLE_EN)}</p>
-          <p class="page-hero-lead">ترجمهٔ کامل فارسی کتاب <b>هنر توسعهٔ اکسپلویت</b>، از خرابی حافظه تا فرار از جعبهٔ شنی، مرورگر و هسته. این ترجمه به پاس اجازهٔ صریح نویسنده برای کپی و ترجمه با ذکر نام او منتشر می‌شود؛ در کنار آن، راهنمای مطالعهٔ اصیل، هفت آزمایشگاه تعاملی و منابع فارسی نیز در دسترس است.</p>
+          <p class="page-hero-lead">ترجمهٔ کامل فارسی کتاب <b>هنر توسعهٔ اکسپلویت</b>، از خرابی حافظه تا فرار از جعبهٔ شنی، مرورگر و هسته. این ترجمهٔ فارسی با ذکر نام نویسنده عرضه می‌شود؛ در کنار آن، راهنمای مطالعهٔ اصیل، هفت آزمایشگاه تعاملی و منابع فارسی نیز در دسترس است.</p>
           <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">{B.e(M.AUTHOR)}</b> <span>·</span> <span>ترجمهٔ فارسی با ذکر نام نویسنده</span></p>
           <div class="hero-cta">
             <a class="btn btn-crimson" href="01.html">شروع ترجمه از فصل ۰۱ {B.icon("arrow", "ico")}</a>
@@ -395,7 +394,7 @@ def render_front(avail):
               <span class="cover-edge" aria-hidden="true"></span>
             </div>
             <span class="float-tag tag-1">ترجمهٔ کامل فارسی</span>
-            <span class="float-tag tag-2">با اجازهٔ نویسنده</span>
+            <span class="float-tag tag-2">با ذکر نام نویسنده</span>
           </div>
         </div>
       </div>
@@ -404,28 +403,14 @@ def render_front(avail):
     <div class="container translation-index-layout">
       {sidebar_index("", current="index")}
       <div class="translation-index-main">
-        <section class="permission-card reveal" id="permission" aria-labelledby="permission-title">
-          <div class="permission-head">
-            <span class="permission-seal">{B.icon("check", "ico")}</span>
-            <div>
-              <span class="mini-kicker">AUTHOR'S PERMISSION / اجازهٔ صریح نویسنده</span>
-              <h2 id="permission-title">این ترجمه با اجازهٔ خودِ نویسنده منتشر می‌شود</h2>
-            </div>
-          </div>
-          <blockquote lang="en" dir="ltr">“{B.e(M.PERMISSION_EN)}”<cite>— {M.AUTHOR}, page 2 of the book</cite></blockquote>
-          <p class="permission-fa"><b>ترجمه:</b> {B.e(M.PERMISSION_FA)}</p>
-          <p class="permission-note">صفحهٔ دوم کتاب به‌روشنی کپی، ترجمه و استفاده در هر وب‌سایت یا بستر دیگر را «به شرط ذکر نام نویسنده» مجاز می‌داند. بر همین پایه، متن کامل کتاب با ذکر نام <b lang="en" dir="ltr">{M.AUTHOR}</b> به فارسی برگردانده شده و در این بخش از کتابخانه منتشر می‌شود. حق نشر اثر اصلی همچنان از آنِ نویسنده است.</p>
-        </section>
-
         <article class="chapter translation-front translation-body" aria-label="پیشگفتار، حق نشر و مقدمهٔ کتاب">
           {body_html}
-          <aside class="credit-box reveal" aria-label="اعتبار و مجوز ترجمه">
+          <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
             <div class="credit-mark">{B.dna_svg("dna-mark")}</div>
             <div>
-              <span class="mini-kicker">CREDIT &amp; PERMISSION / اعتبار و مجوز</span>
+              <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
               <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
-              <p>نویسندهٔ کتاب، <b lang="en" dir="ltr">{M.AUTHOR}</b>، کپی، ترجمه و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر را به شرط ذکر نام نویسنده مجاز اعلام کرده است. این ترجمه و وب‌سایت بر پایهٔ همان اجازه منتشر می‌شوند. حق نشر کتاب اصلی، جلد و مطالب آن متعلق به نویسنده است.</p>
-              <p class="credit-en" lang="en" dir="ltr">“{B.e(M.PERMISSION_EN)}”</p>
+              <p>نویسندهٔ کتاب، <b lang="en" dir="ltr">{M.AUTHOR}</b>، است. این ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. حق نشر کتاب اصلی، جلد و مطالب آن متعلق به نویسنده است.</p>
             </div>
           </aside>
         </article>
@@ -434,7 +419,7 @@ def render_front(avail):
 
     <div class="container">{toc_section(avail)}</div>
     """
-    return B.shell("../", "ترجمهٔ کامل کتاب", "ترجمهٔ کامل فارسی کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama، با اجازهٔ صریح نویسنده و ذکر نام او: پیشگفتار، حق نشر، مقدمه و فهرست کامل ۷ بخش، ۳۴ فصل و ۵ پیوست.", body, active="translation", body_class="page-translation page-translation-index")
+    return B.shell("../", "ترجمهٔ کامل کتاب", "ترجمهٔ کامل فارسی کتاب The Art of Exploit Development, 2nd Edition نوشتهٔ Ayukotsu Tenryoku Kazama، با ذکر نام نویسنده: پیشگفتار، حق نشر، مقدمه و فهرست کامل ۷ بخش، ۳۴ فصل و ۵ پیوست.", body, active="translation", body_class="page-translation page-translation-index")
 
 
 # --------------------------------------------------------------------------

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۰ · ابزارهای حرفهٔ تهاجمی — مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۰ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: ابزارهای حرفهٔ تهاجمی (Tools of the Tradecraft).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۰ · ابزارهای حرفهٔ تهاجمی — مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۰ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: ابزارهای حرفهٔ تهاجمی (Tools of the Tradecraft).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۵ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a></nav><p class="side-label">پیش‌درآمد · پیش‌درآمد</p><nav class="side-nav"><a href="front.html"><span class="side-no">§</span><span>پیش‌گفتار و مقدمه</span></a><a href="ch00.html" class="current" aria-current="page"><span class="side-no">۰۰</span><span>ابزارهای حرفهٔ تهاجمی</span></a></nav><p class="side-label">بخش ۰۱ · توسعهٔ امنیت تهاجمی</p><nav class="side-nav"><a href="ch01.html"><span class="side-no">۰۱</span><span>بهره‌برداری از برنامه‌های وب</span></a><a href="ch02.html"><span class="side-no">۰۲</span><span>حملات احراز هویت</span></a><a href="ch03.html"><span class="side-no">۰۳</span><span>توسعه و توزیع بدافزار سفارشی</span></a></nav><p class="side-label">بخش ۰۲ · مهندسی امنیت تهاجمی</p><nav class="side-nav"><a href="ch04.html"><span class="side-no">۰۴</span><span>خودکارسازی استقرار زیرساخت امنیت تهاجمی</span></a><a href="ch05.html"><span class="side-no">۰۵</span><span>کاربست مبانی شبکه در پیاده‌سازی C2</span></a><a href="ch06.html"><span class="side-no">۰۶</span><span>تونل‌زنی معکوس VPN</span></a><a href="ch07.html"><span class="side-no">۰۷</span><span>مدیریت زیرساخت برای عملیات امنیت تهاجمی</span></a></nav><p class="side-label">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</p><nav class="side-nav"><a href="ch08.html"><span class="side-no">۰۸</span><span>بهره‌برداری با Metasploit</span></a><a href="ch09.html"><span class="side-no">۰۹</span><span>استقرار جعبهٔ رهاسازی (Dropbox)</span></a><a href="ch10.html"><span class="side-no">۱۰</span><span>حملهٔ فیشینگ با تغییردهنده‌های C2</span></a><a href="ch11.html"><span class="side-no">۱۱</span><span>پیکربندی C2 چندکاربره</span></a></nav><p class="side-label">منابع · منابع و نمایه</p><nav class="side-nav"><a href="resources.html"><span class="side-no">م</span><span>منابع</span></a><a href="subject-index.html"><span class="side-no">ن</span><span>نمایهٔ موضوعی</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۸ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="ch00" data-chapter-title="ابزارهای حرفهٔ تهاجمی">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-0">پیش‌درآمد · پیش‌درآمد</a><span>/</span><span>فصل ۰۰</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰</span><span class="pill">پیش‌درآمد</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 0 · Tools of the Tradecraft</p>
+          <h1>ابزارهای حرفهٔ تهاجمی</h1>
+          <p class="chapter-tagline">تفاوت تیم سرخ با تست نفوذ و مدیریت آسیب‌پذیری، و اینکه ابزارهای تهاجمی هم نرم‌افزارند</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="ch00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۱۳ دقیقه · ۲٬۲۹۳ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
+        </header>
+
+        
+        
+        <div class="translation-body"><p>همانطور که سفر مهندسی تیم Red خود را آغاز می کنید، مهم است که درک کنید مهاجم در مورد نرم افزار چگونه فکر می کند. وظایف امنیتی تهاجمی بسته به رشته به ابزارها و صنایع دستی خاصی نیاز دارد. برخی از رشته‌ها، مانند مدیریت آسیب‌پذیری یا تست نفوذ، ممکن است دارای همپوشانی زیادی در ابزارها باشند، به‌ویژه آنهایی که برای شبکه و اسکن آسیب‌پذیری هستند. برخی دیگر به کیت های ابزار بسیار تخصصی یا حتی کاملاً سفارشی مخصوص وظایف مورد نظر نیاز دارند. این مورد در مورد تیم قرمز است، که تمرکز اصلی شما خواهد بود، زیرا قصد دارید ابزارهای خود را در فصل بعدی بسازید.</p>
+<p>تیم های قرمز تیم های امنیتی تهاجمی هدف گرا هستند. این طبیعت هدفمند آنها را از سایر رشته ها متمایز می کند - یعنی تست نفوذ. حتی اگر با رشته‌های امنیتی تهاجمی جدیدتر هستید، احتمالاً در مورد تست نفوذ و مدیریت آسیب‌پذیری شنیده‌اید. در غیر این صورت، این یک آغازگر سریع برای نشان دادن تفاوت هر رشته با تیم قرمز است و همچنین نشان می دهد که انواع مختلف ابزارها برای هر تجارت چقدر مهم هستند.</p>
+<p>برای شروع، مدیریت آسیب‌پذیری در توصیف ساده است، اما در عمل می‌تواند کمی پیچیده‌تر باشد. صرف نظر از بلوغ یک روش معین، مدیریت آسیب‌پذیری هدف اصلی شناسایی و گزارش آسیب‌پذیری‌ها را به سازمان و ارائه می‌کند.</p>
+<p>سازماندهی اصلاح آنها با ذینفعان کلیدی. در یک روش کمتر بالغ، این می تواند شبیه اجرای اسکن آسیب پذیری در شبکه های خارجی و داخلی و گزارش آن مسائل به مدیران سیستم و شبکه باشد. در یک روش بالغ‌تر، پیچیدگی می‌تواند به این معنا افزایش یابد که مدیریت آسیب‌پذیری‌ها می‌تواند به یک دارایی کامل و سیستم ردیابی موجودی تبدیل شود که داده‌ها را نه تنها از اسکن‌های آسیب‌پذیری، بلکه از یافته‌های گزارش شده توسط محققان، آزمایش‌کنندگان نفوذ و تیم‌های قرمز به سازمان دریافت می‌کند. اسکن آسیب‌پذیری و نظارت بر دارایی‌ها تنها حوزه‌های عملی این رشته هستند که به مناطق دیگر نگاشت می‌شوند. در واقع، یک نقص مهلک تکیه بر داده‌های اسکن آسیب‌پذیری این است که تأیید نشده است. ممکن است آسیب‌پذیری‌ها وجود داشته باشند، اما گاهی اوقات اسکنرها اشتباه می‌کنند، و حتی چیزی احمقانه مانند شماره نسخه اشتباه در یک فایل متنی عجیب و غریب می‌تواند نتیجه مثبت کاذب داشته باشد. به همین دلیل است که یک عمل بالغ‌تر، داده‌های سایر روش‌های آزمایشی را که آسیب‌پذیری‌های بالقوه را تأیید می‌کنند، ادغام می‌کند، که ما را به آزمایش نفوذ می‌برد!</p>
+<p>تست نفوذ گام بعدی از اسکن آسیب پذیری از نظر ابزارسازی است. در حالی که تسترهای نفوذ اغلب از اسکنرهای آسیب‌پذیری به عنوان بخشی از تلاش‌های شناسایی خود استفاده می‌کنند، اما در اینجا متوقف نمی‌شوند. آزمایش‌کنندگان نفوذ باید داده‌های اسکن آسیب‌پذیری را تجزیه و تحلیل کنند و سپس برای بررسی وجود آسیب‌پذیری، سوءاستفاده‌های اثبات مفهومی را در برابر سرویس‌های تحت تأثیر احتمالی امتحان کنند. با انجام این کار، یک تستر نفوذ قادر است با نشان دادن این که یک نقطه ضعف نه تنها قابل کشف است، بلکه به طور فعال از دیدگاه آزمایشی آنها قابل استفاده است، تأثیر خود را نشان می دهد. بسته به زمینه تعامل، آزمایش‌کننده‌های نفوذ نیز ممکن است نیاز داشته باشند که فراتر از یک اثبات مفهوم کار کنند تا با استفاده از یک اکسپلویت که شناسایی کرده‌اند، دسترسی بیشتری به دست آورند. تست‌کنندگان نفوذ ماهر همچنین سرویس‌هایی را که اکسپلویت‌های شناخته‌شده‌ای ندارند، مخفی می‌کنند و برمی‌شمارند تا ببینند آیا می‌توانند موارد کاربردی را شناسایی کنند یا خیر. با توجه به زمان کافی، یک تستر نفوذ خوب باید مسائل و آسیب‌پذیری‌هایی را در سرویس‌ها شناسایی کند که ممکن است مشتری حتی از وجود آن‌ها اطلاعی نداشته باشد. این نوع یافته‌ها می‌تواند شامل مشکلات پیکربندی، آسیب‌پذیری‌های برنامه یا حتی چیزی به سادگی یک خط‌مشی ضعیف رمز عبور باشد. برای انجام این همه بهره برداری، تسترهای نفوذ یا</p>
+<p>باید بتوانند ابزارهای تخصصی خود را بنویسند یا از ابزارهای موجود فراتر از محدوده اسکن آسیب پذیری استاندارد استفاده کنند.</p>
+<p>این نیاز به ابزارهای تخصصی تر، چه سفارشی باشند و چه از قبل موجود باشند، همپوشانی است که تست نفوذ با تیم قرمز مشترک است. در واقع، بسیاری از همان کیت‌های ابزار بهره‌برداری، چارچوب‌های C2 و ابزارهای حمله رمز عبور به‌شدت توسط تیم‌های قرمز و آزمایش‌کنندگان نفوذ استفاده می‌شوند. همه این ابزارها، صرف نظر از رشته خاص، برای جامعه حرفه ای امنیت اطلاعات به عنوان ابزارهای امنیتی تهاجمی یا به اختصار OST شناخته می شوند.</p>
+<p>وقتی صحبت از OSS می شود، تفاوت اصلی برای تیم قرمز حول ماهیت هدف گرا بودن عملیات تیم قرمز متمرکز است. سه قیاس ساده این تفاوت ها را در چشم انداز نشان می دهد:</p>
+<ul><li><span class="li-text">اسکن آسیب پذیری مانند بررسی یک منظره است اما نتایج را تأیید نمی کند. اسکن به شما یک طرح کلی از زمین می دهد و به شما کمک می کند مکان هایی را برای حفاری پیدا کنید.</span></li><li><span class="li-text">تست نفوذ مانند این است که آنچه را که از یک نظرسنجی شناسایی می‌کنید و برای شروع حفاری به هر حوزه بالقوه مورد علاقه نگاه می‌کنید. گاهی اوقات یک آزمایش نفوذ می‌تواند عمیق باشد، اما اغلب این درگیری‌ها در جعبه زمانی قرار می‌گیرند و پوشش آسیب‌پذیری (یا شناسایی همه مکان‌های قابل حفاری) را بسیار مهم‌تر از دیدن اینکه تا چه حد می‌توانید به عمق بروید، می‌کند. به عبارت دیگر، یک آزمایش نفوذ ممکن است تمام نقاطی را برای جستجوی طلا، نفت، فسیل یا هر مورد دیگری که یک خدمه حفاری موظف به یافتن آن هستند پیدا کند، اما ممکن است همیشه به اندازه کافی عمیق برای یافتن آن اقلام حفاری نشود.</span></li><li><span class="li-text">عملیات تیم بیشتر شبیه انتخاب یک نقطه برای حفاری و تلاش برای حفاری تا جایی که می توانید عمیق است تا زمانی که مجبور شوید متوقف شوید یا هدف خود را پیدا کنید. با استفاده از همان قیاس اما با تمرکز بر یافتن طلا، یک تیم قرمز ممکن است به نقطه‌ای علاقه‌مند شود که به نظر می‌رسد طلا را آشکار می‌کند اما نقطه مربوط به نفت را نادیده می‌گیرد. در چارچوب این قیاس، تیم در آن نقطه به خانه می‌رود تا زمانی که طلا پیدا کند یا مجبور شود حفاری را متوقف کند. این رویکرد تضمین می‌کند که اگر چیزی برای یافتن وجود داشته باشد، پیدا می‌شود، اما به قیمت پوشش. تیم های قرمز قرار نیست تمام آسیب پذیری ها را پیدا کنند. تست نفوذ برای همین است. در عوض، یک تیم قرمز سعی دارد از آن استفاده کند</span></li></ul>
+<p>آسیب‌پذیری‌هایی که آن‌ها برای رسیدن به یک هدف مشخص می‌شناسند – در این مورد، یافتن طلا.</p>
+<ul><li><span class="li-text">همانطور که در هر فصل پیمایش می کنید، در مورد آنچه لازم است بیشتر خواهید آموخت</span></li></ul>
+<p>برای انجام یک درگیری تیم قرمز به عنوان یک کل. با این حال، وقتی صحبت از آن می‌شود، درک این نکته مهم است که اگرچه ابزارهای دیگری در دسترس هستند، اما توانایی توسعه ابزارهای خود (یا حداقل اصلاح ابزارهای موجود) می‌تواند ماموریتی حیاتی باشد. این به ویژه در مورد تیم قرمز پیشرفته تر صادق است.</p>
+<p>یکی از مزایای اصلی که یک تیم قرمز می تواند ارائه دهد، شبیه سازی یک حریف خاص است. تست نفوذ واقعاً برای انجام این کار طراحی نشده است زیرا بر پوشش آسیب‌پذیری تمرکز دارد. این به این معنی است که یک درگیری تیم قرمز می‌تواند به شبیه‌سازی تهدیدی نیاز داشته باشد که ممکن است مهارت بالایی نداشته باشد و بنابراین از سیستم‌عامل‌هایی استفاده می‌کند که از قبل وجود داشته است (مثلاً چارچوب Metasploit). از سوی دیگر، مشارکت تیم قرمز می‌تواند مستلزم شبیه‌سازی یک عامل تهدید در سطح دولت ملی با استفاده از ابزارهای کاملا سفارشی باشد. اغلب این ابزارها به صورت عمومی وجود ندارند، اما مهارت‌ها و تکنیک‌ها شناخته شده‌اند. یک تیم قرمز مجهز باید بتواند مهارت‌های تجاری و تکنیک‌های مربوط به نیازهای عملیاتی خود را بررسی کند و کیت‌های ابزار نرم‌افزاری خود را بسازد که از این ویژگی‌ها برای شبیه‌سازی قابلیت‌های بالقوه یک عامل تهدید علیه یک هدف معین استفاده کند.</p>
+<p>با در نظر گرفتن این موضوع، برای حداقل یکی از اعضای تیم قرمز ضروری است که یک توسعه‌دهنده نرم‌افزار ماهر باشد، و همه اعضا باید این جنبه‌های تجارت و تکنیک‌ها را درک کنند تا بدانند هنگام انجام یک هدف معین چه اتفاقی می‌افتد. اگر هر یک از اعضای تیم با این مفاهیم آشنا نباشند، یکپارچگی عملیاتی در خطر است، زیرا می‌توان به راحتی یک تکنیک خاص و ترتیب عملیات آن را اشتباه فهمید یا حتی نادیده گرفت. این ممکن است منجر به شکست در دستیابی به هدف شود.</p>
+<p>حتی اگر بیشتر کار در اینجا بر روی توسعه‌دهنده است، هر کسی در یک تیم قرمز باید بتواند سطحی از توسعه نرم‌افزار را داشته باشد - امیدواریم به همین دلیل است که این کتاب را می‌خوانید! هشدارها برای تیم‌های قرمز بسیار تخصصی با نقش‌های اختصاصی مرتبط با مهندسی اجتماعی، امنیت فیزیکی یا انواع خاصی از OSINT اعمال می‌شود، اما اگر یکی از</p>
+<p>تخصص آنها به کامپیوتر و فناوری مربوط می شود، آن اعضای تیم باید قادر به نوشتن سیستم عامل باشند. اکنون که درک خوبی از اینکه چرا سیستم عامل ها بسیار مهم هستند، در مورد آنها بیشتر خواهید آموخت و قبل از اینکه وارد آن شوید تا نمونه های خود را بنویسید، به چند نمونه نگاه خواهید کرد.</p>
+<p>OST ها نرم افزارهایی با قابلیت هک تهاجمی هستند. همانطور که در مقدمه گفته شد، این ابزارها در اشکال و اندازه‌های مختلف هستند. به عنوان مثال ابزار TREVORspray را در نظر بگیرید: بسته نرم افزاری کامل آن به صورت سفارشی ساخته شده و برای اسپری رمز عبور طراحی شده است. از آنجایی که TREVORspray منبع باز است، می‌توانید کد آن را مشاهده کنید و درک واضح‌تری از نحوه استفاده از کتابخانه‌های نرم‌افزار رایج برای ساخت ابزارهای متمرکزتر به دست آورید. البته این نیز مانند هر نرم افزار دیگری است، اما این بار برای دستیابی به اهداف عملیات تهاجمی مرتبط با امنیت ساخته شده است.</p>
+<p>در بالای فایل TREVORspray/trevorspray/lib/sprayers/adfs.py، می‌توانید ببینید که این اسکریپت پایتون کدام کتابخانه‌ها را وارد می‌کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span></div><pre><code class="language-python">import logging
+from bs4 import BeautifulSoup
+from .base import BaseSprayModule
+from ..util import is_domain, is_url
+from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
+6
+log = logging.getLogger("trevorspray.sprayer.adfs")
+8
+9
+Class ADFS(BaseSprayModule):</code></pre></div>
+<p>11 userparm = "UserName" 12 passparam = "رمز عبور"</p>
+<ul><li><span class="li-text">در خطوط 1 تا 5، اسکریپت ورود به سیستم، BeautifulSoup و</span></li></ul>
+<p>urLlib. تجزیه کتابخانه ها، و همچنین سایر کتابخانه های سفارشی برای اسپری الگوریتم های خاص و انجام بررسی URL/دامنه. هر چیز دیگری در مخازن بسته قابل نصب پایتون تعبیه شده است. این‌ها بسته‌های ذاتاً مخرب نیستند، اما TREVORspray برای دستیابی به اهداف شوم خود آن‌ها را پیاده‌سازی می‌کند یا در اطراف آن‌ها قرار می‌دهد. در اینجا نحوه درخواست این ابزار آمده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">57 def create_request(self, username, password, proxythread):</code></pre></div>
+<p>58 درخواست = super().create_request(نام کاربری، رمز عبور، رشته پراکسی) 59 parsed_url = urlparse(self.url) 60 61 # جایگزین پارامتر پرس و جوی نام کاربری ساختگی در AuthURL 62 کوئری = ⟦. keep_blank_values=True) 63 اگر "username" در جستار: 64 query["username"] = [username] 65 parsed_url = ⟦6 log.debug(f"نام کاربری جایگزین شده در URL، URL جدید: {request.url}") 68 request.headers["Referrer"] = request.url 69 request.headers["Origin"] = f"parsed_url.scheme://{parsed_url.netloc}" 70 درخواست بازگشت</p>
+<ul><li><span class="li-text">همانطور که می بینید، TREVORspray از کتابخانه درخواست های پایتون استفاده می کند</span></li></ul>
+<p>تجزیه و یک درخواست وب جدید ایجاد کنید. در نهایت، TREVORspray از این درخواست برای اسپری کردن گذرواژه‌ها علیه یک هدف در یک حمله احراز هویت استفاده می‌کند - در این مورد، در برابر سرویس‌های فدراسیون Active Directory (ADFS) - اما ساختار زیربنایی یک درخواست ساده Hypertext Transfer Protocol (HTTP) است.</p>
+<p>این مثال تا حدودی پیچیده است: نویسنده ابزار نرم افزار سفارشی را از ابتدا برای یک مورد استفاده متمرکز نوشته است. با این حال، حتی چیزی به سادگی ایجاد یک اسکریپت bash که به طور مکرر باینری netcat را برای بررسی یک سرویس هدف فراخوانی می‌کند، به همان روش کار می‌کند. اسکریپت bash در آن سناریو به netcat بستگی دارد، همانطور که کد TREVORspray به کتابخانه درخواست های پایتون بستگی دارد. تنها تفاوت در لایه های انتزاعی مورد نیاز برای دستیابی به هدف ابزار است.</p>
+<p>نکته اینجاست که OST5 نرم افزارهای معمولی هستند. بنابراین، برای ایجاد یک OST، باید نحوه برنامه نویسی را بدانید. من از شما انتظار دارم که برنامه نویسی پایه را درک کنید، اما هدف من این است که نشان دهم چگونه می توانید این اصول را برای ساختن OST های خود به کار ببرید. اگر به نظر می رسد که به شما یاد می دهد چگونه با تمرکز بر امنیت تهاجمی برنامه ریزی کنید، دقیقاً درست است!</p>
+<p>مهارت هایی که در این کتاب یاد خواهید گرفت باید شما را به هکری بهتر از آنچه که هستید تبدیل کند، به خصوص اگر هرگز ابزارهای خود را ننوشته باشید.</p>
+<p>قبل از دانستن نحوه برنامه نویسی و ساخت ابزارهای خود شما را در حرفه خود متمایز می کند. برای لحظه ای بدافزار را فراموش کنید و به ایجاد چیزی مانند مخزن آسیب پذیری برای گزارش یا نقشه ذهنی برای ردیابی مسیرهای حمله فکر کنید. آیا این ابزارها OS'I هستند یا فقط برنامه های فول استک هستند؟</p>
+<p>جواب هر دو است! زیرا همه اینها فقط یک نرم افزار است - و شما تا پایان این کتاب خواهید دانست که چگونه آن را بنویسید.</p>
+<p>نمی توانم اغراق کنم که از این ابزارها می توان برای مقاصد غیرقانونی و پلید استفاده کرد. این کتاب به عنوان یک ماده آموزشی توسط یک متخصص برای سایر متخصصان در نظر گرفته شده است و استفاده از آن برای هر هدف دیگری توسط من یا ناشر من تایید نمی شود. امیدوارم و انتظار دارم که مهارت هایی را که در اینجا می آموزید در یک حرفه اخلاقی و حرفه ای در امنیت تهاجمی به کار ببرید. این اطلاعات در حال حاضر دانش عمومی است، فقط دانش عمومی نیست، و شما باید با مسئولیت خود از آن استفاده کنید. در نحوه استفاده از آن هوشمند و ایمن باشید.</p>
+<p>همانطور که اشاره کردم، این کتاب برای متخصصان فناوری اطلاعات طراحی شده است. قبل از ادامه باید پیشینه قوی در برنامه نویسی، شبکه های کامپیوتری و مدیریت کلی سیستم داشته باشید. برخی از مطالب اساسی پوشش داده خواهد شد، اما این کتاب برای یک مبتدی واقعی بدون پیش زمینه قبلی در زمینه IT در نظر گرفته نشده است.</p>
+</div>
+
+        
+        <aside class="realworld reveal" aria-label="نمونهٔ واقعی">
+          <span class="rw-kicker"><i></i> REAL-WORLD EXAMPLE / نمونهٔ واقعی</span>
+          <h3>TREVORspray و الگوی ابزارسازی از کتابخانه‌ها</h3>
+          <p>در فصل صفر، نویسنده کد TREVORspray را باز می‌کند: یک ابزار پاشش رمز عبور که با کتابخانه‌های عادی Python مثل requests و BeautifulSoup ساخته شده و درون آن منطق خاصی برای سرویس‌های ADFS دارد. همین مثال نشان می‌دهد OSTها جادو نیستند؛ ترکیبی هدفمند از کتابخانه‌های معمول‌اند که برای یک وظیفهٔ امنیتی کنار هم چیده شده‌اند.</p>
+          <p class="rw-takeaway"><b>درس کلیدی:</b> OST خوب معمولاً از کتابخانه‌های شناخته‌شده ساخته می‌شود؛ چیزی که آن را تهاجمی می‌کند، هدف و نحوهٔ استفاده است.</p>
+          <div class="tag-row" aria-label="برچسب‌ها"><span>TREVORspray</span><span>Python</span><span>ADFS</span><span>OST</span></div>
+        </aside>
+        
+        <section class="page-gloss reveal" aria-labelledby="page-gloss-title">
+          <div class="page-gloss-head">
+            <div>
+              <span class="mini-kicker">GLOSSARY / واژه‌نامهٔ همین صفحه</span>
+              <h2 id="page-gloss-title">اصطلاح‌های فنی این بخش</h2>
+            </div>
+            <a href="../resources.html#glossary">واژه‌نامهٔ کامل ۶۱ اصطلاحی ←</a>
+          </div>
+          <dl class="page-gloss-grid"><div class="page-gloss-item"><dt>تیم سرخ <code lang="en" dir="ltr">Red Team</code></dt><dd>تیمی تهاجمی و هدف‌محور که با شبیه‌سازی مهاجم واقعی، نقاط ضعف دفاعی سازمان را می‌آزماید؛ برخلاف تست نفوذ، پوشش آسیب‌پذیری هدف اصلی نیست.</dd></div><div class="page-gloss-item"><dt>تست نفوذ <code lang="en" dir="ltr">Penetration Testing</code></dt><dd>فرایند یافتن و اثبات بهره‌برداری از آسیب‌پذیری‌های یک محدودهٔ مشخص برای کمک به سازمان در رفع آن‌ها؛ معمولاً زمان‌محور و مبتنی بر پوشش است.</dd></div><div class="page-gloss-item"><dt>مدیریت آسیب‌پذیری <code lang="en" dir="ltr">Vulnerability Management</code></dt><dd>فرایند شناسایی، گزارش‌دهی و پیگیری رفع آسیب‌پذیری‌ها در سازمان؛ اسکن آسیب‌پذیری یکی از ابزارهای آن است اما نتیجه‌اش باید راستی‌آزمایی شود.</dd></div><div class="page-gloss-item"><dt>ابزار امنیت تهاجمی <code lang="en" dir="ltr">Offensive Security Tool (OST)</code></dt><dd>هر نرم‌افزار یا اسکریپتی که برای کارهای امنیت تهاجمی مثل اسکن، بهره‌برداری، دسترسی از راه دور یا مدیریت زیرساخت ساخته شده باشد؛ در نهایت خودش یک نرم‌افزار است.</dd></div><div class="page-gloss-item"><dt>زبان Go <code lang="en" dir="ltr">Go (Golang)</code></dt><dd>زبان برنامه‌نویسی کامپایل‌شده با پشتیبانی بومی از همزمانی و کامپایل متقاطع؛ در این کتاب برای ساخت ابزارهای رمزنگاری، باج‌گیر و Implantهای C2 استفاده می‌شود.</dd></div><div class="page-gloss-item"><dt>فرمان و کنترل <code lang="en" dir="ltr">Command and Control (C2)</code></dt><dd>مجموعه‌ای از ابزارها و زیرساخت‌ها برای فرستادن دستور به سیستم‌های تحت کنترل و دریافت داده از آن‌ها؛ شامل سرور C2، کد Implant و کانال ارتباطی است.</dd></div></dl>
+          <p class="page-gloss-note">توضیح‌ها خلاصه و آموزشی‌اند؛ معادل انگلیسی برای جست‌وجو و ارجاع به متن اصلی آمده است.</p>
+        </section>
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
+      <div class="credit-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">Casey Erdmann</b> است. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسنده و ناشر است.</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="front.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>پیشگفتار و مقدمه</b><small lang="en" dir="ltr">Front matter &amp; introduction</small></a><a class="pager-link pager-next" href="ch01.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۱ · بهره‌برداری از برنامه‌های وب</b><small lang="en" dir="ltr">Chapter 1 · Web Application Exploits</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="../labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

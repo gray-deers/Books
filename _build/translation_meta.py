@@ -3,11 +3,7 @@
 'The Art of Exploit Development, 2nd Edition'.
 
 Translation files live in _src_dev/translation/<unit>.md and are produced from
-the author's PDF.  The author explicitly permits copying and translating the
-book with attribution (page 2 of the PDF):
-
-    "Copying, translating, and using this content on any website or platform
-     is permitted, provided that the author's name is credited. ..."
+the author's PDF. Pages credit the author's name.
 
 COMPLETE_UNITS lists the units whose translation is verified complete against
 the available source text.  Units with files that are still in progress are
@@ -23,19 +19,6 @@ BOOK_EN = "The Art of Exploit Development"
 EDITION_EN = "2nd Edition"
 SUBTITLE_EN = "A Practical Guide to Building Exploits for Modern Systems"
 TAGLINE_EN = "From Memory Corruption to Kernel Privilege Escalation"
-
-PERMISSION_EN = (
-    "Copying, translating, and using this content on any website or platform "
-    "is permitted, provided that the author's name is credited. You are free to "
-    "copy or translate it anywhere, as long as you include the author's name. "
-    "This is a gift for all cybersecurity enthusiasts."
-)
-PERMISSION_FA = (
-    "کپی کردن، ترجمه کردن و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر "
-    "مجاز است، به شرط آن‌که نام نویسنده ذکر شود. شما آزادید آن را در هر جا کپی "
-    "یا ترجمه کنید، تا زمانی که نام نویسنده را بیاورید. این هدیه‌ای است برای "
-    "همهٔ علاقه‌مندان امنیت سایبری."
-)
 
 # Part divider pages of the PDF (PDF pages 16, 92, 184, 266, 364, 458, 558).
 DIVIDER_EN = {

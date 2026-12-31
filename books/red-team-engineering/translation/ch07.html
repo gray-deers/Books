@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۷ · مدیریت زیرساخت برای عملیات امنیت تهاجمی — مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۷ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: مدیریت زیرساخت برای عملیات امنیت تهاجمی (Managing Infrastructure for Offensive Security Operations).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۷ · مدیریت زیرساخت برای عملیات امنیت تهاجمی — مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۷ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: مدیریت زیرساخت برای عملیات امنیت تهاجمی (Managing Infrastructure for Offensive Security Operations).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۵ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a></nav><p class="side-label">پیش‌درآمد · پیش‌درآمد</p><nav class="side-nav"><a href="front.html"><span class="side-no">§</span><span>پیش‌گفتار و مقدمه</span></a><a href="ch00.html"><span class="side-no">۰۰</span><span>ابزارهای حرفهٔ تهاجمی</span></a></nav><p class="side-label">بخش ۰۱ · توسعهٔ امنیت تهاجمی</p><nav class="side-nav"><a href="ch01.html"><span class="side-no">۰۱</span><span>بهره‌برداری از برنامه‌های وب</span></a><a href="ch02.html"><span class="side-no">۰۲</span><span>حملات احراز هویت</span></a><a href="ch03.html"><span class="side-no">۰۳</span><span>توسعه و توزیع بدافزار سفارشی</span></a></nav><p class="side-label">بخش ۰۲ · مهندسی امنیت تهاجمی</p><nav class="side-nav"><a href="ch04.html"><span class="side-no">۰۴</span><span>خودکارسازی استقرار زیرساخت امنیت تهاجمی</span></a><a href="ch05.html"><span class="side-no">۰۵</span><span>کاربست مبانی شبکه در پیاده‌سازی C2</span></a><a href="ch06.html"><span class="side-no">۰۶</span><span>تونل‌زنی معکوس VPN</span></a><a href="ch07.html" class="current" aria-current="page"><span class="side-no">۰۷</span><span>مدیریت زیرساخت برای عملیات امنیت تهاجمی</span></a></nav><p class="side-label">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</p><nav class="side-nav"><a href="ch08.html"><span class="side-no">۰۸</span><span>بهره‌برداری با Metasploit</span></a><a href="ch09.html"><span class="side-no">۰۹</span><span>استقرار جعبهٔ رهاسازی (Dropbox)</span></a><a href="ch10.html"><span class="side-no">۱۰</span><span>حملهٔ فیشینگ با تغییردهنده‌های C2</span></a><a href="ch11.html"><span class="side-no">۱۱</span><span>پیکربندی C2 چندکاربره</span></a></nav><p class="side-label">منابع · منابع و نمایه</p><nav class="side-nav"><a href="resources.html"><span class="side-no">م</span><span>منابع</span></a><a href="subject-index.html"><span class="side-no">ن</span><span>نمایهٔ موضوعی</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۸ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="ch07" data-chapter-title="مدیریت زیرساخت برای عملیات امنیت تهاجمی">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-2">بخش ۰۲ · مهندسی امنیت تهاجمی</a><span>/</span><span>فصل ۰۷</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۷ از ۱۱</span><span class="pill">بخش ۲ · مهندسی امنیت تهاجمی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 7 · Managing Infrastructure for Offensive Security Operations</p>
+          <h1>مدیریت زیرساخت برای عملیات امنیت تهاجمی</h1>
+          <p class="chapter-tagline">تحول عملیات زیرساخت، شروع کار با Salt Project، حالت‌های Salt، اتصال Minionها و استفاده از Salt به‌عنوان سرور C2</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="ch07"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><a class="btn btn-ghost" href="../labs.html#lab-salt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه مرتبط</a><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۲۴ دقیقه · ۴٬۰۲۳ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
+        </header>
+
+        
+        
+        <details class="toc-box reveal translation-toc-box" open>
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">سیر تحول عملیات زیرساخت</a></li><li><a href="#sec-2">شروع با پروژه نمک</a></li><li><a href="#sec-3">پیکربندی سرور Salt Project Terraform</a></li><li><a href="#sec-4">نصب پروژه نمک</a></li><li><a href="#sec-5">پیکربندی اثر انگشت نمک و آدرس IP</a></li><li><a href="#sec-6">پیوند دادن مینیون ها به استاد</a></li><li><a href="#sec-7">اجرای دستور پروژه نمک</a></li><li><a href="#sec-8">کار با کشورهای نمکی</a></li><li><a href="#sec-9">ایجاد حالت نمکی</a></li><li><a href="#sec-10">مشاهده وضعیت مطلوب</a></li><li><a href="#sec-11">پروژه نمک به عنوان یک سرور C2</a></li><li><a href="#sec-12">خلاصه</a></li></ol>
+        </details>
+        <div class="translation-body"><p>مدیریت زیرساخت های امنیتی تهاجمی به همان دقت زیرساخت های سنتی نیاز دارد: سیستم ها باید قابل اعتماد، به درستی پیکربندی شده باشند و وضعیت خود را در طول زمان حفظ کنند. در حالی که Terraform در استقرار اولیه برتر است، حفظ زیرساخت در طول عملیات امنیتی تهاجمی نیازمند راه حل متفاوتی است. این فصل Salt Project (که قبلا SaltStack نامیده می‌شد)، یک ابزار IaC را معرفی می‌کند که به شما کمک می‌کند پیکربندی سیستم را خودکار کنید و حالت‌های دلخواه را در چندین میزبان اجرا کنید، و زیرساخت خود را در طول عملیات پایدار و در دسترس نگه دارید.</p>
+<p>برای کمک به درک اینکه چرا ابزارهایی مانند پروژه نمک برای مدیریت زیرساخت ضروری شده اند، ابتدا باید به چگونگی تکامل عملیات زیرساخت نگاه کنیم.</p>
+<h2 id="sec-1">سیر تحول عملیات زیرساخت</h2>
+<p>نقش یک مدیر سیستم با ظهور فناوری های ابری و ابزارهای IaC مانند Terraform، Puppet، Chef، Ansible و Salt Project تغییر کرده است. امروز، مهندسین DevOps و پلت فرم</p>
+<p>مهندسان اساساً مدیران سیستم جدید هستند که از این فناوری‌های IaC برای پیکربندی و استقرار زیرساخت برای برنامه‌ها و عملیات تجاری استفاده می‌کنند.</p>
+<p>مهندسان امنیت پلتفرم با اجرای کنترل‌های امنیتی در سراسر خط لوله IaC، مانند اجرای قوانین امنیتی شبکه، اسکن کد منبع برای اعتبارنامه‌های لو رفته در مخازن GitHub، و اجرای بررسی‌های امنیتی خودکار برنامه‌ها، نقش مهندس پلتفرم را گسترش می‌دهند. هدف آنها هم جلوگیری از استقرار زیرساخت‌های ناامن و هم کاهش مشکلات امنیتی است.</p>
+<p>در امنیت تهاجمی، مهارت های زیرساختی به همان اندازه حیاتی هستند. هنگام تقلید تهدیدها در سناریوهای تیم قرمز (که در فصل بعدی به طور عمیق‌تر مورد بحث قرار می‌گیرد)، یک مهندس امنیت تهاجمی زیرساخت سرور و کیت‌های ابزار را بسیار شبیه به همتایان IT شرکت خود پیکربندی می‌کند. مفاهیمی مانند حالت مطلوب (معرفی شده در فصل 4) به همان اندازه برای عملیات امنیتی تهاجمی قابل استفاده است که برای عملیات زیرساخت عادی. زیرساخت امنیتی تهاجمی به همان اندازه حیاتی است، اگر نگوییم حیاتی تر، به عنوان زیرساخت عادی: باید به درستی پیکربندی، ایمن و قابل اعتماد باشد. خوشبختانه، همانطور که به زودی خواهید دید، می توانید با اتوماسیون IaC به همه این اهداف برسید.</p>
+<p>در حالی که Terraform تا کنون ابزار اصلی ما بوده است، وضعیت را فقط برای ایجاد زیرساخت حفظ می کند، نه برای مدیریت میزبان هایی که می چرخد. اگر وابستگی سرور حذف شود، تنها راه برای Terraform برای تصحیح آن، تخریب و سپس ایجاد مجدد کل سرور از ابتدا خواهد بود – اگر تنها کاری که باید انجام دهید نصب مجدد یک بسته است، راه حل ایده آلی نیست. اینجاست که دیگر فناوری‌های IaC مانند Chef، Puppet، Ansible و Salt Project وارد عمل می‌شوند. این فناوری‌ها اتوماسیون IaC و پیکربندی‌های حالت دلخواه را در هر تعداد میزبانی که می‌توانید در سازمان خود پیکربندی کنید، اعمال می‌کنند، و برخی حتی می‌توانند «Terraform» را به‌عنوان یک پشته اتوماسیون کامل برای IaC جایگزین کنند (البته داشتن یک دسته ابزار، همه چیز همیشه مزایا و معایب دارد). در این فصل، شما با استفاده از Salt Project بر پیکربندی های حالت دلخواه مبتنی بر میزبان تمرکز خواهید کرد.</p>
+<h2 id="sec-2">شروع با پروژه نمک</h2>
+<p>Salt Project یک کیت ابزار مدیریت پیکربندی مبتنی بر عامل است. این با استفاده از معماری Master/minion (اصطلاحات پروژه نمک) کار می کند که به سادگی به معنای مشتری/سرور است. اگرچه برای مدیریت پیکربندی ساخته شده است، اما خواهید دید که دقیقاً مانند سرورهای C2 که تاکنون ساخته و استفاده کرده اید، کار می کند.</p>
+<p>قبل از راه اندازی Salt Project، باید چند سرور را پیکربندی کنید. [او اولین سرور میزبان "master" خواهد بود و سرورهای باقیمانده "minions" را اجرا خواهند کرد که دوباره به سرور اصلی متصل خواهند شد.</p>
+<h2 id="sec-3">پیکربندی سرور Salt Project Terraform</h2>
+<p>برای نصب Salt Project به چند سیستم نیاز دارید. با استفاده از دایرکتوری base-saltstack در مخزن GitHub کتاب (https://github.com/3ndG4me/Offensive-Security-Engineering)، می‌توانید به سرعت هر چیزی را که نیاز دارید تولید کنید، مانند این:</p>
+<ul><li><span class="li-text">همه این کد مانند IaC شما از فصل 6 است، با دو</span></li></ul>
+<p>تفاوت های جزئی ابتدا این اسکریپت برای ساختن سه سیستم به جای یک سیستم تنظیم شده است. سیستم اولیه به‌عنوان Salt Master عمل می‌کند، در حالی که دو سیستم دیگر هر دو به‌عنوان مینیون‌های Sa/t عمل می‌کنند تا نحوه مدیریت حالت‌های پیکربندی را در چندین سیستم به طور همزمان نشان دهند. دوم، شما از پورت های شنیداری مختلف استفاده خواهید کرد.</p>
+<p>سرورهای مینیون برای دسترسی اولیه و نصب Salt minion فقط به پورت 22 (SSH) نیاز دارند که باز باشد. با این حال، سرور اصلی به دو پورت باز اضافی نیاز دارد: پورت های TCP 4505 و 4506. اینها پورت های پیش فرضی هستند که Salt Project برای برقراری ارتباط با Salt minions به آنها گوش می دهد. این پیکربندی‌های پورت در گروه‌های منابع Terraform به صورت زیر تعریف می‌شوند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl"># Put your IP here to whitelist it for ssh.
+
+variable "access_addr" {
+
+  default = "0.0.0.0/0"
+}
+
+resource "aws_security_group" "salt_group" {
+
+  description = "Allow ports for salt master and ssh access"
+
+  # Open the default Salt port. It's recommended you scope this to internal IP
+space,
+  # but that all depends on the scope of your configuration.
+  ingress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # SSH for remote access, and you might want to lock down to your IP prior to
+rolling out.
+  ingress {
+  cidr_blocks = [var.access_addr]
+}
+
+egress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}</code></pre></div>
+<p>هنگامی که در فهرست راهنمای پایه-سالتک قرار گرفتید، تغییراتی را که انجام می شود به صورت زیر مشاهده کنید:</p>
+<p>user@Llocalhost:~/Offensive-Security-Engineering$ plan terraform تجدید وضعیت Terraform در حافظه قبل از برنامه...</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">The refreshed state will be used to calculate this plan, but will not be
+persisted to local or remote state storage.
+
+data.aws_ami.ubuntu: Refreshing state...
+data.aws_ami.ubuntu_minion[0]: Refreshing state...
+data.aws_ami.ubuntu_minion[1]: Refreshing state...</code></pre></div>
+<p>خروجی اولیه نشان می دهد که سه سیستم منحصر به فرد اوبونتو ایجاد خواهد شد. این دقیقا همان چیزی است که شما می خواهید، بنابراین تغییرات را مانند زیر اعمال کنید:</p>
+<p>user@Llocalhost:~/Offensive-Security-Engineering$ terraform اعمال می شود</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Plan: 5 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+    Terraform will perform the actions described above.
+    Only 'yes' will be accepted to approve.
+    Enter a value:
+
+aws_security_group.ssh_group: Creating...
+aws_security_group.salt_group: Creating...
+aws_security_group.salt_group: Creation complete after 3s [id=sg-
+060fbff57eb9d187b]
+aws_instance.primary_salt: Creating...
+aws_security_group.ssh_group: Creation complete after 3s [id=sg-
+0b5fef568fbe2b066]
+aws_instance.secondary_salt[1]: Creating...
+aws_instance.secondary_salt[0]: Creating...
+aws_instance.primary_salt: Still creating... [10s elapsed]
+aws_instance.secondary_salt[1]: Still creating... [10s elapsed]
+aws_instance.secondary_salt[0]: Still creating... [10s elapsed]
+aws_instance.secondary_salt[1]: Creation complete after 16s [id=i-
+08347c210bfa2043e]
+aws_instance.primary_salt: Still creating... [20s elapsed]
+aws_instance.secondary_salt[0]: Still creating... [20s elapsed]
+aws_instance.secondary_salt[0]: Creation complete after 22s [id=i-
+02f04a87d32e7e3c7]
+aws_instance.primary_salt: Creation complete after 23s [id=i-0508d2061b811c041]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+Outputs:
+Minion_One = 3.133.109.114
+Minion_Two = 3.15.10.205
+Salt_Master = 3.14.144.34</code></pre></div>
+<p>باید ببینید که سه آدرس IP برگردانده شده است. تنها در چند ثانیه، سه سرور اوبونتو آماده استفاده دارید. با این حال، برای راه‌اندازی و اجرای Salt Project باید کارهای زیادی انجام دهید.</p>
+<h2 id="sec-4">نصب پروژه نمک</h2>
+<p>شما با پیکربندی Salt Master خود شروع خواهید کرد. ابتدا SSH را وارد سرور Salt_Master کنید و کلید GNU Privacy Guard (GPG) مخازن apt را نصب کنید:</p>
+<p>ubuntu@ip-172-31-2-44:~$ mkdir -p /etc/apt/keyrings ubuntu@ip-172-31-2-44:~$ curl -fsSL https: lic | sudo tee /etc/apt/keyrings/salt-archive-keyring.pgp</p>
+<ul><li><span class="li-text">سپس فایل salt.sources پروژه نمک زیر را دانلود و ذخیره کنید</span></li><li><span class="li-text">به روز رسانی مخازن مناسب در سیستم:</span></li></ul>
+<p>ubuntu@ip-172-31-2-44: ~$ به روز رسانی sudo apt-get</p>
+<ul><li><span class="li-text">در نهایت ابزار Salt master را نصب کنید:</span></li></ul>
+<p>ubuntu@ip-172-31-2-44:~$ sudo apt-get install salt-master</p>
+<ul><li><span class="li-text">نصب به طور خودکار خدمات Salt Master شما را شروع می کند.</span></li></ul>
+<p>می توانید دستورالعمل های فعلی را در مستندات پروژه نمک (https://docs.saltproject.io/salt/installguide/en/latest/topics/install-by-operating-system/linuxdeb.html) بیابید. پروژه نمک به طور منظم به روز می شود، بنابراین روند نصب ممکن است در طول زمان کمی تغییر کند. برای دریافت به روزترین دستورالعمل های نصب، به اسناد رسمی مراجعه کنید.</p>
+<ul><li><span class="li-text">برای نصب Salt minion، همین مراحل را برای هر دوی خود تکرار کنید</span></li></ul>
+<p>سرورهای مینیون، اما در مرحله آخر از این دستور به جای آن استفاده کنید:</p>
+<p>ubuntu@ip-172-31-2-44:~$ sudo apt-get install salt-minion</p>
+<ul><li><span class="li-text">Salt minions به پیکربندی بعد از نصب کمی بیشتر نیاز دارد</span></li></ul>
+<p>از استاد نمک</p>
+<h2 id="sec-5">پیکربندی اثر انگشت نمک و آدرس IP</h2>
+<p>اثرانگشت شناسه‌های منحصربه‌فردی هستند که در حین نصب ایجاد می‌شوند و به تأیید اینکه یک مینیون معین به استاد اصلی متصل می‌شود کمک می‌کند. Io چاپ های کلید عمومی و خصوصی را در Salt master خود مشاهده کنید، دستور زیر را اجرا کنید:</p>
+<p>ubuntu@ip-172-31-2-44: ~$ sudo salt-key -F master.*</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Local Keys:
+master.pem: d2:d8:c0:69:54:05:e6:ef:5b:d2...
+master.pub: 7f:93:73:a6:77:41:25:bb:38:47...</code></pre></div>
+<p>تأیید اثر انگشت برای این مثال کاملاً ضروری نیست، اما بهترین روش در محیط تولید است. اگر این مرحله را انجام ندهید، یک مینیون نمک می تواند توسط یک استاد نمک سرکش رهگیری شود. Salt Project یک ابزار ممتاز است و همه مینیون‌ها به صورت روت در حال اجرا هستند، به این معنی که هر کسی که این اتصال را قطع کند می‌تواند به سیستم دسترسی ریشه داشته باشد.</p>
+<p>در مرحله بعد، باید اثرانگشت کلید عمومی سرور اصلی خود (master.pub) و آدرس IP را در پیکربندی‌های مینیون‌های خود قرار دهید، که در</p>
+<ul><li><span class="li-text">مقدار nmaster_ را پیدا کنید و اثر انگشت را در آنجا وارد کنید:</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">master_finger:
+
+# Use TLS/SSL encrypted connection between master and minion.
+# Can be set to a dictionary containing keyword arguments corresponding to
+Python's.
+# 'ssl.wrap_socket' method.
+# Default is None.
+# ssl:
+# Grains to be sent to the master on authentication to check if the minion's key
+# will be accepted automatically. Needs to be configured on the master.
+# autosign_grains:</code></pre></div>
+<p>سپس آدرس IP را برای مقدار اصلی وارد کنید، همانطور که در اینجا نشان داده شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">##### Primary configuration settings #####
+# This configuration file is used to manage the behavior of the Salt Minion.
+# With the exception of the location of the Salt Master Server, values that are
+# commented out but have an empty line after the comment are defaults that need
+# not be set in the config. If there is no blank line after the comment, the
+# value is presented as an example and is not the default.
+
+# Per default the minion will automatically include all config files
+# from minion.d/*.conf (minion.d is a directory in the same directory
+# as the main minion config file).
+# default_include: minion.d/*.conf
+
+# Set the location of the salt master server. If the master server cannot be
+# resolved, then the minion will fail to start.
+master:
+
+# Set http proxy information for the minion when doing requests
+# proxy_host:
+# proxy_port:
+# proxy_username:
+# proxy_password:
+
+# List of hosts to bypass HTTP proxy. This key does nothing unless proxy_host etc
+is
+# configured, it does not support any kind of wildcards.
+# no_proxy: []
+...</code></pre></div>
+<h2 id="sec-6">پیوند دادن مینیون ها به استاد</h2>
+<p>این تغییر را در هر دو مینیون انجام دهید و سپس مینیون را به صورت زیر راه اندازی مجدد کنید:</p>
+<p>ubuntu@ip-172-31-2-44:~$ sudo systemctl راه اندازی مجدد salt-minion</p>
+<ul><li><span class="li-text">در این مرحله، مینیون‌های شما باید برای اتصال به آنها دست دراز می‌کردند</span></li></ul>
+<p>استاد نمک برای تایید، دستور زیر را وارد کنید:</p>
+<p>ubuntu@ip-172-31-2-44: ~$ sudo salt-key -L</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Accepted Keys:
+Denied Keys:
+Unaccepted Keys:
+ip-172-31-1-191.us-east-2.compute.internal
+ip-172-31-4-12.us-east-2.compute.internal
+Rejected Keys:</code></pre></div>
+<p>شما باید فهرستی از تمام کلیدهای عمومی پذیرفته نشده (در این مورد، دو کلید) از مشتریان بالقوه مینیون را ببینید. می توانید کلیدها را یکی یکی یا به صورت دسته جمعی بپذیرید. برای انجام دومی، دستور زیر را وارد کنید و وقتی از شما خواسته شد تا تأیید کنید، y را تایپ کنید:</p>
+<p>ubuntu@ip-172-31-2-44: ~$ sudo salt-key -A</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">The following keys are going to be accepted:
+Unaccepted Keys:
+ip-172-31-1-191.us-east-2.compute.internal
+ip-172-31-4-12.us-east-2.compute.internal
+Proceed [n/Y]
+Key for minion ip-172-31-1-191.us-east-2.compute.internal accepted
+Key for minion ip-172-31-4-12.us-east-2.compute.internal accepted</code></pre></div>
+<p>پس از تأیید، هر دو کلید با موفقیت پذیرفته می شوند و هر دو مینیون را به طور کامل به Master مرتبط می کنند. برای تایید دوباره این دستور را اجرا کنید:</p>
+<p>ubuntu@ip-172-31-2-44: ~$ sudo salt-key -L</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Accepted Keys:
+ip-172-31-1-191.us-east-2.compute.internal
+ip-172-31-4-12.us-east-2.compute.internal
+Denied Keys:
+Unaccepted Keys:
+Rejected Keys:</code></pre></div>
+<p>اکنون فرمان و کنترل کاملی بر روی این سیستم ها از استاد نمک خود دارید.</p>
+<h2 id="sec-7">اجرای دستور پروژه نمک</h2>
+<p>برای اجرای یک دستور از طریق ابزار salt، از آرگومان cmd.run به صورت زیر استفاده کنید:</p>
+<p>ubuntu@ip-172-31-2-44:~$ sudo salt '*' cmd.run 'id'</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">ip-172-31-1-191.us-east-2.compute.internal:
+    uid=0(root) gid=0(root) groups=0(root)
+ip-172-31-4-12.us-east-2.compute.internal:
+    uid=0(root) gid=0(root) groups=0(root)</code></pre></div>
+<p>ابتدا فیلتر * به Salt می گوید که می خواهید فرمان را روی کدام سیستم اجرا کنید (در این مورد همه مینیون ها). فیلتر کردن وقتی مهم است که Salt minions در چندین سیستم عامل دارید، زیرا برخی از دستورات فقط با ویندوز یا لینوکس سازگار هستند. Salt همچنین با مدیریت پیکربندی ویندوز کار می کند، بنابراین می توانید از فیلترها برای هدف قرار دادن سیستم عامل های خاص، برچسب ها یا نام هایی استفاده کنید که با الگوهای خاصی مطابقت دارند. این فیلتر همچنین برای اعمال وضعیت های پیکربندی کار می کند. به عنوان مثال، می توانید یک حساب سرویس به سیستم های ویندوز اضافه کنید اما سیستم های لینوکس خود را نادیده بگیرید.</p>
+<p>در مرحله بعد، دستوری را به عنوان آرگومان برای cmd.run ارائه می دهید. در این مورد، در حال اجرا id خروجی ای را برمی گرداند که به طرز عجیبی شبیه به یک C2 است.</p>
+<h2 id="sec-8">کار با کشورهای نمکی</h2>
+<p>اکنون که Salt Master و minions خود را پیکربندی کرده اید، آماده هستید تا کمی عمیق تر در مفهوم حالت دلخواه فرو بروید. Salt Project از YAML به عنوان زبان اعلانی پیش‌فرض خود برای تعریف حالت‌های نمک استفاده می‌کند.</p>
+<p>حالت های نمک در فایل های.s/s ذخیره می شوند. هر حالت با یک شناسه شروع می شود و به دنبال آن یک نام تابع و خصوصیات و آرگومان های مختلف برای اجرا می آید:</p>
+<p>شناسه: ماژول تابع:</p>
+<ul><li><span class="li-text">نام: name_value - function_arg: arg_value - function_arg: arg_value - function_arg: arg_value</span></li><li><span class="li-text">از آنجایی که حالت ها به جای اینکه پیکربندی چگونه باید باشد را تعریف می کند</span></li></ul>
+<p>در واقع در پیکربندی آن، نحو اعلانی است، نه مشروط (اگرچه یک حالت می تواند وجود چیزی را تشخیص دهد). برای اطلاعات بیشتر در مورد وضعیت ها، به مستندات پروژه نمک (https://docs.saltproject.io/salt/user-guide/en/latest/topics/states. html) مراجعه کنید.</p>
+<h2 id="sec-9">ایجاد حالت نمکی</h2>
+<p>شما یک حالت نمونه به نام افزودن کاربر nix ایجاد خواهید کرد که اطمینان حاصل می کند که یک کاربر خاص در مینیون های لینوکس که شما مشخص کرده اید وجود دارد. اگر آن کاربر از قبل وجود نداشته باشد، Salt آن را ایجاد خواهد کرد. اگر کاربر حذف شود، Salt آن را دوباره ایجاد خواهد کرد. این جوهر حالت دلخواه است که پیکربندی مشخصی را در طول زمان حفظ می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Add nix User:
+  user.present:
+    - name: gretchen
+- password: password
+- hash_password: True
+- home: /home/gretchen
+- optional_groups:
+  - wheel
+  - sudoers
+  - root</code></pre></div>
+<p>ممکن است متوجه شده باشید که این حالت رمز عبور متن ساده را تعریف می کند. [به نظر ناامن به نظر می رسد، اما به خاطر داشته باشید که فقط کاربرانی که دارای امتیازات ریشه در Salt master هستند می توانند این فایل ها را بخوانند، به این معنی که سطح دسترسی شما در حال حاضر بالاتر از گذرواژه است. علاوه بر این، اگر به سرورهای Salt Project دسترسی ریشه دارید، دیگر نیازی به اعتبارنامه ندارید، زیرا می توانید مستقیماً از طریق دستور salt به همه مینیون ها دسترسی داشته باشید (این شبیه به دسترسی مدیر دامنه در یک محیط Active Directory است). با این حال، اعتبار متن شفاف فرصت دیگری را ارائه می دهد: استفاده مجدد. اگر مهندسان پلتفرم از خط مشی استفاده مجدد از اعتبارنامه پیروی نمی کردند، این رمز عبور می تواند شما را وارد سیستم هایی فراتر از پروژه نمک کند. بنابراین، برای جلوگیری از دسترسی غیرمجاز و ذخیره اعتبار متن شفاف در سیستم فایل سرور، Salt Project ستون‌هایی را ارائه می‌کند، ساختارهای رمزگذاری شده‌ای که فقط پروژه Salt می‌تواند به آنها دسترسی داشته باشد. ستون ها خارج از محدوده این کتاب هستند، اما شما باید از آنها آگاه باشید.</p>
+<p>راه‌های زیادی برای پیکربندی فایل‌های حالت شما برای استفاده از Salt Project وجود دارد. Salt Project به طور پیش‌فرض به دنبال حالت‌ها در دایرکتوری /rv/salt می‌گردد، اما ابتدا باید آن را ایجاد کنید. در حالی که می توانید مستقیماً فایل های sls خود را اضافه کنید، سازماندهی آنها در ماژول ها تمرین خوبی است. برای هر نوع حالت، یک زیر شاخه با فایلی به نام znit.sls در داخل آن ایجاد خواهید کرد، همانطور که در اینجا برای حالت adduser نشان داده شده است:</p>
+<p>ubuntu@ip-172-31-2-44:~$ cd /srv ubuntu@ip-172-31-2-44:/srv$ sudo mkdir salt ubuntu@ip-172-31-2-44:/srv/salt$ سی دی salt/ubuntu@ip-2sr-4- mkdir adduser ubuntu@ip-172-31-2-44:/srv/salt/adduser$ سی دی adduser/ubuntu@ip-172-31-2-44:/srv/salt/adduser$ sudo touch init.sls</p>
+<p>پس از ایجاد /srv/salt/adduser/init.sls، کد پیکربندی YAML را برای افزودن کاربر nix داخل آن قرار دهید.</p>
+<p>در مرحله بعد، فایل top.sis را ایجاد می‌کنید که ساختار فهرست فایل حالت شما را تعریف می‌کند و همچنین وضعیت‌هایی که باید بر اساس فیلترهایی که قبلاً توضیح داده شد در کدام ماشین‌ها اجرا شوند:</p>
+<ul><li><span class="li-text">در حالی که می‌توانید حالت‌ها را به‌صورت دستی روی سیستم‌ها اعمال کنید، وضعیت را از پیش تعریف کنید</span></li></ul>
+<p>top.sls امکان پیکربندی خودکار حالت دلخواه را فراهم می کند. اگر می‌خواهید فایل‌های حالت را در جایی غیر از /srv/salt ذخیره کنید، این فایل همچنین جایی است که می‌توانید file_roots اضافی را تعریف کنید. این فایل top.sls در ریشه /srv/salt در /srv/salt/top.sls زندگی می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">file_roots:
+  base:
+    - /srv/salt
+base:
+  '*':
+    - adduser</code></pre></div>
+<p>درست مانند Terraform، Salt Project به شما این امکان را می‌دهد که قبل از اجرا، اقدام دولت خود را برنامه‌ریزی یا پیش‌نمایش کنید. برای اجرای یک دستور State application در حالت تست، یک آرگومان test=true به صورت زیر برای آن ارسال کنید:</p>
+<p>ubuntu@ip-172-31-2-44:~$ sudo salt '*' state.apply test=true</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">ID: Add nix User
+Function: user.present
+Name: gretchen
+Result: None
+Comment: User gretchen set to be added
+Started: 19:01:46.697434
+Duration: 29.136 ms
+Changes:</code></pre></div>
+<h2 id="sec-10">مشاهده وضعیت مطلوب</h2>
+<p>خروجی زیر نشان می دهد که شما دو تغییر در حالت خواهید داشت، یکی برای هر میزبان مینیون که در آن کاربر gretchen اضافه می شود. اکنون sudo salt state.apply را بدون علامت test=true اجرا می‌کنید تا حالت را اجرا کنید و تأیید کنید که کاربر gretchen در همه سیستم‌ها حضور دارد:</p>
+<p>ubuntu@ip-172-31-2-44: ~$ sudo salt '*' state.apply</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">bash</span></div><pre><code class="language-bash">Changes:
+Summary for ip-172-31-4-12.us-east-2.compute.internal
+-----------
+Succeeded: 1 (unchanged=1)
+Failed: 0
+-----------
+Total states run: 1
+Total run time: 29.136 ms
+ip-172-31-1-191.us-east-2.compute.internal:
+-----------
+  ID: Add nix User
+  Function: user.present
+  Name: gretchen
+  Result: None
+  Comment: User gretchen set to be added
+  Started: 19:01:46.682693
+  Duration: 28.706 ms
+  Changes:
+
+Summary for ip-172-31-1-191.us-east-2.compute.internal
+------------
+Succeeded: 1 (unchanged=1)
+Failed: 0
+------------
+Total states run: 1
+Total run time: 28.706 ms
+
+...
+
+Changes:
+  --------
+  fullname:
+  gid:
+    1001
+  groups:
+  - gretchen
+  - root
+  home:
+    /home/gretchen
+  homephone:
+  name:
+    gretchen
+  other:
+  passwd:
+    x
+  password:
+    XXX-REDACTED-XXX
+  roomnumber:
+  shell:
+    /bin/sh
+  uid:
+    1001
+  workphone:
+
+Summary for ip-172-31-1-191.us-east-2.compute.internal
+------------
+Succeeded: 1 (changed=1)
+Failed: 0
+------------
+Total states run: 1</code></pre></div>
+<p>این خروجی نشان می دهد که شما دو تغییر در حالت دارید، یکی برای هر میزبان مینیون که در آن کاربر gretchen اضافه می شود. از طریق SSH به یکی از مینیون های خود وارد شوید تا با بررسی فایل /etc/passwd تأیید کنید که این کاربر اضافه شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">bash</span></div><pre><code class="language-bash">...
+uuidd:x:106:110::/run/uuidd:/usr/sbin/nologin
+dnsmasq:x:107:65534:dnsmasq,,,:/var/lib/misc:/usr/sbin/nologin
+landscape:x:108:112::/var/lib/landscape:/usr/sbin/nologin
+sshd:x:109:65534::/run/sshd:/usr/sbin/nologin
+pollinate:x:110:1::/var/cache/pollinate:/bin/false
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash
+gretchen:x:1001:1001::/home/gretchen:/bin/sh</code></pre></div>
+<p>ubuntu@ip-172-31-2-44:~$</p>
+<ul><li><span class="li-text">اکنون سعی کنید به عنوان کاربر جدید خود وارد شوید:</span></li></ul>
+<p>ubuntu@ip-172-31-2-44:~$ sudo su gretchen</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">$
+gretchen
+$
+uid=1001(gretchen) gid=1001(gretchen) groups=1001(gretchen),0(root)</code></pre></div>
+<p>می‌توانید ببینید که با موفقیت در یک پوسته جدید قرار گرفته‌اید، و امتیازاتی را دارید که به حالت Salt خود گفته‌اید که به کاربر gretchen اختصاص دهد.</p>
+<p>حالا اگر این کاربر را حذف کنید چه اتفاقی می افتد؟ تنظیمات شما توسط Salt Project مدیریت می شود، بنابراین آیا از حذف جلوگیری می کند یا اجازه حذف را می دهد اما کاربر را به طور خودکار بازیابی می کند؟ پاسخ هر دو سوال منفی است: هیچ نظارتی در زمان واقعی وجود ندارد که شما را از ایجاد تغییرات در هر چیزی در سیستم باز می دارد و به طور پیش فرض Salt Project آنها را به طور خودکار بازیابی نمی کند. در حالی که می‌توانید یک کار خودکار را به گونه‌ای پیکربندی کنید که به صورت دوره‌ای حالت‌ها را برای همه مینیون‌های نمک اعمال کند و وضعیت دلخواه را به شدت اعمال کند، انجام این کار می‌تواند باعث بروز مشکلاتی شود. در واقع، اگر پیکربندی‌های یک سیستم معین را از طریق Salt Project مدیریت می‌کنید، نباید تغییرات دستی ایجاد کنید وگرنه باعث ایجاد اختلاف در وضعیت دلخواه و پیکربندی کلی می‌شوید. در عوض، تغییرات را از طریق Salt Project آزمایش کنید و زمانی که آن را به درستی تنظیم کردید، یک حالت ایجاد کنید. هنگامی که وضعیت خود را آزمایش کردید، گام بعدی این است که دولت در نهایت تغییرات آینده را مدیریت کند.</p>
+<p>برای مشاهده عملکرد، کاربر gretchen را به این صورت حذف کنید:</p>
+<p>ubuntu@ip-172-31-2-44: ~ $ sudo deluser gretchen</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">bash</span></div><pre><code class="language-bash">Removing user 'gretchen' ...
+Warning: group 'gretchen' has no more members.
+Done.
+...
+uuidd:x:106:110::/run/uuidd:/usr/sbin/nologin
+dnsmasq:x:107:65534:dnsmasq,,,:/var/lib/misc:/usr/sbin/nologin
+landscape:x:108:112::/var/lib/landscape:/usr/sbin/nologin
+sshd:x:109:65534::/run/sshd:/usr/sbin/nologin
+pollinate:x:110:1::/var/cache/pollinate:/bin/false
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash</code></pre></div>
+<p>ubuntu@ip-172-31-2-44:~$</p>
+<ul><li><span class="li-text">هنگامی که کاربر gretchen از سیستم مینیون شما حذف می شود، حذف می شود</span></li></ul>
+<p>برای همیشه حذف شده است و دیگر نمی توانید وارد آن شوید:</p>
+<p>ubuntu@ip-172-31-2-44:~ $ sudo su gretchen ورودی رمز عبور برای کاربر 'gretchen' وجود ندارد</p>
+<ul><li><span class="li-text">به سیستم Salt Master خود برگردید و دیگری را اجرا کنید</span></li></ul>
+<p>state.apply با پرچم تست. این بار، خواهید دید که فقط یک تغییر باید ایجاد شود. Salt Project تشخیص داده است که کاربر gretchen در یک مینیون وجود دارد اما در دیگری وجود ندارد و با ایجاد کاربر وضعیت مورد نظر را اعمال خواهد کرد. اجرای مجدد یک اپلیکیشن کامل، گرتچن را در سیستم آسیب دیده بازیابی می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">ID: Add nix User
+  Function: user.present
+  Name: gretchen
+  Result: None
+  Comment: User gretchen set to be added
+  Started: 19:03:21.134908
+  Duration: 24.832 ms
+  Changes:
+
+Summary for ip-172-31-4-12.us-east-2.compute.internal
+  Succeeded: 1 (unchanged=1)
+
+----------------</code></pre></div>
+<p>مجموع حالت های اجرا شده: 1 کل زمان اجرا: 24.832 میلی ثانیه ip-172-31-1-191.us-east-2.compute.internal:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">----------------
+  ID: Add nix User
+    Function: user.present
+    Name: gretchen
+    Result: True
+    Comment: User gretchen is present and up to date
+    Started: 19:03:21.133944
+    Duration: 34.266 ms
+    Changes:
+
+Summary for ip-172-31-1-191.us-east-2.compute.internal
+----------------
+
+  Succeeded: 1
+
+----------------</code></pre></div>
+<p>مجموع حالت اجرا: 1 زمان کل اجرا: 34.266 میلی ثانیه</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">bash</span></div><pre><code class="language-bash">...
+----------------
+Total states run: 1
+Total run time: 34.541 ms
+ip-172-31-4-12.us-east-2.compute.internal:
+----------------
+  ID: Add nix User
+    Function: user.present
+    Name: gretchen
+    Result: True
+    Comment: New user gretchen created
+    Started: 19:03:30.031013
+    Duration: 277.027 ms
+    Changes:
+      ----------------
+      fullname:
+      gid:
+        1001
+      groups:
+        - gretchen
+        - root
+      home:
+        /home/gretchen
+      homephone:
+      name:
+        gretchen
+      other:
+      passwd:
+        x
+      password:
+        XXX-REDACTED-XXX
+      roomnumber:
+      shell:
+        /bin/sh
+      uid:
+        1001
+...</code></pre></div>
+<p>با بررسی مجدد فایل /etc/passwd به صورت دستی تأیید کنید و باید کاربر gretchen را دوباره در سیستم پیدا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">bash</span></div><pre><code class="language-bash">...
+uuidd:x:106:110::/run/uuidd:/usr/sbin/nologin
+dnsmasq:x:107:65534:dnsmasq,,,:/var/lib/misc:/usr/sbin/nologin
+landscape:x:108:112::/var/lib/landscape:/usr/sbin/nologin
+sshd:x:109:65534::/run/sshd:/usr/sbin/nologin
+pollinate:x:110:1::/var/cache/pollinate:/bin/false
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash
+gretchen:x:1001:1001::/home/gretchen:/bin/sh</code></pre></div>
+<p>ubuntu@ip-172-31-2-44:~$</p>
+<ul><li><span class="li-text">درست مانند آن، Salt Project پیکربندی روی شما را اصلاح کرده است</span></li></ul>
+<p>سیستم برای حفظ وضعیت دلخواه شما. در حالی که می توانید از ابزارهای دیگر برای انجام این کار به همان میزان موثر استفاده کنید، پروژه نمک از منظر امنیتی تهاجمی به دلیل ماهیت C2 مانند آن جالب تر است.</p>
+<h2 id="sec-11">پروژه نمک به عنوان یک سرور C2</h2>
+<p>در واقع، شما می توانید Salt Project را به عنوان یک سرور C2 استفاده کنید که در آن تنظیمات حالت مورد نظر به عنوان اسکریپت های پس از بهره برداری شما عمل می کنند. دن بورخس (معروف به "ahhh") اسکریپت هایی را برای پروژه Gscript نوشته است که نصب Salt minion را به عنوان یک تکنیک پس از بهره برداری (https://github.com/abbh/gscripts) خودکار می کند. پس از نصب مینیون‌ها، می‌توانید فایل‌های حالت خود را برای تداوم یا سایر تکنیک‌های پس از بهره‌برداری مستقر کنید. اضافه کردن یک کاربر مانند این مثال، یک راه ساده برای دستیابی به دسترسی ریشه است، به طوری که اگر در حین ارزیابی از کار خارج شدید، بتوانید به سیستم بازگردید.</p>
+<p>آیا پروژه نمک یک C2 برای امنیت تهاجمی است؟ مطمئناً می تواند باشد، اما این مورد استفاده مورد نظر آن نبود - مثال دیگری که نشان می دهد بدافزار فقط یک نرم افزار است. کاری که با آن انجام می دهید فقط به خلاقیت شما به عنوان یک مهاجم محدود می شود.</p>
+<h2 id="sec-12">خلاصه</h2>
+<p>پروژه نمک یکی از ابزارهای متعددی است که اثربخشی مدیریت سیستم ها با اتوماسیون را به نمایش می گذارد. اجرای حالت دلخواه در ارتباط با اتوماسیون کارایی بسیار خوبی را هم برای مدیران زیرساخت و هم برای مهاجمان فراهم می کند. به عنوان یک مهاجم، شما باید استفاده از Salt Project را نه تنها به عنوان یک ابزار ناخواسته C2، بلکه به عنوان یک هدف اصلی برای تلاش برای بهره برداری در صورت شناسایی در طول یک تعامل، در نظر بگیرید.</p>
+</div>
+
+        
+        <aside class="realworld reveal" aria-label="نمونهٔ واقعی">
+          <span class="rw-kicker"><i></i> REAL-WORLD EXAMPLE / نمونهٔ واقعی</span>
+          <h3>Salt Project فراتر از مدیریت پیکربندی</h3>
+          <p>Salt Project در تیم‌های زیرساخت برای اعمال حالت مطلوب روی صدها سرور استفاده می‌شود؛ اما چون Master/ Minion دستور اجرا و توزیع فایل را فراهم می‌کند، در دست مهاجم می‌تواند به یک کانال C2 تبدیل شود. به همین دلیل امن‌سازی پورت‌های ۴۵۰۵ و ۴۵۰۶ و احراز هویت Minionها در محیط‌های واقعی اهمیت زیادی دارد.</p>
+          <p class="rw-takeaway"><b>درس کلیدی:</b> هر ابزار مدیریت پیکربندی که دستور از راه دور اجرا می‌کند، در صورت نفوذ می‌تواند سلاح شود؛ دسترسی به Master را سخت‌گیرانه کنترل کن.</p>
+          <div class="tag-row" aria-label="برچسب‌ها"><span>Salt Project</span><span>Master</span><span>Minion</span><span>Desired State</span></div>
+        </aside>
+        
+        <section class="page-gloss reveal" aria-labelledby="page-gloss-title">
+          <div class="page-gloss-head">
+            <div>
+              <span class="mini-kicker">GLOSSARY / واژه‌نامهٔ همین صفحه</span>
+              <h2 id="page-gloss-title">اصطلاح‌های فنی این بخش</h2>
+            </div>
+            <a href="../resources.html#glossary">واژه‌نامهٔ کامل ۶۱ اصطلاحی ←</a>
+          </div>
+          <dl class="page-gloss-grid"><div class="page-gloss-item"><dt>پروژهٔ Salt <code lang="en" dir="ltr">Salt Project</code></dt><dd>جعبه‌ابزار مدیریت پیکربندی عامل‌محور با معماری Master/Minion که دستورها و حالت‌ها را روی چندین میزبان اعمال می‌کند؛ در این کتاب حتی به‌عنوان سرور C2 بررسی می‌شود.</dd></div><div class="page-gloss-item"><dt>Salt Master <code lang="en" dir="ltr">Salt Master</code></dt><dd>سرور مرکزی Salt که Minionها به آن وصل می‌شوند و دستورها و Stateها را توزیع می‌کند؛ دسترسی به آن بسیار حساس است.</dd></div><div class="page-gloss-item"><dt>Salt Minion <code lang="en" dir="ltr">Salt Minion</code></dt><dd>عامل نصب‌شده روی میزبان تحت مدیریت که دستورها و Stateهای Master را اجرا می‌کند و نتیجه را برمی‌گرداند.</dd></div><div class="page-gloss-item"><dt>حالت Salt <code lang="en" dir="ltr">Salt State</code></dt><dd>فایل اعلانی (SLS) که وضعیت مطلوب یک منبع مثل بسته، سرویس یا فایل را توصیف می‌کند؛ اجرای مکرر آن باید idempotent باشد.</dd></div><div class="page-gloss-item"><dt>حالت مطلوب <code lang="en" dir="ltr">Desired State</code></dt><dd>وضعیتی که مدیر می‌خواهد سیستم داشته باشد؛ ابزارهای مدیریت پیکربندی تفاوت وضعیت فعلی و مطلوب را محاسبه و اصلاح می‌کنند.</dd></div><div class="page-gloss-item"><dt>فرمان و کنترل <code lang="en" dir="ltr">Command and Control (C2)</code></dt><dd>مجموعه‌ای از ابزارها و زیرساخت‌ها برای فرستادن دستور به سیستم‌های تحت کنترل و دریافت داده از آن‌ها؛ شامل سرور C2، کد Implant و کانال ارتباطی است.</dd></div></dl>
+          <p class="page-gloss-note">توضیح‌ها خلاصه و آموزشی‌اند؛ معادل انگلیسی برای جست‌وجو و ارجاع به متن اصلی آمده است.</p>
+        </section>
+        <aside class="lab-callout reveal"><div class="lab-callout-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></div><div><span class="mini-kicker">LAB / آزمایشگاه تعاملی</span><h2>همگرایی حالت Salt Project</h2><p>چند Minion ساختگی را با یک Salt State مدیریت کن: بستهٔ نصب‌شده، سرویس و فایل پیکربندی را تعریف کن و ببین حالت مطلوب چگونه روی میزبان‌ها اعمال می‌شود.</p><a class="btn btn-crimson btn-sm" href="../labs.html#lab-salt">رفتن به آزمایشگاه <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></aside>
+        
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
+      <div class="credit-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">Casey Erdmann</b> است. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسنده و ناشر است.</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="ch06.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۶ · تونل‌زنی معکوس VPN</b><small lang="en" dir="ltr">Chapter 6 · Reverse VPN Tunneling</small></a><a class="pager-link pager-next" href="ch08.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۸ · بهره‌برداری با Metasploit</b><small lang="en" dir="ltr">Chapter 8 · Exploitation with Metasploit</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="../labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۹ · استقرار جعبهٔ رهاسازی (Dropbox) — مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۹ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: استقرار جعبهٔ رهاسازی (Dropbox) (Deploying a Dropbox).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۹ · استقرار جعبهٔ رهاسازی (Dropbox) — مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۹ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: استقرار جعبهٔ رهاسازی (Dropbox) (Deploying a Dropbox).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۵ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a></nav><p class="side-label">پیش‌درآمد · پیش‌درآمد</p><nav class="side-nav"><a href="front.html"><span class="side-no">§</span><span>پیش‌گفتار و مقدمه</span></a><a href="ch00.html"><span class="side-no">۰۰</span><span>ابزارهای حرفهٔ تهاجمی</span></a></nav><p class="side-label">بخش ۰۱ · توسعهٔ امنیت تهاجمی</p><nav class="side-nav"><a href="ch01.html"><span class="side-no">۰۱</span><span>بهره‌برداری از برنامه‌های وب</span></a><a href="ch02.html"><span class="side-no">۰۲</span><span>حملات احراز هویت</span></a><a href="ch03.html"><span class="side-no">۰۳</span><span>توسعه و توزیع بدافزار سفارشی</span></a></nav><p class="side-label">بخش ۰۲ · مهندسی امنیت تهاجمی</p><nav class="side-nav"><a href="ch04.html"><span class="side-no">۰۴</span><span>خودکارسازی استقرار زیرساخت امنیت تهاجمی</span></a><a href="ch05.html"><span class="side-no">۰۵</span><span>کاربست مبانی شبکه در پیاده‌سازی C2</span></a><a href="ch06.html"><span class="side-no">۰۶</span><span>تونل‌زنی معکوس VPN</span></a><a href="ch07.html"><span class="side-no">۰۷</span><span>مدیریت زیرساخت برای عملیات امنیت تهاجمی</span></a></nav><p class="side-label">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</p><nav class="side-nav"><a href="ch08.html"><span class="side-no">۰۸</span><span>بهره‌برداری با Metasploit</span></a><a href="ch09.html" class="current" aria-current="page"><span class="side-no">۰۹</span><span>استقرار جعبهٔ رهاسازی (Dropbox)</span></a><a href="ch10.html"><span class="side-no">۱۰</span><span>حملهٔ فیشینگ با تغییردهنده‌های C2</span></a><a href="ch11.html"><span class="side-no">۱۱</span><span>پیکربندی C2 چندکاربره</span></a></nav><p class="side-label">منابع · منابع و نمایه</p><nav class="side-nav"><a href="resources.html"><span class="side-no">م</span><span>منابع</span></a><a href="subject-index.html"><span class="side-no">ن</span><span>نمایهٔ موضوعی</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۸ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="ch09" data-chapter-title="استقرار جعبهٔ رهاسازی (Dropbox)">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-3">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</a><span>/</span><span>فصل ۰۹</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۹ از ۱۱</span><span class="pill">بخش ۳ · امنیت تهاجمی در دنیای واقعی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 9 · Deploying a Dropbox</p>
+          <h1>استقرار جعبهٔ رهاسازی (Dropbox)</h1>
+          <p class="chapter-tagline">پیکربندی Dropbox با VPN معکوس، استفاده از Empire روی سرور C2، Stager، بهره‌برداری با Impacket و ماندگاری</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="ch09"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۲۳ دقیقه · ۳٬۸۴۲ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
+        </header>
+
+        
+        
+        <details class="toc-box reveal translation-toc-box" open>
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">پیکربندی یک Dropbox VPN معکوس</a></li><li><a href="#sec-2">استفاده از Empire در سرور C2</a></li><li><a href="#sec-3">پیکربندی امپراتوری</a></li><li><a href="#sec-4">آماده سازی Empire C2 Stager</a></li><li><a href="#sec-5">پس از بهره برداری از طریق Python Impacket</a></li><li><a href="#sec-6">استقرار Empire Stager</a></li><li><a href="#sec-7">ایجاد پایداری از طریق امپراتوری</a></li><li><a href="#sec-8">خلاصه</a></li></ol>
+        </details>
+        <div class="translation-body"><p>این سناریو تونل معکوس VPN را که در فصل 6 ایجاد کردید با راه اندازی سرور C2 که در فصل 9 استفاده کردید ترکیب می کند. شما با استقرار یک dropbox، یک دستگاه فیزیکی مستقر در یک محیط هدف که به زیرساخت شما متصل می شود، از سیستم مشتری سوء استفاده می کنید. برای مدیریت بارهای ایمپلنت و تماس‌های برگشتی از سیستم در معرض خطر، از یک سرور C2 که Empire را اجرا می‌کند، یک چارچوب پس از بهره‌برداری که از PowerShell برای اجرای عوامل در سیستم‌های ویندوز استفاده می‌کند، امکان اجرای فرمان از راه دور، برداشت اعتبار و حرکت جانبی را در طول درگیری‌های امنیتی فراهم می‌کند.</p>
+<p>بیایید صحنه را آماده کنیم. یک بار دیگر، شما با اپراتوری کار می کنید که دسترسی فیزیکی به سایت مشتری دارد. با این حال، این بار، پیکربندی‌های شبکه محلی مشتری کمی محدودتر از فصل 9 است. میزبان‌ها در شبکه خود می‌توانند فقط خروجی (خروجی) را با پورت‌های وب رایج مانند 80، 8080، 443 و 8443 ارتباط برقرار کنند. پورت‌های 8000 سطح بالا برای توسعه‌دهندگان استاندارد 4/4 به توسعه‌دهندگان اجازه دسترسی دارند. برای دسترسی عمومی به اینترنت خبر خوب این است که این بدان معناست که می توانید پس از به خطر انداختن هاست در شبکه، ارتباطات C2 را برقرار کنید. را</p>
+<p>خبر بد این است که هر دستگاهی که به صورت فیزیکی به آن متصل می‌شوید، فقط به شبکه دسترسی خواهد داشت، زیرا خروجی توسط فایروال مشتری مسدود می‌شود.</p>
+<p>یکی از راه حل های این مشکل استفاده از دراپ باکس است. با انداختن دستگاهی مانند Raspberry Pi یا یک کامپیوتر کوچک مانند Intel Next Unit of Computing (NUC) در سایت مشتری، انعطاف پذیری بیشتری به دست می آورید. شما به سادگی آن را به شبکه وصل می کنید و یک اتصال اینترنتی دوم برای آن فراهم می کنید تا بتواند برای ایجاد یک تونل VPN به خدمات راه دور شما دسترسی پیدا کند. شما چند گزینه برای دستیابی به این هدف دارید که هر کدام مزایا و معایبی دارند:</p>
+<p>اتصال یک هات اسپات سلولی به دستگاه</p>
+<ul><li><span class="li-text">ایجاد یک شبکه بی سیم در سایت مشتری به این معنی است که حتی اگر</span></li></ul>
+<p>مشتری شما فعالیت شما را می گیرد و عملیات C2 شما را مسدود می کند، به طور بالقوه می توانید دوباره وارد شوید. به لطف هات اسپات، می توانید وارد پارکینگ شوید، از ماشین خود به هات اسپات متصل شوید و دوباره بدون نیاز به ورود فیزیکی به ساختمان به شبکه داخلی دسترسی پیدا کنید. با این حال، شما یک سیگنال بی سیم منتشر می کنید که یک تیم دفاعی هوشیار می تواند تشخیص دهد، مکان دراپ باکس شما را کشف می کند و عملیات شما را به خطر می اندازد.</p>
+<p>نصب یک مودم سلولی از پیش پیکربندی شده روی یک رابط شبکه دوم</p>
+<ul><li><span class="li-text">وصل کردن یک مودم سلولی به طور مستقیم به دستگاه بسیار مخفیانه تر است</span></li></ul>
+<p>گزینه اگر دستگاه را در مکانی امن و مخفی به شبکه متصل کنید، مکان یابی آن برای اعضای تیم دفاعی که ممکن است اصلا نتوانند آن را تشخیص دهند، دردسر خواهد داشت. نکته منفی این است که اگر گرفتار شوید، برنامه پشتیبان برای اتصال مجدد با رانندگی در محدوده هات اسپات نخواهید داشت.</p>
+<ul><li><span class="li-text">هر یک از این رویکردها شما را در شبکه محلی قرار می دهد تا بتوانید</span></li></ul>
+<p>در حالی که اپراتور در محل شما بهره برداری از شبکه محلی را آغاز می کند، سیستم را رها کرده و برای انجام سایر وظایف ترک کنید. در این حالت، گزینه دوم را بیشتر شبیه سازی می کنید، جایی که دراپ باکس شما دارای یک مودم سلولی داخلی یا دسترسی مستقیم به شبکه از هدف شما است.</p>
+<p>این سناریو همچنین حمله ای را نشان می دهد که از یک رمز عبور ضعیف ناشی از عملکرد سازمان در تهیه اعتبار پیش فرض آسان برای حدس زدن برای کاربران خود سوء استفاده می کند. در حالی که این جزئیات برای زمینه سناریو مهم است، تمرکز شما در اینجا بر روی روایت عملیات تیم قرمز نیست، بلکه بر نحوه به کارگیری مهارت های مهندسی خود است. هدف شما این است که یک دراپ باکس راه اندازی کنید و سپس یک سرور C2 را برای اپراتور خود پیکربندی کنید تا پس از به خطر انداختن سیستم در شبکه هدف، با آن تماس بگیرد.</p>
+<h2 id="sec-1">پیکربندی یک Dropbox VPN معکوس</h2>
+<p>برای شبیه سازی دراپ باکس، از همان ماشین مجازی Vagrant استفاده می کنید که در فصل 6 استفاده کردید، اما این خط کد را به Vagrantfile اضافه می کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/bionic64"
+  config.vm.network = "public_network", type: "dhcp"
+end</code></pre></div>
+<p>این خط یک رابط به ماشین مجازی اضافه می کند که نشان دهنده یک سیم فیزیکی است که به شما امکان می دهد به شبکه مشتری متصل شوید، در حالی که رابط شبکه آدرس ترجمه (NAT) نشان دهنده اتصال سلولی شما است.</p>
+<p>این سیستم را به صورت زیر بچرخانید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Bringing machine "default" up with 'virtualbox provider...
+===&gt; default: Checking if box ubuntu/bionic version 28200416.8.0 is up to date...
+===&gt; default: Clearing any previously set forwarded ports...
+===&gt; default: Clearing any previously set network interfaces...
+===&gt; default: Available bridged network interfaces:
+1)en4: AXX88179 USB 3.0 to Gigabit Ethernet
+2)en0: Wi-Fi (AirPort)
+3)en1: Thunderbolt 1
+4)en2: Thunderbolt 2
+5)bridge0
+6)p2p0
+7)awdl0
+8)llw0
+===&gt; default: When choosing an interface, it is usually the one that is
+===&gt; default: being used to connect to the internet.</code></pre></div>
+<p>پیش فرض: شبکه باید به کدام رابط متصل شود؟ 2</p>
+<ul><li><span class="li-text">از آنجایی که شما یک رابط را در پیکربندی Vagrant خود مشخص نکرده اید</span></li></ul>
+<p>دستور vagrant up از شما می‌خواهد که از کدام یک استفاده کنید. این انتخاب نحوه اتصال dropbox شما به شبکه مشتری را شبیه‌سازی می‌کند: شما به طور فیزیکی یک آداپتور را به هاست خود وصل کرده‌اید که از طریق آن به VM ارسال می‌کنید. اگر از چیزی مانند Metasploitable 3 VM برای شبیه‌سازی یک هدف حمله استفاده می‌کردید، می‌توانید به سادگی با اتصال هر دو میزبان VM به شبکه محلی خود از طریق اترنت معمولی یا رابط Wi-Fi به همان نتیجه برسید.</p>
+<p>هنگامی که سیستم آنلاین شد، وارد خط فرمان شوید:</p>
+<ul><li><span class="li-text">پس از ورود به سیستم، باید تونل VPN معکوس خود را ایجاد کنید. من</span></li></ul>
+<p>دستورالعمل‌های راه‌اندازی را نادیده بگیرید زیرا از همان پیکربندی فصل 9 استفاده می‌کنید. در غیر این صورت، با استفاده از کد Terraform دایرکتوری base-vpn، همان مراحل را برای بازسازی سرور دنبال کنید. هنگامی که گواهی VPN شما در dropbox شما کپی شد، می توانید VPN را اجرا کنید:</p>
+<p>vagrant@ubuntu-bionic:~$ sudo openvpn --config dropbox.ovpn و</p>
+<ul><li><span class="li-text">g در انتهای دستور به ترمینال شما می گوید که این را اجرا کنید</span></li></ul>
+<p>به عنوان یک کار پس زمینه پردازش کنید تا در صورت نیاز بتوانید از این جلسه ترمینال برای کارهای دیگر استفاده کنید.</p>
+<p>به سرور VPN برگردید، از pivpn -c استفاده کنید تا بررسی کنید که آیا dropbox شما با موفقیت وصل شده است یا خیر. نتایج شما باید مشابه موارد زیر باشد:</p>
+<p>::: لیست وضعیت سرویس گیرنده::: نام IP از راه دور بایت های IP مجازی دریافت شده بایت های ارسال شده متصل شده است</p>
+<p>dropbox 75.62.72.13:56657 10.8.0.2 3.2KiB 3.QKiB 19 آوریل</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">2025 - 00:48:18</code></pre></div>
+<p>هنگامی که دراپ باکس متصل شد، می توانید از راه دور به آن دسترسی داشته باشید، و شما را آزاد بگذارید تا سایت مشتری را ترک کنید یا روی اهداف دیگر ارزیابی تمرکز کنید:</p>
+<p>vagrant@ubuntu-bionic:~$ ssh vagrant@10.8.0.2</p>
+<ul><li><span class="li-text">اکنون اپراتور در محل شما آماده عمل است، اما ابتدا باید راه اندازی کنید</span></li></ul>
+<p>یک سرور C2 تا بتوانند پس از به خطر افتادن اولیه خود پایداری ایجاد کنند. برای این مثال، از فریم ورک PowerShell امپراتوری (https://github.com/BC-SECURITY/Empire) استفاده خواهید کرد.</p>
+<h2 id="sec-2">استفاده از Empire در سرور C2</h2>
+<p>مانند Metasploit، Empire نیز برای مدت طولانی وجود داشته است و به راحتی قابل شناسایی است، اما دارای قابلیت های قدرتمندی است. آشنایی با آن به شما تجربه ارزشمندی در پیکربندی یک فریمورک C2 دیگر می دهد. با گذشت زمان، متوجه خواهید شد که اکثر فریم ورک‌های C2 اساساً از نظر معماری و استقرار یکسان هستند، و می‌توانید به‌سرعت و به آسانی جدیدترین و بهترین فریم‌ورک‌ها را به محض بیرون آمدن آزمایش کنید و قابلیت‌ها و گزینه‌های ابزارسازی تیم خود را برای انواع سناریوها گسترش دهید.</p>
+<p>شما از همان سرور C2 که در فصل 9 پیکربندی کرده اید استفاده می کنید و tmux را دوباره شروع می کنید. اگر قبلاً این سرور را خراب کرده اید، آن را با همان پیکربندی از دایرکتوری base-c2 پشتیبان بگیرید. هنگامی که سرور را آنلاین کردید، ابتدا Empire را با اجرای سرور sudo powershell-empire (باید از قبل نصب شده باشد؛ اگر نه، آن را از مخزن PowerShell Empire GitHub که قبلا ذکر شد دانلود کنید) در یک پنجره ترمینال و مشتری sudo powershell-empire در پنجره دیگر راه اندازی کنید. شما باید خروجی زیر را ببینید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">[INFO]: Starkiller served at the same ip and port as Empire Server
+[INFO]: Starkiller served at http://localhost:1337/index.html
+[INFO]: Started server process [31250]
+[INFO]: Waiting for application startup.
+[INFO]: Application startup complete.
+[INFO]: Uvicorn running on http://0.0.0.0:1337 (Press CTRL+C to quit)</code></pre></div>
+<p>شکل 9-1 فرآیند راه اندازی سرور و کلاینت را نشان می دهد.</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-381_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<figure class="md-figure"><img src="../assets/img/figures/rte-382_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<p>شکل ¢</p>
+<p>روی nin شکل</p>
+<figure class="md-figure"><img src="../assets/img/figures/rte-382_2.png" alt="شکل 9-2: منوی اصلی PowerShell Empire" loading="lazy" decoding="async"><figcaption>شکل 9-2: منوی اصلی PowerShell Empire</figcaption></figure>
+<p>خط فرمان (Empire) &gt; را خواهید دید و از اینجا می توانید چارچوب C2 خود را پیکربندی کنید.</p>
+<h2 id="sec-3">پیکربندی امپراتوری</h2>
+<p>برای پیکربندی شنونده خود، دستور زیر را به دنبال کلید TAB اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire) &gt;</code></pre></div>
+<ul><li><span class="li-text">با فشار دادن TAB پس از وارد کردن کلمه کلیدی uselistener همه موارد را به شما نشان می دهد</span></li></ul>
+<p>گزینه های شنونده Empire ارائه می دهد. شما از شنونده اصلی http استفاده می کنید و آن را روی پورت 80 پیکربندی می کنید، همانطور که با شنونده Metasploit خود انجام دادید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire) &gt;
+(Empire) &gt;</code></pre></div>
+<p>علاوه بر تنظیم Port روی 80، باید نام و میزبان را برای گزینه های شنونده پیکربندی کنید. نام فقط یک برچسب است که به شما کمک می کند شنوندگان را برای عملکردهای مختلف پیگیری کنید. در این حالت، شما این مقدار را روی dropbox تنظیم می‌کنید و سپس Host را روی همان نام دامنه‌ای که قبلاً استفاده می‌کردید، http: //test-c2.injection.sh تنظیم می‌کنید (اگرچه، مانند قبل، می‌توانید به جای آن از آدرس IP عمومی استفاده کنید):</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire) &gt;
+(Empire) &gt;</code></pre></div>
+<p>مشابه Metasploit، گزینه‌های در حال اجرا در هر زمینه Empire گزینه‌هایی را برای ماژول فعلی به شما ارائه می‌دهد:</p>
+<p>گزینه‌های HTTP[S]: توضیحات مقدار مورد نیاز نام</p>
+<p>Name True dropbox نام برای</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">listener.
+
+for staging.
+
+bind to on the...
+
+listener.
+
+string.
+
+for initial ...</code></pre></div>
+<p>DefaultDeLlay True 5 Agent</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">delay/reach back i...
+
+agent reachbac...
+
+missed checkin...
+
+communication pr...</code></pre></div>
+<p>process.php|Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) مانند Gecko CertPath False Certificate</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">path for htt...
+
+listener to...
+
+agent to o...
+
+the control ...
+
+Name
+
+stager. Must...
+
+string to use...
+
+for request...
+
+credentials ([doma...
+
+API token ...
+
+channel or DM ...</code></pre></div>
+<p>دستور زیر را از این زمینه برای شروع شنونده خود اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire: listeners/http) &gt;
+[*] Starting listener 'dropbox'
+* Serving Flask app "http" (lazy loading)
+* Environment: production
+  WARNING: This is a development server. Do not use it in a production
+deployment.
+  Use a production WSGI server instead.
+* Debug mode: off
+[+] Listener successfully started!</code></pre></div>
+<p>اکنون برای تولید ایمپلنت آماده هستید.</p>
+<h2 id="sec-4">آماده سازی Empire C2 Stager</h2>
+<p>هنگامی که شنونده شما در حال اجرا است، ایمپلنت در Empire ts بصری ایجاد کنید. اگرچه گزینه‌ها با سایر فریم ورک‌های C2 متفاوت هستند، اما Empire تعداد کمتری برای پیکربندی دارد، مگر اینکه به چیزی خاص برای ایمپلنت خود نیاز داشته باشید.</p>
+<p>به طور پیش فرض، اکثر ایمپلنت ها در Empire از طریق یک مرحله شروع می شوند، یک بار اولیه کوچک که با سرور C2 شما ارتباط برقرار می کند و سپس ایمپلنت با امکانات کامل را دانلود می کند. این رویکرد دو مرحله‌ای به شما کمک می‌کند از تشخیص فرار کنید زیرا کد اولیه کوچک‌تر و کمتر مشکوک است و ایمپلنت پیچیده‌تر تنها پس از اتصال موفقیت‌آمیز تحویل داده می‌شود. Empire استیجرها را با گزینه های مختلف برای سیستم عامل های مختلف ارائه می دهد. اگرچه Empire در اصل برای ویندوز طراحی شده است، اما از لینوکس و macOS نیز پشتیبانی می کند.</p>
+<p>بنابراین، چیزی که شما در اینجا تولید می‌کنید، یک برنامه مرحله‌ای است که ایمپلنت واقعی امپراتوری را در صورتی که بتواند یک اتصال خروجی برقرار کند، واکشی می‌کند. اگرچه بسیاری از کاربران ترجیح می‌دهند یک دستور PowerShell ساده را در یک خط فرمان بچسبانند تا عوامل خود را مستقر کنند، در این تمرین از یک راه‌انداز فایل دسته‌ای برای ثبات استفاده می‌کنید. usestager windows/launcher_bat را برای تولید لانچر اجرا کنید.</p>
+<p>همانند زمینه شنونده، اجرای گزینه‌ها در زمینه مرحله‌گر چندین گزینه را در اختیار شما قرار می‌دهد. تنها گزینه‌ای که می‌توان در اینجا تغییر داد، شنونده‌ای است که به این مرحله‌گر می‌خواهید با او تماس بگیرد، که در این مورد dropbox است:</p>
+<ul><li><span class="li-text">اکنون دستور زیر را برای ایجاد برنامه استیدر خود اجرا کنید:</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire: stager/windows/launcher_bat) &gt;
+[*] Stager output written out to: /tmp/launcher.bat</code></pre></div>
+<p>می بینید که فایل دسته ای در /tmp/launcher.bat روی سرور Empire شما نوشته می شود. پس از دسترسی، اپراتور باید با استفاده از اتصالات خروجی (پورت های 80، 8080، 443، 8443) که شبکه مشتری اجازه می دهد، ایمپلنت را به میزبان هدف منتقل کند. برای اجازه دادن به این امر، باید به مرحله‌ی خود سرویس دهید تا اپراتور بتواند پس از به خطر انداختن سیستم، آن را اجرا کند. شما می‌خواهید مطمئن شوید که تمام زیرساخت‌ها برای اپراتور وجود دارد تا به محض دسترسی، آنها بتوانند بلافاصله به مرحله دوم - حفظ دسترسی - بروند.</p>
+<p>یک زیر پوشه در /tmp به نام www ایجاد کنید تا مرحله‌ی خود را از طریق زیر ارائه کنید:</p>
+<p>kali@kali:~$ سی دی /tmp kali@kali:/tmp$ 1s c2_setup.sh. —Launcher.bat kali@kali:/tmp$ mkdir www</p>
+<ul><li><span class="li-text">در یک سناریوی دنیای واقعی، همه چیز را به خوبی سازماندهی می‌کنید</span></li></ul>
+<p>ایجاد یک ساختار دایرکتوری payloads در سرور C2 و ذخیره ایمپلنت های آماده شده خود را در آنجا، اما از آنجایی که شما فقط با یک ایمپلنت برای این مثال کار می کنید، این روش به خوبی کار می کند.</p>
+<p>سپس، فایل لانچر را به دایرکتوری جدید /tmp/www منتقل کنید و با استفاده از simpteHtTPServer پایتون، یک وب سرور موقت در پورت 8080 (جایی که می دانید خروجی دارید) راه اندازی کنید:</p>
+<p>kali@kali:/tmp$ sudo mv Launcher.bat www/. kali@kali:/tmp$ سی دی www/kali@kali: /tmp/www$ sudo su</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">root@kali:/tmp/www#
+launcher.bat
+root@kali:/tmp/www#</code></pre></div>
+<p>البته، یک راه امن تر برای انجام این انتقال می تواند از طریق سروری با گواهینامه معتبر TLS باشد، اما گاهی اوقات به دلیل محدودیت های محیط هدف، مجبور هستید با اتصالات رمزگذاری نشده کار کنید. رویکرد بهینه به عملکرد شما بستگی دارد</p>
+<p>زمینه استفاده از اتصالات رمزگذاری شده همیشه ترجیح داده می شود، اما SimpleHTTPServer می تواند قابل قبول باشد اگر نیازهای فوری شما را بدون خطر به خطر انداختن عملکرد شما برآورده کند.</p>
+<h2 id="sec-5">پس از بهره برداری از طریق Python Impacket</h2>
+<p>اپراتور شما اکنون آماده عمل است. در فصل 2، CrackMapFxec را دیدید، ابزاری که بر روی کیت ابزار Python Impacket ساخته شده است. اکنون Impacket را مجدداً مشاهده خواهید کرد، بنابراین اگر قبلاً این کار را انجام نداده‌اید، آن را از https://github.com/fortra/impacket/. inpacket 1s نصب کنید که عمدتاً کتابخانه‌ای است که می‌توانید ابزارها و ابزارهای حمله را بر اساس آن توسعه دهید، اما چند مثال دارد که یکی از آنها اسکریپت psexec.py است که در اینجا استفاده می‌کنید.</p>
+<p>حمله رمز عبور که قبلا ذکر شد، به جای سوء استفاده از یک آسیب پذیری شناخته شده، دسترسی پس از بهره برداری را از طریق Impacket فراهم می کند. برای اجرای موفقیت آمیز این حمله، اپراتور شما به اطلاعات بیشتری نیاز دارد. خوشبختانه، تیم شما به تازگی اطلاعاتی در مورد خط مشی رمز عبور سازمان دریافت کرده است. شما آموخته اید که مدیران سیستم اغلب یک رمز عبور پیش فرض را با فرمت firstname## به کاربران اختصاص می دهند و مدیر اصلی، John Doe، نام کاربری در شبکه ندارد که نشان دهنده نام واقعی آنها باشد. با استنباط اینکه جان دو ممکن است از حساب مدیر داخلی در دامنه اکتیو دایرکتوری استفاده کند، اپراتور می‌تواند با استفاده از john## به عنوان رمز عبور مانند آن، سعی کند به آن دسترسی پیدا کند (اگر از یک ماشین آسیب‌پذیر از پیش ساخته‌شده مانند Metasploitable 3 استفاده می‌کنید، این حمله را با استفاده از اعتبارنامه‌های vagrant/vag rant امتحان کنید):</p>
+<p>vagrant@ubuntu-bionic:~$ سی دی impacket/نمونه‌هایی vagrant@ubuntu-bionic:~/impacket/exampLles$ پایتون psexec. py Administrator@192.168.2.100 cmd.exe</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Impacket v0.9.21 – Copyright 2020 SecureAuth Corporation
+
+Password:
+...</code></pre></div>
+<p>اگرچه این یک سناریوی ساختگی است، اما اصلا غیر واقعی نیست. سازمان‌ها معمولاً از یک رمز عبور پیش‌فرض یا الگوی از پیش تعریف‌شده استفاده می‌کنند</p>
+<p>ایجاد حساب ها اگر کاربران در اولین باری که وارد سیستم می‌شوند نیازی به بازنشانی گذرواژه‌های خود نداشته باشند، سازمان ممکن است در برابر حملات رمز عبور آسیب‌پذیر باشد. این خطر به طور بالقوه برای حساب‌های اداری یا خدماتی بالاتر است، جایی که مدیران دامنه ممکن است اعتبارنامه‌های ساده و قابل ذخیره‌سازی را تنظیم کنند، زیرا مانند یک کاربر استاندارد وارد سیستم نمی‌شوند و از این حساب‌ها استفاده نمی‌کنند.</p>
+<p>اپراتور شما با موفقیت اعتبار جان دو را حدس می زند و به پوسته فرمان ختم می شود. اکنون، آنها شروع به انجام بررسی های فرآیند خود و غیرفعال کردن Windows Defender می کنند، درست مانند فصل 9:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\Windows\system32&gt;
+C:\Windows\system32&gt;</code></pre></div>
+<p>اپراتور همچنین از طریق پینگ سریع به Google تأیید می کند که آنها به اینترنت خروجی دسترسی دارند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\Windows\system32&gt;
+
+Pinging google.com [64.233.177.102] with 32 bytes of data:
+Reply from 64.233.177.102: bytes=32 time=14ms TTL=41
+Reply from 64.233.177.102: bytes=32 time=12ms TTL=41
+Reply from 64.233.177.102: bytes=32 time=12ms TTL=41
+Reply from 64.233.177.102: bytes=32 time=13ms TTL=41
+
+Ping statistics for 64.233.177.102:
+
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+Minimum = 12ms, Maximum = 14ms, Average = 12ms</code></pre></div>
+<p>با تایید دسترسی، اپراتور آماده است تا استیدر شما را مستقر کند.</p>
+<h2 id="sec-6">استقرار Empire Stager</h2>
+<p>اپراتور سعی می کند استیدر را به صورت زیر دانلود و اجرا کند:</p>
+<p>در صورت موفقیت آمیز بودن عملیات، اپراتور به مرحله نگهداری دسترسی می رود. آنها نام فایل را به کمتر مشخص تغییر می دهند</p>
+<ul><li><span class="li-text">سپس مرحله‌گر را اجرا می‌کنند و منتظر تایید روی آن هستند</span></li></ul>
+<p>پاسخ به تماس:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\&gt;
+C:\&gt;</code></pre></div>
+<p>خطای Could Not Find C:\%-fo یک خطای نحوی جزئی در مرحله مرحله‌ای sys.bat است و می‌توان آن را با خیال راحت نادیده گرفت.</p>
+<p>سرور Empire تماس برگشتی را از مرحله استیدر دریافت می کند و عامل را می فرستد تا روی سیستم هدف اجرا شود. ارتباط C2 با موفقیت برقرار شد، همانطور که با خروجی زیر در کنسول سرور Empire نشان داده شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire: stager/windows/launcher_bat) &gt;
+[*] Sending POWERSHELL stager (stage 1) to 75.62.72.13
+[*] New agent K68G4HAX checked in
+[+] Initial agent K68G4HAX from 75.62.72.13 now active (Slack)
+[*] Sending agent (stage 2) to K68G4HAX at 75.62.72.13</code></pre></div>
+<p>اپراتور استیدر را دو بار دیگر برای تأیید دسترسی کافی اجرا می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire: stager/windows/launcher_bat) &gt;
+[*] Sending POWERSHELL stager (stage 1) to 75.62.72.13
+[*] New agent DLG3HCU1 checked in
+[+] Initial agent DLG3HCU1 from 75.62.72.13 now active (Slack)
+[*] Sending agent (stage 2) to DLG3HCU1 at 75.62.72.13
+
+(Empire: stager/windows/launcher_bat) &gt;
+
+[*] Sending POWERSHELL stager (stage 1) to 75.62.72.13
+[*] New agent P4VBY8TW checked in
+[+] Initial agent P4VBY8TW from 75.62.72.13 now active (Slack)
+[*] Sending agent (stage 2) to P4VBY8TW at 75.62.72.13</code></pre></div>
+<h2 id="sec-7">ایجاد پایداری از طریق امپراتوری</h2>
+<p>برای تثبیت پایداری، می‌توانید چندین ماژول پس از بهره‌برداری از Empire را انتخاب کنید که شبیه به ماژول‌های Metasploit هستند اما با PowerShell یا زبان دیگری مناسب برای این مورد نوشته شده‌اند. دستور searchmodule را برای جستجوی ماژول‌های ماندگاری اجرا کنید، که باید خروجی مشابه زیر را برگرداند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">credentials/mimikatz/sam*
+credentials/mimikatz/silver_ticket
+credentials/mimikatz/trust_keys*
+credentials/powerdump*
+credentials/sessiongopher
+credentials/tokens
+credentials/vault_credential*
+exfiltration/egresscheck
+exfiltration/exfil_dropbox
+exploitation/exploit_eternalblue
+exploitation/exploit_jboss
+exploitation/exploit_jenkins
+lateral_movement/inveigh_relay
+lateral_movement/invoke_dcom
+lateral_movement/invoke_executemsbuild
+lateral_movement/invoke_psexec
+...
+persistence/elevated/schtasks
+persistence/userland/schtasks
+privesc/ask
+privesc/bypassuac
+privesc/bypassuac_env
+privesc/bypassuac_eventvwr
+privesc/bypassuac_fodhelper
+privesc/bypassuac_sdctlbyp
+privesc/bypassuac_tokenman
+privesc/bypassuac_wscript
+...</code></pre></div>
+<p>برای این سناریو، یک کار زمان‌بندی شده را به عنوان روش پایداری خود پیکربندی می‌کنید. usemodule powershell_persistence_elevated_schtasks را برای تعامل با ماژول اجرا کنید و باید این خروجی را ببینید:</p>
+<p>گزینه ها:</p>
+<p>توضیحات ارزش مورد نیاز</p>
+<p>عاملی برای اجرای ماژول در. نمایندگی K68G4HAX</p>
+<p>دراپ باکس شنونده شنونده برای استفاده. DailyTime زمان روزانه برای فعال کردن اسکریپت 09:00 (HH:mm). IdleTime زمان بیکار کاربر (بر حسب دقیقه) برای راه اندازی</p>
+<p>اسکریپت سوئیچ غلط. اسکریپت ماشه در ورود کاربر OnLogon. TaskName نام Updater برای استفاده برای schtask. HKLM واقعی: \Software\Microsoft RegPath False Registry Location برای ذخیره</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">script
+
+name.
+
+store</code></pre></div>
+<p>کد اسکریپت ExtFile نادرست از یک فایل خارجی برای بار استفاده کنید</p>
+<p>به جای استیجر کلید نادرست پاکسازی. ماشه و هر اسکریپت را از مکان مشخص شده پاک کنید. رشته پیش فرض نادرست User-agent برای استفاده برای UserAgent</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">staging
+
+other).</code></pre></div>
+<p>پروکسی پیش فرض نادرست برای استفاده برای درخواست پروکسی</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(default, none,</code></pre></div>
+<p>یا دیگر). ProxyCreds اعتبار پروکسی پیش فرض نادرست</p>
+<p>([دامنه\ ]نام کاربری: رمز عبور) به</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">use for
+
+other).</code></pre></div>
+<p>این تاکتیک نسبتاً شناخته شده است و به دلیل مصنوعاتی که تولید می کند، "اوسپک ایمن" نیست، اما برای اهداف آزمایش مشتری شما از طریق چارچوب Empire کار می کند. در یک عملیات واقعی، ممکن است از گزینه های مخفیانه تری استفاده کنید، اما بار دیگر، این انتخاب به اهداف و قوانین تعامل تیم قرمز شما بستگی دارد. در این حالت، اپراتور شما اکنون آماده است تا روی هدف عمل کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(Empire: powershell/persistence/elevated/schtasks) &gt;
+[&gt;] Module is not opsec safe, run? [y/N] y
+[*] Tasked K68G4HAX to run TASK_CMD_WAIT
+[*] Agent K68G4HAX tasked with task ID 3
+[*] Tasked agent K68G4HAX to run module powershell/persistence/elevated/schtasks</code></pre></div>
+<h2 id="sec-8">خلاصه</h2>
+<p>به عنوان یک مهندس، شما ماموریت خود را به پایان رساندید. شما با موفقیت یک dropbox را مستقر کرده اید که یک تونل VPN معکوس ایجاد کرده و یک سرور C2 راه دور را برای تسهیل عملیات پس از بهره برداری پیکربندی کرده اید. در تعامل در دنیای واقعی، استفاده از دراپ باکس یکی از رایج ترین راه ها برای دستیابی به دسترسی اولیه است. در زمینه اکثر ارزیابی‌های داخلی مدرن، ارائه یک دراپ باکس به مشتری شما اغلب ساده‌ترین و مؤثرترین راه برای شروع عملیات از پشت فایروال است.</p>
+<p>این اغلب به عنوان "نقض فرضی" شناخته می شود، جایی که مشتری می خواهد آزمایش کند که اگر در محیط شبکه خود به خطر بیفتد چه اتفاقی می افتد. همچنین اگر از تاکتیک های فیزیکی استفاده می کنید، این یک راه سریع و آسان برای دسترسی به یک شبکه داخلی است. اگر شما هستید</p>
+<p>که مجاز به نفوذ به دفتر مشتری هستید، می توانید از این دسترسی برای پشت سر گذاشتن یک dropbox استفاده کنید که بعداً به شما دسترسی از راه دور می دهد.</p>
+<p>راه های زیادی برای پیکربندی دراپ باکس ها وجود دارد، اما روش VPN معکوس قابل اعتماد است و اغلب استفاده می شود. همچنین ممکن است بخواهید مواردی مانند تداوم راه اندازی مجدد برای دراپ باکس خود را مشاهده کنید. سعی کنید خدماتی را اضافه کنید که به اتصال VPN دراپ باکس اجازه می‌دهد در صورت چرخه برق یا راه‌اندازی مجدد مجدداً به سرور VPN شما متصل شود. به این ترتیب می توانید مطمئن باشید که حتی اگر شبکه به طور موقت قطع شود، اگر شبکه دوباره آنلاین شد، می توانید دسترسی را از سر بگیرید.</p>
+<p>با این دانش، اکنون آماده هستید تا به سناریوی بعدی بروید تا به تیم خود کمک کنید تا با موفقیت پوسته های بیشتری را پیدا کند: راه اندازی یک کمپین فیشینگ.</p>
+</div>
+
+        
+        <aside class="realworld reveal" aria-label="نمونهٔ واقعی">
+          <span class="rw-kicker"><i></i> REAL-WORLD EXAMPLE / نمونهٔ واقعی</span>
+          <h3>Dropbox فیزیکی و Empire در ارزیابی‌های داخلی</h3>
+          <p>در برخی ارزیابی‌ها، تیم سرخ با هماهنگی قبلی یک رایانهٔ کوچک یا Raspberry Pi را در محل می‌گذارد تا از داخل شبکه به سرور بیرونی تونل بزند. ابزارهایی مثل Empire سپس با Listener و Stager دسترسی را مدیریت می‌کنند. این سناریو نشان می‌دهد که تهدید داخلی چطور از کنترل‌های مبتنی بر مرز شبکه عبور می‌کند.</p>
+          <p class="rw-takeaway"><b>درس کلیدی:</b> امنیت فقط دیوار بیرونی نیست؛ دستگاه‌های ناشناس و خروجی شبکهٔ داخلی را هم باید پایش کرد.</p>
+          <div class="tag-row" aria-label="برچسب‌ها"><span>Dropbox</span><span>Empire</span><span>Impacket</span><span>Raspberry Pi</span></div>
+        </aside>
+        
+        <section class="page-gloss reveal" aria-labelledby="page-gloss-title">
+          <div class="page-gloss-head">
+            <div>
+              <span class="mini-kicker">GLOSSARY / واژه‌نامهٔ همین صفحه</span>
+              <h2 id="page-gloss-title">اصطلاح‌های فنی این بخش</h2>
+            </div>
+            <a href="../resources.html#glossary">واژه‌نامهٔ کامل ۶۱ اصطلاحی ←</a>
+          </div>
+          <dl class="page-gloss-grid"><div class="page-gloss-item"><dt>جعبهٔ رهاسازی <code lang="en" dir="ltr">Dropbox</code></dt><dd>دستگاه کوچکی مثل رایانهٔ تک‌برد یا Raspberry Pi که در محل مشتری قرار داده می‌شود و از داخل شبکه به سرور بیرونی تونل می‌زند تا دسترسی پایداری فراهم کند.</dd></div><div class="page-gloss-item"><dt>PowerShell Empire <code lang="en" dir="ltr">Empire</code></dt><dd>چارچوب پس از بهره‌برداری مبتنی بر PowerShell و Python با Listener، Stager و ماژول‌های ماندگاری؛ فصل ۹ با آن سناریوی Dropbox را کامل می‌کند.</dd></div><div class="page-gloss-item"><dt>Impacket <code lang="en" dir="ltr">Impacket</code></dt><dd>کتابخانهٔ پایتون برای کار با پروتکل‌های شبکهٔ ویندوز و اجرای ابزارهایی مثل PsExec، WMI اجرا و جابه‌جایی اعتبار؛ در فصل ۹ برای پس از بهره‌برداری استفاده می‌شود.</dd></div><div class="page-gloss-item"><dt>ماندگاری <code lang="en" dir="ltr">Persistence</code></dt><dd>روش‌هایی که دسترسی به سیستم هدف را پس از راه‌اندازی مجدد یا قطع اتصال حفظ می‌کنند؛ مثل کلیدهای Run، سرویس، وظیفهٔ زمان‌بندی‌شده یا ماژول‌های ماندگاری Metasploit.</dd></div><div class="page-gloss-item"><dt>تونل معکوس VPN <code lang="en" dir="ltr">Reverse VPN Tunnel</code></dt><dd>الگویی که در آن کلاینت داخل شبکهٔ مقصد به سرور VPN بیرونی وصل می‌شود؛ نتیجه‌اش دسترسی مهاجم به شبکهٔ داخلی از مسیر تونل است.</dd></div><div class="page-gloss-item"><dt>محموله (Payload) <code lang="en" dir="ltr">Payload</code></dt><dd>بخشی از کد یا برنامه که پس از بهره‌برداری روی هدف اجرا می‌شود؛ می‌تواند یک شل ساده یا Meterpreter باشد.</dd></div></dl>
+          <p class="page-gloss-note">توضیح‌ها خلاصه و آموزشی‌اند؛ معادل انگلیسی برای جست‌وجو و ارجاع به متن اصلی آمده است.</p>
+        </section>
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
+      <div class="credit-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">Casey Erdmann</b> است. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسنده و ناشر است.</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="ch08.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۸ · بهره‌برداری با Metasploit</b><small lang="en" dir="ltr">Chapter 8 · Exploitation with Metasploit</small></a><a class="pager-link pager-next" href="ch10.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۱۰ · حملهٔ فیشینگ با تغییردهنده‌های C2</b><small lang="en" dir="ltr">Chapter 10 · Phishing Attack with C2 Redirectors</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="../labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

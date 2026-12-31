@@ -1,16 +1,4 @@
-# پیشگفتار، مجوز و مقدمه
-
-## اجازهٔ کپی و ترجمه
-
-> Copying, translating, and using this content on any website or platform is permitted, provided that the author's name is credited. You are free to copy or translate it anywhere, as long as you include the author's name. This is a gift for all cybersecurity enthusiasts.
->
-> — صفحهٔ دوم کتاب، نوشتهٔ Ayukotsu Tenryoku Kazama
-
-> **ترجمهٔ فارسی:** کپی کردن، ترجمه کردن و استفاده از این محتوا در هر وب‌سایت یا بستر دیگر مجاز است، به شرط آن‌که نام نویسنده ذکر شود. شما آزادید آن را در هر جا کپی یا ترجمه کنید، تا زمانی که نام نویسنده را بیاورید. این هدیه‌ای است برای همهٔ علاقه‌مندان امنیت سایبری.
->
-> — **Ayukotsu Tenryoku Kazama**
-
-> **نکته:** به پاس این اجازهٔ صریح نویسنده، این وب‌سایت ترجمهٔ کامل فارسی کتاب *The Art of Exploit Development* (ویرایش دوم) را با ذکر نام نویسنده منتشر می‌کند. کتاب به‌صورت عمومی، رایگان و برای استفادهٔ همگان منتشر شده است: «این کتاب برای استفادهٔ عمومی و کاملاً رایگان منتشر شده است.»
+# پیشگفتار، حق نشر و مقدمه
 
 ## حق نشر
 

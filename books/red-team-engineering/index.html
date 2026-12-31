@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مهندسی تیم سرخ</title>
+  <meta name="description" content="ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب Red Team Engineering: The Art of Building Offensive Tools and Infrastructure نوشتهٔ Casey Erdmann؛ سه بخش، ۱۲ فصل، پیش‌گفتار و مقدمه، منابع، نمایه، ۸ آزمایشگاه تعاملی و واژه‌نامهٔ فارسی. ترجمهٔ فارسی با ذکر نام نویسنده.">
+  <meta name="author" content="gray-deer">
+  <meta name="theme-color" content="#9e2a22">
+  <meta property="og:title" content="مهندسی تیم سرخ">
+  <meta property="og:description" content="ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب Red Team Engineering: The Art of Building Offensive Tools and Infrastructure نوشتهٔ Casey Erdmann؛ سه بخش، ۱۲ فصل، پیش‌گفتار و مقدمه، منابع، نمایه، ۸ آزمایشگاه تعاملی و واژه‌نامهٔ فارسی. ترجمهٔ فارسی با ذکر نام نویسنده.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("rte-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(err){}</script>
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="container head-inner">
+      <a class="brand" href="index.html" aria-label="مهندسی تیم سرخ — خانهٔ کتاب">
+        <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">
+          <b>مهندسی تیم سرخ</b>
+          <small lang="en" dir="ltr">RED TEAM ENGINEERING · FA</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی"><a href="index.html" class="active" aria-current="page">خانهٔ کتاب</a><a href="translation/index.html">متن کتاب</a><a href="index.html#roadmap">فصل‌ها</a><a href="labs.html">آزمایشگاه‌ها</a><a href="resources.html">منابع و واژه‌نامه</a></nav>
+      <div class="head-actions">
+        <a class="lib-link" href="../../index.html" title="بازگشت به کتابخانهٔ gray-deer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>کتابخانه</span></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <span class="ico-sun"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="ico-moon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+        </button>
+        <button class="icon-btn nav-btn" id="navToggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="siteNav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> PERSIAN TRANSLATION + STUDY GUIDE<span class="eyebrow-more"> · 3 PARTS / 12 CHAPTERS / 8 LABS</span></div>
+          <h1>مهندسی <span class="grad">تیم سرخ</span></h1>
+          <p class="hero-en" lang="en" dir="ltr">Red Team Engineering</p>
+          <p class="hero-sub-en" lang="en" dir="ltr">The Art of Building Offensive Tools and Infrastructure</p>
+          <p class="hero-lead">ترجمهٔ فارسی کتاب کیسی اردمن دربارهٔ هنر ساخت ابزارها و زیرساخت‌های تهاجمی؛ از بهره‌برداری از برنامه‌های وب، صفحات فیشینگ، حملات احراز هویت و بدافزار سفارشی با Go تا Terraform، Serverless، تونل معکوس VPN، Salt Project، Metasploit، Dropbox، تغییردهنده‌های C2 و C2 چندنفره. در کنار ترجمهٔ کامل، هشت آزمایشگاه تعاملی آفلاین، نمونه‌های واقعی و واژه‌نامهٔ فارسی در دسترس است.</p>
+          <p class="hero-author">نویسندهٔ کتاب: <b lang="en" dir="ltr">Casey Erdmann</b> <span>·</span> <span>ترجمهٔ فارسی برای مطالعهٔ آموزشی + آزمایشگاه‌های آفلاین</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-crimson" href="translation/ch00.html">شروع ترجمه از فصل صفر <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+            <a class="btn btn-ink js-continue" href="translation/ch00.html" hidden>ادامهٔ مطالعه</a>
+            <a class="btn btn-ghost" href="translation/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> دربارهٔ ترجمه و فهرست کامل</a>
+            <a class="btn btn-ghost" href="labs.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه‌های تعاملی</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>PARTS</dt><dd><b>۳</b><span>بخش اصلی</span></dd></div>
+            <div><dt>CHAPTERS</dt><dd><b>۱۲</b><span>فصل</span></dd></div>
+            <div><dt>LABS</dt><dd><b>۸</b><span>آزمایشگاه</span></dd></div>
+            <div><dt>UNITS</dt><dd><b>۱۵</b><span>واحد مطالعه</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-label="جلد کتاب مهندسی تیم سرخ">
+          <div class="rte-scene">
+            <div class="rte-floor" aria-hidden="true"></div>
+            <div class="rte-slab" aria-hidden="true"></div>
+            <span class="rte-node n-1" aria-hidden="true"></span>
+            <span class="rte-node n-2" aria-hidden="true"></span>
+            <span class="rte-node n-3" aria-hidden="true"></span>
+            <div class="rte-ladder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cover3d" data-tilt>
+              <div class="cover3d-inner">
+                <img src="assets/img/cover.jpg" alt="جلد کتاب Red Team Engineering نوشتهٔ Casey Erdmann" width="681" height="910">
+                <span class="cover-edge" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS + NOTE -->
+    <section class="container home-band">
+      <div class="progress-card reveal">
+        <div class="progress-top">
+          <div>
+            <span class="mini-kicker">PROGRESS / پیشرفت مطالعه</span>
+            <h2>مسیر تو در کتاب</h2>
+          </div>
+          <p class="progress-num"><b data-progress-count>۰</b><span>از ۱۵ واحد</span></p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="پیشرفت مطالعه" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" data-progress-track><i data-progress-bar></i></div>
+        <p class="progress-hint" data-progress-hint>هنوز واحدی را علامت نزده‌ای؛ از فصل صفر شروع کن و هر بخش را که تمام کردی علامت بزن.</p>
+      </div>
+      <aside class="safety-card reveal" style="--d:80ms">
+        <span class="mini-kicker">LEARNING NOTE / یادداشت ترجمه</span>
+        <h2>ترجمهٔ فارسی با ذکر نام نویسنده</h2>
+        <p>این ترجمه با ذکر نام <b lang="en" dir="ltr">Casey Erdmann</b> و برای مطالعهٔ آموزشی تهیه شده است؛ با کمک ابزارهای ماشینی انجام شده، ویرایش کامل انسانی نشده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت واقعی در آن‌ها اجرا نمی‌شود.</p>
+      </aside>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span> ROADMAP / نقشهٔ راه</div>
+            <h2>سه بخش، ۱۲ فصل، پیش‌درآمد، منابع و نمایه</h2>
+          </div>
+          <p>روی هر واحد کلیک کن تا مستقیم وارد متن فارسی شوی. فصل‌های دارای آزمایشگاه با نشان «آزمایشگاه» مشخص‌اند و پیشرفت مطالعه در همین مرورگر ذخیره می‌شود. برای مرور سریع‌تر می‌توانی بین «دارای آزمایشگاه»، «خوانده‌نشده» و «خوانده‌شده» جابه‌جا شوی.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search-box">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="chapterSearch" placeholder="جست‌وجو در عنوان، موضوع یا کلیدواژه‌ها…" aria-label="جست‌وجو در فصل‌ها" autocomplete="off">
+          </label>
+          <div class="filters" role="group" aria-label="پالایش فصل‌ها">
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">همه</button>
+            <button type="button" class="filter-chip" data-filter="lab" aria-pressed="false">دارای آزمایشگاه</button>
+            <button type="button" class="filter-chip" data-filter="unread" aria-pressed="false">خوانده‌نشده</button>
+            <button type="button" class="filter-chip" data-filter="read" aria-pressed="false">خوانده‌شده</button>
+          </div>
+          <span class="search-count" data-search-count>۱۵ واحد</span>
+        </div>
+        <p class="empty-search" data-empty-search hidden>واحدی با این مشخصات پیدا نشد. عبارت دیگری امتحان کن یا پالایش را روی «همه» بگذار.</p>
+
+        <div class="parts rte-parts" data-parts>
+          <section class="part-block" data-part="0" aria-labelledby="part-0"><header class="part-head reveal"><span class="part-no">پیش‌درآمد</span><div class="part-title"><h2 id="part-0">پیش‌درآمد</h2><p class="part-en" lang="en" dir="ltr">Getting Started</p></div><p class="part-desc">پیش‌گفتار، دربارهٔ نویسنده و داور فنی، فهرست مطالب، سپاس‌گزاری‌ها، مقدمه و فصل صفر: ابزارهای حرفهٔ تهاجمی و تفاوت تیم سرخ با تست نفوذ.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/front.html" data-chapter="front" data-search="پیش‌گفتار و مقدمه front matter &amp; introduction دربارهٔ نویسنده و داور فنی، فهرست مطالب، سپاس‌گزاری‌ها و مقدمهٔ کتاب نویسنده فهرست مطالب مقدمه مفاهیم امنیت تهاجمی اخلاق پیش‌درآمد getting started" data-has-lab="0" style="--d:0ms"><span class="ch-no">§</span><div class="ch-body"><h3>پیش‌گفتار و مقدمه</h3><p class="ch-en" lang="en" dir="ltr">Front Matter &amp; Introduction</p><p class="ch-tag">دربارهٔ نویسنده و داور فنی، فهرست مطالب، سپاس‌گزاری‌ها و مقدمهٔ کتاب</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch00.html" data-chapter="ch00" data-search="ابزارهای حرفهٔ تهاجمی tools of the tradecraft تفاوت تیم سرخ با تست نفوذ و مدیریت آسیب‌پذیری، و اینکه ابزارهای تهاجمی هم نرم‌افزارند تیم سرخ تست نفوذ ost trevorspray برنامه‌نویسی پیش‌درآمد getting started" data-has-lab="0" style="--d:40ms"><span class="ch-no">۰۰</span><div class="ch-body"><h3>ابزارهای حرفهٔ تهاجمی</h3><p class="ch-en" lang="en" dir="ltr">Tools of the Tradecraft</p><p class="ch-tag">تفاوت تیم سرخ با تست نفوذ و مدیریت آسیب‌پذیری، و اینکه ابزارهای تهاجمی هم نرم‌افزارند</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="1" aria-labelledby="part-1"><header class="part-head reveal"><span class="part-no">بخش ۰۱</span><div class="part-title"><h2 id="part-1">توسعهٔ امنیت تهاجمی</h2><p class="part-en" lang="en" dir="ltr">Offensive Security Development</p></div><p class="part-desc">ساخت ابزارهای سفارشی تهاجمی: بهره‌برداری از برنامه‌های وب، صفحات فیشینگ، حملات احراز هویت، توسعهٔ بدافزار سفارشی با Go و ساخت سرور و کد C2.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/ch01.html" data-chapter="ch01" data-search="بهره‌برداری از برنامه‌های وب web application exploits ساخت صفحهٔ فرود فیشینگ، ثبت اعتبار با javascript و php، ذخیره‌سازی در mysql و ابزارهای کلون‌سازی html bootstrap javascript php mysql فیشینگ wget goclone eaphammer توسعهٔ امنیت تهاجمی offensive security development" data-has-lab="1" style="--d:0ms"><span class="ch-no">۰۱</span><div class="ch-body"><h3>بهره‌برداری از برنامه‌های وب</h3><p class="ch-en" lang="en" dir="ltr">Web Application Exploits</p><p class="ch-tag">ساخت صفحهٔ فرود فیشینگ، ثبت اعتبار با JavaScript و PHP، ذخیره‌سازی در MySQL و ابزارهای کلون‌سازی</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch02.html" data-chapter="ch02" data-search="حملات احراز هویت authentication attacks بررسی درخواست‌ها با devtools و پراکسی، حملهٔ brute-force، پاشش رمز عبور و ابزارهای smb brute-force password spraying پراکسی devtools smb burp suite crackmapexec توسعهٔ امنیت تهاجمی offensive security development" data-has-lab="1" style="--d:40ms"><span class="ch-no">۰۲</span><div class="ch-body"><h3>حملات احراز هویت</h3><p class="ch-en" lang="en" dir="ltr">Authentication Attacks</p><p class="ch-tag">بررسی درخواست‌ها با DevTools و پراکسی، حملهٔ Brute-Force، پاشش رمز عبور و ابزارهای SMB</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch03.html" data-chapter="ch03" data-search="توسعه و توزیع بدافزار سفارشی custom malware development and distribution برنامه‌نویسی go، خواندن و نوشتن فایل، اجرای فرمان، رمزنگاری فایل، باج‌گیر سفارشی و سرور و کد c2 go رمزنگاری باج‌گیر aes-gcm c2 implant ai توسعهٔ امنیت تهاجمی offensive security development" data-has-lab="1" style="--d:80ms"><span class="ch-no">۰۳</span><div class="ch-body"><h3>توسعه و توزیع بدافزار سفارشی</h3><p class="ch-en" lang="en" dir="ltr">Custom Malware Development and Distribution</p><p class="ch-tag">برنامه‌نویسی Go، خواندن و نوشتن فایل، اجرای فرمان، رمزنگاری فایل، باج‌گیر سفارشی و سرور و کد C2</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="2" aria-labelledby="part-2"><header class="part-head reveal"><span class="part-no">بخش ۰۲</span><div class="part-title"><h2 id="part-2">مهندسی امنیت تهاجمی</h2><p class="part-en" lang="en" dir="ltr">Offensive Security Engineering</p></div><p class="part-desc">زیرساخت به‌عنوان کد با Terraform و Serverless، مبانی شبکه و جریان‌های C2، تونل‌زنی معکوس VPN و مدیریت زیرساخت با Salt Project.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/ch04.html" data-chapter="ch04" data-search="خودکارسازی استقرار زیرساخت امنیت تهاجمی automating offensive security infrastructure deployment aws، حساب سرویس، terraform برای سرور و شبکه، serverless framework و apiهای flask terraform aws ec2 nacl serverless lambda iac مهندسی امنیت تهاجمی offensive security engineering" data-has-lab="1" style="--d:0ms"><span class="ch-no">۰۴</span><div class="ch-body"><h3>خودکارسازی استقرار زیرساخت امنیت تهاجمی</h3><p class="ch-en" lang="en" dir="ltr">Automating Offensive Security Infrastructure Deployment</p><p class="ch-tag">AWS، حساب سرویس، Terraform برای سرور و شبکه، Serverless Framework و APIهای Flask</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch05.html" data-chapter="ch05" data-search="کاربست مبانی شبکه در پیاده‌سازی c2 applying network fundamentals to c2 implementation مدل osi، شبکهٔ هدف ساده و active directory، جریان‌های c2، اتصال bind و reverse و جهت‌مندی اتصال osi tcp active directory bind shell reverse shell metasploit فایروال مهندسی امنیت تهاجمی offensive security engineering" data-has-lab="1" style="--d:40ms"><span class="ch-no">۰۵</span><div class="ch-body"><h3>کاربست مبانی شبکه در پیاده‌سازی C2</h3><p class="ch-en" lang="en" dir="ltr">Applying Network Fundamentals to C2 Implementation</p><p class="ch-tag">مدل OSI، شبکهٔ هدف ساده و Active Directory، جریان‌های C2، اتصال Bind و Reverse و جهت‌مندی اتصال</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch06.html" data-chapter="ch06" data-search="تونل‌زنی معکوس vpn reverse vpn tunneling توپولوژی vpn معکوس، پیوت از طریق سرور میانی، terraform برای ec2، vagrant و پیکربندی openvpn با pivpn vpn openvpn pivpn vagrant pivoting تونل معکوس ec2 مهندسی امنیت تهاجمی offensive security engineering" data-has-lab="1" style="--d:80ms"><span class="ch-no">۰۶</span><div class="ch-body"><h3>تونل‌زنی معکوس VPN</h3><p class="ch-en" lang="en" dir="ltr">Reverse VPN Tunneling</p><p class="ch-tag">توپولوژی VPN معکوس، پیوت از طریق سرور میانی، Terraform برای EC2، Vagrant و پیکربندی OpenVPN با PiVPN</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch07.html" data-chapter="ch07" data-search="مدیریت زیرساخت برای عملیات امنیت تهاجمی managing infrastructure for offensive security operations تحول عملیات زیرساخت، شروع کار با salt project، حالت‌های salt، اتصال minionها و استفاده از salt به‌عنوان سرور c2 salt project master minion salt state desired state مدیریت پیکربندی مهندسی امنیت تهاجمی offensive security engineering" data-has-lab="1" style="--d:120ms"><span class="ch-no">۰۷</span><div class="ch-body"><h3>مدیریت زیرساخت برای عملیات امنیت تهاجمی</h3><p class="ch-en" lang="en" dir="ltr">Managing Infrastructure for Offensive Security Operations</p><p class="ch-tag">تحول عملیات زیرساخت، شروع کار با Salt Project، حالت‌های Salt، اتصال Minionها و استفاده از Salt به‌عنوان سرور C2</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="3" aria-labelledby="part-3"><header class="part-head reveal"><span class="part-no">بخش ۰۳</span><div class="part-title"><h2 id="part-3">امنیت تهاجمی در دنیای واقعی</h2><p class="part-en" lang="en" dir="ltr">Offensive Security in the Real World</p></div><p class="part-desc">سه سناریوی عملیاتی: بهره‌برداری و ماندگاری با Metasploit، استقرار جعبهٔ رهاسازی (Dropbox) با Empire، فیشینگ با Gophish و تغییردهنده‌های C2، و C2 چندنفره.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/ch08.html" data-chapter="ch08" data-search="بهره‌برداری با metasploit exploitation with metasploit آماده‌سازی سرور c2، اجرای metasploit، گرفتن callback، ماندگاری، غیرفعال‌کردن windows defender، meterpreter و mimikatz metasploit meterpreter payload persistence mimikatz ttp امنیت تهاجمی در دنیای واقعی offensive security in the real world" data-has-lab="0" style="--d:0ms"><span class="ch-no">۰۸</span><div class="ch-body"><h3>بهره‌برداری با Metasploit</h3><p class="ch-en" lang="en" dir="ltr">Exploitation with Metasploit</p><p class="ch-tag">آماده‌سازی سرور C2، اجرای Metasploit، گرفتن Callback، ماندگاری، غیرفعال‌کردن Windows Defender، Meterpreter و Mimikatz</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch09.html" data-chapter="ch09" data-search="استقرار جعبهٔ رهاسازی (dropbox) deploying a dropbox پیکربندی dropbox با vpn معکوس، استفاده از empire روی سرور c2، stager، بهره‌برداری با impacket و ماندگاری dropbox empire stager impacket persistence cellular امنیت تهاجمی در دنیای واقعی offensive security in the real world" data-has-lab="0" style="--d:40ms"><span class="ch-no">۰۹</span><div class="ch-body"><h3>استقرار جعبهٔ رهاسازی (Dropbox)</h3><p class="ch-en" lang="en" dir="ltr">Deploying a Dropbox</p><p class="ch-tag">پیکربندی Dropbox با VPN معکوس، استفاده از Empire روی سرور C2، Stager، بهره‌برداری با Impacket و ماندگاری</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch10.html" data-chapter="ch10" data-search="حملهٔ فیشینگ با تغییردهنده‌های c2 phishing attack with c2 redirectors کد و سرور c2 سفارشی، تغییردهندهٔ serverless روی aws lambda، gophish، قالب ایمیل و اجرای کمپین فیشینگ gophish redirector lambda api gateway smtp فیشینگ c2 امنیت تهاجمی در دنیای واقعی offensive security in the real world" data-has-lab="1" style="--d:80ms"><span class="ch-no">۱۰</span><div class="ch-body"><h3>حملهٔ فیشینگ با تغییردهنده‌های C2</h3><p class="ch-en" lang="en" dir="ltr">Phishing Attack with C2 Redirectors</p><p class="ch-tag">کد و سرور C2 سفارشی، تغییردهندهٔ Serverless روی AWS Lambda، Gophish، قالب ایمیل و اجرای کمپین فیشینگ</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-lab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg> آزمایشگاه</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/ch11.html" data-chapter="ch11" data-search="پیکربندی c2 چندکاربره multiplayer c2 configuration teamserver برای cobalt strike و armitage، اتصال و تعامل چند اپراتور، و حالت چندنفرهٔ sliver c2 teamserver cobalt strike armitage sliver c2 multiplayer metasploit rpc امنیت تهاجمی در دنیای واقعی offensive security in the real world" data-has-lab="0" style="--d:120ms"><span class="ch-no">۱۱</span><div class="ch-body"><h3>پیکربندی C2 چندکاربره</h3><p class="ch-en" lang="en" dir="ltr">Multiplayer C2 Configuration</p><p class="ch-tag">teamserver برای Cobalt Strike و Armitage، اتصال و تعامل چند اپراتور، و حالت چندنفرهٔ Sliver C2</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section><section class="part-block" data-part="4" aria-labelledby="part-4"><header class="part-head reveal"><span class="part-no">منابع</span><div class="part-title"><h2 id="part-4">منابع و نمایه</h2><p class="part-en" lang="en" dir="ltr">Resources &amp; Index</p></div><p class="part-desc">فهرست ابزارها، مخازن و کتاب‌های پیشنهادی کتاب اصلی و نمایهٔ موضوعی جست‌وجوپذیر برای یافتن سریع مفاهیم و فصل‌ها.</p></header><div class="chapter-grid"><a class="ch-card reveal" href="translation/resources.html" data-chapter="resources" data-search="منابع resources فهرست ابزارها، مخازن نرم‌افزاری، وب‌سایت‌ها و کتاب‌های پیشنهادی برای ادامهٔ مسیر ابزارها مخازن کتاب‌ها مرجع منابع و نمایه resources &amp; index" data-has-lab="0" style="--d:0ms"><span class="ch-no">م</span><div class="ch-body"><h3>منابع</h3><p class="ch-en" lang="en" dir="ltr">Resources</p><p class="ch-tag">فهرست ابزارها، مخازن نرم‌افزاری، وب‌سایت‌ها و کتاب‌های پیشنهادی برای ادامهٔ مسیر</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a><a class="ch-card reveal" href="translation/subject-index.html" data-chapter="index" data-search="نمایهٔ موضوعی subject index فهرست الفبایی اصطلاح‌ها و موضوع‌های کتاب با ارجاع به صفحات اصلی و جست‌وجوی درون‌صفحه‌ای نمایه جست‌وجو موضوع‌ها صفحه‌ها منابع و نمایه resources &amp; index" data-has-lab="0" style="--d:40ms"><span class="ch-no">ن</span><div class="ch-body"><h3>نمایهٔ موضوعی</h3><p class="ch-en" lang="en" dir="ltr">Subject Index</p><p class="ch-tag">فهرست الفبایی اصطلاح‌ها و موضوع‌های کتاب با ارجاع به صفحات اصلی و جست‌وجوی درون‌صفحه‌ای</p></div><div class="ch-meta"><span class="ch-trans">ترجمهٔ کامل</span><span class="ch-state">خوانده‌شده</span></div></a></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO READ -->
+    <section class="container method-section">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> METHOD / روش مطالعه</div>
+          <h2>چطور از این ترجمه بیشترین استفاده را ببریم؟</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article class="method-card reveal"><span class="method-no">۰۱</span><h3>ترجمه را بخوان</h3><p>هر واحد را از متن فارسی بخوان، سرعنوان‌ها، شکل‌ها و نمونه‌کدها را دنبال کن و پس از پایان آن را «خوانده‌شده» علامت بزن تا مسیر ادامه پیدا کند.</p></article>
+        <article class="method-card reveal" style="--d:70ms"><span class="method-no">۰۲</span><h3>آزمایشگاه را تمرین کن</h3><p>هشت آزمایشگاه آفلاین، بازرسی فرم فیشینگ، شبیه‌سازی Brute-Force و Password Spraying، رمزنگاری فایل و پیام C2، برنامه‌ریزی IaC، اتصال Bind و Reverse، تونل معکوس VPN، همگرایی Salt State و مسیریاب تغییردهندهٔ C2 را بی‌خطر و دیداری تمرین می‌دهند.</p></article>
+        <article class="method-card reveal" style="--d:140ms"><span class="method-no">۰۳</span><h3>واژه‌نامه و منابع را ببین</h3><p>در صفحهٔ منابع، واژه‌نامهٔ فارسی، اطلس ۱۵ واحد، جعبه‌ابزار مهندسی تیم سرخ و چک‌لیست کوتاه عملیات را مرور کن تا تصویر کلی کتاب در ذهنت جمع شود.</p></article>
+        <article class="method-card reveal" style="--d:210ms"><span class="method-no">۰۴</span><h3>مسئولانه به کار ببر</h3><p>همه‌چیز اینجا آموزشی و آفلاین است و در آزمایشگاه‌ها هیچ زیرساخت یا هدف واقعی وجود ندارد. هر ابزار یا تکنیک کتاب را فقط در ارزیابی مجاز با قواعد درگیری، دامنهٔ مشخص و مجوز کتبی به کار ببر.</p></article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container cta-band">
+      <div class="cta-panel reveal">
+        <div>
+          <span class="mini-kicker">READY / آماده‌ای؟</span>
+          <h2>از فصل صفر شروع کن و مسیر ۱۵ واحدی را باز کن</h2>
+          <p>ابتدا فصل صفر را بخوان تا تفاوت تیم سرخ، تست نفوذ و ابزار امنیت تهاجمی را بشناسی؛ سپس بخش توسعهٔ امنیت تهاجمی، مهندسی امنیت تهاجمی و سناریوهای دنیای واقعی را دنبال کن.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-crimson" href="translation/ch00.html">شروع از فصل صفر <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <a class="btn btn-ghost" href="translation/index.html#toc">فهرست کامل ترجمه</a>
+        </div>
+      </div>
+    </section>
+    <script type="application/json" id="translatedUnits">["front", "ch00", "ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "resources", "index"]</script>
+    
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg class="rte-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 5.8 7.6v6.9c0 6 4.6 10.6 10.2 12.8 5.6-2.2 10.2-6.8 10.2-12.8V7.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 11.5 4.5 4.5-4.5 4.5M17 20.5h3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-text"><b>مهندسی تیم سرخ</b><small lang="en" dir="ltr">TRANSLATION &amp; STUDY GUIDE</small></span>
+        </a>
+        <p>ترجمهٔ فارسی و راهنمای مطالعهٔ کتاب <span lang="en" dir="ltr">Red Team Engineering: The Art of Building Offensive Tools and Infrastructure</span> نوشتهٔ <span lang="en" dir="ltr">Casey Erdmann</span>. این ترجمه با کمک ترجمهٔ ماشینی و بدون ویرایش کامل انسانی تهیه شده و حق نشر اثر اصلی از آنِ نویسنده و ناشر است. آزمایشگاه‌ها شبیه‌سازی آفلاین و ساختگی‌اند و هیچ زیرساخت یا هدف واقعی در آن‌ها وجود ندارد.</p>
+      </div>
+      <div class="foot-col">
+        <h3>مسیرهای کتاب</h3>
+        <a href="index.html">خانهٔ کتاب</a>
+        <a href="translation/index.html">ترجمهٔ کامل کتاب</a>
+        <a href="index.html#roadmap">نقشهٔ راه سه بخش + پیش‌درآمد</a>
+        <a href="labs.html">۸ آزمایشگاه تعاملی</a>
+        <a href="resources.html">منابع و واژه‌نامه</a>
+      </div>
+      <div class="foot-col">
+        <h3>یادآوری</h3>
+        <p class="foot-note">نویسندهٔ کتاب <span lang="en" dir="ltr">Casey Erdmann</span> است. آنچه در این سایت می‌خوانی ترجمهٔ فارسی با کمک ابزارهای ترجمهٔ ماشینی تهیه شده است. همهٔ ابزارها و تکنیک‌های کتاب فقط در ارزیابی‌های مجاز، آزمایشگاه‌های ایزوله و با هماهنگی کتبی و قانونی به کار می‌روند. آزمایشگاه‌های این سایت ساختگی و آفلاین‌اند.</p>
+        <a class="foot-lib" href="../../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg> کتابخانهٔ gray-deer</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© ۲۰۲۶ gray-deer · ترجمهٔ فارسی برای مطالعهٔ آموزشی · یادگیری مسئولانه</span>
+      <span class="foot-signal"><i></i> OFFLINE · SYNTHETIC LABS ONLY</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
