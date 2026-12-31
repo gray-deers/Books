@@ -13,35 +13,37 @@
 
  :root,
 [data-theme="light"] {
-  --paper: #f2e5cd;
-  --paper-2: #fff9ed;
-  --card: #fff9ed;
-  --card-2: #f7ecd8;
-  --ink: #231713;
-  --ink-2: #3d2b23;
-  --muted: #7a6452;
-  --line: #dfcaa6;
-  --line-strong: #c4a675;
-  --crimson: #a1271f;
-  --crimson-2: #c23a2b;
-  --crimson-dark: #6c1510;
-  --crimson-soft: #f6ddd4;
-  --crimson-tint: rgba(184, 138, 44, .12);
-  --gold: #b18327;
-  --gold-soft: #f3e4b5;
-  --ok: #47693a;
-  --ok-soft: #e3efdb;
-  --warn: #96651c;
-  --warn-soft: #f6e8ca;
-  --info: #2d6c66;
-  --info-soft: #dbeae7;
-  --cell: #ead9bb;
-  --ink-solid: #19120f;
-  --head-bg: rgba(248, 238, 220, .92);
-  --shadow: 0 18px 44px rgba(52, 24, 12, .11);
-  --shadow-lift: 0 26px 60px rgba(52, 24, 12, .19);
-  --dark-panel: #1b130f;
-  --dark-panel-2: #291c15;
+  /* Palette sampled from the cover's brick-red field (#7b2822 / #b3372d / #8b3329)
+     with warm-white text, khaki gold, steel-blue accents and dark-screen panels */
+  --paper: #7b2822;
+  --paper-2: #8b3329;
+  --card: #5e1f19;
+  --card-2: #6e2620;
+  --ink: #faf1e2;
+  --ink-2: #f1dfcc;
+  --muted: #dcbcae;
+  --line: #9c4539;
+  --line-strong: #c47d6e;
+  --crimson: #ff927a;          /* warm coral accent, legible on brick */
+  --crimson-2: #ffb29e;
+  --crimson-dark: #a93429;
+  --crimson-soft: #4a1813;
+  --crimson-tint: rgba(255, 146, 122, .14);
+  --gold: #e6c07a;             /* laptop khaki, brightened for brick */
+  --gold-soft: #4b3114;
+  --ok: #9ed29f;
+  --ok-soft: #1f3a24;
+  --warn: #f1bd72;
+  --warn-soft: #4a3418;
+  --info: #a9d0da;             /* padlock steel blue, brightened for brick */
+  --info-soft: #1d353c;
+  --cell: #6a241e;
+  --ink-solid: #2a100d;
+  --head-bg: rgba(108, 32, 27, .9);
+  --shadow: 0 18px 44px rgba(28, 8, 6, .38);
+  --shadow-lift: 0 26px 60px rgba(28, 8, 6, .52);
+  --dark-panel: #1c0f0d;
+  --dark-panel-2: #2a1613;
   --radius: 20px;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
   --display: "Oswald", "Vazirmatn", sans-serif;
@@ -49,69 +51,70 @@
 }
 
 [data-theme="dark"] {
-  --paper: #140f0c;
-  --paper-2: #1b1411;
-  --card: #231915;
-  --card-2: #2d201a;
-  --ink: #f6ead3;
-  --ink-2: #eadcc5;
-  --muted: #c0aa8d;
-  --line: #493529;
-  --line-strong: #6f503e;
-  --crimson: #e86a54;
-  --crimson-2: #ff856e;
-  --crimson-dark: #b94030;
-  --crimson-soft: #3e1c18;
-  --crimson-tint: rgba(184, 138, 44, .12);
-  --gold: #ddb665;
-  --gold-soft: #3a2d16;
+  /* darkened brick field + warm screen charcoal from the cover */
+  --paper: #181110;
+  --paper-2: #1f1615;
+  --card: #261a17;
+  --card-2: #30211c;
+  --ink: #f7ebda;
+  --ink-2: #ecdcc6;
+  --muted: #c4ad98;
+  --line: #4e382e;
+  --line-strong: #745444;
+  --crimson: #ec7260;
+  --crimson-2: #ff9179;
+  --crimson-dark: #c14c39;
+  --crimson-soft: #46211b;
+  --crimson-tint: rgba(236, 114, 96, .12);
+  --gold: #e0b96e;
+  --gold-soft: #3c2e17;
   --ok: #86c08d;
   --ok-soft: #1c3022;
   --warn: #e4b56a;
   --warn-soft: #362a18;
-  --info: #80c5bc;
-  --info-soft: #17302d;
-  --cell: #37271f;
-  --head-bg: rgba(20, 15, 12, .9);
+  --info: #94bdc9;
+  --info-soft: #1c3239;
+  --cell: #3a2822;
+  --head-bg: rgba(24, 17, 16, .9);
   --shadow: 0 18px 44px rgba(0, 0, 0, .35);
   --shadow-lift: 0 26px 60px rgba(0, 0, 0, .52);
-  --dark-panel: #0e0907;
-  --dark-panel-2: #1d1411;
+  --dark-panel: #100b0a;
+  --dark-panel-2: #221714;
 }
 
 body {
   background-color: var(--paper);
   background-image:
-    radial-gradient(1000px 600px at 90% -10%, rgba(161, 39, 31, .10), transparent 60%),
-    radial-gradient(900px 600px at -5% 30%, rgba(177, 131, 39, .13), transparent 62%),
-    radial-gradient(700px 500px at 55% 110%, rgba(161, 39, 31, .06), transparent 64%);
+    radial-gradient(1000px 600px at 90% -10%, rgba(255, 160, 135, .18), transparent 60%),
+    radial-gradient(900px 600px at -5% 30%, rgba(230, 192, 122, .13), transparent 62%),
+    radial-gradient(700px 500px at 55% 110%, rgba(24, 7, 5, .40), transparent 64%);
   background-attachment: fixed;
 }
 [data-theme="light"] body {
   background-image:
-    radial-gradient(1000px 600px at 90% -10%, rgba(161, 39, 31, .10), transparent 60%),
-    radial-gradient(900px 600px at -5% 30%, rgba(177, 131, 39, .14), transparent 62%),
-    radial-gradient(700px 500px at 55% 110%, rgba(161, 39, 31, .06), transparent 64%);
+    radial-gradient(1000px 600px at 90% -10%, rgba(255, 160, 135, .20), transparent 60%),
+    radial-gradient(900px 600px at -5% 30%, rgba(230, 192, 122, .14), transparent 62%),
+    radial-gradient(700px 500px at 55% 110%, rgba(24, 7, 5, .42), transparent 64%);
 }
 .paper-bg::before {
-  background-image: radial-gradient(rgba(120, 80, 30, .2) 1px, transparent 1px);
-  opacity: .4;
+  background-image: radial-gradient(rgba(255, 225, 205, .15) 1px, transparent 1px);
+  opacity: .35;
 }
 [data-theme="light"] .paper-bg::before {
-  background-image: radial-gradient(rgba(120, 80, 30, .22) 1px, transparent 1px);
-  opacity: .42;
+  background-image: radial-gradient(rgba(255, 225, 205, .16) 1px, transparent 1px);
+  opacity: .36;
 }
 .paper-bg {
   background:
-    radial-gradient(900px 520px at 88% -6%, rgba(177, 131, 39, .12), transparent 62%),
-    radial-gradient(760px 520px at -8% 22%, rgba(80, 40, 20, .07), transparent 60%),
-    radial-gradient(700px 460px at 50% 108%, rgba(161, 39, 31, .06), transparent 62%);
+    radial-gradient(900px 520px at 88% -6%, rgba(255, 170, 145, .14), transparent 62%),
+    radial-gradient(760px 520px at -8% 22%, rgba(20, 6, 5, .28), transparent 60%),
+    radial-gradient(700px 460px at 50% 108%, rgba(20, 6, 5, .30), transparent 62%);
 }
 [data-theme="dark"] .paper-bg {
   background:
-    radial-gradient(900px 520px at 88% -6%, rgba(221, 182, 101, .09), transparent 62%),
+    radial-gradient(900px 520px at 88% -6%, rgba(224, 185, 110, .10), transparent 62%),
     radial-gradient(760px 520px at -8% 22%, rgba(0, 0, 0, .25), transparent 60%),
-    radial-gradient(700px 460px at 50% 108%, rgba(224, 80, 95, .06), transparent 62%);
+    radial-gradient(700px 460px at 50% 108%, rgba(236, 114, 96, .08), transparent 62%);
 }
 
 /* ---------- Typography: Futura-condensed display, Baskerville serif, mono code ---------- */
@@ -131,18 +134,30 @@ h1, h2, h3, h4, .brand-text b { font-family: "Vazirmatn", "Tahoma", sans-serif; 
 }
 .hero-en, .trans-hero-copy .hero-en {
   font-family: var(--display), "Vazirmatn", sans-serif;
-  font-weight: 600;
-  letter-spacing: .035em;
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
   color: var(--ink);
 }
-.hero-sub-en { font-family: var(--serif), "Vazirmatn", serif; font-size: .8rem; letter-spacing: 0; }
-p[lang="en"], blockquote[lang="en"], .credit-en, .permission-card blockquote, .hero-author b[lang="en"],
-.chapter-en, .toc-en, .ch-en, .part-en {
+.hero-sub-en {
+  font-family: var(--display), "Vazirmatn", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+p[lang="en"]:not(.hero-en):not(.hero-sub-en):not(.part-en):not(.ch-en):not(.chapter-en):not(.toc-en):not(.toc-part-en):not(.part-banner-en),
+blockquote[lang="en"], .credit-en, .permission-card blockquote, .hero-author b[lang="en"] {
   font-family: var(--serif), "Vazirmatn", Georgia, serif;
 }
-.chapter-en, .toc-en, .part-en, .ch-en, .credit-en, .permission-card blockquote {
-  letter-spacing: 0;
+/* condensed industrial display for English chapter/section labels (cover-title style) */
+.chapter-en, .toc-en, .part-en, .ch-en {
+  font-family: var(--display), "Vazirmatn", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 600;
 }
 code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .proto-box {
   font-family: var(--mono);
@@ -168,8 +183,8 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
   border-radius: 18px;
 }
 .ch-card .ch-no, .toc-no, .side-no { color: var(--crimson); }
-.eyebrow { color: var(--crimson); font-weight: 600; letter-spacing: .14em; }
-.mini-kicker { color: var(--gold); letter-spacing: .13em; font-weight: 600; }
+.eyebrow { color: var(--crimson); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.mini-kicker { color: var(--gold); letter-spacing: .13em; font-weight: 600; text-transform: uppercase; }
 .pulse { background: var(--gold); }
 
 /* cover tilt scene */
@@ -190,8 +205,8 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
   position: absolute; z-index: 0; left: 50%; top: 58%; width: 620px; height: 330px;
   margin-left: -310px;
   background-image:
-    repeating-linear-gradient(90deg, rgba(177, 131, 39, .36) 0 1px, transparent 1px 46px),
-    repeating-linear-gradient(180deg, rgba(161, 39, 31, .3) 0 1px, transparent 1px 46px);
+    repeating-linear-gradient(90deg, rgba(178, 139, 65, .38) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(180deg, rgba(168, 50, 42, .32) 0 1px, transparent 1px 46px);
   background-position: 0 0, 0 0;
   transform: rotateX(68deg);
   transform-origin: 50% 0%;
@@ -204,27 +219,27 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 .rte-floor--sm { width: 470px; height: 260px; margin-left: -235px; top: 62%; opacity: .72; }
 [data-theme="dark"] .rte-floor {
   background-image:
-    repeating-linear-gradient(90deg, rgba(221, 182, 101, .4) 0 1px, transparent 1px 46px),
-    repeating-linear-gradient(180deg, rgba(240, 86, 108, .34) 0 1px, transparent 1px 46px);
+    repeating-linear-gradient(90deg, rgba(224, 185, 110, .42) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(180deg, rgba(236, 114, 96, .36) 0 1px, transparent 1px 46px);
 }
 
-/* floating ops slab behind the cover */
+/* floating blueprint slab behind the cover */
 .rte-slab {
   position: absolute; z-index: 1; width: 320px; height: 250px; border-radius: 26px;
-  border: 1px solid rgba(177, 131, 39, .45);
-  background: linear-gradient(156deg, rgba(161, 39, 31, .14), rgba(221, 182, 101, .12));
+  border: 1px solid rgba(178, 139, 65, .45);
+  background: linear-gradient(156deg, rgba(168, 50, 42, .14), rgba(178, 139, 65, .12));
   box-shadow: 0 26px 64px rgba(20, 6, 4, .28), inset 0 1px 0 rgba(255, 244, 224, .4);
   transform: translate(74px, -60px) rotate(-6deg);
   animation: rteSlab 13s ease-in-out infinite;
 }
 @keyframes rteSlab { 0%, 100% { translate: 0 0; } 50% { translate: -12px 14px; } }
-.rte-slab::after { content: ""; position: absolute; inset: 15px; border-radius: 17px; border: 1px dashed rgba(161, 39, 31, .4); }
+.rte-slab::after { content: ""; position: absolute; inset: 15px; border-radius: 17px; border: 1px dashed color-mix(in srgb, var(--info) 55%, transparent); }
 [data-theme="dark"] .rte-slab {
-  border-color: rgba(221, 182, 101, .42);
-  background: linear-gradient(156deg, rgba(240, 86, 108, .16), rgba(221, 182, 101, .13));
+  border-color: rgba(224, 185, 110, .42);
+  background: linear-gradient(156deg, rgba(236, 114, 96, .16), rgba(224, 185, 110, .13));
   box-shadow: 0 26px 64px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 244, 224, .3);
 }
-[data-theme="dark"] .rte-slab::after { border-color: rgba(240, 86, 108, .4); }
+[data-theme="dark"] .rte-slab::after { border-color: color-mix(in srgb, var(--info) 55%, transparent); }
 
 /* topology nodes */
 .rte-node {
@@ -246,6 +261,48 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 .rte-ladder i:nth-child(4) { width: 28px; animation-delay: 1.5s; }
 .rte-ladder i:nth-child(5) { width: 38px; animation-delay: 2s; }
 @keyframes rteStep { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+
+/* ---------- construction site: tower crane hoisting a load (cover motif) ---------- */
+.rte-crane { position: absolute; z-index: 2; right: 1%; top: 5%; width: 176px; height: 320px; pointer-events: none; }
+.rc-mast {
+  position: absolute; right: 12px; top: 0; bottom: 0; width: 9px; border-radius: 4px;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 12px, color-mix(in srgb, var(--gold) 42%, transparent) 12px 24px);
+  box-shadow: 0 6px 18px rgba(60, 30, 10, .22);
+}
+.rc-jib {
+  position: absolute; left: 0; right: 0; top: 16px; height: 8px; border-radius: 5px;
+  background: var(--gold); box-shadow: 0 5px 12px rgba(60, 30, 10, .28);
+  transform-origin: 86% 50%; animation: rcSway 9s ease-in-out infinite;
+}
+@keyframes rcSway { 0%, 100% { rotate: -1.3deg; } 50% { rotate: 1.7deg; } }
+.rc-cable {
+  position: absolute; left: 36px; top: 20px; width: 2px; height: 90px;
+  background: var(--line-strong); transform-origin: 50% 0;
+  animation: rcHoist 7s ease-in-out infinite;
+}
+.rc-load {
+  position: absolute; left: -14px; bottom: -22px; width: 30px; height: 22px; border-radius: 4px;
+  background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark));
+  box-shadow: 0 10px 18px rgba(80, 25, 15, .38), inset 0 1px 0 rgba(255, 240, 210, .45);
+  animation: rcSwing 3.8s ease-in-out infinite;
+}
+@keyframes rcHoist { 0%, 12% { height: 56px; } 46%, 60% { height: 168px; } 94%, 100% { height: 56px; } }
+@keyframes rcSwing { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+
+/* welding sparks near the scaffold (cover: worker with tools) */
+.rte-spark {
+  position: absolute; z-index: 3; left: 25%; top: 65%; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 10px var(--gold), 0 0 22px color-mix(in srgb, var(--gold) 55%, transparent);
+  animation: rcSpark 2.2s ease-in-out infinite;
+}
+.rte-spark.s-2 { left: 28.5%; top: 61%; width: 5px; height: 5px; animation-delay: .6s; }
+.rte-spark.s-3 { left: 23%; top: 70%; width: 4px; height: 4px; animation-delay: 1.35s; }
+@keyframes rcSpark {
+  0% { opacity: 0; scale: .5; translate: 0 0; }
+  14% { opacity: 1; scale: 1.2; }
+  52% { opacity: 0; scale: .6; translate: 7px -17px; }
+  100% { opacity: 0; scale: .5; translate: -5px -4px; }
+}
 
 @keyframes rteScan { from { background-position: 0 0; } to { background-position: 0 96px; } }
 @keyframes rtePop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -467,7 +524,7 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 [data-theme="dark"] .permission-card { background: linear-gradient(155deg, rgba(201, 162, 63, .12), var(--card) 68%); }
 
 /* solid sticky header when scrolled (readability without backdrop-filter) */
-.site-head.scrolled { background: #f7ecd8; }
+.site-head.scrolled { background: #6b201b; }
 [data-theme="dark"] .site-head.scrolled { background: #140f0c; }
 
 /* ---------- RTE lab controls & outputs ---------- */
@@ -510,3 +567,372 @@ html[dir="rtl"] .lab-widget .switch input:checked + .switch-ui::after { transfor
 .lab-widget .trace-row { grid-template-columns: 92px 1fr; }
 .lab-field { display: flex; flex-direction: column; gap: 5px; font-size: .78rem; font-weight: 700; color: var(--ink-2); flex: 1 1 220px; }
 .lab-field .lab-checks { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+
+/* ==========================================================================
+   Per-chapter blueprint animation strips
+   One relevant animation per chapter/section · cover-derived palette
+   ========================================================================== */
+.ch-anim {
+  position: relative; margin-top: 16px; height: 86px; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--info) 15%, transparent) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--info) 15%, transparent) 0 1px, transparent 1px 26px),
+    linear-gradient(165deg, var(--card-2), var(--card));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, .16);
+}
+[data-theme="dark"] .ch-anim { box-shadow: inset 0 1px 0 rgba(255, 240, 210, .06); }
+.ch-anim::after {
+  content: attr(data-ca); position: absolute; inset-inline-start: 12px; bottom: 7px; z-index: 5;
+  font-family: var(--mono); font-size: .56rem; font-weight: 700; letter-spacing: .15em;
+  color: var(--muted); opacity: .7; direction: ltr; pointer-events: none;
+}
+.ch-anim i { position: absolute; display: block; }
+
+/* shared micro-keyframes */
+@keyframes caSpin { to { rotate: 360deg; } }
+@keyframes caSpinRev { to { rotate: -360deg; } }
+@keyframes caNut { 0%, 100% { scale: .8; opacity: .55; } 50% { scale: 1.12; opacity: 1; } }
+@keyframes caSeq { 0%, 100% { opacity: .26; } 8% { opacity: 1; } 26% { opacity: .26; } }
+@keyframes caBeam { from { left: -56px; } to { left: 100%; } }
+.ca-gear { background: var(--gold); clip-path: polygon(50% 0, 61% 12%, 76% 6%, 80% 22%, 96% 24%, 90% 39%, 100% 50%, 90% 61%, 96% 76%, 80% 78%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 20% 78%, 4% 76%, 10% 61%, 0 50%, 10% 39%, 4% 24%, 20% 22%, 24% 6%, 39% 12%); border-radius: 50%; }
+.ca-gear::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: var(--card); }
+
+/* --- front: page flip + ink lines --- */
+.ch-anim--front .ca-page {
+  left: 8%; top: 14px; width: 48px; height: 56px; border-radius: 4px;
+  background: linear-gradient(150deg, var(--paper-2), var(--card));
+  border: 1px solid var(--line-strong); box-shadow: 3px 4px 10px rgba(60, 30, 10, .16);
+  transform-origin: left center; animation: caFlip 3.6s ease-in-out infinite;
+}
+@keyframes caFlip { 0%, 15% { rotate: 0deg; } 55%, 70% { rotate: -168deg; } 100% { rotate: -360deg; } }
+.ch-anim--front .ca-ink { left: calc(8% + 64px); height: 6px; border-radius: 3px; background: var(--crimson); transform-origin: left center; animation: caInk 3.6s ease-in-out infinite; }
+.ch-anim--front .ca-ink.k1 { top: 22px; width: 30%; }
+.ch-anim--front .ca-ink.k2 { top: 38px; width: 22%; animation-delay: .3s; background: var(--info); }
+.ch-anim--front .ca-ink.k3 { top: 54px; width: 26%; animation-delay: .6s; background: var(--gold); }
+@keyframes caInk { 0%, 30% { scale: 0 1; opacity: .3; } 55%, 85% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: .3; } }
+
+/* --- ch00: gear + wrench + nut (toolcraft) --- */
+.ch-anim--ch00 .ca-gear.g1 { left: 10%; top: 18px; width: 48px; height: 48px; animation: caSpin 7s linear infinite; }
+.ch-anim--ch00 .ca-gear.g2 { left: calc(10% + 42px); top: 44px; width: 30px; height: 30px; animation: caSpinRev 5s linear infinite; }
+.ch-anim--ch00 .ca-wrench {
+  left: 46%; top: 32px; width: 64px; height: 12px; border-radius: 6px; background: var(--ink-2);
+  transform-origin: 10px 50%; animation: caWrench 3.4s ease-in-out infinite;
+}
+.ch-anim--ch00 .ca-wrench::before { content: ""; position: absolute; right: -7px; top: -5px; width: 20px; height: 22px; border: 5px solid var(--ink-2); border-radius: 50%; background: transparent; }
+.ch-anim--ch00 .ca-wrench::after { content: ""; position: absolute; left: 6px; top: -6px; width: 18px; height: 24px; border: 5px solid var(--ink-2); border-radius: 50%; background: transparent; }
+@keyframes caWrench { 0%, 100% { rotate: -28deg; } 50% { rotate: 26deg; } }
+.ch-anim--ch00 .ca-nut { left: 74%; top: 30px; width: 24px; height: 24px; background: var(--crimson-2); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); animation: caNut 2.4s ease-in-out infinite; }
+.ch-anim--ch00 .ca-nut::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--card); }
+.ch-anim--ch00 .ca-nut.n2 { left: 82%; top: 52px; animation-delay: .8s; }
+
+/* --- ch01: browser + phishing hook + cursor --- */
+.ch-anim--ch01 .ca-win {
+  left: 8%; top: 12px; width: 46%; height: 62px; border-radius: 8px;
+  background: var(--card); border: 1.5px solid var(--line-strong); overflow: hidden;
+  box-shadow: 0 6px 14px rgba(60, 30, 10, .14);
+}
+.ch-anim--ch01 .ca-win::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--crimson); }
+.ch-anim--ch01 .ca-win::after { content: ""; position: absolute; left: 7px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9c9; box-shadow: 9px 0 0 #ffd9a8, 18px 0 0 rgba(255, 255, 255, .65); }
+.ch-anim--ch01 .ca-form { left: calc(8% + 12px); top: 36px; width: 32%; height: 6px; border-radius: 3px; background: var(--line); box-shadow: 0 11px 0 var(--line), 0 22px 0 var(--line); }
+.ch-anim--ch01 .ca-hook { left: 62%; top: 4px; width: 26px; height: 46px; border: 3px solid var(--info); border-top: 0; border-radius: 0 0 22px 22px; transform-origin: 50% 0; animation: caHook 3.2s ease-in-out infinite; }
+.ch-anim--ch01 .ca-hook::before { content: ""; position: absolute; left: 50%; top: -10px; margin-left: -1px; width: 2px; height: 14px; background: var(--info); }
+.ch-anim--ch01 .ca-hook::after { content: ""; position: absolute; right: -5px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); animation: caNut 1.6s ease-in-out infinite; }
+@keyframes caHook { 0%, 100% { translate: 0 -6px; rotate: -7deg; } 50% { translate: 0 8px; rotate: 7deg; } }
+.ch-anim--ch01 .ca-cur { left: 78%; top: 44px; width: 0; height: 0; border-left: 9px solid var(--ink); border-right: 6px solid transparent; border-bottom: 15px solid transparent; rotate: -24deg; animation: caClick 3.2s ease-in-out infinite; }
+@keyframes caClick { 0%, 100% { translate: 0 0; scale: 1; } 45% { translate: -26px -14px; scale: 1; } 55% { translate: -26px -14px; scale: .8; } 70% { translate: -26px -14px; scale: 1; } }
+
+/* --- ch02: steel padlock + key + spray pins --- */
+.ch-anim--ch02 .ca-lock { left: 42%; top: 28px; width: 56px; height: 44px; border-radius: 8px; background: linear-gradient(160deg, var(--info), color-mix(in srgb, var(--info) 55%, #000)); box-shadow: 0 8px 16px rgba(40, 60, 70, .3); }
+.ch-anim--ch02 .ca-lock::before { content: ""; position: absolute; left: 50%; top: -18px; margin-left: -14px; width: 28px; height: 22px; border: 6px solid var(--info); border-bottom: 0; border-radius: 14px 14px 0 0; animation: caShackle 3.6s ease-in-out infinite; }
+@keyframes caShackle { 0%, 30% { translate: 0 0; } 55%, 85% { translate: 0 -8px; } 100% { translate: 0 0; } }
+.ch-anim--ch02 .ca-lock::after { content: ""; position: absolute; left: 50%; top: 13px; margin-left: -4px; width: 8px; height: 16px; border-radius: 4px; background: rgba(255, 255, 255, .8); }
+.ch-anim--ch02 .ca-key { left: 56%; top: 44px; width: 54px; height: 8px; border-radius: 4px; background: var(--gold); transform-origin: left center; animation: caKey 3.6s ease-in-out infinite; }
+.ch-anim--ch02 .ca-key::before { content: ""; position: absolute; right: -4px; top: -7px; width: 10px; height: 22px; background: var(--gold); border-radius: 3px; }
+.ch-anim--ch02 .ca-key::after { content: ""; position: absolute; left: 9px; top: 4px; width: 7px; height: 12px; background: var(--gold); }
+@keyframes caKey { 0%, 35% { translate: 30px 0; rotate: 0deg; opacity: 0; } 50% { translate: 0 0; rotate: 0deg; opacity: 1; } 70% { rotate: -18deg; } 100% { rotate: 0deg; opacity: 1; } }
+.ch-anim--ch02 .ca-pin { left: 14%; width: 7px; height: 20px; border-radius: 3px; background: var(--crimson-2); animation: caPinJump 2.6s ease-in-out infinite; }
+.ch-anim--ch02 .ca-pin.p1 { top: 46px; }
+.ch-anim--ch02 .ca-pin.p2 { left: 20%; top: 46px; animation-delay: .5s; background: var(--gold); }
+.ch-anim--ch02 .ca-pin.p3 { left: 26%; top: 46px; animation-delay: 1s; background: var(--info); }
+@keyframes caPinJump { 0%, 100% { translate: 0 0; } 45% { translate: 0 -14px; } 60% { translate: 0 0; } }
+
+/* --- ch03: flipping bytes + compile bar (malware dev) --- */
+.ch-anim--ch03 .ca-byte {
+  font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--ink-2); direction: ltr;
+  top: 18px; animation: caByte 2.8s ease-in-out infinite;
+}
+.ch-anim--ch03 .ca-byte.b1 { left: 10%; }
+.ch-anim--ch03 .ca-byte.b2 { left: 24%; animation-delay: .35s; color: var(--crimson); }
+.ch-anim--ch03 .ca-byte.b3 { left: 38%; animation-delay: .7s; color: var(--info); }
+.ch-anim--ch03 .ca-byte.b4 { left: 52%; animation-delay: 1.05s; }
+@keyframes caByte { 0%, 100% { rotate: x 0deg; opacity: .4; } 50% { rotate: x 180deg; opacity: 1; } }
+.ch-anim--ch03 .ca-compile { left: 10%; right: 10%; bottom: 16px; height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
+.ch-anim--ch03 .ca-compile::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--crimson), var(--gold)); animation: caCompile 3.8s ease-in-out infinite; }
+.ch-anim--ch03 .ca-compile::before { content: "go build"; position: absolute; right: 8px; top: -3px; font-family: var(--mono); font-size: .58rem; color: var(--muted); z-index: 2; }
+@keyframes caCompile { 0% { width: 0; } 70%, 100% { width: 100%; } }
+
+/* --- ch04: mini crane hoisting a block onto a brick stack (IaC) --- */
+.ch-anim--ch04 .ca-mast { right: 12%; top: 8px; bottom: 8px; width: 8px; border-radius: 4px; background: repeating-linear-gradient(180deg, var(--gold) 0 10px, color-mix(in srgb, var(--gold) 40%, transparent) 10px 20px); }
+.ch-anim--ch04 .ca-jib { left: 26%; right: 6%; top: 12px; height: 7px; border-radius: 4px; background: var(--gold); transform-origin: 88% 50%; animation: rcSway 8s ease-in-out infinite; }
+.ch-anim--ch04 .ca-cable { left: 34%; top: 16px; width: 2px; height: 34px; background: var(--line-strong); transform-origin: 50% 0; animation: caHoist 5.6s ease-in-out infinite; }
+.ch-anim--ch04 .ca-cable::after { content: ""; position: absolute; left: -11px; bottom: -16px; width: 24px; height: 16px; border-radius: 3px; background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark)); box-shadow: 0 6px 12px rgba(80, 25, 15, .35); animation: rcSwing 3.4s ease-in-out infinite; }
+@keyframes caHoist { 0%, 12% { height: 30px; } 46%, 62% { height: 62px; } 94%, 100% { height: 30px; } }
+.ch-anim--ch04 .ca-brick { left: 26%; width: 38px; height: 13px; border-radius: 3px; background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark)); box-shadow: inset 0 1px 0 rgba(255, 240, 210, .4); animation: caLay 5.6s ease-in-out infinite; }
+.ch-anim--ch04 .ca-brick.r1 { bottom: 10px; }
+.ch-anim--ch04 .ca-brick.r2 { left: calc(26% + 42px); bottom: 10px; animation-delay: .5s; }
+.ch-anim--ch04 .ca-brick.r3 { bottom: 25px; animation-delay: 1s; }
+@keyframes caLay { 0%, 50% { opacity: 0; translate: 0 -20px; } 66%, 100% { opacity: 1; translate: 0 0; } }
+
+/* --- ch05: OSI layers + descending packet (network / C2) --- */
+.ch-anim--ch05 .ca-layer { left: 16%; right: 16%; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--info) 24%, var(--card)); border: 1px solid color-mix(in srgb, var(--info) 45%, transparent); animation: caSeq 3.6s ease-in-out infinite; }
+.ch-anim--ch05 .ca-layer.l1 { top: 10px; }
+.ch-anim--ch05 .ca-layer.l2 { top: 24px; animation-delay: .3s; }
+.ch-anim--ch05 .ca-layer.l3 { top: 38px; animation-delay: .6s; }
+.ch-anim--ch05 .ca-layer.l4 { top: 52px; animation-delay: .9s; }
+.ch-anim--ch05 .ca-layer.l5 { top: 66px; animation-delay: 1.2s; }
+.ch-anim--ch05 .ca-packet { left: 44%; top: 10px; width: 30px; height: 12px; border-radius: 3px; background: var(--crimson); box-shadow: 0 4px 10px rgba(120, 40, 30, .4); animation: caDrop 3.6s ease-in-out infinite; }
+@keyframes caDrop { 0% { translate: 0 0; opacity: 0; } 10% { opacity: 1; } 88% { translate: 0 62px; opacity: 1; } 100% { translate: 0 62px; opacity: 0; } }
+
+/* --- ch06: reverse tunnel, right-to-left dashed flow --- */
+.ch-anim--ch06 .ca-tunnel { left: 16%; right: 16%; top: calc(50% - 3px); height: 6px; background-image: repeating-linear-gradient(90deg, var(--info) 0 14px, transparent 14px 26px); animation: caFlow 1.6s linear infinite; }
+@keyframes caFlow { to { background-position: -26px 0; } }
+.ch-anim--ch06 .ca-node { top: calc(50% - 15px); width: 30px; height: 30px; border-radius: 50%; background: var(--card); border: 3px solid var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); }
+.ch-anim--ch06 .ca-node.n1 { left: 5%; }
+.ch-anim--ch06 .ca-node.n2 { right: 5%; }
+.ch-anim--ch06 .ca-node::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--crimson); animation: caNut 2s ease-in-out infinite; }
+.ch-anim--ch06 .ca-flow { left: 84%; top: calc(50% - 5px); width: 14px; height: 10px; border-radius: 3px; background: var(--crimson); animation: caRTL 2.8s linear infinite; }
+.ch-anim--ch06 .ca-flow.f2 { animation-delay: .95s; background: var(--gold); }
+.ch-anim--ch06 .ca-flow.f3 { animation-delay: 1.9s; background: var(--info); }
+@keyframes caRTL { 0% { left: 84%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 8%; opacity: 0; } }
+
+/* --- ch07: counter-rotating Salt gears + check --- */
+.ch-anim--ch07 .ca-gear.g1 { left: 10%; top: 16px; width: 52px; height: 52px; animation: caSpin 6s linear infinite; }
+.ch-anim--ch07 .ca-gear.g2 { left: calc(10% + 46px); top: 42px; width: 34px; height: 34px; animation: caSpinRev 4s linear infinite; }
+.ch-anim--ch07 .ca-check { left: 44%; top: 30px; width: 24px; height: 44px; border-right: 6px solid var(--ok); border-bottom: 6px solid var(--ok); rotate: 42deg; animation: caPop 3s ease-in-out infinite; }
+@keyframes caPop { 0%, 45% { scale: .4; opacity: 0; } 62%, 88% { scale: 1; opacity: 1; } 100% { scale: .4; opacity: 0; } }
+.ch-anim--ch07 .ca-minion { left: 66%; top: 24px; width: 18px; height: 18px; border-radius: 50%; background: var(--info); box-shadow: 0 4px 10px rgba(40, 60, 70, .3); animation: caOrbitDot 4s ease-in-out infinite; }
+.ch-anim--ch07 .ca-minion.m2 { left: 74%; top: 50px; animation-delay: 1.3s; background: var(--gold); }
+@keyframes caOrbitDot { 0%, 100% { translate: 0 0; } 50% { translate: 14px -10px; } }
+
+/* --- ch08: Metasploit bolt strike on target ring --- */
+.ch-anim--ch08 .ca-target { left: 62%; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--crimson); animation: caHit 3.2s ease-in-out infinite; }
+.ch-anim--ch08 .ca-target::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--crimson) 55%, transparent); }
+.ch-anim--ch08 .ca-target::after { content: ""; position: absolute; inset: 19px; border-radius: 50%; background: var(--crimson); }
+@keyframes caHit { 0%, 52% { scale: 1; } 60% { scale: 1.18; } 74%, 100% { scale: 1; } }
+.ch-anim--ch08 .ca-bolt { left: 24%; top: 50%; margin-top: -5px; width: 46px; height: 10px; border-radius: 5px; background: var(--ink-2); animation: caStrike 3.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+.ch-anim--ch08 .ca-bolt::before { content: ""; position: absolute; right: -11px; top: -6px; border-left: 13px solid var(--ink-2); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+@keyframes caStrike { 0%, 38% { left: 18%; opacity: 0; } 50% { opacity: 1; } 62%, 100% { left: 58%; opacity: 1; } }
+.ch-anim--ch08 .ca-spark { left: 60%; top: 40%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: rcSpark 3.2s ease-in-out infinite; }
+.ch-anim--ch08 .ca-spark.s2 { animation-delay: .18s; top: 56%; }
+
+/* --- ch09: dropbox descending on rope + beacon + pad --- */
+.ch-anim--ch09 .ca-rope { left: 44%; top: 0; width: 2px; height: 30px; background: var(--line-strong); transform-origin: 50% 0; animation: caRope 4.6s ease-in-out infinite; }
+.ch-anim--ch09 .ca-rope::after { content: ""; position: absolute; left: -13px; bottom: -18px; width: 28px; height: 22px; border-radius: 4px; background: linear-gradient(160deg, var(--gold), color-mix(in srgb, var(--gold) 55%, #000)); box-shadow: 0 8px 14px rgba(60, 40, 10, .35); animation: rcSwing 3.8s ease-in-out infinite; }
+@keyframes caRope { 0%, 12% { height: 26px; } 46%, 64% { height: 56px; } 94%, 100% { height: 26px; } }
+.ch-anim--ch09 .ca-beacon { right: 16%; top: 14px; width: 13px; height: 13px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 12px var(--warn); animation: caBlink 1.4s ease-in-out infinite; }
+@keyframes caBlink { 0%, 100% { opacity: .35; scale: .85; } 50% { opacity: 1; scale: 1.2; } }
+.ch-anim--ch09 .ca-pad { left: 32%; bottom: 8px; width: 68px; height: 12px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--info) 0 8px, transparent 8px 15px); border-bottom: 3px solid var(--info); }
+.ch-anim--ch09 .ca-cell { right: 30%; bottom: 10px; width: 22px; height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--gold) 45%, transparent); border: 1px solid var(--gold); animation: caSeq 4.6s ease-in-out infinite; }
+
+/* --- ch10: envelope -> redirector nodes hopping packets --- */
+.ch-anim--ch10 .ca-env { left: 6%; top: 28px; width: 46px; height: 32px; border-radius: 5px; background: var(--card); border: 2px solid var(--line-strong); overflow: hidden; animation: caSeq 3.4s ease-in-out infinite; }
+.ch-anim--ch10 .ca-env::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--info) 20%, transparent); clip-path: polygon(0 0, 100% 0, 50% 58%); }
+.ch-anim--ch10 .ca-rnode { top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: var(--card); border: 3px solid var(--info); }
+.ch-anim--ch10 .ca-rnode.rn1 { left: 50%; }
+.ch-anim--ch10 .ca-rnode.rn2 { left: 74%; }
+.ch-anim--ch10 .ca-rnode::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--info) 70%, transparent); animation: caPing 2.6s ease-out infinite; }
+.ch-anim--ch10 .ca-rnode.rn2::after { animation-delay: 1.3s; }
+@keyframes caPing { 0% { scale: 1; opacity: .9; } 100% { scale: 2; opacity: 0; } }
+.ch-anim--ch10 .ca-hop { left: 18%; top: calc(50% - 5px); width: 14px; height: 10px; border-radius: 3px; background: var(--crimson); animation: caHopR 2.6s linear infinite; }
+.ch-anim--ch10 .ca-hop.h2 { animation-delay: 1.3s; background: var(--gold); }
+@keyframes caHopR { 0% { left: 18%; translate: 0 0; opacity: 0; } 8% { opacity: 1; } 42% { left: 50%; translate: 0 -16px; } 52% { left: 50%; translate: 0 0; } 84% { left: 74%; translate: 0 -14px; } 92% { left: 74%; translate: 0 0; opacity: 1; } 100% { left: 92%; translate: 0 0; opacity: 0; } }
+
+/* --- ch11: hub + 3 orbiting operator nodes (multiplayer C2) --- */
+.ch-anim--ch11 .ca-ring { left: 50%; top: 50%; width: 150px; height: 64px; margin: -32px 0 0 -75px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--info) 55%, transparent); }
+.ch-anim--ch11 .ca-hub { left: 50%; top: 50%; margin: -21px 0 0 -21px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(160deg, var(--crimson), var(--crimson-dark)); box-shadow: 0 0 0 7px color-mix(in srgb, var(--crimson) 18%, transparent); animation: caNut 2.8s ease-in-out infinite; }
+.ch-anim--ch11 .ca-orbit { left: 50%; top: 50%; width: 0; height: 0; animation: caSpin 11s linear infinite; }
+.ch-anim--ch11 .ca-op { width: 19px; height: 19px; border-radius: 50%; background: var(--gold); box-shadow: 0 4px 10px rgba(60, 40, 10, .35); }
+.ch-anim--ch11 .ca-op.o1 { left: -84px; top: -10px; }
+.ch-anim--ch11 .ca-op.o2 { left: 42px; top: -42px; background: var(--info); }
+.ch-anim--ch11 .ca-op.o3 { left: 42px; top: 24px; background: var(--crimson-2); }
+
+/* --- resources: book spines + scan beam --- */
+.ch-anim--resources .ca-spine { bottom: 12px; width: 17px; border-radius: 3px 3px 2px 2px; background: var(--crimson); box-shadow: inset -4px 0 0 rgba(0, 0, 0, .18); animation: caSeq 3.6s ease-in-out infinite; }
+.ch-anim--resources .ca-spine.s1 { left: 30%; height: 44px; }
+.ch-anim--resources .ca-spine.s2 { left: calc(30% + 23px); height: 56px; background: var(--gold); animation-delay: .4s; }
+.ch-anim--resources .ca-spine.s3 { left: calc(30% + 46px); height: 38px; background: var(--info); animation-delay: .8s; }
+.ch-anim--resources .ca-spine.s4 { left: calc(30% + 69px); height: 50px; background: var(--crimson-2); animation-delay: 1.2s; }
+.ch-anim--resources .ca-scan { left: 24%; right: 24%; top: 8px; height: 16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--info) 40%, transparent)); border-bottom: 2px solid var(--info); animation: caScanY 3.4s ease-in-out infinite; }
+@keyframes caScanY { 0%, 100% { translate: 0 0; } 50% { translate: 0 50px; } }
+
+/* --- index: cell grid + magnifier lens --- */
+.ch-anim--index .ca-cell { width: 27px; height: 17px; border-radius: 4px; background: color-mix(in srgb, var(--gold) 32%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); animation: caSeq 3.2s ease-in-out infinite; }
+.ch-anim--index .ca-cell.c1 { left: 14%; top: 16px; }
+.ch-anim--index .ca-cell.c2 { left: 14%; top: 40px; animation-delay: .5s; }
+.ch-anim--index .ca-cell.c3 { left: 32%; top: 16px; animation-delay: 1s; }
+.ch-anim--index .ca-cell.c4 { left: 32%; top: 40px; animation-delay: 1.5s; }
+.ch-anim--index .ca-cell.c5 { left: 50%; top: 16px; animation-delay: 2s; }
+.ch-anim--index .ca-cell.c6 { left: 50%; top: 40px; animation-delay: 2.5s; }
+.ch-anim--index .ca-lens { left: 26%; top: 16px; width: 46px; height: 46px; border-radius: 50%; border: 4px solid var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); animation: caLens 4.6s ease-in-out infinite; }
+.ch-anim--index .ca-lens::after { content: ""; position: absolute; right: -15px; bottom: -11px; width: 18px; height: 6px; border-radius: 3px; background: var(--info); rotate: 45deg; }
+@keyframes caLens { 0%, 100% { translate: 0 0; } 50% { translate: 170px 8px; } }
+
+/* --- labs (page-hero strip): scope line + blip + equalizer --- */
+.ch-anim--labs .ca-scope { left: 8%; right: 8%; top: 50%; height: 0; border-top: 2px solid color-mix(in srgb, var(--info) 60%, transparent); }
+.ch-anim--labs .ca-blip { left: 8%; top: calc(50% - 6px); width: 13px; height: 13px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); animation: caBlip 3.8s linear infinite; }
+@keyframes caBlip { 0% { left: 8%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 90%; opacity: 0; } }
+.ch-anim--labs .ca-eq { bottom: 12px; width: 8px; border-radius: 4px 4px 0 0; background: var(--gold); animation: caEq 1.2s ease-in-out infinite; }
+.ch-anim--labs .ca-eq.e1 { left: 36%; height: 22px; }
+.ch-anim--labs .ca-eq.e2 { left: calc(36% + 14px); height: 30px; animation-delay: .2s; }
+.ch-anim--labs .ca-eq.e3 { left: calc(36% + 28px); height: 16px; animation-delay: .4s; }
+.ch-anim--labs .ca-eq.e4 { left: calc(36% + 42px); height: 26px; animation-delay: .6s; background: var(--crimson-2); }
+@keyframes caEq { 0%, 100% { height: 8px; } 50% { height: 34px; } }
+
+/* ==========================================================================
+   Part-banner animations (5 variants by data-part) + roadmap card glyphs
+   ========================================================================== */
+.part-banner { padding-inline-end: 200px; }
+.pb-anim { position: absolute; inset-inline-end: 24px; top: 50%; translate: 0 -50%; width: 156px; height: 70px; pointer-events: none; opacity: .95; }
+.pb-anim i { position: absolute; display: block; }
+.pb-anim[data-part="0"] .pb-g1 { left: 6px; top: 11px; width: 48px; height: 48px; background: var(--gold); clip-path: polygon(50% 0, 61% 12%, 76% 6%, 80% 22%, 96% 24%, 90% 39%, 100% 50%, 90% 61%, 96% 76%, 80% 78%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 20% 78%, 4% 76%, 10% 61%, 0 50%, 10% 39%, 4% 24%, 20% 22%, 24% 6%, 39% 12%); border-radius: 50%; animation: caSpin 7s linear infinite; }
+.pb-anim[data-part="0"] .pb-g1::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: var(--dark-panel); }
+.pb-anim[data-part="0"] .pb-g2 { left: 74px; top: 30px; width: 64px; height: 12px; border-radius: 6px; background: #f7ebda; transform-origin: 10px 50%; animation: caWrench 3.4s ease-in-out infinite; }
+.pb-anim[data-part="0"] .pb-g2::before { content: ""; position: absolute; right: -7px; top: -5px; width: 20px; height: 22px; border: 5px solid #f7ebda; border-radius: 50%; }
+.pb-anim[data-part="0"] .pb-g3 { left: 130px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--crimson-2); box-shadow: 0 0 10px var(--crimson-2); animation: caBlink 1.6s ease-in-out infinite; }
+.pb-anim[data-part="1"] .pb-b { width: 44px; height: 15px; border-radius: 3px; background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark)); box-shadow: inset 0 1px 0 rgba(255, 240, 210, .4); animation: caLay 4.4s ease-in-out infinite; }
+.pb-anim[data-part="1"] .pb-b1 { left: 14px; bottom: 4px; }
+.pb-anim[data-part="1"] .pb-b2 { left: 62px; bottom: 4px; animation-delay: .5s; }
+.pb-anim[data-part="1"] .pb-b3 { left: 38px; bottom: 19px; animation-delay: 1s; }
+.pb-anim[data-part="2"] .pb-mast { right: 14px; top: 4px; bottom: 4px; width: 8px; border-radius: 4px; background: repeating-linear-gradient(180deg, var(--gold) 0 10px, color-mix(in srgb, var(--gold) 40%, transparent) 10px 20px); }
+.pb-anim[data-part="2"] .pb-jib { left: 6px; right: 8px; top: 8px; height: 7px; border-radius: 4px; background: var(--gold); transform-origin: 90% 50%; animation: rcSway 8s ease-in-out infinite; }
+.pb-anim[data-part="2"] .pb-cable { left: 34px; top: 12px; width: 2px; height: 30px; background: rgba(247, 235, 218, .8); transform-origin: 50% 0; animation: caHoist 5.6s ease-in-out infinite; }
+.pb-anim[data-part="2"] .pb-cable::after { content: ""; position: absolute; left: -11px; bottom: -16px; width: 24px; height: 16px; border-radius: 3px; background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark)); animation: rcSwing 3.4s ease-in-out infinite; }
+.pb-anim[data-part="3"] .pb-hub { left: 50%; top: 50%; margin: -17px 0 0 -17px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(160deg, var(--crimson-2), var(--crimson-dark)); box-shadow: 0 0 0 6px rgba(236, 114, 96, .22); animation: caNut 2.8s ease-in-out infinite; }
+.pb-anim[data-part="3"] .pb-r { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid var(--gold); animation: caPing 2.6s ease-out infinite; }
+.pb-anim[data-part="3"] .pb-r2 { animation-delay: 1.3s; }
+.pb-anim[data-part="4"] .pb-sp { bottom: 6px; width: 16px; border-radius: 3px 3px 2px 2px; background: var(--crimson); box-shadow: inset -4px 0 0 rgba(0, 0, 0, .2); animation: caSeq 3.6s ease-in-out infinite; }
+.pb-anim[data-part="4"] .pb-sp1 { left: 26px; height: 42px; }
+.pb-anim[data-part="4"] .pb-sp2 { left: 48px; height: 54px; background: var(--gold); animation-delay: .4s; }
+.pb-anim[data-part="4"] .pb-sp3 { left: 70px; height: 36px; background: var(--info); animation-delay: .8s; }
+.pb-anim[data-part="4"] .pb-scan { left: 14px; right: 14px; top: 4px; height: 14px; background: linear-gradient(180deg, transparent, rgba(148, 189, 201, .45)); border-bottom: 2px solid var(--info); animation: caScanY 3.4s ease-in-out infinite; }
+
+/* roadmap card glyphs (micro-animations reusing strip keyframes) */
+.ch-no { display: inline-flex; align-items: center; gap: 8px; }
+.ch-glyph { position: relative; display: inline-block; width: 30px; height: 16px; flex: none; }
+.ch-glyph i { position: absolute; display: block; }
+.ch-card[data-chapter="front"] .ch-glyph i:nth-child(1) { left: 1px; top: 1px; width: 12px; height: 14px; border-radius: 2px; background: var(--crimson); transform-origin: left center; animation: caFlip 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="front"] .ch-glyph i:nth-child(2) { left: 18px; top: 3px; width: 11px; height: 3px; border-radius: 2px; background: var(--info); animation: caInk 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="front"] .ch-glyph i:nth-child(3) { left: 18px; top: 10px; width: 8px; height: 3px; border-radius: 2px; background: var(--gold); animation: caInk 3.6s .3s ease-in-out infinite; }
+.ch-card[data-chapter="ch00"] .ch-glyph i:nth-child(1) { left: 0; top: 0; width: 16px; height: 16px; background: var(--gold); clip-path: polygon(50% 0, 64% 14%, 86% 22%, 78% 44%, 100% 62%, 76% 72%, 70% 96%, 50% 82%, 30% 96%, 24% 72%, 0 62%, 22% 44%, 14% 22%, 36% 14%); border-radius: 50%; animation: caSpin 6s linear infinite; }
+.ch-card[data-chapter="ch00"] .ch-glyph i:nth-child(2) { left: 19px; top: 6px; width: 11px; height: 4px; border-radius: 2px; background: var(--ink-2); transform-origin: 1px 50%; animation: caWrench 3.4s ease-in-out infinite; }
+.ch-card[data-chapter="ch00"] .ch-glyph i:nth-child(3) { left: 19px; top: 12px; width: 6px; height: 6px; background: var(--crimson-2); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); animation: caNut 2.4s ease-in-out infinite; }
+.ch-card[data-chapter="ch01"] .ch-glyph i:nth-child(1) { left: 1px; top: 2px; width: 17px; height: 13px; border-radius: 2px; background: var(--card); border: 1.5px solid var(--line-strong); animation: caSeq 3.2s ease-in-out infinite; }
+.ch-card[data-chapter="ch01"] .ch-glyph i:nth-child(2) { left: 24px; top: 0; width: 8px; height: 12px; border: 2.5px solid var(--info); border-top: 0; border-radius: 0 0 8px 8px; animation: caHook 3.2s ease-in-out infinite; }
+.ch-card[data-chapter="ch01"] .ch-glyph i:nth-child(3) { left: 24px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--crimson); animation: caNut 1.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch02"] .ch-glyph i:nth-child(1) { left: 1px; top: 5px; width: 14px; height: 11px; border-radius: 2px; background: var(--info); }
+.ch-card[data-chapter="ch02"] .ch-glyph i:nth-child(2) { left: 4px; top: 0; width: 8px; height: 7px; border: 2.5px solid var(--info); border-bottom: 0; border-radius: 4px 4px 0 0; animation: caShackle 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch02"] .ch-glyph i:nth-child(3) { left: 19px; top: 9px; width: 11px; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left center; animation: caKey 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch03"] .ch-glyph i { font-family: var(--mono); font-size: .5rem; font-weight: 700; top: 4px; color: var(--muted); direction: ltr; animation: caByte 2.8s ease-in-out infinite; }
+.ch-card[data-chapter="ch03"] .ch-glyph i:nth-child(1) { left: 1px; }
+.ch-card[data-chapter="ch03"] .ch-glyph i:nth-child(2) { left: 12px; animation-delay: .35s; color: var(--crimson); }
+.ch-card[data-chapter="ch03"] .ch-glyph i:nth-child(3) { left: 23px; animation-delay: .7s; color: var(--info); }
+.ch-card[data-chapter="ch04"] .ch-glyph i:nth-child(1) { left: 4px; top: 0; width: 4px; height: 16px; border-radius: 2px; background: var(--gold); }
+.ch-card[data-chapter="ch04"] .ch-glyph i:nth-child(2) { left: 4px; top: 1px; width: 22px; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: right center; animation: rcSway 8s ease-in-out infinite; }
+.ch-card[data-chapter="ch04"] .ch-glyph i:nth-child(3) { left: 8px; top: 4px; width: 9px; height: 7px; border-radius: 2px; background: var(--crimson-2); animation: caHoist 5.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch05"] .ch-glyph i { left: 1px; width: 26px; height: 3px; border-radius: 2px; background: var(--info); animation: caSeq 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch05"] .ch-glyph i:nth-child(1) { top: 2px; }
+.ch-card[data-chapter="ch05"] .ch-glyph i:nth-child(2) { top: 7px; animation-delay: .3s; }
+.ch-card[data-chapter="ch05"] .ch-glyph i:nth-child(3) { top: 12px; animation-delay: .6s; }
+.ch-card[data-chapter="ch06"] .ch-glyph i:nth-child(1) { left: 1px; top: 7px; width: 28px; height: 3px; background-image: repeating-linear-gradient(90deg, var(--info) 0 6px, transparent 6px 11px); animation: caFlow 1.6s linear infinite; }
+.ch-card[data-chapter="ch06"] .ch-glyph i:nth-child(2) { left: 1px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.ch-card[data-chapter="ch06"] .ch-glyph i:nth-child(3) { left: 21px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.ch-card[data-chapter="ch07"] .ch-glyph i:nth-child(1) { left: 0; top: 1px; width: 14px; height: 14px; background: var(--gold); clip-path: polygon(50% 0, 64% 14%, 86% 22%, 78% 44%, 100% 62%, 76% 72%, 70% 96%, 50% 82%, 30% 96%, 24% 72%, 0 62%, 22% 44%, 14% 22%, 36% 14%); border-radius: 50%; animation: caSpin 6s linear infinite; }
+.ch-card[data-chapter="ch07"] .ch-glyph i:nth-child(2) { left: 13px; top: 7px; width: 9px; height: 9px; background: var(--info); clip-path: polygon(50% 0, 64% 14%, 86% 22%, 78% 44%, 100% 62%, 76% 72%, 70% 96%, 50% 82%, 30% 96%, 24% 72%, 0 62%, 22% 44%, 14% 22%, 36% 14%); border-radius: 50%; animation: caSpinRev 4s linear infinite; }
+.ch-card[data-chapter="ch07"] .ch-glyph i:nth-child(3) { left: 24px; top: 5px; width: 6px; height: 11px; border-right: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); rotate: 42deg; animation: caPop 3s ease-in-out infinite; }
+.ch-card[data-chapter="ch08"] .ch-glyph i:nth-child(1) { left: 17px; top: 1px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--crimson); animation: caHit 3.2s ease-in-out infinite; }
+.ch-card[data-chapter="ch08"] .ch-glyph i:nth-child(2) { left: 1px; top: 6px; width: 11px; height: 4px; border-radius: 2px; background: var(--ink-2); animation: caStrike 3.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+.ch-card[data-chapter="ch08"] .ch-glyph i:nth-child(3) { left: 14px; top: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); animation: rcSpark 3.2s ease-in-out infinite; }
+.ch-card[data-chapter="ch09"] .ch-glyph i:nth-child(1) { left: 14px; top: 0; width: 2px; height: 7px; background: var(--line-strong); transform-origin: 50% 0; animation: caRope 4.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch09"] .ch-glyph i:nth-child(2) { left: 9px; top: 7px; width: 12px; height: 9px; border-radius: 2px; background: var(--gold); animation: caRope 4.6s ease-in-out infinite; }
+.ch-card[data-chapter="ch09"] .ch-glyph i:nth-child(3) { left: 25px; top: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 7px var(--warn); animation: caBlink 1.4s ease-in-out infinite; }
+.ch-card[data-chapter="ch10"] .ch-glyph i:nth-child(1) { left: 1px; top: 4px; width: 12px; height: 9px; border-radius: 2px; background: var(--card); border: 1.5px solid var(--line-strong); animation: caSeq 3.4s ease-in-out infinite; }
+.ch-card[data-chapter="ch10"] .ch-glyph i:nth-child(2) { left: 18px; top: 4px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--info); }
+.ch-card[data-chapter="ch10"] .ch-glyph i:nth-child(3) { left: 13px; top: 7px; width: 5px; height: 4px; border-radius: 2px; background: var(--crimson); animation: caRTL 2.8s linear infinite; }
+.ch-card[data-chapter="ch11"] .ch-glyph i:nth-child(1) { left: 10px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 0 3px color-mix(in srgb, var(--crimson) 25%, transparent); animation: caNut 2.8s ease-in-out infinite; }
+.ch-card[data-chapter="ch11"] .ch-glyph i:nth-child(2) { left: 1px; top: 1px; width: 28px; height: 16px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--info) 60%, transparent); }
+.ch-card[data-chapter="ch11"] .ch-glyph i:nth-child(3) { left: 0; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: caOrbitMini 5s linear infinite; }
+@keyframes caOrbitMini { 0% { translate: 0 0; } 25% { translate: 26px -4px; } 50% { translate: 22px 8px; } 75% { translate: -2px 4px; } 100% { translate: 0 0; } }
+.ch-card[data-chapter="resources"] .ch-glyph i { bottom: 1px; width: 6px; border-radius: 2px 2px 1px 1px; background: var(--crimson); animation: caSeq 3.6s ease-in-out infinite; }
+.ch-card[data-chapter="resources"] .ch-glyph i:nth-child(1) { left: 3px; height: 12px; }
+.ch-card[data-chapter="resources"] .ch-glyph i:nth-child(2) { left: 12px; height: 15px; background: var(--gold); animation-delay: .4s; }
+.ch-card[data-chapter="resources"] .ch-glyph i:nth-child(3) { left: 21px; height: 10px; background: var(--info); animation-delay: .8s; }
+.ch-card[data-chapter="index"] .ch-glyph i:nth-child(1) { left: 1px; top: 2px; width: 20px; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--gold) 32%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); animation: caSeq 3.2s ease-in-out infinite; }
+.ch-card[data-chapter="index"] .ch-glyph i:nth-child(2) { left: 14px; top: 0; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--info); animation: caLens 4.6s ease-in-out infinite; }
+.ch-card[data-chapter="index"] .ch-glyph i:nth-child(3) { left: 24px; top: 11px; width: 6px; height: 3px; border-radius: 2px; background: var(--info); rotate: 45deg; }
+
+/* ==========================================================================
+   Page-hero animation strips (labs / resources) + translation hero crane
+   ========================================================================== */
+.page-hero .ch-anim { margin-top: 18px; }
+.page-hero .ch-anim--labs { max-width: 620px; }
+.page-hero .ch-anim--resources { max-width: 620px; }
+.trans-hero-art .rte-crane { right: -2%; top: 6%; width: 140px; height: 250px; transform: scale(.86); transform-origin: top right; }
+.trans-hero-art .rte-spark { left: 30%; top: 72%; }
+.trans-hero-art .rte-spark.s-2 { left: 34%; top: 68%; }
+.trans-hero-art .rte-spark.s-3 { left: 27%; top: 77%; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px) {
+  .part-banner { padding-inline-end: 170px; }
+  .pb-anim { width: 130px; height: 62px; inset-inline-end: 16px; }
+  .rte-crane { width: 150px; height: 270px; right: -1%; }
+}
+@media (max-width: 680px) {
+  .ch-anim { height: 74px; border-radius: 13px; }
+  .ch-anim::after { font-size: .5rem; inset-inline-start: 9px; bottom: 5px; letter-spacing: .1em; }
+  .part-banner { padding-inline-end: 16px; }
+  .pb-anim { display: none; }
+  .rte-crane { display: none; }
+  .trans-hero-art .rte-crane { display: none; }
+  .ch-glyph { width: 26px; }
+  .page-hero .ch-anim { height: 70px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rte-floor, .rte-slab, .rte-node, .rte-ladder i, .scanline, .realworld::before,
+  .rte-crane, .rte-crane i, .rte-spark,
+  .ch-anim, .ch-anim i, .ch-anim i::before, .ch-anim i::after, .ch-anim::before, .ch-anim::after,
+  .pb-anim, .pb-anim i, .pb-anim i::before, .pb-anim i::after,
+  .ch-glyph, .ch-glyph i, .ch-glyph i::before, .ch-glyph i::after {
+    animation: none !important;
+  }
+  .rte-crane .rc-load, .ch-anim .ca-rope::after, .pb-anim .pb-cable::after { animation: none !important; }
+}
+
+/* Brick field: solid crimson fills keep warm-white text legible
+   (light theme only; the charcoal dark theme keeps its coral accents) */
+[data-theme="light"] .skip-link,
+[data-theme="light"] .btn-crimson,
+[data-theme="light"] .side-nav a.current,
+[data-theme="light"] .lab-callout-icon,
+[data-theme="light"] .chip-mini:hover,
+[data-theme="light"] .chain-item,
+[data-theme="light"] .jit-step.done.active,
+[data-theme="light"] .res-letter,
+[data-theme="light"] .part-no,
+[data-theme="light"] .part-banner-no,
+[data-theme="light"] .credit-mark,
+[data-theme="light"] .toc-part-no,
+[data-theme="light"] .app-letter,
+[data-theme="light"] .translation-body .md-table th,
+[data-theme="light"] .index-body h2,
+[data-theme="light"] .atlas-table th,
+[data-theme="light"] .rte-byte.hit,
+[data-theme="light"] .permission-seal,
+[data-theme="light"] .brand-mark {
+  background: linear-gradient(145deg, #b33c2e, #7b2822);
+  color: #fff6e8;
+}
+.toc-box { background: var(--card-2); }

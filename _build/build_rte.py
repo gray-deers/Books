@@ -193,7 +193,7 @@ def shell(root, title, desc, body, active="home", body_class=""):
   <title>{e(full_title)}</title>
   <meta name="description" content="{e(desc)}">
   <meta name="author" content="gray-deer">
-  <meta name="theme-color" content="#9e2a22">
+  <meta name="theme-color" content="#6b201b">
   <meta property="og:title" content="{e(full_title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:type" content="website">
@@ -277,10 +277,13 @@ def unit_card(u, delay=0):
         u["fa"], u["en"], u["tagline"], " ".join(u["concepts"]),
         (part["fa"] + " " + part["en"]) if part else "پیش‌درآمد Introduction",
     ]).lower()
+    glyph_kids = "<i></i><i></i><i></i>"
+    if uid == "ch03":
+        glyph_kids = "<i>01</i><i>10</i><i>11</i>"
     return (
         f'<a class="ch-card reveal" href="translation/{unit_href(uid)}" '
         f'data-chapter="{uid}" data-search="{e(search)}" data-has-lab="{1 if lab else 0}" style="--d:{delay}ms">'
-        f'<span class="ch-no">{e(unit_no(uid))}</span>'
+        f'<span class="ch-no">{e(unit_no(uid))}<span class="ch-glyph" aria-hidden="true">{glyph_kids}</span></span>'
         f'<div class="ch-body"><h3>{e(u["fa"])}</h3>'
         f'<p class="ch-en" lang="en" dir="ltr">{e(u["en"])}</p>'
         f'<p class="ch-tag">{e(u["tagline"])}</p></div>'
@@ -338,6 +341,12 @@ def render_home():
             <span class="rte-node n-2" aria-hidden="true"></span>
             <span class="rte-node n-3" aria-hidden="true"></span>
             <div class="rte-ladder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="rte-crane" aria-hidden="true">
+              <i class="rc-mast"></i><i class="rc-jib"></i><i class="rc-cable"><i class="rc-load"></i></i>
+            </div>
+            <span class="rte-spark s-1" aria-hidden="true"></span>
+            <span class="rte-spark s-2" aria-hidden="true"></span>
+            <span class="rte-spark s-3" aria-hidden="true"></span>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب Red Team Engineering نوشتهٔ Casey Erdmann" width="681" height="910">
@@ -473,6 +482,64 @@ def sidebar_index(root, current=None):
     )
 
 
+# --------------------------------------------------------------------------
+# Per-chapter blueprint animation strips (one relevant animation per unit)
+# --------------------------------------------------------------------------
+CH_ANIM_CHILDREN = {
+    "front": '<i class="ca-page"></i><i class="ca-ink k1"></i><i class="ca-ink k2"></i><i class="ca-ink k3"></i>',
+    "ch00": ('<i class="ca-gear g1"></i><i class="ca-gear g2"></i><i class="ca-wrench"></i>'
+             '<i class="ca-nut"></i><i class="ca-nut n2"></i>'),
+    "ch01": '<i class="ca-win"></i><i class="ca-form"></i><i class="ca-hook"></i><i class="ca-cur"></i>',
+    "ch02": ('<i class="ca-lock"></i><i class="ca-key"></i><i class="ca-pin p1"></i>'
+             '<i class="ca-pin p2"></i><i class="ca-pin p3"></i>'),
+    "ch03": ('<i class="ca-byte b1">0x7f</i><i class="ca-byte b2">4c45</i><i class="ca-byte b3">4602</i>'
+             '<i class="ca-byte b4">0001</i><i class="ca-compile"></i>'),
+    "ch04": ('<i class="ca-mast"></i><i class="ca-jib"></i><i class="ca-cable"></i>'
+             '<i class="ca-brick r1"></i><i class="ca-brick r2"></i><i class="ca-brick r3"></i>'),
+    "ch05": ('<i class="ca-layer l1"></i><i class="ca-layer l2"></i><i class="ca-layer l3"></i>'
+             '<i class="ca-layer l4"></i><i class="ca-layer l5"></i><i class="ca-packet"></i>'),
+    "ch06": ('<i class="ca-tunnel"></i><i class="ca-node n1"></i><i class="ca-node n2"></i>'
+             '<i class="ca-flow f1"></i><i class="ca-flow f2"></i><i class="ca-flow f3"></i>'),
+    "ch07": ('<i class="ca-gear g1"></i><i class="ca-gear g2"></i><i class="ca-check"></i>'
+             '<i class="ca-minion"></i><i class="ca-minion m2"></i>'),
+    "ch08": ('<i class="ca-target"></i><i class="ca-bolt"></i><i class="ca-spark"></i>'
+             '<i class="ca-spark s2"></i>'),
+    "ch09": '<i class="ca-rope"></i><i class="ca-beacon"></i><i class="ca-pad"></i><i class="ca-cell"></i>',
+    "ch10": ('<i class="ca-env"></i><i class="ca-rnode rn1"></i><i class="ca-rnode rn2"></i>'
+             '<i class="ca-hop h1"></i><i class="ca-hop h2"></i>'),
+    "ch11": ('<i class="ca-ring"></i><i class="ca-hub"></i><i class="ca-orbit">'
+             '<i class="ca-op o1"></i><i class="ca-op o2"></i><i class="ca-op o3"></i></i>'),
+    "resources": ('<i class="ca-spine s1"></i><i class="ca-spine s2"></i><i class="ca-spine s3"></i>'
+                  '<i class="ca-spine s4"></i><i class="ca-scan"></i>'),
+    "index": ('<i class="ca-cell c1"></i><i class="ca-cell c2"></i><i class="ca-cell c3"></i>'
+              '<i class="ca-cell c4"></i><i class="ca-cell c5"></i><i class="ca-cell c6"></i>'
+              '<i class="ca-lens"></i>'),
+}
+CH_ANIM_LABEL = {
+    "front": "FRONT MATTER · PAGE FLIP", "ch00": "CH.00 · TRADECRAFT",
+    "ch01": "CH.01 · WEB EXPLOITS", "ch02": "CH.02 · AUTH ATTACKS",
+    "ch03": "CH.03 · MALWARE DEV", "ch04": "CH.04 · IaC DEPLOY",
+    "ch05": "CH.05 · NETWORK / C2", "ch06": "CH.06 · REVERSE TUNNEL",
+    "ch07": "CH.07 · SALT STATES", "ch08": "CH.08 · METASPLOIT",
+    "ch09": "CH.09 · DROPBOX", "ch10": "CH.10 · REDIRECTORS",
+    "ch11": "CH.11 · MULTIPLAYER", "resources": "RESOURCES · ATLAS",
+    "index": "INDEX · SEARCH",
+}
+LABS_ANIM = ('<div class="ch-anim ch-anim--labs" data-ca="LABS · OFFLINE" aria-hidden="true">'
+             '<i class="ca-scope"></i><i class="ca-blip"></i><i class="ca-eq e1"></i>'
+             '<i class="ca-eq e2"></i><i class="ca-eq e3"></i><i class="ca-eq e4"></i></div>')
+RESOURCES_ANIM = ('<div class="ch-anim ch-anim--resources" data-ca="RESOURCES · SCAN" aria-hidden="true">'
+                  + CH_ANIM_CHILDREN["resources"] + '</div>')
+
+
+def chapter_anim(uid):
+    kids = CH_ANIM_CHILDREN.get(uid)
+    if not kids:
+        return ""
+    return (f'<div class="ch-anim ch-anim--{uid}" data-ca="{CH_ANIM_LABEL[uid]}" '
+            f'aria-hidden="true">{kids}</div>')
+
+
 def part_banner(p):
     if p["n"] == 0:
         en_label = "Getting Started · Toolcraft & Introduction"
@@ -486,14 +553,23 @@ def part_banner(p):
         en_label = f"Part {p['n']} · {p['en']}"
         fa_label = f"بخش {fa2(p['n'])} · {p['fa']}"
         no_small, no_big = "PART", fa2(p["n"])
+    PB_CHILDREN = {
+        0: '<i class="pb-g1"></i><i class="pb-g2"></i><i class="pb-g3"></i>',
+        1: '<i class="pb-b pb-b1"></i><i class="pb-b pb-b2"></i><i class="pb-b pb-b3"></i>',
+        2: '<i class="pb-mast"></i><i class="pb-jib"></i><i class="pb-cable"></i>',
+        3: '<i class="pb-hub"></i><i class="pb-r"></i><i class="pb-r r2"></i>',
+        4: ('<i class="pb-sp pb-sp1"></i><i class="pb-sp pb-sp2"></i><i class="pb-sp pb-sp3"></i>'
+            '<i class="pb-scan"></i>'),
+    }
     return f"""
-    <section class="part-banner reveal" aria-label="آغاز {e(fa_label)}">
+    <section class="part-banner reveal" data-part="{p['n']}" aria-label="آغاز {e(fa_label)}">
       <div class="part-banner-no"><span>{no_small}</span><b>{no_big}</b></div>
       <div class="part-banner-body">
         <p class="part-banner-en" lang="en" dir="ltr">{e(en_label)}</p>
         <h2>{e(fa_label)}</h2>
         <p class="part-banner-desc">{e(p['desc'])}</p>
       </div>
+      <span class="pb-anim" data-part="{p['n']}" aria-hidden="true">{PB_CHILDREN[p['n']]}</span>
     </section>"""
 
 
@@ -614,6 +690,12 @@ def render_translation_index():
         </div>
         <div class="trans-hero-art rte-cover" aria-label="جلد کتاب">
           <div class="rte-floor rte-floor--sm" aria-hidden="true"></div>
+          <div class="rte-crane" aria-hidden="true">
+            <i class="rc-mast"></i><i class="rc-jib"></i><i class="rc-cable"><i class="rc-load"></i></i>
+          </div>
+          <span class="rte-spark s-1" aria-hidden="true"></span>
+          <span class="rte-spark s-2" aria-hidden="true"></span>
+          <span class="rte-spark s-3" aria-hidden="true"></span>
           <div class="cover3d" data-tilt>
             <div class="cover3d-inner">
               <img src="../assets/img/cover.jpg" alt="جلد کتاب Red Team Engineering نوشتهٔ Casey Erdmann" width="681" height="910">
@@ -809,6 +891,7 @@ def render_unit(uid):
           <p class="chapter-en" lang="en" dir="ltr">{e(en)}</p>
           <h1>{e(h1)}</h1>
           <p class="chapter-tagline">{e(tagline)}</p>
+          {chapter_anim(uid)}
           <div class="chapter-actions">{actions}</div>
           <p class="translation-credit-line">{icon("book", "ico")} ترجمهٔ فارسی با ذکر نام نویسنده · نویسندهٔ کتاب: <b lang="en" dir="ltr">{e(BOOK['author_en'])}</b> · <a href="index.html">دربارهٔ ترجمه</a></p>
         </header>
@@ -1118,6 +1201,7 @@ def render_labs():
         <div class="eyebrow"><span class="pulse"></span> LABS / ۸ آزمایشگاه تعاملی</div>
         <h1>آزمایشگاه‌های <span class="grad">مهندسی تیم سرخ</span></h1>
         <p class="page-hero-lead">این هشت آزمایشگاه مفاهیم کلیدی فصل‌های ۱، ۲، ۳، ۴، ۵، ۶، ۷ و ۱۰ را به‌صورت دیداری و تعاملی تمرین می‌دهند: بازرسی فرم فیشینگ، شبیه‌سازی Brute-Force و Password Spraying، رمزنگاری فایل و پیام C2، برنامه‌ریزی IaC با Terraform، اتصال Bind و Reverse، تونل معکوس VPN، همگرایی Salt State و مسیریاب تغییردهندهٔ C2. همه‌چیز کاملاً در مرورگر و آفلاین اجرا می‌شود؛ هیچ کد مخربی اجرا نمی‌شود، هیچ زیرساختی ساخته نمی‌شود و هیچ درخواست شبکه‌ای فرستاده نمی‌شود. برای یادگیری بهتر، ابتدا فصل مرتبط را بخوان، پیش‌بینی خودت را بنویس و بعد آزمایش کن.</p>
+        {LABS_ANIM}
         <nav class="lab-nav" aria-label="فهرست آزمایشگاه‌ها">{chips}</nav>
       </div>
     </section>
@@ -1174,6 +1258,7 @@ def render_resources():
         <div class="eyebrow"><span class="pulse"></span> RESOURCES / منابع و واژه‌نامه</div>
         <h1>منابع و <span class="grad">واژه‌نامه</span> کتاب</h1>
         <p class="page-hero-lead">اینجا اطلس ۱۵ واحد کتاب، واژه‌نامهٔ {fa(len(GLOSSARY))} اصطلاح کلیدی، چک‌لیست کوتاه عملیات تیم سرخ، جعبه‌ابزار فصل‌ها و یادداشت روش ترجمه را یک‌جا داری. این بخش مکمل ترجمه است و به‌صورت مستقل و فارسی نوشته شده است.</p>
+        {RESOURCES_ANIM}
         <div class="hero-cta">
           <a class="btn btn-crimson" href="translation/index.html">{icon("book", "ico")} ترجمهٔ کامل کتاب</a>
           <a class="btn btn-ghost" href="#glossary">واژه‌نامه</a>
