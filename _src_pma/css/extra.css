@@ -194,16 +194,31 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 }
 [data-theme="dark"] .float-tag { color: var(--gold); }
 
-/* ---------- PMA hero scene — specimen plate ---------- */
+/* ---------- PMA hero scene — poster scan ---------- */
 .pma-scene {
   position: relative; display: grid; place-items: center;
   width: 100%; max-width: 520px; margin-inline: auto;
-  min-height: 560px; perspective: 1300px;
+  min-height: 540px; perspective: 1300px;
 }
 
-/* rotated specimen plate (replaces the old rings) */
+/* expanding scan rings behind the poster */
+.pma-scene::before, .pma-scene::after {
+  content: ""; position: absolute; z-index: 0; left: 50%; top: 50%;
+  width: 340px; height: 340px; margin: -170px 0 0 -170px;
+  border-radius: 50%; border: 1px solid rgba(166, 124, 30, .45);
+  pointer-events: none;
+  animation: pmaRing 5.2s ease-out infinite;
+}
+.pma-scene::after { animation-delay: 2.6s; }
+@keyframes pmaRing {
+  0% { transform: scale(.86); opacity: .55; }
+  70% { opacity: .18; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+/* static specimen diamond behind the poster, with a slow glow */
 .pma-plate {
-  --px: 0px; --py: -24px; --pr: 45deg;
+  --px: 0px; --py: 0px; --pr: 45deg;
   position: absolute; z-index: 0; left: 50%; top: 50%;
   width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 46px;
   border: 1px solid rgba(166, 124, 30, .5);
@@ -212,14 +227,14 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
     repeating-linear-gradient(45deg, rgba(166, 124, 30, .16) 0 6px, transparent 6px 16px);
   box-shadow: 0 0 74px rgba(143, 20, 36, .14), inset 0 0 52px rgba(166, 124, 30, .14);
   transform: translate(var(--px), var(--py)) rotate(var(--pr));
-  animation: pmaPlate 26s linear infinite;
+  animation: pmaPlateGlow 6s ease-in-out infinite;
 }
 .pma-plate::before { content: ""; position: absolute; inset: 30px; border-radius: 30px; border: 1px dashed rgba(143, 20, 36, .4); }
-@keyframes pmaPlate {
-  from { transform: translate(var(--px), var(--py)) rotate(var(--pr)); }
-  to { transform: translate(var(--px), var(--py)) rotate(calc(var(--pr) + 90deg)); }
+@keyframes pmaPlateGlow {
+  0%, 100% { box-shadow: 0 0 60px rgba(143, 20, 36, .12), inset 0 0 44px rgba(166, 124, 30, .12); }
+  50% { box-shadow: 0 0 92px rgba(143, 20, 36, .22), inset 0 0 60px rgba(166, 124, 30, .2); }
 }
-.pma-plate--sm { width: 270px; height: 270px; margin: -135px 0 0 -135px; --px: 0px; --py: -10px; opacity: .78; }
+.pma-plate--sm { width: 270px; height: 270px; margin: -135px 0 0 -135px; opacity: .78; }
 [data-theme="dark"] .pma-plate {
   border-color: rgba(210, 171, 90, .45);
   background:
@@ -229,50 +244,30 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 }
 [data-theme="dark"] .pma-plate::before { border-color: rgba(240, 86, 108, .4); }
 
-/* sweeping analysis beam */
+/* sweeping analysis beam across the poster */
 .pma-beam {
-  position: absolute; z-index: 1; left: 8%; right: 8%; top: 14%; height: 2px;
+  position: absolute; z-index: 2; left: 22%; right: 22%; top: 10%; height: 2px;
   background: linear-gradient(90deg, transparent, rgba(166, 124, 30, .95), transparent);
   box-shadow: 0 0 18px rgba(166, 124, 30, .55);
-  animation: pmaBeam 7.5s linear infinite;
+  animation: pmaBeam 6.5s ease-in-out infinite;
 }
-@keyframes pmaBeam { 0% { top: 8%; opacity: 0; } 8% { opacity: .85; } 92% { opacity: .85; } 100% { top: 92%; opacity: 0; } }
+@keyframes pmaBeam { 0% { top: 10%; opacity: 0; } 8% { opacity: .85; } 92% { opacity: .85; } 100% { top: 90%; opacity: 0; } }
 [data-theme="dark"] .pma-beam { background: linear-gradient(90deg, transparent, rgba(210, 171, 90, .95), transparent); box-shadow: 0 0 18px rgba(210, 171, 90, .5); }
 
-/* floating sample shards */
-.pma-shard {
-  position: absolute; z-index: 1; left: 13%; top: 17%; width: 26px; height: 26px;
-  background: linear-gradient(140deg, rgba(166, 124, 30, .85), rgba(143, 20, 36, .7));
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  animation: pmaShard 9.5s ease-in-out infinite;
-}
-.pma-shard.sh-2 { left: auto; right: 11%; top: auto; bottom: 26%; width: 18px; height: 18px; animation-delay: -4.5s; }
-@keyframes pmaShard { 0%, 100% { translate: 0 0; rotate: 0deg; opacity: .5; } 50% { translate: 14px -22px; rotate: 130deg; opacity: 1; } }
-[data-theme="dark"] .pma-shard { background: linear-gradient(140deg, rgba(210, 171, 90, .9), rgba(240, 86, 108, .7)); }
-
-/* entropy spectrum along the floor (replaces the old terminal) */
-.pma-spectrum {
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 92px;
-  display: flex; align-items: flex-end; justify-content: center; gap: 6px;
-  padding: 0 7%; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-}
-.pma-spectrum i {
-  display: block; width: 11px; height: var(--h); border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, var(--gold), rgba(143, 20, 36, .85));
-  transform-origin: 50% 100%;
-  animation: pmaBar 3.8s ease-in-out infinite alternate;
-  animation-delay: var(--d);
-}
-@keyframes pmaBar { from { transform: scaleY(.36); opacity: .5; } to { transform: scaleY(1); opacity: .95; } }
-[data-theme="dark"] .pma-spectrum i { background: linear-gradient(180deg, var(--gold), rgba(240, 86, 108, .8)); }
-
+/* poster cover with a slow scanner sheen */
 .pma-scene .cover3d {
   position: relative; z-index: 3; width: min(268px, 62%);
-  transform: translateY(-24px) perspective(1200px) rotateY(calc(-8deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg)));
+  transform: perspective(1200px) rotateY(calc(-8deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg)));
 }
 .pma-scene .cover3d img { border-radius: 6px 14px 14px 6px; }
+.pma-scene .cover3d::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 6px 14px 14px 6px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 210, .34) 50%, transparent 62%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: pmaSheen 5.5s ease-in-out infinite;
+}
+@keyframes pmaSheen { 0%, 58% { background-position: 140% 0; } 100% { background-position: -60% 0; } }
 
 @keyframes pmaScan { from { background-position: 0 0; } to { background-position: 0 96px; } }
 @keyframes pmaPop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -437,26 +432,24 @@ code, pre, kbd, samp, .md-inline-code, .listing-label, .lab-out, .formula-box, .
 
 /* mobile tweaks */
 @media (max-width: 920px) {
-  .pma-scene { min-height: 520px; }
-  .pma-plate { width: 300px; height: 300px; margin: -150px 0 0 -150px; --px: 0px; --py: -20px; }
-  .pma-scene .cover3d { width: min(250px, 58%); transform: translateY(-20px) perspective(1200px) rotateY(calc(-8deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg))); }
-  .pma-spectrum { height: 84px; }
-  .pma-shard { left: 8%; top: 15%; }
+  .pma-scene { min-height: 500px; }
+  .pma-plate { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  .pma-scene .cover3d { width: min(250px, 58%); }
+  .pma-scene::before, .pma-scene::after { width: 310px; height: 310px; margin: -155px 0 0 -155px; }
 }
 @media (max-width: 680px) {
-  .pma-scene { min-height: 440px; }
-  .pma-plate { width: 232px; height: 232px; margin: -116px 0 0 -116px; --px: 0px; --py: -14px; }
-  .pma-scene .cover3d { width: min(210px, 62%); transform: translateY(-14px) perspective(1200px) rotateY(calc(-7deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg))); }
-  .pma-spectrum { height: 66px; gap: 4px; }
-  .pma-spectrum i { width: 7px; }
+  .pma-scene { min-height: 420px; }
+  .pma-plate { width: 232px; height: 232px; margin: -116px 0 0 -116px; }
+  .pma-scene .cover3d { width: min(210px, 62%); transform: perspective(1200px) rotateY(calc(-7deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg))); }
+  .pma-scene::before, .pma-scene::after { width: 250px; height: 250px; margin: -125px 0 0 -125px; }
   .pma-beam { display: none; }
-  .pma-shard.sh-2 { display: none; }
   .trace-row { grid-template-columns: 60px 1fr; }
   .trace-row .t-api { grid-column: 1 / -1; }
   .index-body ul { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pma-plate, .pma-beam, .pma-shard, .pma-spectrum i, .scanline, .realworld::before { animation: none !important; }
+  .pma-plate, .pma-beam, .pma-scene::before, .pma-scene::after, .pma-scene .cover3d::before,
+  .scanline, .realworld::before { animation: none !important; }
 }
 
 /* ---------- additions for builder output ---------- */

@@ -306,12 +306,6 @@ def render_home():
             f'</section>'
         )
 
-    # decorative entropy spectrum bars for the hero scene
-    _bars = [34, 58, 42, 76, 51, 88, 63, 47, 95, 70, 39, 82, 56, 68, 44, 60]
-    spectrum_html = "".join(
-        f'<i style="--h:{h}%;--d:{i * 0.19:.2f}s"></i>' for i, h in enumerate(_bars)
-    )
-
     body = f"""
     <!-- HERO -->
     <section class="hero">
@@ -341,9 +335,6 @@ def render_home():
           <div class="pma-scene">
             <div class="pma-plate" aria-hidden="true"></div>
             <div class="pma-beam" aria-hidden="true"></div>
-            <span class="pma-shard sh-1" aria-hidden="true"></span>
-            <span class="pma-shard sh-2" aria-hidden="true"></span>
-            <div class="pma-spectrum" aria-hidden="true">{spectrum_html}</div>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب Practical Malware Analysis نوشتهٔ Michael Sikorski و Andrew Honig" width="968" height="1280">
