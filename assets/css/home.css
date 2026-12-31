@@ -814,6 +814,61 @@ ul, ol { padding: 0; list-style: none; }
 }
 .book-card--wahh:hover .book-cta { box-shadow: 0 18px 44px rgba(88, 214, 232, .38); }
 
+/* Fourth book: Practical Malware Analysis — crimson · parchment · gold */
+.book-card--pma {
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 34px;
+  background:
+    radial-gradient(80% 130% at 100% 0%, rgba(226, 184, 90, .15), transparent 58%),
+    radial-gradient(70% 110% at 0% 100%, rgba(196, 30, 58, .16), transparent 62%),
+    linear-gradient(160deg, rgba(40, 22, 18, .95), rgba(16, 10, 9, .97));
+}
+.book-card--pma::after {
+  background: linear-gradient(90deg, transparent, #6d0d1c, #c41e3a, #e2b85a, transparent);
+  opacity: .9;
+}
+.book-card--pma:hover {
+  border-color: rgba(226, 184, 90, .5);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 1px rgba(226, 184, 90, .14), 0 24px 70px rgba(196, 30, 58, .16);
+}
+.book-card--pma .book-cover {
+  background: #1b0c0b;
+  border-color: rgba(226, 184, 90, .45);
+  box-shadow:
+    14px 22px 44px rgba(0, 0, 0, .58),
+    -6px 0 0 #24110f,
+    -8px 0 0 rgba(196, 30, 58, .55);
+}
+.book-card--pma:hover .book-cover {
+  box-shadow:
+    18px 28px 54px rgba(0, 0, 0, .64),
+    -6px 0 0 #24110f,
+    -8px 0 0 rgba(226, 184, 90, .62);
+}
+.book-cover--pma { aspect-ratio: 968 / 1280; }
+.book-card--pma .book-kicker { color: #e2b85a; }
+.book-card--pma .book-title { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: 0; }
+.book-card--pma .book-title span { color: #e2b85a; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: 0; }
+.book-card--pma .book-author b { color: #e8c574; }
+.book-card--pma .book-author .author-role { color: #e6d3b3; }
+.book-card--pma .book-desc { color: #e2d2bd; }
+.book-card--pma .book-features li {
+  border-color: rgba(226, 184, 90, .2);
+  background: rgba(255, 244, 224, .035);
+}
+.book-card--pma .book-features b { color: #e2b85a; }
+.book-card--pma .book-tags span {
+  border-color: rgba(226, 184, 90, .28);
+  background: rgba(48, 24, 18, .72);
+  color: #ecd9b8;
+}
+.book-card--pma .book-cta {
+  background: linear-gradient(135deg, #e2b85a, #c41e3a 70%);
+  color: #1c0d0a;
+  box-shadow: 0 14px 34px rgba(196, 30, 58, .3);
+}
+.book-card--pma:hover .book-cta { box-shadow: 0 18px 44px rgba(226, 184, 90, .34); }
+
 .shelf-empty {
   display: flex;
   flex-direction: row;
@@ -925,6 +980,7 @@ ul, ol { padding: 0; list-style: none; }
 .terminal-body .t-lime { color: var(--lime); }
 .terminal-body .t-rose { color: #ff8593; }
 .terminal-body .t-cyan { color: #7ce6f5; }
+.terminal-body .t-gold { color: #e2b85a; }
 .terminal-body .t-dim { color: #5f7389; }
 .terminal-body .t-cursor {
   display: inline-block;

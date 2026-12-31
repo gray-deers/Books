@@ -119,6 +119,7 @@ def inline(text):
     # links: [label](url)
     def link_repl(m):
         label, url = m.group(1), m.group(2).strip()
+        url = html.unescape(url)
         if not re.match(r"^(https?:|mailto:|#|\.{0,2}/|[\w./-]+\.html(?:#[\w-]+)?$)", url):
             return m.group(0)
         ext = bool(re.match(r"^https?:", url))
@@ -126,6 +127,10 @@ def inline(text):
         return f'<a href="{attr(url)}"{attrs}>{label}</a>'
 
     t = re.sub(r"\[([^\]\n]+)\]\(([^)\s]+)\)", link_repl, t)
+
+    # superscript / subscript notation used in the Book 1 translation
+    t = re.sub(r"\^\{([^{}<>\n]+)\}", r"<sup>\1</sup>", t)
+    t = re.sub(r"_\{([^{}<>\n]+)\}", r"<sub>\1</sub>", t)
 
     # bold-italic, bold, italic
     t = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", t, flags=re.S)
@@ -291,6 +296,12 @@ class _Renderer:
                     i = j
                     continue
                 break
+            # a new block (heading, fence, quote, directive, image, rule) always
+            # ends the list, even when the author left no blank line before it
+            if (re.match(r"^#{1,6}\s+", line) or re.match(r"^\s*```", line)
+                    or line.lstrip().startswith(">") or line.startswith("@@")
+                    or re.match(r"^!\[[^\]]*\]\([^)]+\)\s*$", line) or _is_hr(line)):
+                break
             m = self._list_marker(line)
             indent = len(line) - len(line.lstrip())
             if m and m[0] == base:
@@ -380,6 +391,34 @@ class _Renderer:
                 break
         return sub, i
 
+    def image_block(self, alt, src, title=""):
+        src = src.strip()
+        if not re.match(r"^(?:assets/|\.\./|\./)?[\w./-]+\.(?:jpg|jpeg|png|gif|webp|svg)$", src, re.I):
+            return f"<p>{esc(alt)}</p>\n"
+        cap = inline(alt) if alt.strip() else ""
+        cls = "md-figure" if alt.strip() else "md-figure md-figure--plain"
+        figcap = f"<figcaption>{cap}</figcaption>" if cap else ""
+        return (f'<figure class="{cls}"><img src="{attr(src)}" alt="{attr(alt)}" '
+                f'loading="lazy" decoding="async">{figcap}</figure>\n')
+
+    def directive(self, line):
+        body = line.strip()[2:]
+        name, _, rest = body.partition(" ")
+        rest = rest.strip()
+        if name == "label":
+            return f'<div class="listing-label">{inline(rest)}</div>\n'
+        if name == "formula":
+            return f'<div class="formula-box" dir="ltr">{inline(rest)}</div>\n'
+        if name == "proto":
+            label, sep, code = rest.partition("|||")
+            label = label.strip(); code = code.strip()
+            lab = f'<div class="proto-label">{inline(label)}</div>' if label and sep else ""
+            if not sep:
+                code = rest
+            return (f'<div class="proto-box" dir="ltr">{lab}'
+                    f'<pre><code>{esc(code)}</code></pre></div>\n')
+        return ""
+
     # ---------- main ----------
     def render(self, text):
         text = text.replace("\r\n", "\n").replace("\r", "\n")
@@ -408,6 +447,17 @@ class _Renderer:
                 if i < n:
                     i += 1  # consume closing fence
                 out.append(self.code_block(lang, code_lines))
+                continue
+            # standalone image block
+            im = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)\s*$", line)
+            if im:
+                out.append(self.image_block(im.group(1), im.group(2)))
+                i += 1
+                continue
+            # custom directives
+            if line.startswith("@@"):
+                out.append(self.directive(line))
+                i += 1
                 continue
             # heading
             if re.match(r"^#{1,6}\s+", line):
@@ -448,6 +498,7 @@ class _Renderer:
                 nxt = lines[i]
                 if (re.match(r"^#{1,6}\s+", nxt) or nxt.lstrip().startswith(">")
                         or re.match(r"^\s*```", nxt) or self._list_marker(nxt)
+                        or nxt.startswith("@@") or re.match(r"^!\[[^\]]*\]\([^)]+\)\s*$", nxt)
                         or ("|" in nxt and i + 1 < n and _is_table_sep(lines[i + 1]))
                         or (i > 0 and ("|" in lines[i - 1]) and _is_table_sep(nxt))):
                     break

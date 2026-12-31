@@ -126,6 +126,8 @@ def href_for(root: str, key: str) -> str:
         return f"{root}lab.html"
     if key == "resources":
         return f"{root}resources.html"
+    if key == "translation":
+        return f"{root}translation/index.html"
     return f"{root}chapters/{key}.html"
 
 
@@ -133,6 +135,7 @@ def nav_html(root: str, active: str) -> str:
     items = [
         ("home", "خانه"),
         ("#chapters", "فصل‌ها"),
+        ("translation", "ترجمهٔ کتاب"),
         ("lab", "آزمایشگاه"),
         ("resources", "منابع"),
     ]
@@ -153,6 +156,8 @@ def nav_html(root: str, active: str) -> str:
     # mark "فصل‌ها" current for chapter pages
     if active.startswith("0x"):
         out[1] = out[1].replace('class=""', 'class="active" aria-current="page"')
+    if active == "translation":
+        out[2] = out[2].replace('class=""', 'class="active" aria-current="page"')
     return "".join(out)
 
 
@@ -209,7 +214,7 @@ def shell(title: str, desc: str, body: str, root: str, active: str, body_class: 
           <span class="brand-text"><b>{SITE_NAME}</b><small>OFFENSIVE MINDSET / SAFE LAB</small></span>
         </a>
         <p>یک پروژهٔ آموزشی مستقل دربارهٔ امنیت تهاجمی: حافظه، شبکه، شل‌کد، دفاع و رمزنگاری. همهٔ آزمایش‌ها شبیه‌سازی مرورگری‌اند و هیچ اتصالی به هدف واقعی برقرار نمی‌کنند.</p>
-        <p class="footer-copy">این سایت ترجمهٔ رسمی یا کامل کتاب <em>Hacking: The Art of Exploitation, 2nd Edition</em> نیست؛ محتوای آن به‌صورت اصیل و با الهام از ساختار موضوعی اثر نوشته شده است.</p>
+        <p class="footer-copy">صفحات راهنمای مطالعه محتوایی اصیل و مستقل‌اند که با الهام از ساختار موضوعی کتاب <em>Hacking: The Art of Exploitation, 2nd Edition</em> نوشته شده‌اند. ترجمهٔ کامل فارسی کتاب، با ذکر نام نویسنده و بر پایهٔ اجازهٔ عمومی مندرج در فایل PDF منبع، به‌صورت بخشی جداگانه در <a href="{root}translation/index.html">ترجمهٔ کتاب</a> در دسترس است؛ این ترجمه رسمی یا مورد تأیید ناشر نیست.</p>
       </div>
       <div class="footer-col">
         <h4>فصل‌ها</h4>
@@ -218,6 +223,8 @@ def shell(title: str, desc: str, body: str, root: str, active: str, body_class: 
       <div class="footer-col">
         <h4>دسترسی سریع</h4>
         <div class="footer-links">
+          <a href="{root}translation/index.html">ترجمهٔ کامل کتاب</a>
+          <a href="{root}translation/front.html">شناسنامه و یادداشت منبع</a>
           <a href="{root}lab.html">آزمایشگاه مجازی</a>
           <a href="{root}resources.html">منابع و واژه‌نامه</a>
           <a href="{root}resources.html#copyright">یادداشت حق نشر</a>
