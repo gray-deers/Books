@@ -10,6 +10,7 @@ books/red-team-engineering/.
 """
 import html
 import json
+import random
 import shutil
 import sys
 from pathlib import Path
@@ -308,6 +309,38 @@ def render_home():
             f'</section>'
         )
 
+    # falling red-team accent rain for the hero art
+    _rng = random.Random(20270102)
+    _icons = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M12 8v12M9.2 6.6c.7-1.2 1.6-1.9 2.8-1.9s2.1.7 2.8 1.9"/>'
+        '<path d="M7.4 11.5L3.8 10M16.6 11.5l3.6-1.5M7.5 14.5H3.5M16.5 14.5h4M8.1 18l-3 2M15.9 18l3 2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
+        '<circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/>'
+        '<path d="M7 16.5l9.6-9M7.4 18h9.2"/></svg>',
+    ]
+    _rain = []
+    for i in range(32):
+        x = round(_rng.uniform(1, 97), 1)
+        size = _rng.randint(15, 30)
+        dur = round(_rng.uniform(5.5, 11.5), 2)
+        delay = round(-_rng.uniform(0, 12), 2)
+        dx = _rng.randint(-58, 58)
+        rot = _rng.randint(150, 520) * _rng.choice([-1, 1])
+        op = round(_rng.uniform(.42, .78), 2)
+        cls = _rng.randint(1, 3)
+        _rain.append(
+            f'<span class="rte-drop v{cls}" style="--x:{x}%;--s:{size}px;--dur:{dur}s;'
+            f'--delay:{delay}s;--dx:{dx}px;--rot:{rot}deg;--o:{op}">{_icons[i % len(_icons)]}</span>'
+        )
+    rain_html = "".join(_rain)
+
     body = f"""
     <!-- HERO -->
     <section class="hero">
@@ -335,18 +368,8 @@ def render_home():
 
         <div class="hero-art" aria-label="جلد کتاب مهندسی تیم سرخ">
           <div class="rte-scene">
-            <div class="rte-floor" aria-hidden="true"></div>
-            <div class="rte-slab" aria-hidden="true"></div>
-            <span class="rte-node n-1" aria-hidden="true"></span>
-            <span class="rte-node n-2" aria-hidden="true"></span>
-            <span class="rte-node n-3" aria-hidden="true"></span>
-            <div class="rte-ladder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="rte-crane" aria-hidden="true">
-              <i class="rc-mast"></i><i class="rc-jib"></i><i class="rc-cable"><i class="rc-load"></i></i>
-            </div>
-            <span class="rte-spark s-1" aria-hidden="true"></span>
-            <span class="rte-spark s-2" aria-hidden="true"></span>
-            <span class="rte-spark s-3" aria-hidden="true"></span>
+            <div class="rte-frame" aria-hidden="true"></div>
+            <div class="rte-beam" aria-hidden="true"></div>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب Red Team Engineering نوشتهٔ Casey Erdmann" width="681" height="910">
@@ -354,6 +377,7 @@ def render_home():
               </div>
             </div>
           </div>
+          <div class="rte-rain" aria-hidden="true">{rain_html}</div>
         </div>
       </div>
     </section>

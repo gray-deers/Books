@@ -9,6 +9,7 @@ books/practical-malware-analysis/.
 """
 import html
 import json
+import random
 import shutil
 import sys
 from pathlib import Path
@@ -306,6 +307,38 @@ def render_home():
             f'</section>'
         )
 
+    # falling virus/bug rain for the hero art (malware analysis theme)
+    _rng = random.Random(20270101)
+    _icons = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="5.4"/><circle cx="10.2" cy="10.4" r=".9" fill="currentColor" stroke="none"/>'
+        '<circle cx="13.9" cy="12.7" r="1" fill="currentColor" stroke="none"/>'
+        '<path d="M12 3.2v3.2M12 17.6v3.2M3.2 12h3.2M17.6 12h3.2M5.8 5.8l2.3 2.3M15.9 15.9l2.3 2.3M18.2 5.8l-2.3 2.3M8.1 15.9l-2.3 2.3"/>'
+        '<circle cx="12" cy="3.2" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="20.8" r="1" fill="currentColor" stroke="none"/>'
+        '<circle cx="3.2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="20.8" cy="12" r="1" fill="currentColor" stroke="none"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M12 8v12M9.2 6.6c.7-1.2 1.6-1.9 2.8-1.9s2.1.7 2.8 1.9"/>'
+        '<path d="M7.7 5.4l1.4 1.7M16.3 5.4L14.9 7.1M7.4 11.5l-3.6-1.5M16.6 11.5l3.6-1.5M7.5 14.5H3.5M16.5 14.5h4M8.1 18l-3 2M15.9 18l3 2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+        '<path d="M4 16c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4"/><path d="M7 7.5c1.5 0 1.8-2 3.5-2s2 2 3.5 2"/>'
+        '<circle cx="4" cy="16" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>',
+    ]
+    _rain = []
+    for i in range(32):
+        x = round(_rng.uniform(1, 97), 1)
+        size = _rng.randint(16, 32)
+        dur = round(_rng.uniform(5.5, 11.5), 2)
+        delay = round(-_rng.uniform(0, 12), 2)
+        dx = _rng.randint(-58, 58)
+        rot = _rng.randint(150, 520) * _rng.choice([-1, 1])
+        op = round(_rng.uniform(.45, .8), 2)
+        cls = _rng.randint(1, 3)
+        _rain.append(
+            f'<span class="pma-bug v{cls}" style="--x:{x}%;--s:{size}px;--dur:{dur}s;'
+            f'--delay:{delay}s;--dx:{dx}px;--rot:{rot}deg;--o:{op}">{_icons[i % 3]}</span>'
+        )
+    rain_html = "".join(_rain)
+
     body = f"""
     <!-- HERO -->
     <section class="hero">
@@ -342,6 +375,7 @@ def render_home():
               </div>
             </div>
           </div>
+          <div class="pma-rain" aria-hidden="true">{rain_html}</div>
         </div>
       </div>
     </section>

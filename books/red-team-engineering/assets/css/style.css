@@ -2437,3 +2437,111 @@ html[dir="rtl"] .lab-widget .switch input:checked + .switch-ui::after { transfor
   color: #fff6e8;
 }
 .toc-box { background: var(--card-2); }
+
+/* ---------- RTE hero — red-team ops scan (poster kept, new motion) ---------- */
+.hero-art .rte-scene {
+  position: relative; display: grid; place-items: center;
+  width: 100%; max-width: 520px; margin-inline: auto;
+  min-height: 540px; perspective: 1300px;
+}
+.rte-frame {
+  position: absolute; z-index: 0; left: 50%; top: 50%;
+  width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 46px;
+  border: 1px solid rgba(178, 139, 65, .5);
+  background:
+    linear-gradient(150deg, rgba(168, 50, 42, .14), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(178, 139, 65, .15) 0 6px, transparent 6px 16px);
+  box-shadow: 0 0 74px rgba(168, 50, 42, .14), inset 0 0 52px rgba(178, 139, 65, .14);
+  transform: rotate(45deg);
+  animation: rteFrameGlow 6s ease-in-out infinite;
+}
+.rte-frame::before { content: ""; position: absolute; inset: 30px; border-radius: 30px; border: 1px dashed rgba(168, 50, 42, .38); }
+@keyframes rteFrameGlow {
+  0%, 100% { box-shadow: 0 0 60px rgba(168, 50, 42, .12), inset 0 0 44px rgba(178, 139, 65, .12); }
+  50% { box-shadow: 0 0 92px rgba(168, 50, 42, .22), inset 0 0 60px rgba(178, 139, 65, .2); }
+}
+[data-theme="dark"] .rte-frame {
+  border-color: rgba(224, 185, 110, .45);
+  background:
+    linear-gradient(150deg, rgba(236, 114, 96, .16), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(224, 185, 110, .17) 0 6px, transparent 6px 16px);
+  box-shadow: 0 0 74px rgba(236, 114, 96, .16), inset 0 0 52px rgba(224, 185, 110, .12);
+}
+[data-theme="dark"] .rte-frame::before { border-color: rgba(236, 114, 96, .4); }
+
+/* expanding recon rings behind the poster */
+.rte-scene::before, .rte-scene::after {
+  content: ""; position: absolute; z-index: 0; left: 50%; top: 50%;
+  width: 340px; height: 340px; margin: -170px 0 0 -170px;
+  border-radius: 50%; border: 1px solid rgba(79, 125, 138, .5);
+  pointer-events: none;
+  animation: rteRing 5.2s ease-out infinite;
+}
+.rte-scene::after { animation-delay: 2.6s; }
+@keyframes rteRing {
+  0% { transform: scale(.86); opacity: .55; }
+  70% { opacity: .18; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.rte-beam {
+  position: absolute; z-index: 2; left: 22%; right: 22%; top: 10%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(178, 139, 65, .95), transparent);
+  box-shadow: 0 0 18px rgba(178, 139, 65, .55);
+  animation: rteBeam 6.5s ease-in-out infinite;
+}
+@keyframes rteBeam { 0% { top: 10%; opacity: 0; } 8% { opacity: .85; } 92% { opacity: .85; } 100% { top: 90%; opacity: 0; } }
+[data-theme="dark"] .rte-beam { background: linear-gradient(90deg, transparent, rgba(224, 185, 110, .95), transparent); box-shadow: 0 0 18px rgba(224, 185, 110, .5); }
+
+.hero-art .rte-scene .cover3d {
+  position: relative; z-index: 3; width: min(268px, 62%);
+  transform: perspective(1200px) rotateY(calc(-8deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg)));
+}
+.hero-art .rte-scene .cover3d img { border-radius: 6px 14px 14px 6px; }
+.hero-art .rte-scene .cover3d::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 6px 14px 14px 6px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 210, .32) 50%, transparent 62%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: rteSheen 5.5s ease-in-out infinite;
+}
+@keyframes rteSheen { 0%, 58% { background-position: 140% 0; } 100% { background-position: -60% 0; } }
+
+/* red-team rain — terminals, bugs, keys, targets and networks */
+.rte-rain { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.rte-drop {
+  position: absolute; top: -14%; left: var(--x); width: var(--s); height: var(--s);
+  opacity: 0; will-change: top, transform;
+  animation: rteFall var(--dur) linear var(--delay) infinite;
+}
+.rte-drop svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(40, 10, 6, .2)); }
+.rte-drop.v1 { color: #f0907d; }
+.rte-drop.v2 { color: #e6c07a; }
+.rte-drop.v3 { color: #9fc9d3; }
+[data-theme="dark"] .rte-drop.v1 { color: #ff927a; }
+[data-theme="dark"] .rte-drop.v2 { color: #e6c07a; }
+[data-theme="dark"] .rte-drop.v3 { color: #86bccb; }
+@keyframes rteFall {
+  0% { top: -14%; transform: translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--o); }
+  86% { opacity: var(--o); }
+  100% { top: 108%; transform: translateX(var(--dx)) rotate(var(--rot)); opacity: 0; }
+}
+
+@media (max-width: 920px) {
+  .hero-art .rte-scene { min-height: 500px; }
+  .rte-frame { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  .hero-art .rte-scene .cover3d { width: min(250px, 58%); }
+  .rte-scene::before, .rte-scene::after { width: 310px; height: 310px; margin: -155px 0 0 -155px; }
+}
+@media (max-width: 680px) {
+  .hero-art .rte-scene { min-height: 420px; }
+  .rte-frame { width: 232px; height: 232px; margin: -116px 0 0 -116px; }
+  .hero-art .rte-scene .cover3d { width: min(210px, 62%); transform: perspective(1200px) rotateY(calc(-7deg + var(--ry, 0deg))) rotateX(calc(2deg + var(--rx, 0deg))); }
+  .rte-scene::before, .rte-scene::after { width: 250px; height: 250px; margin: -125px 0 0 -125px; }
+  .rte-beam { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rte-frame, .rte-beam, .rte-scene::before, .rte-scene::after, .hero-art .rte-scene .cover3d::before { animation: none !important; }
+  .rte-drop { display: none; }
+}
