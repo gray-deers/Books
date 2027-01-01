@@ -309,37 +309,73 @@ def render_home():
             f'</section>'
         )
 
-    # falling red-team accent rain for the hero art
+    # neural-network frame with an animated cyberattack path
     _rng = random.Random(20270102)
-    _icons = [
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>',
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M12 8v12M9.2 6.6c.7-1.2 1.6-1.9 2.8-1.9s2.1.7 2.8 1.9"/>'
-        '<path d="M7.4 11.5L3.8 10M16.6 11.5l3.6-1.5M7.5 14.5H3.5M16.5 14.5h4M8.1 18l-3 2M15.9 18l3 2"/></svg>',
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>',
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>',
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
-        '<circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/>'
-        '<path d="M7 16.5l9.6-9M7.4 18h9.2"/></svg>',
+    _N = {
+        'a0': (92, 78, 5), 'a1': (52, 128, 3.5), 'a2': (132, 52, 3.5), 'a3': (58, 196, 4),
+        'a4': (140, 128, 3), 'a5': (28, 86, 2.8), 'a6': (110, 166, 3.2),
+        'f0': (68, 318, 5), 'f1': (38, 268, 3.5), 'f2': (112, 282, 3.2), 'f3': (42, 390, 4),
+        'f4': (126, 382, 3.5), 'f5': (64, 448, 3), 'f6': (18, 338, 2.8),
+        'b0': (170, 520, 3), 'b1': (235, 552, 3.5), 'b2': (300, 532, 3), 'b3': (355, 562, 3.2),
+        'b4': (410, 532, 3),
+        'l0': (478, 470, 5), 'l1': (534, 424, 3.5), 'l2': (565, 492, 4), 'l3': (506, 524, 3.5),
+        'l4': (440, 500, 3), 'l5': (576, 556, 2.8), 'l6': (486, 420, 3),
+        't0': (518, 88, 5), 't1': (562, 142, 4), 't2': (500, 162, 3.5), 't3': (548, 46, 3),
+        't4': (470, 64, 3.2), 't5': (580, 86, 2.8), 't6': (512, 208, 3),
+        'r0': (580, 300, 3.5), 'r1': (576, 238, 3), 'r2': (544, 258, 3),
+        'p0': (24, 232, 3), 'p1': (40, 254, 3),
+    }
+    _E = [
+        ('a0','a1'),('a0','a2'),('a0','a3'),('a1','a3'),('a1','a5'),('a2','a4'),('a3','a6'),
+        ('a4','a6'),('a0','a6'),('a2','a5'),('a3','f1'),('a6','f2'),('a4','f2'),('a1','f1'),
+        ('f1','f2'),('f1','f3'),('f2','f4'),('f3','f4'),('f3','f5'),('f4','f5'),('f1','f6'),
+        ('f2','f6'),('f0','f1'),('f0','f2'),('f0','f3'),('f0','f4'),('f3','b0'),('f4','b0'),
+        ('f5','b0'),('b0','b1'),('b1','b2'),('b2','b3'),('b3','b4'),('b4','l0'),('b3','l0'),
+        ('b3','l3'),('b4','l4'),('l0','l1'),('l0','l2'),('l0','l4'),('l0','l6'),('l1','l2'),
+        ('l1','l6'),('l2','l3'),('l3','l4'),('l2','l5'),('l3','l5'),('l4','l6'),('l1','r0'),
+        ('l2','r0'),('l1','r2'),('r0','r1'),('r0','r2'),('r1','r2'),('r1','r2'),('r0','t1'),
+        ('r1','t6'),('t6','t1'),('t6','t2'),('t1','t0'),('t0','t2'),('t0','t4'),('t0','t3'),
+        ('t4','t2'),('t3','t5'),('t2','t5'),('t1','t5'),('p0','p1'),('f1','p0'),('p0','a1'),
+        ('p1','f1'),('p1','a3'),('f2','r2'),('b1','l4'),('a2','t4'),('b2','l3'),
     ]
-    _rain = []
-    for i in range(32):
-        x = round(_rng.uniform(1, 97), 1)
-        size = _rng.randint(15, 30)
-        dur = round(_rng.uniform(5.5, 11.5), 2)
-        delay = round(-_rng.uniform(0, 12), 2)
-        dx = _rng.randint(-58, 58)
-        rot = _rng.randint(150, 520) * _rng.choice([-1, 1])
-        op = round(_rng.uniform(.42, .78), 2)
-        cls = _rng.randint(1, 3)
-        _rain.append(
-            f'<span class="rte-drop v{cls}" style="--x:{x}%;--s:{size}px;--dur:{dur}s;'
-            f'--delay:{delay}s;--dx:{dx}px;--rot:{rot}deg;--o:{op}">{_icons[i % len(_icons)]}</span>'
+    _edges = []
+    for k, (u, v) in enumerate(_E):
+        x1, y1, _ = _N[u]
+        x2, y2, _ = _N[v]
+        cls = "net-edge hot" if k % 4 == 0 else "net-edge"
+        delay = round(-_rng.uniform(0, 8), 2)
+        _edges.append(f'<path class="{cls}" d="M{x1} {y1} L{x2} {y2}" style="--ed:{delay}s"/>')
+    _nodes_svg = []
+    for k, (name, (x, y, r)) in enumerate(_N.items()):
+        cls = f"net-node c{k % 3 + 1}"
+        delay = round(-_rng.uniform(0, 5), 2)
+        _nodes_svg.append(f'<circle class="{cls}" cx="{x}" cy="{y}" r="{r}" style="--sd:{delay}s"/>')
+    _path_pts = ['a0','a3','f1','f0','f3','f5','b0','b1','b2','b3','b4','l0','l1','r0','r1','t6','t2','t0','t3']
+    _pd = "M" + " L".join(f"{_N[n][0]} {_N[n][1]}" for n in _path_pts)
+    _stages = [
+        ('a0', 'ACCESS', 0.0, 92, 44),
+        ('f0', 'FIREWALL', -6.6, 68, 366),
+        ('l0', 'LATERAL', -3.2, 478, 584),
+        ('t0', 'C2', -0.6, 520, 38),
+    ]
+    _stages_svg = []
+    for name, label, sd, lx, ly in _stages:
+        x, y, _ = _N[name]
+        _stages_svg.append(
+            f'<circle class="net-stage" cx="{x}" cy="{y}" r="9" style="--sd:{sd}s"/>'
+            f'<text class="net-label" x="{lx}" y="{ly}" text-anchor="middle" style="--sd:{sd}s">{label}</text>'
         )
-    rain_html = "".join(_rain)
+    neural_svg = (
+        '<svg class="rte-neural-svg" viewBox="0 0 600 600" fill="none" preserveAspectRatio="xMidYMid meet">'
+        f'<g class="net-edges">{"".join(_edges)}</g>'
+        f'<g class="net-nodes">{"".join(_nodes_svg)}</g>'
+        f'<g class="net-attack">'
+        f'<path class="net-path" d="{_pd}"/>'
+        f'<path class="net-packet" d="{_pd}" pathLength="520"/>'
+        f'<path class="net-fw" d="M68 300 l14 5 v12 c0 10 -7 16 -14 19 c-7 -3 -14 -9 -14 -19 v-12 z"/>'
+        f'{"".join(_stages_svg)}</g>'
+        '</svg>'
+    )
 
     body = f"""
     <!-- HERO -->
@@ -368,8 +404,7 @@ def render_home():
 
         <div class="hero-art" aria-label="جلد کتاب مهندسی تیم سرخ">
           <div class="rte-scene">
-            <div class="rte-frame" aria-hidden="true"></div>
-            <div class="rte-beam" aria-hidden="true"></div>
+            <div class="rte-neural" aria-hidden="true">{neural_svg}</div>
             <div class="cover3d" data-tilt>
               <div class="cover3d-inner">
                 <img src="assets/img/cover.jpg" alt="جلد کتاب Red Team Engineering نوشتهٔ Casey Erdmann" width="681" height="910">
@@ -377,7 +412,6 @@ def render_home():
               </div>
             </div>
           </div>
-          <div class="rte-rain" aria-hidden="true">{rain_html}</div>
         </div>
       </div>
     </section>
